@@ -52,3 +52,12 @@ Base rules to change so that new bosses are not trivialised: repeated group heal
 - **The Monsterpedia counts** (`field/enemy_book.c`): "93 of 200", with those that can be missed for good in neither number (`watch/monsterpedia.py` works it out and fails when nobody has said whether a new enemy can be missed). A quarter: Water of Life; a half: Cleric's Ring; three quarters: Hyper Boots; all: Tracker's Band, and the author's own secret boss when it is drawn.
 - **A boss with company counts as beaten however many fell** (tools/qa/test_boss_company_results.py).
 - **Next:** a journal, the enemy book, party talks, hunts. No official promotional art in the talks: our own mugshots.
+
+## The later four hunts (built 30 December 2026; lines approved by the author the same day)
+
+Each belongs to a town and to the person there who asks (`field/story_hunts.inc`), and each has one rule of its own (`battle/hunts.c`):
+
+- **Saltpaw**, Bleakwatch, asked for by Maud once the square has heard the letter. It goes under the salt, where next to nothing reaches it, and in the next round comes up beneath whoever is defending.
+- **The False Lamp**, off the Shoal-Market's pier, asked for by Berit once the Lockworks are drowned. Its lamp keeps two fifths of everything away; Mercury or Jupiter puts it out for four of its turns.
+- **Old Thatch**, top of High-Roost, asked for by Aja. A weapon does four tenths to it in the air; Venus or Jupiter brings it down for four of its turns.
+- **The Baker**, the bakery in the Lower Quays, asked for by the shopkeeper. Its flour hangs in the air, and any fire then burns everybody, itself most of all; Mercury or Jupiter lays the flour.

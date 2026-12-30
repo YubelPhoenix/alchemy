@@ -84222,3 +84222,155 @@ msgstr "The flour settles."
 msgctxt "MsgHuntBurned"
 msgid "16617"
 msgstr "{argument_actor_name:1} takes {argument_signed_number} damage!"
+
+msgctxt "MsgHuntMaudWall"
+msgid "16618"
+msgstr "The wall's thinner every\nmorning. I've stopped\ntelling people.{end_wait}"
+
+msgctxt "MsgHuntMaudIsaac"
+msgid "16619"
+msgstr "Where does it come up?{end_wait}"
+
+msgctxt "MsgHuntMaudUnder"
+msgid "16620"
+msgstr "Under whoever's standing\nstill.{end_wait}"
+
+msgctxt "MsgHuntMoleIvan"
+msgid "16621"
+msgstr "The ground's moving.{end_wait}"
+
+msgctxt "MsgHuntMoleIsaac"
+msgid "16622"
+msgstr "Spread out.{end_wait}"
+
+msgctxt "MsgHuntMaudSlept"
+msgid "16623"
+msgstr "It didn't knock last\nnight. I slept.{end_wait}"
+
+msgctxt "MsgHuntMaudGood"
+msgid "16624"
+msgstr "Good.{end_wait}"
+
+msgctxt "MsgHuntMaudTake"
+msgid "16625"
+msgstr "Take this. It was in its\nstomach.{end_wait}"
+
+msgctxt "MsgHuntBeritLamps"
+msgid "16626"
+msgstr "We light the lamps so\nboats can find us.{page_break}Now something else is\ndoing it.{end_wait}"
+
+msgctxt "MsgHuntBeritMia"
+msgid "16627"
+msgstr "How many boats?{end_wait}"
+
+msgctxt "MsgHuntBeritThree"
+msgid "16628"
+msgstr "Three.{end_wait}"
+
+msgctxt "MsgHuntLampMia"
+msgid "16629"
+msgstr "There's a lamp out there.{end_wait}"
+
+msgctxt "MsgHuntLampGaret"
+msgid "16630"
+msgstr "There's no boat under it.{end_wait}"
+
+msgctxt "MsgHuntBeritBoats"
+msgid "16631"
+msgstr "Did you find the boats?{end_wait}"
+
+msgctxt "MsgHuntBeritNames"
+msgid "16632"
+msgstr "There were names on the\nwood. We wrote them down.{end_wait}"
+
+msgctxt "MsgHuntBeritThank"
+msgid "16633"
+msgstr "Thank you. I'll tell their\nfamilies.{end_wait}"
+
+msgctxt "MsgHuntAjaRoof"
+msgid "16634"
+msgstr "It took a roof. I had to\ngive the man his money\nback.{end_wait}"
+
+msgctxt "MsgHuntAjaSword"
+msgid "16635"
+msgstr "You've got a sword.{end_wait}"
+
+msgctxt "MsgHuntAjaFour"
+msgid "16636"
+msgstr "And you've got four\npeople.{end_wait}"
+
+msgctxt "MsgHuntNestIvan"
+msgid "16637"
+msgstr "That nest is made of\nhouses.{end_wait}"
+
+msgctxt "MsgHuntAjaHave"
+msgid "16638"
+msgstr "Did it have my roof?{end_wait}"
+
+msgctxt "MsgHuntAjaSome"
+msgid "16639"
+msgstr "...Some of it.{end_wait}"
+
+msgctxt "MsgHuntShopWater"
+msgid "16640"
+msgstr "It was fine when the water\nwas here.{end_wait}"
+
+msgctxt "MsgHuntShopIvan"
+msgid "16641"
+msgstr "We did that.{end_wait}"
+
+msgctxt "MsgHuntShopIsaac"
+msgid "16642"
+msgstr "Then we'll move it.{end_wait}"
+
+msgctxt "MsgHuntBakerGaret"
+msgid "16643"
+msgstr "Why is it covered in\nflour?{end_wait}"
+
+msgctxt "MsgHuntBakerMia"
+msgid "16644"
+msgstr "It's been eating the\nstock.{end_wait}"
+
+msgctxt "MsgHuntShopWhere"
+msgid "16645"
+msgstr "Where is it now?{end_wait}"
+
+msgctxt "MsgHuntShopSea"
+msgid "16646"
+msgstr "In the sea.{end_wait}"
+
+msgctxt "MsgHuntShopFree"
+msgid "16647"
+msgstr "Then you eat free.{end_wait}"
+
+msgctxt "MsgJournalWhoMaud"
+msgid "16648"
+msgstr "Maud, Bleakwatch"
+
+msgctxt "MsgJournalAskSaltpaw"
+msgid "16649"
+msgstr "Kill Saltpaw. It digs through\nthe salt wall at Bleakwatch."
+
+msgctxt "MsgJournalWhoBerit"
+msgid "16650"
+msgstr "Berit, Deep Berth"
+
+msgctxt "MsgJournalAskFalseLamp"
+msgid "16651"
+msgstr "Kill the False Lamp. Its light is\noff the pier at the Shoal-Market."
+
+msgctxt "MsgJournalWhoAja"
+msgid "16652"
+msgstr "Aja, High-Roost"
+
+msgctxt "MsgJournalAskOldThatch"
+msgid "16653"
+msgstr "Kill Old Thatch. It nests at the\ntop of High-Roost."
+
+msgctxt "MsgJournalWhoShop"
+msgid "16654"
+msgstr "Shopkeeper, the Lower Quays"
+
+msgctxt "MsgJournalAskBaker"
+msgid "16655"
+msgstr "Get the creature out of the\nbakery in the Lower Quays."

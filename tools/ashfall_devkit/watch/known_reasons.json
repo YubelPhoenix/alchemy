@@ -517,9 +517,18 @@
      "jumps   sundial_hawk: from the front, the feet move 8 across and 1 up or down",
      "jumps   sundial_hawk: from the back, the feet move 8 across and 2 up or down"
     ]
+   },
+   {
+    "date": "2026-12-30",
+    "why": "a wing or a tail as wide as the sheet, as in the original pose",
+    "items": [
+     "clipped baker: frame 9 is cut off on the right",
+     "clipped old_thatch: frame 3 is cut off on the left",
+     "clipped old_thatch: frame 10 is cut off on the right"
+    ]
    }
   ],
-  "sha": "02a545bf133d56660794d26f2dbbb9fbcb7c8c75"
+  "sha": "0cd5b6934f2bca9c1b6c7793060d868c5f52ea1e"
  },
  "copycats_known.json": {
   "accepted": [],

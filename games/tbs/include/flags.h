@@ -4164,6 +4164,11 @@
 #define FLAG_HUNT_WHEELBACK_PENDING 0xd3d
 #define FLAG_HUNT_WHEELBACK_WON 0xd3e
 #define FLAG_HUNT_WHEELBACK_PAID 0xd3f
+/// The four later hunts, four flags each (Saltpaw, the False Lamp, Old Thatch, the Baker): asked for; its fight is on; it is dead; whoever asked has thanked them.
+#define FLAG_HUNT_ASKED(n) (0xdb8 + 4 * (n))
+#define FLAG_HUNT_ON(n) (0xdb9 + 4 * (n))
+#define FLAG_HUNT_WON(n) (0xdba + 4 * (n))
+#define FLAG_HUNT_PAID(n) (0xdbb + 4 * (n))
 /// Duskwatch, in Namaris: the guard has let them in; they know about the coat; Mia has asked the man in the square; the fight with Melinoe is on; it is won and
 /// everybody knows how long there is; Pim has his doll and a bed; Bram has brought the party over.
 #define FLAG_DUSK_GATE 0xd40

@@ -28,6 +28,7 @@
 #include "text/msg_ids.h"
 #include "ashfall_lower_world.h"
 #include "sarah_fight.h"
+#include "story_scenes.h"
 #include "heart_campaign.h"
 #include "io_reg.h"
 #include "resource_ids.h"
@@ -64,9 +65,15 @@ static s32 KnowKegare(void) {
          GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) || GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST);
 }
 
+enum { SHOAL_LAMP = ACTOR_FIRST_PLACED + 10 };
+HUNT_SCENE(FalseLamp_, HUNT_FALSE_LAMP, SHOAL_LAMP)
 static void Berth_TalkBerit(void) {
   Event_Start();
   Actor_FaceActor(BERTH_BERIT, ACTOR_PARTY_LEADER, 4);
+  if (GameFlag_Get(FLAG_BERTH_BERIT_MET) && FalseLamp_Talk(BERTH_BERIT)) {
+    Event_End();
+    return;
+  }
   if (GameFlag_Get(FLAG_BERTH_BERIT_TOLD)) Say(BERTH_BERIT, MsgBerthBeritAfter);
   else {
     Say(BERTH_BERIT, MsgBerthBerit);
@@ -418,7 +425,7 @@ static const struct Trigger sShipTriggers[] = {
 
 /* The Shoal-Market. 1 is the road; 2 the double hut, 3 the hut by the north pool, 4 the west hut, 5 the hut by the plank. */
 static const struct SceneEntrance sShoalEntrances[] = {
-    IN(1, 440, 40, FACING_SOUTH), IN(2, 120, 184, FACING_SOUTH), IN(3, 712, 152, FACING_SOUTH), IN(4, 232, 520, FACING_SOUTH), IN(5, 616, 504, FACING_SOUTH), {SCENE_TABLE_END},
+    IN(1, 440, 40, FACING_SOUTH), IN(2, 120, 184, FACING_SOUTH), IN(3, 712, 152, FACING_SOUTH), IN(4, 232, 520, FACING_SOUTH), IN(5, 616, 504, FACING_SOUTH), IN(6, 144, 604, FACING_EAST), {SCENE_TABLE_END},
 };
 static const u32 sShoalExits[] = {
     SCENE_EXITS(ShoalMarket), SCENE_EXIT(1, LowerWorld, LOWER_WORLD_FROM(LOWER_SHOAL_MARKET)), SCENE_EXIT(2, ShoalMarketRooms, 2), SCENE_EXIT(3, ShoalMarketRooms, 3),
@@ -441,6 +448,7 @@ static const struct ActorTemplate sShoalActors[] = {
     BACK_HOME(SPRITE_NERETH_ELIN, 168, 552, FACING_EAST),
     PERSON(SPRITE_NERETH_TESS, -64, -64, FACING_WEST),
     PERSON(SPRITE_ALECTO, 488, 336, FACING_NORTH),
+    HUNT_CREATURE(SPRITE_HUNT_LAMP),
     {SCENE_TABLE_END},
 };
 static const struct ActorTemplate sHutActors[] = {
@@ -449,6 +457,7 @@ static const struct ActorTemplate sHutActors[] = {
 };
 static const struct Trigger sShoalTriggers[] = {
     OUT(1), OUT(2), OUT(3), OUT(4), OUT(5),
+    TALK(SHOAL_LAMP, CONDITION_ALWAYS, EVENT(FalseLamp_Find)),
     TALK(SHOAL_SELLER, CONDITION_ALWAYS, EVENT(Shoal_TalkSeller)), MIND(SHOAL_SELLER, CONDITION_ALWAYS, MSGNO(MsgShoalSellerMind)),
     TALK(SHOAL_CART_MAN, FLAG_SHOAL_TAKEN_SEEN, MSGNO(MsgShoalCart)), MIND(SHOAL_CART_MAN, FLAG_SHOAL_TAKEN_SEEN, MSGNO(MsgShoalCartMind)),
     TALK(SHOAL_CART_MAN, IF_FLAG_SET(FLAG_SHOAL_TAKEN_SEEN), MSGNO(MsgTakenCartLamps)), MIND(SHOAL_CART_MAN, IF_FLAG_SET(FLAG_SHOAL_TAKEN_SEEN), MSGNO(MsgTakenCartMind)),
@@ -517,6 +526,7 @@ s32 Zealandia_Initialize(void) {
   /* Sarah comes down for the girl Cale told her of, and only then. Without her Elin stays with the lamp girl's mother. */
   sarah = GameFlag_Get(FLAG_CALE_FOUND) && GameFlag_Get(FLAG_TOWER_SARAH_MET);
   if (SCENE_IS(ShoalMarket)) {
+    FalseLamp_Arrive();
     if (!sarah || GameFlag_Get(FLAG_SHOAL_ELIN_HOME)) {
       Actor_SetPosition(SHOAL_SARAH, PIXELS(-64), PIXELS(-64));
       if (Actor_GetById(SHOAL_ELIN) != NULL) Actor_SetPosition(SHOAL_ELIN, PIXELS(-64), PIXELS(-64));

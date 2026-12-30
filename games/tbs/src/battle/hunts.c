@@ -235,6 +235,6 @@ s32 Hunt_Frame(u32 animationId, s32 frame) {
   if ((sheet == 723 || (sheet >= 767 && sheet <= 769)) && gBattleWork != 0)
     for (i = 0; i < 14; i++)
       if (gBattleWork->addedIcons[i] & SHOWN_BARE)
-        return sheet == 769 ? (frame < 6 ? 10 + (frame & 1) : frame) : frame + 12;
+        return sheet == 769 ? (frame < 6 ? 10 + (frame & 1) : frame) : frame + (sheet == 768 ? 16 : 12);
   return frame;
 }

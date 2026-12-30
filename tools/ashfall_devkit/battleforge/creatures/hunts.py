@@ -78,8 +78,8 @@ def wheelback(k, a, bare=False):
 
 # where its snout and its hands are in each pose: (x, y, which way it points in degrees)
 SNOUT = {0: (50, 24, 10), 2: (50, 25, 10), 4: (52, 25, 10), 6: (48, 22, 0), 8: (57, 34, 20), 10: (28, 17, 90), 1: (13, 25, 170), 3: (13, 26, 170), 5: (12, 25, 170), 9: (6, 34, 160)}
-HANDS = {0: ((29, 41, 95), (50, 42, 70)), 2: ((26, 44, 95), (51, 43, 70)), 4: ((23, 46, 95), (50, 43, 70)), 6: ((8, 11, 200), (51, 44, 75)), 8: ((51, 41, 25),), 10: ((20, 12, 240), (38, 13, 300)),
-         1: ((13, 42, 110),), 3: ((13, 43, 110),), 5: ((12, 43, 110),), 7: ((54, 11, -15), (11, 44, 105)), 9: ((12, 41, 150),), 11: ((37, 12, 265),)}
+HANDS = {0: ((29, 41, 95), (50, 42, 70)), 2: ((26, 44, 95), (51, 43, 70)), 4: ((23, 46, 95), (50, 43, 70)), 6: ((12, 11, 200), (51, 44, 75)), 8: ((51, 41, 25),), 10: ((20, 12, 240), (38, 13, 300)),
+         1: ((13, 42, 110),), 3: ((13, 43, 110),), 5: ((12, 43, 110),), 7: ((50, 11, -15), (11, 44, 105)), 9: ((12, 41, 150),), 11: ((37, 12, 265),)}
 
 
 def digger(k, a):
@@ -146,7 +146,7 @@ def under(k):
     return o
 
 
-LAMP = {0: (41, 7), 2: (39, 9), 4: (40, 9), 6: (32, 16), 8: (54, 6), 10: (46, 3), 1: (20, 7), 3: (21, 9), 5: (20, 9), 7: (30, 16), 9: (8, 7), 11: (18, 4)}
+LAMP = {0: (41, 7), 2: (39, 9), 4: (40, 9), 6: (32, 16), 8: (54, 6), 10: (46, 8), 1: (20, 7), 3: (21, 9), 5: (20, 9), 7: (30, 16), 9: (8, 7), 11: (18, 9), 12: (39, 15), 13: (22, 17), 14: (36, 14), 15: (18, 14)}
 def false_lamp(k, a, out=False):
     def f(x, y, h, s, v, l):
         if (h > 195 or h < 12) and s > 60: return 'fin', l * 1.05
@@ -208,13 +208,56 @@ def road_cart():
     return o
 
 
+def field_things():
+    """What stands in the field for each of the later four (sprites 771 to 774): the heap, the lamp over the water, the nest of roofs, the newt."""
+    def small(a, t):                                                                     # half size (the newt is there as large as it is): of each two by two the dot that differs least from the four
+        o = np.zeros((32, 32), 'uint8'); P = np.array([VV.pal[i] if i < 224 else (0, 0, 0) for i in range(256)], float)
+        for y in range(32):
+            for x in range(32):
+                q = a[2 * y:2 * y + 2, 2 * x:2 * x + 2].ravel(); q = q[q > 0]
+                if len(q) > 1: c = P[q]; o[y, x] = q[((c - c.mean(0)) ** 2).sum(1).argmin()]
+        ys = np.nonzero(o.any(1))[0]; return np.roll(o, 24 - ys.max(), 0) if len(ys) else o
+    heap = small(under(0), 0); newt = baker(0, frames('serpent')[1][0])
+    lamp = np.zeros((32, 32), 'uint8')
+    for y in range(32):
+        for x in range(32):
+            if abs(x - 16) <= 4 and abs(y - 11) <= 5: lamp[y, x] = rc('iron', 60) if abs(x - 16) == 4 or abs(y - 11) == 5 else rc('straw', 255 if (x - 16) ** 2 + (y - 11) ** 2 < 7 else 205)
+            elif abs(x - 16) <= 2 and y == 5: lamp[y, x] = rc('iron', 120)
+            elif 17 <= y <= 25 and abs(x - 16 - (y - 17) // 3) <= 0: lamp[y, x] = rc('abyss', 150)
+            elif 25 < y < 29 and ((x - 18) / 7) ** 2 + ((y - 27) / 2) ** 2 < 1: lamp[y, x] = rc('abyss', 60 if y > 26 else 130)
+    nest = np.zeros((32, 32), 'uint8'); r = np.random.RandomState(4)
+    for y in range(32):
+        for x in range(32):
+            u, v = (x - 15.5) / 15, (y - 19) / 9
+            if u * u + v * v < 1: nest[y, x] = rc('soot', 20) if (u / .62) ** 2 + ((v + .35) / .42) ** 2 < 1 else rc('straw', 60 + 90 * (1 - v) * .9)
+    for q in range(60):                                                                  # straw laid every way, and three broken beams
+        x, y, s = r.randint(1, 30), r.randint(12, 28), r.uniform(-.6, .6)
+        for t in range(6):
+            py, px = int(y + s * t), x + t
+            if px < 32 and py < 32 and nest[py, px] and VV.pal[nest[py, px]][0] > 60: nest[py, px] = rc('straw', 235 - 20 * t if q % 4 else 30)
+    for x0, y0, x1, y1 in ((2, 24, 10, 8), (28, 25, 23, 7), (12, 27, 27, 21)):
+        im = Image.new('1', (32, 32)); ImageDraw.Draw(im).line([(x0, y0), (x1, y1)], fill=1, width=2); m = np.asarray(im); nest[m] = rc('wood', 130); e = m & ~np.roll(m, 1, 0); nest[e] = rc('wood', 215)
+    nest = np.roll(nest, -4, 0)
+    return heap, lamp, nest, newt
+
+
 if __name__ == '__main__':
-    o = Image.new('RGB', (24 * 130, len(HUNTS) * 130), (70, 62, 96))
+    o = Image.new('RGB', (32 * 130, len(HUNTS) * 130), (70, 62, 96))
     for r, (n, f, out) in enumerate(HUNTS):
         w, F = frames(n); G = [f(k, a) for k, a in enumerate(F)]
-        if out in ('wheelback', 'false_lamp'): G = G[:12] + [f(k, a, True) for k, a in enumerate(F[:12])]
+        if out != 'wheelback':                                                           # nothing runs off the sheet: a pose that touches one side is moved off it
+            for k, a in enumerate(G):
+                m = a > 0
+                if m[:, 0].any() and not m[:, -2:].any(): G[k] = np.roll(a, 1, 1)
+                elif m[:, -1].any() and not m[:, :2].any(): G[k] = np.roll(a, -1, 1)
+        if out in ('wheelback', 'false_lamp'): G += [f(k, a, True) for k, a in enumerate(F)]
         if out == 'digger': G = G[:12] + [under(k) for k in range(12)]
-        for k, a in enumerate(G[:24]): o.paste(Image.fromarray(np.array([VV.pal[i] if i < 224 else (0, 0, 0) for i in range(256)], np.uint8)[a]).resize((128, 128), 0), (k * 130, r * 130), Image.fromarray(((a > 0) * 255).astype('uint8')).resize((128, 128), 0))
+        for k, a in enumerate(G[:32]): o.paste(Image.fromarray(np.array([VV.pal[i] if i < 224 else (0, 0, 0) for i in range(256)], np.uint8)[a]).resize((128, 128), 0), (k * 130, r * 130), Image.fromarray(((a > 0) * 255).astype('uint8')).resize((128, 128), 0))
         if sys.argv[1:] == ['write'] and out in IN_GAME:
             im = Image.fromarray(np.vstack(G), 'P'); im.putpalette(Image.open(M + n + '.png').getpalette()); im.save(f'games/tbs/src/graphics/monster/{out}.png')
+    things = field_things(); pal = Image.open(M + 'bear.png').getpalette()
+    for i, a in enumerate(things):
+        im = Image.fromarray(a, 'P'); im.putpalette(pal)
+        if sys.argv[1:] == ['write']: im.save(f'games/tbs/src/graphics/sprite/spr_{771 + i}.png')
+    Image.fromarray(np.array([VV.pal[i] if i < 224 else (70, 90, 80) for i in range(256)], np.uint8)[np.where(np.hstack([np.pad(a, ((0, 64 - len(a)), (0, 0))) for a in things]) > 0, np.hstack([np.pad(a, ((0, 64 - len(a)), (0, 0))) for a in things]), 255)]).resize((960, 384), 0).save('/tmp/play/things.png')
     o.save('/tmp/play/hunts.png')

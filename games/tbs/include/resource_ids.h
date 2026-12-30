@@ -143,6 +143,7 @@ extern char ResourceId_NerethFoundryBackdrop; ///< nereth foundry (more_backdrop
 extern char ResourceId_NerethCanyonBackdrop; ///< nereth canyon (more_backdrops.py)
 extern char ResourceId_NerethForestBackdrop; ///< nereth forest (more_backdrops.py)
 extern char ResourceId_NerethGrottoBackdrop; ///< nereth grotto (more_backdrops.py)
+extern char ResourceId_NerethHouseBackdrop; ///< nereth house (more_backdrops.py)
 extern char ResourceId_NerethNamarisBackdrop; ///< nereth namaris (more_backdrops.py)
 extern char ResourceId_NerethZealandiaBackdrop; ///< nereth zealandia (more_backdrops.py)
 extern char ResourceId_OssuaryBackdrop; ///< ossuary (more_backdrops.py)

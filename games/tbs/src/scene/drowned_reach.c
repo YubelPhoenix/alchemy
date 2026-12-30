@@ -146,7 +146,7 @@ static const struct Trigger sLowerTriggersDry[] = {{TRIGGER_RAISED, DRY_TOWN, CO
     TALK(ACTOR_DRY_CASSIAN, CONDITION_ALWAYS, MSGNO(MsgDryCassianDrains)), OUT(1), OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), {TRIGGERS_END}};
 
 static const struct SceneEntrance sLowerRoomEntrances[] = {
-    IN(2, 88, 168, FACING_NORTH), IN(3, 456, 120, FACING_NORTH), IN(4, 808, 168, FACING_NORTH), IN(5, 152, 488, FACING_NORTH), IN(6, 520, 568, FACING_NORTH), {SCENE_TABLE_END},
+    IN(2, 88, 168, FACING_NORTH), IN(3, 456, 120, FACING_NORTH), IN(4, 808, 168, FACING_NORTH), IN(5, 152, 488, FACING_NORTH), IN(6, 520, 568, FACING_NORTH), IN(7, 816, 160, FACING_NORTH), {SCENE_TABLE_END},
 };
 #define LOWER_ROOM_EXITS(outside) { \
     SCENE_EXITS(LowerRooms), SCENE_EXIT(2, outside, 2), SCENE_EXIT(3, outside, 3), SCENE_EXIT(4, outside, 4), SCENE_EXIT(5, outside, 5), SCENE_EXIT(6, outside, 6), SCENE_EXITS_END}
@@ -166,13 +166,18 @@ static const struct Trigger sLowerRoomTriggers[] = {
 #include "reedhaven.inc"
 
 /* The same houses with the water gone: Mrs. Hale has been carried up the hill, the boy has come back, and somebody keeps the shop. */
-enum { DRY_SELLER = ACTOR_LOWER_BOY + 1, STOCK_LOWER_QUAYS = 46 };
+enum { DRY_SELLER = ACTOR_LOWER_BOY + 1, STOCK_LOWER_QUAYS = 46, DRY_BAKER = DRY_SELLER + 1 };
+HUNT_SCENE(Baker_, HUNT_BAKER, DRY_BAKER)
 static const struct ActorTemplate sDryRoomActors[] = {
-    PERSON(SPRITE_NERETH_LOWER_BOY, 456, 72, FACING_SOUTH), PERSON(SPRITE_NERETH_QUAY_SELLER, 56, 440, FACING_SOUTH), FRIENDS, {SCENE_TABLE_END},
+    PERSON(SPRITE_NERETH_LOWER_BOY, 456, 72, FACING_SOUTH), PERSON(SPRITE_NERETH_QUAY_SELLER, 56, 440, FACING_SOUTH), FRIENDS, HUNT_CREATURE(SPRITE_HUNT_BAKER), {SCENE_TABLE_END},
 };
 static void Dry_Shop(void) {
   Event_Start();
   Actor_FaceActor(DRY_SELLER, ACTOR_PARTY_LEADER, 4);
+  if (Baker_Talk(DRY_SELLER)) {
+    Event_End();
+    return;
+  }
   Say(DRY_SELLER, MsgDrySeller);
   Shop_Run(STOCK_LOWER_QUAYS, DRY_SELLER); /* a quarter off: shop/buy.c */
   Event_End();
@@ -189,7 +194,7 @@ static void Lower_Nails(void) {
 }
 static const struct Trigger sDryRoomTriggers[] = {
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 44, FLAG_HAVEN_NAILS, EVENT(Lower_Nails)},
-    TALK(ACTOR_LOWER_BOY, CONDITION_ALWAYS, EVENT(Dry_Boy)), TALK(DRY_SELLER, CONDITION_ALWAYS, EVENT(Dry_Shop)), OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), {TRIGGERS_END}};
+    TALK(DRY_BAKER, CONDITION_ALWAYS, EVENT(Baker_Find)), TALK(ACTOR_LOWER_BOY, CONDITION_ALWAYS, EVENT(Dry_Boy)), TALK(DRY_SELLER, CONDITION_ALWAYS, EVENT(Dry_Shop)), OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), {TRIGGERS_END}};
 
 s32 DrownedReach_Initialize(void) {
   if (SCENE_IS(UndertowCisterns)) {
@@ -204,6 +209,7 @@ s32 DrownedReach_Initialize(void) {
     if (GameFlag_Get(FLAG_REACH_DRAINED)) Actor_SetPosition(ACTOR_QUAY_MELINOE, PIXELS(-64), PIXELS(-64));
     else Task_Add(Quay_Task, TASK_PASS_FRAME - 10);
   }
+  if (SCENE_IS(LowerRooms) && GameFlag_Get(FLAG_REACH_DRAINED)) Baker_Arrive();
   if (SCENE_IS(LowerQuaysDry)) {
     if (!GameFlag_Get(FLAG_REACH_TOWN_DRY_SEEN)) Actor_SetPosition(ACTOR_DRY_CASSIAN, PIXELS(336), PIXELS(56)); /* he is still on his way down */
     Task_Add(Dry_Task, TASK_PASS_FRAME - 10);

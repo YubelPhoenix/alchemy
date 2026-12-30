@@ -230,7 +230,7 @@ s32 Sprite_ComposeFrame(struct Sprite *animation, u16 dir) {
         facing &= 7;
     }
     frame += facing & 7;
-    if (gBattleCamera != 0 && frame < 12)
+    if (gBattleCamera != 0 && frame < 16)
       frame = Hunt_Frame(layer->animationId, frame);
     if (i == 0 && (facing >> 7) != 0) {
       mirrored = 1;

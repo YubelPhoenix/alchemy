@@ -9,6 +9,7 @@
 #include "scene_ids.h"
 #include "scene_exits.h"
 #include "songs.h"
+#include "resource_ids.h"
 #include "audio_engine_symbols.h"
 #include "item_ids.h"
 #include "game/character_ids.h"
@@ -31,7 +32,6 @@
 #include "farcall/runtime.h"
 #include "story_scenes.h"
 
-extern u8 ResourceId_GrasslandBackdrop;
 
 /* A conversation is a table of who says what, after how many frames. */
 struct StoryLine { s16 who, wait; s32 message; };

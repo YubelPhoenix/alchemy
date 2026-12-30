@@ -40,6 +40,16 @@ void Hunt_Odda(void);
 void Hunt_Carter(void);
 void Hunt_CartOnTheRoad(void);
 void Hunt_EnterEldermere(void);
+/* The later four: what is said to whoever asks (1 when it was about the hunt), the creature that lies in its place, and the fight. */
+enum { HUNT_SALTPAW, HUNT_FALSE_LAMP, HUNT_OLD_THATCH, HUNT_BAKER };
+s32 Hunt_Talk(s32 hunt, s32 who);
+void Hunt_Arrive(s32 hunt, s32 creature);
+void Hunt_Find(s32 hunt, s32 creature);
+#define HUNT_CREATURE(sprite) {sprite, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_KEEP, 0}
+#define HUNT_SCENE(name, hunt, creature) \
+  static void name##Find(void) { STORY_CALL(Hunt_Find, (s32, s32))(hunt, creature) STORY_CALL_END; } \
+  static void name##Arrive(void) { STORY_CALL(Hunt_Arrive, (s32, s32))(hunt, creature) STORY_CALL_END; } \
+  static s32 name##Talk(s32 who) { static s32 (*const talk)(s32, s32) = Hunt_Talk; return talk(hunt, who); }
 /* Leaves FLAG_VEYRA_PENDING set when her fight comes next; the room asks for it. */
 void Veyra_Talk(void);
 /* The steward's office behind the hearing house. */

@@ -44,10 +44,12 @@ static void Bleak_TalkWen(void) {
   }
   Event_End();
 }
+enum { BLEAK_HEAP = ACTOR_FIRST_PLACED + 13 };
+HUNT_SCENE(Saltpaw_, HUNT_SALTPAW, BLEAK_HEAP)
 static void Bleak_TalkMaud(void) {
   Event_Start();
   Actor_FaceActor(BLEAK_MAUD, ACTOR_PARTY_LEADER, 4);
-  Bleak_Say(BLEAK_MAUD, GameFlag_Get(FLAG_CALE_HOME) ? MsgHomeAfterMaud : GameFlag_Get(FLAG_BLEAK_TOLD) ? MsgAfterMaud : GameFlag_Get(FLAG_WEIGH_FREED) ? MsgWeighMaudAfter : GameFlag_Get(FLAG_BLEAK_KNOWN) ? MsgBleakMaudKnew : MsgBleakMaud);
+  if (!Saltpaw_Talk(BLEAK_MAUD)) Bleak_Say(BLEAK_MAUD, GameFlag_Get(FLAG_CALE_HOME) ? MsgHomeAfterMaud : GameFlag_Get(FLAG_BLEAK_TOLD) ? MsgAfterMaud : GameFlag_Get(FLAG_WEIGH_FREED) ? MsgWeighMaudAfter : GameFlag_Get(FLAG_BLEAK_KNOWN) ? MsgBleakMaudKnew : MsgBleakMaud);
   Event_End();
 }
 /* His daughter's letter, beside what Wen has shown them. */
@@ -205,6 +207,7 @@ static void Bleak_CaleHome(void) {
   Event_End();
 }
 static void Bleak_Initialize(void) {
+  Saltpaw_Arrive();
   if (GameFlag_Get(FLAG_BLEAK_GATHERED)) {
     Actor_SetPosition(BLEAK_OLD_RAKER, PIXELS(240), PIXELS(318));
     Actor_SetPosition(BLEAK_RAKER, PIXELS(368), PIXELS(344));
@@ -274,7 +277,7 @@ static void Bleak_ReadAloud(void) {
 #define BLEAK_IN(n, x, z, facing) {n, CONDITION_ALWAYS, x, 0, z, facing, 0, -1, -1, -1, -1, 0}
 static const struct SceneEntrance sBleakEntrances[] = {
     BLEAK_IN(1, 200, 632, FACING_NORTH), BLEAK_IN(2, 424, 250, FACING_SOUTH), BLEAK_IN(3, 120, 282, FACING_SOUTH),
-    BLEAK_IN(4, 536, 346, FACING_SOUTH), BLEAK_IN(5, 120, 378, FACING_SOUTH), BLEAK_IN(6, 288, 120, FACING_SOUTH), BLEAK_IN(7, 312, 344, FACING_NORTH), {SCENE_TABLE_END},
+    BLEAK_IN(4, 536, 346, FACING_SOUTH), BLEAK_IN(5, 120, 378, FACING_SOUTH), BLEAK_IN(6, 288, 120, FACING_SOUTH), BLEAK_IN(7, 312, 344, FACING_NORTH), BLEAK_IN(8, 352, 148, FACING_NORTH), {SCENE_TABLE_END},
 };
 static const struct SceneEntrance sBleakRoomEntrances[] = {
     BLEAK_IN(2, 128, 206, FACING_NORTH), BLEAK_IN(3, 336, 146, FACING_NORTH), BLEAK_IN(4, 144, 456, FACING_NORTH),
@@ -308,6 +311,7 @@ static const struct ActorTemplate sBleakActors[] = {
     GATHERED(SPRITE_NERETH_SALT_SELLER, 352, 296, FACING_SOUTHWEST),
     GATHERED(SPRITE_NERETH_SALT_WARDEN, 244, 350, FACING_EAST),
     GATHERED(SPRITE_NERETH_HARROW_MOTHER, 264, 364, FACING_NORTHEAST),
+    HUNT_CREATURE(SPRITE_HUNT_SALT_HEAP),
     {SCENE_TABLE_END},
 };
 static const struct ActorTemplate sBleakRoomActors[] = {
@@ -322,6 +326,7 @@ static const struct ActorTemplate sBleakRoomActors[] = {
 static const struct Trigger sBleakTriggers[] = {
     {TRIGGER_EXIT, 1, FLAG_LAID_TABLE_DUE, 1}, {TRIGGER_EXIT, 1, IF_FLAG_SET(FLAG_LAID_TABLE_DUE), 8}, {TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2}, {TRIGGER_EXIT, 3, CONDITION_ALWAYS, 3},
     {TRIGGER_EXIT, 4, CONDITION_ALWAYS, 4}, {TRIGGER_EXIT, 5, CONDITION_ALWAYS, 5},
+    {TRIGGER_TALK, BLEAK_HEAP, CONDITION_ALWAYS, EVENT(Saltpaw_Find)},
     {TRIGGER_TALK, BLEAK_RAKER, FLAG_BLEAK_TOLD, MSGNO(MsgBleakRaker)},
     {TRIGGER_TALK, BLEAK_RAKER, IF_FLAG_SET(FLAG_BLEAK_TOLD), MSGNO(MsgAfterRaker)},
     {TRIGGER_TALK, BLEAK_RAKER_WOMAN, FLAG_BLEAK_TOLD, MSGNO(MsgBleakRakerWoman)},

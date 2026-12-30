@@ -56,7 +56,11 @@ def crown():
     for l, r in ((22, 88), (132, 200)): a[75:89, l:r] = a[61:75, l:r]                      # the row of spikes gives way to the wall's own foot
     return done(tint(a, .10, (.74, .64, .84), (4, 0, 8)))
 def sepulcher(): return done(tint(art('face_temple'), .25, (.72, .74, .74), (0, 4, 6)))
-OURS = {'nereth_cathedral': cathedral, 'nereth_foundry': foundry, 'nereth_canyon': canyon, 'nereth_forest': forest, 'nereth_grotto': grotto, 'nereth_namaris': namaris, 'nereth_zealandia': zealandia, 'ossuary': ossuary, 'nythera': nythera,
+def house():
+    """A house in Nereth (the bakery's hunt): the first game's room by lamplight."""
+    a = np.asarray(Image.open(OUT.parent/'interior.png').convert('RGB')).astype(float)[:120, :256]; lamp = np.clip(1-np.hypot((cols-150)/120, (rows-96)/60), 0, 1)[..., None]
+    return done(tint(a, .32, (.50, .44, .56), (2, 0, 10))+lamp*grey(a)*(.26, .15, .02))
+OURS = {'nereth_house': house, 'nereth_cathedral': cathedral, 'nereth_foundry': foundry, 'nereth_canyon': canyon, 'nereth_forest': forest, 'nereth_grotto': grotto, 'nereth_namaris': namaris, 'nereth_zealandia': zealandia, 'ossuary': ossuary, 'nythera': nythera,
         'observatory': observatory, 'hollow_crown': crown, 'sepulcher': sepulcher, 'aqueduct': lambda: done(art('blue_cave')), 'survey_cavern': lambda: done(art('purple_cave')), 'observatory_cliffs': lambda: done(art('gold_rocks'))}
 if __name__ == '__main__':
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else OUT.parent; out.mkdir(parents=True, exist_ok=True)

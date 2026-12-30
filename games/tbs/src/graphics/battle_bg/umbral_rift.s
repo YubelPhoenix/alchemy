@@ -131,3 +131,9 @@ Battle_ObservatoryCliffsBackdrop:
 	.incbin "games/tbs/src/graphics/battle_bg/observatory_cliffs.gbapal"
 	.incbin "games/tbs/src/graphics/battle_bg/observatory_cliffs.bitmap.d7"
 	.balign 4, 0
+
+	.balign 4, 0
+	.global Battle_NerethHouseBackdrop
+Battle_NerethHouseBackdrop:
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_house.gbapal"
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_house.bitmap.d7"

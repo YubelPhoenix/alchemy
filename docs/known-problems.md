@@ -296,12 +296,13 @@ Everything the tools found that was let stand, in the order a player would meet 
 - Ossuary, waked: over too soon
 - Ash Jenna, Vale (superboss): hits too hard
 
-## Enemy pictures: cut off or jumping: 161
+## Enemy pictures: cut off or jumping: 164
 
-107 of 161 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
+107 of 164 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
 
 - jumps   aja: from the front, the feet move 6 across and 21 up or down
 - jumps   aja: from the back, the feet move 7 across and 21 up or down
+- clipped baker: frame 9 is cut off on the right
 - clipped blue_mage: frame 8 is cut off on the top
 - clipped blue_wisp: frame 10 is cut off on the left
 - jumps   cistern_drake: from the front, the feet move 2 across and 4 up or down
@@ -413,6 +414,8 @@ Everything the tools found that was let stand, in the order a player would meet 
 - jumps   nereth_wyvern: from the front, the feet move 1 across and 4 up or down
 - jumps   nereth_wyvern: from the back, the feet move 10 across and 1 up or down
 - clipped ogre: frame 7 is cut off on the top
+- clipped old_thatch: frame 3 is cut off on the left
+- clipped old_thatch: frame 10 is cut off on the right
 - jumps   pipe_snail: from the back, the feet move 5 across and 1 up or down
 - jumps   purple_beast: from the front, the feet move 10 across and 0 up or down
 - jumps   purple_beast: from the back, the feet move 8 across and 0 up or down
@@ -471,6 +474,8 @@ Everything the tools found that was let stand, in the order a player would meet 
 2026-12-30, 41: looked at frame by frame, 30 December 2026: the kraken and the dragon are the right halves of pictures drawn in two parts; the crab fills its frame and nothing of it is missing; the heron flies
 
 2026-12-30, 8: looked at frame by frame, 30 December 2026: the drake, the sprite and the hawk fly and never stand; the fiend shifts its weight, all of it the Lost Age's own movement
+
+2026-12-30, 3: a wing or a tail as wide as the sheet, as in the original pose
 
 ## People who look alike in one room, and rooms that are copies: 12
 

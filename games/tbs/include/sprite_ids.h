@@ -1092,6 +1092,10 @@ enum {
   SPRITE_NERETH_CASCADE_GROTTO = 0x2d0,
   /* the hunts: 0x2d3 is Wheelback's battle sheet; the grain cart as it lies on the road; Odda, who pays, and the carter */
   SPRITE_NERETH_GRAIN_CART = 0x2d4,
+  SPRITE_HUNT_SALT_HEAP = 0x303, ///< the later hunts, where they lie (creatures/hunts.py)
+  SPRITE_HUNT_LAMP = 0x304,
+  SPRITE_HUNT_THATCH = 0x305,
+  SPRITE_HUNT_BAKER = 0x306,
   SPRITE_NERETH_ODDA = 0x2d5,
   SPRITE_NERETH_CARTER = 0x2d6,
   /* Duskwatch: the woman whose son was across the street, the man with the girls, the guard at the gate, the innkeeper; the two coats over the grate; its picture on the map */

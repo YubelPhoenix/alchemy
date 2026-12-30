@@ -1,6 +1,7 @@
 [
  "jumps   aja: from the front, the feet move 6 across and 21 up or down",
  "jumps   aja: from the back, the feet move 7 across and 21 up or down",
+ "clipped baker: frame 9 is cut off on the right",
  "clipped blue_mage: frame 8 is cut off on the top",
  "clipped blue_wisp: frame 10 is cut off on the left",
  "jumps   cistern_drake: from the front, the feet move 2 across and 4 up or down",
@@ -112,6 +113,8 @@
  "jumps   nereth_wyvern: from the front, the feet move 1 across and 4 up or down",
  "jumps   nereth_wyvern: from the back, the feet move 10 across and 1 up or down",
  "clipped ogre: frame 7 is cut off on the top",
+ "clipped old_thatch: frame 3 is cut off on the left",
+ "clipped old_thatch: frame 10 is cut off on the right",
  "jumps   pipe_snail: from the back, the feet move 5 across and 1 up or down",
  "jumps   purple_beast: from the front, the feet move 10 across and 0 up or down",
  "jumps   purple_beast: from the back, the feet move 8 across and 0 up or down",

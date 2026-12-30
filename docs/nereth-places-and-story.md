@@ -39,7 +39,7 @@ question without changing a line; reveal it later, in Namaris or at the Broken P
 | Zealandia | Undecided (Talia turns to the party's side) | A town, sunk by the drills |
 | Drowned Reach | Cassian: there was not room for everyone, so he drew lots; his daughter's name came up, and he keeps to it | The lower terraces |
 | Namaris | Solon, who already regrets it and helps the party | His people's heat |
-| Obsidian Expanse | Kaelen, a woman (the author, 30 December 2026: "make them female. golden sun lack females"), trapped below with her own miners: Vaelen left her behind too | The miners |
+| Obsidian Expanse | Kaelen, Vaelen's most trusted knight (the author's own sheets, 30 December 2026; "i think she needs a bigger role instead of being one off"; the part below: "whatever works best"), trapped below with the miners and her little sister: Vaelen left her behind too | The miners |
 
 Atropos supplies the lives the drills run on. The Wraith has watched one world end and knows what breaking the seal does; she may warn, never explain.
 
@@ -665,3 +665,15 @@ To check before it is built: the last scene against The Lost Age's real opening 
 
 ## No demo and no wide release until it holds up (the author, 25 December 2026)
 "not yet. i dont want release a broken product. remember all the issues i found in less than an hr". A straight playthrough of what is built, looking for what he would find, comes before more new lands than the one in hand.
+
+## Kaelen (the author's sheets, 30 December 2026)
+
+Vaelen's most trusted knight: fair hair, dark armor, a long pale coat, a longsword. Lines are shown to the author before each scene is built.
+
+1. Namaris, Duskwatch: beside Vaelen. Polite; no fight. She believes that everybody will be taken up. Vaelen sends her ahead to the mine.
+2. Cinderpost: she runs the mine and works people too hard, for Vaelen has given her a date. Her little sister is one of the miners.
+3. The Broken Pillar: she stops the party at the gate. Her own fight.
+4. Vaelen shuts the way behind her, with Kaelen, the sister and the miners inside.
+5. The lava creature: if the party goes back, she stands in front of whoever is about to be hit; she is no fifth member.
+6. Before Vaelen, if she was saved: she asks why.
+7. The ending: saved, she takes the miners home. Not saved, she got them out by herself, is hurt, and won't speak to the party.
