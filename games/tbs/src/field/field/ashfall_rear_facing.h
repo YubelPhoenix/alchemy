@@ -137,7 +137,7 @@ static s32 AshfallSwordPoseOffsetX(u32 animationId, s32 frame) {
 s32 Battle_FeetOffsetX(u32 animationId, s32 frame);
 /* Wheelback, once its cart is broken (battle/hunts.c). */
 s32 Hunt_Frame(u32 animationId, s32 frame);
-#define AshfallStandsOverShadow(id) ((u32)(id) - 649 < 2 || (u32)(id) - 669 < 4)
+#define AshfallStandsOverShadow(id) ((u32)(id) - 649 < 2 || (u32)(id) - 669 < 4 || (u32)(id) - 775 < 2)
 /* Poses shown an eighth smaller, from the feet up, so that nobody grows as she
  * attacks: Ash Jenna's leap (cells 14 and 15), drawn at full stretch, and Aja's
  * strike (4 and 5), where she stands upright right in front of the party. */

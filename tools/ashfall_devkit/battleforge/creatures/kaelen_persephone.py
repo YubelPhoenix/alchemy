@@ -1,5 +1,5 @@
 """Kaelen and Persephone (the author's own sheets, 30 December 2026: "this took a while"; "this took a very long time to make"). Same order as the four of Namaris (namaris_four.py), and brought in the same way:
-nothing is redrawn; the front is turned over so that she looks at the party, and the backs the sheets don't have (wind-up, hurt) are bent out of the one they do.
+the sheets themselves aren't touched, and what each needed after (faces, eyes, hair that moves, the backs of their casts) is in kaelen_finish.py and persephone_finish.py; the front is turned over so that she looks at the party, and the backs the sheets don't have (wind-up, hurt) are bent out of the one they do.
 Persephone never touches the ground: her frames keep the height they were drawn at, and the shadow stays below.   kaelen_persephone.py write"""
 import sys; from pathlib import Path
 import numpy as np; from PIL import Image
@@ -33,7 +33,7 @@ def persephone():
 def write():
     pal=Image.open(N.MON/'nemesis.png').getpalette()
     for n,f in zip(NAMES,(kaelen,persephone)):
-        a=N.paletted(f().reshape(-1,64,4),pal); o=Image.fromarray(a,'P'); o.putpalette(pal); o.save(N.MON/f'{n}.png')
+        a=N.paletted(f().reshape(-1,64,4),pal); a=__import__(n+'_finish').finish(a.reshape(-1,64,64)).reshape(-1,64).astype('uint8'); o=Image.fromarray(a,'P'); o.putpalette(pal); o.save(N.MON/f'{n}.png')
     N.NAMES=NAMES; N.FIRST_MAP=FIRST_MAP; N.write_map()
     for i in range(2):
         t=('anim\tframe 0 7, hold\nanim\tframe 0 13, frame 2 13, frame 4 13, frame 18 13, loop\n','anim\tframe 0 7, hold\nanim\tframe 0 16, frame 2 16, frame 4 16, frame 18 16, loop\n')[i]
