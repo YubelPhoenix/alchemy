@@ -368,6 +368,8 @@ gArea_NameRules:
 	scene_name Solace, -1, 13896
 	scene_name SolaceHut, -1, 13896
 	scene_name Canyon, -1, 13917
+	scene_name Cathedral, -1, 13945
+	scene_name SunRoom, -1, 13945
 	area_name 17, -1, 31
 	area_name 18, -1, 32
 	scene_name MercuryLighthouseAerie, -1, 33

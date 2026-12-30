@@ -1103,6 +1103,8 @@ enum {
   SPRITE_NERETH_DUSKWATCH = 0x2dc,
   SPRITE_NERETH_SOLACE = 0x2dd, ///< Solace-Terrace on the map
   SPRITE_NERETH_CANYON = 0x2e0, ///< Ropewalk Canyon on the map (0x2de and 0x2df are its monsters in battle)
+  SPRITE_LETHE_DOWN = 0x2e1, ///< on the floor (story_people/lethe_down.py)
+  SPRITE_NERETH_CATHEDRAL = 0x2e2,
   SPRITE_NERETH_DRILL_KEEPER = 0x27e, ///< on the map (0x27c and 0x27d are his battle sheets, Dresk's first)
 };
 

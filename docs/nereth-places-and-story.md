@@ -609,7 +609,7 @@ Achlys believes in Vaelen, and that is why she kills. These two believe in nothi
 Lethe: the party meets her early, in a Nereth town, as a frightened girl on the run. They help her and a family hides her. When they come back the family is gone: she gave them up, and had stayed for supper first. She does it
 town after town, because she likes being trusted. She tells people she can get their children out, and takes what they pay. The traitors' names she gives Achlys are people who were kind to her.
 Nemesis: sent to empty towns that can't pay. She leaves one person alive in each, to walk to the next town and tell them, and it is always a child, because people believe a child. She began with her own town, her family in it, unasked.
-In the fight: when Lethe falls and asks for help, Nemesis finishes her, because she is in the way. Achlys, who had killed innocents on Lethe's word, is told so, and decides they must have been guilty of something.
+In the fight: when Lethe falls and asks for help, Nemesis says no and leaves her there. (First: Nemesis finishes her. Changed by the author, 29 December 2026, 23:40: "ok keep her alive"; Achlys had already killed her own in front of the party. Lethe can be the one who has to tell Achlys that the names were made up.) Achlys, who had killed innocents on Lethe's word, is told so, and decides they must have been guilty of something.
 Lines shown him with it, and approved. Lethe: "Run if you want. I'll count to twenty." "They gave me the good blanket. I felt a little bad." "No, I didn't." Nemesis: "My mother was in there. I heard her." "The girl from the last town. Did she make it here?" "Good. Then you know."
 Achlys: "You knew?" Nemesis: "You didn't ask."
 
@@ -622,7 +622,7 @@ Achlys: "You knew?" Nemesis: "You didn't ask."
 - **Their battles (the author: "make sure these new guards have battles too").** Three guards, not four; each fights twice at least. Groups 456 to 460, in this order, each harder than the last:
   1. Namaris, the violet forest: **Lethe alone**, who hunts the party for sport. She gets away.
   2. Namaris, the town she has emptied: **Nemesis alone**. She leaves when she has had enough of it.
-  3. Namaris, the cathedral: **Lethe and Nemesis**. Lethe falls, asks for help, and Nemesis finishes her and walks away.
+  3. Namaris, the cathedral: **Lethe and Nemesis**. Lethe falls, asks for help, and Nemesis says no and walks away. Lethe lives.
   4. The last dungeon: **Nemesis and Achlys**. Achlys learns that the names were made up. Nemesis falls here.
   5. The last battle: **Vaelen and Achlys**.
 

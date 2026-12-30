@@ -1042,6 +1042,19 @@ Resource_DirectoryTable:
 	resource Overlay6A3, Resource_Overlay6A3 @ Ropewalk Canyon (scene/canyon.c)
 	resource CliffApeSprites, Monster_CliffApeSprites
 	resource FrostTrunkSprites, Monster_FrostTrunkSprites
+	resource Field_FabCathedral, Field_FabCathedral
+	resource Field_FabCathedral_Palette, Field_FabCathedral_Palette
+	resource Field_FabCathedral_TilesA, Field_FabCathedral_TilesA
+	resource Field_FabCathedral_TilesB, Field_FabCathedral_TilesB
+	resource Field_FabCathedral_TilesC, Field_FabCathedral_TilesC
+	resource Field_FabCathedral_TilesD, Field_FabCathedral_TilesD
+	resource Field_FabSunRoom, Field_FabSunRoom
+	resource Field_FabSunRoom_Palette, Field_FabSunRoom_Palette
+	resource Field_FabSunRoom_TilesA, Field_FabSunRoom_TilesA
+	resource Field_FabSunRoom_TilesB, Field_FabSunRoom_TilesB
+	resource Field_FabSunRoom_TilesC, Field_FabSunRoom_TilesC
+	resource Field_FabSunRoom_TilesD, Field_FabSunRoom_TilesD
+	resource Overlay6B2, Resource_Overlay6B2 @ the Cathedral of the Unsetting Flame (scene/cathedral.c)
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

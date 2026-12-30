@@ -218,4 +218,8 @@ enum { ACTOR_CANYON_KERES = ACTOR_FIRST_PLACED, ACTOR_CANYON_MELINOE, ACTOR_CANY
 void Canyon_BridgeClosed(void);
 void Canyon_Counted(void);
 void Dusk_TalkToWoman(void);
+/* The Cathedral of the Unsetting Flame, under the false sun. */
+enum { ACTOR_SUN_ASH = ACTOR_FIRST_PLACED, ACTOR_SUN_LETHE, ACTOR_SUN_NEMESIS, ACTOR_SUN_SITTING };
+void Sun_OnceMore(void);
+void Sun_HisName(void);
 #endif

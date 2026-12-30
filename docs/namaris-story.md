@@ -190,4 +190,10 @@ Ropewalk Canyon stands on the world map once Nemesis has gone. Keres has cut the
 
 On the far ledge. **Keres:** "You again. The bridge is closed." / **Isaac:** "The people you brought over. When did you last hear from them?" / **Keres:** "They're busy. They're building." / **Melinoe:** "I wrote to them eleven times." / **Keres:** "You didn't tell me that." / **Ivan:** "We were there. It's empty." / **Keres:** "No. A friend looks after them." / **Garet:** "Red hair? Black armor?" / **Keres:** "...How do you know that?" / **Mia:** "She killed them." / **Keres:** "Shut up!" *Battle: Keres and Melinoe.* **Keres:** "I counted them across. Every one." / **Melinoe:** "Makaria doesn't know." / **Isaac:** "We'll tell her." / **Keres:** "Go on. I'll leave the bridge up."
 
-Until the cathedral is built, both ends of the canyon come out at its place on the map.
+The canyon's north end leads into the cathedral.
+
+## Part five, the cathedral: the lines (shown to the author 29 December 2026, 23:37; "ok keep her alive", 23:40; built 30 December: scene/cathedral.c)
+
+Under the false sun. **Isaac:** "Stop that. People are freezing." / **Ash Jenna:** "I know." / **Mia:** "Then why are you doing it?" / **Ash Jenna:** "I need the heat to open the way home." / **Garet:** "Nobody answered you last time." / **Ash Jenna:** "I'm going to call once more." / **Lethe:** "Found you!" / **Nemesis:** "Leave her. She isn't finished." *Battle: Lethe and Nemesis.* When Lethe falls: "Nemesis! Help me up!" / **Nemesis:** "No."
+
+After, Nemesis has walked out and Lethe is on the floor. **Lethe:** "She'll come back for me." / **Ivan:** "She won't." / **Isaac:** "The boy at the market. What was his name?" / **Lethe:** "What boy?" / **Isaac:** "You said you'd remember it." / **Lethe:** "...I don't know." / **Garet:** "It's Pim." They leave her sitting there. **Isaac:** "Did they answer?" / **Ash Jenna:** "...No." She leaves. **Mia:** "It's still getting colder." / **Isaac:** "Something else is still pulling the heat out."

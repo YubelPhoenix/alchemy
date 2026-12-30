@@ -83366,3 +83366,95 @@ msgstr "Rockfall"
 msgctxt "MsgAbilityTrunkRootGrip"
 msgid "16403"
 msgstr "Root Grip"
+
+msgctxt "MsgSunName"
+msgid "16404"
+msgstr "Cathedral of the Flame"
+
+msgctxt "MsgSunStop"
+msgid "16405"
+msgstr "Stop that. People are\nfreezing.{end_wait}"
+
+msgctxt "MsgSunIKnow"
+msgid "16406"
+msgstr "I know.{end_wait}"
+
+msgctxt "MsgSunWhy"
+msgid "16407"
+msgstr "Then why are you doing it?{end_wait}"
+
+msgctxt "MsgSunWayHome"
+msgid "16408"
+msgstr "I need the heat to open the\nway home.{end_wait}"
+
+msgctxt "MsgSunLastTime"
+msgid "16409"
+msgstr "Nobody answered you last\ntime.{end_wait}"
+
+msgctxt "MsgSunOnceMore"
+msgid "16410"
+msgstr "I'm going to call once more.{end_wait}"
+
+msgctxt "MsgSunFound"
+msgid "16411"
+msgstr "Found you!{end_wait}"
+
+msgctxt "MsgSunLeaveHer"
+msgid "16412"
+msgstr "Leave her. She isn't\nfinished.{end_wait}"
+
+msgctxt "MsgSunComeBack"
+msgid "16413"
+msgstr "She'll come back for me.{end_wait}"
+
+msgctxt "MsgSunSheWont"
+msgid "16414"
+msgstr "She won't.{end_wait}"
+
+msgctxt "MsgSunTheBoy"
+msgid "16415"
+msgstr "The boy at the market. What\nwas his name?{end_wait}"
+
+msgctxt "MsgSunWhatBoy"
+msgid "16416"
+msgstr "What boy?{end_wait}"
+
+msgctxt "MsgSunRemember"
+msgid "16417"
+msgstr "You said you'd remember it.{end_wait}"
+
+msgctxt "MsgSunDontKnow"
+msgid "16418"
+msgstr "...I don't know.{end_wait}"
+
+msgctxt "MsgSunPim"
+msgid "16419"
+msgstr "It's Pim.{end_wait}"
+
+msgctxt "MsgSunAnswer"
+msgid "16420"
+msgstr "Did they answer?{end_wait}"
+
+msgctxt "MsgSunNobody"
+msgid "16421"
+msgstr "...No.{end_wait}"
+
+msgctxt "MsgSunColder"
+msgid "16422"
+msgstr "It's still getting colder.{end_wait}"
+
+msgctxt "MsgSunPulling"
+msgid "16423"
+msgstr "Something else is still\npulling the heat out.{end_wait}"
+
+msgctxt "MsgSunHelp"
+msgid "16424"
+msgstr "Lethe: Nemesis! Help me up!"
+
+msgctxt "MsgSunNo"
+msgid "16425"
+msgstr "Nemesis: No."
+
+msgctxt "MsgJournalGoalHeat"
+msgid "16426"
+msgstr "The false sun is still dimming.\nFind out where the heat is going."

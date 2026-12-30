@@ -1151,6 +1151,9 @@ main	rom_tail_03	games/tbs/text/messages	.rodata	en
 6a3	text	games/tbs/src/scene/entry/canyon
 6a3	text	games/tbs/src/scene/canyon
 6a3	text	games/tbs/src/scene/import/canyon
+6b2	text	games/tbs/src/scene/entry/cathedral
+6b2	text	games/tbs/src/scene/cathedral
+6b2	text	games/tbs/src/scene/import/cathedral
 main	rom_tail_02	games/tbs/src/map/map_editor_parishmenderhome/map
 main	rom_tail_02	games/tbs/src/map/map_editor_parishpantry/map
 main	rom_tail_02	games/tbs/src/map/map_editor_veilrestfamilyhome/map
@@ -1253,6 +1256,8 @@ main	rom_tail_02	games/tbs/src/map/fab_violet_forest/map
 main	rom_tail_02	games/tbs/src/map/fab_solace/map
 main	rom_tail_02	games/tbs/src/map/fab_solace_hut/map
 main	rom_tail_02	games/tbs/src/map/fab_canyon/map
+main	rom_tail_02	games/tbs/src/map/fab_cathedral/map
+main	rom_tail_02	games/tbs/src/map/fab_sun_room/map
 main	rom_tail_02	games/tbs/src/map/fab_laid_table/map
 main	rom_tail_02	games/tbs/src/map/fab_threshold_stones/map
 main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in10/map

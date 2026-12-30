@@ -268,6 +268,7 @@ s32 Hunt_Icons(struct Unit *unit);
 #define SHOWN_BARE 0x40 ///< in addedIcons: Wheelback's cart is gone
 s32 Added_LosesTurn(s32 unitId);
 void Added_BossHeld(s32 unitId);
+s32 Added_IsOwedTurn(s32 unitId);
 s32 Added_ShownFrozen(struct BattleObject *object);
 s32 Added_Colour(struct BattleObject *object, s32 own);
 void Added_Show(struct BattleObject *object);

@@ -1254,12 +1254,16 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
       break;
 
     case ABILITY_EFFECT_STUN:
+      if (Added_IsOwedTurn(targetId)) // Ashfall (added_effects.c)
+        break;
       PUSH_MESSAGE(MsgStunned);
       target->stun = STATUS_TURNS;
       LEARN_HOLD(target);
       break;
 
     case ABILITY_EFFECT_SLEEP:
+      if (Added_IsOwedTurn(targetId))
+        break;
       PUSH_MESSAGE(MsgAsleep);
       target->sleep = STATUS_TURNS;
       LEARN_HOLD(target);

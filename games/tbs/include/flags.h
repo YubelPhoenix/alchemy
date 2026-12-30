@@ -4191,3 +4191,11 @@
 #define FLAG_CANYON_PENDING 0xd65
 #define FLAG_CANYON_WON 0xd66
 #define FLAG_CANYON_CHEST 0xd67 ///< and the two after it
+/// The Cathedral of the Unsetting Flame: each mirror that is turned from the way it stood at first, each door whose ice has gone, each lamp that is lit (in
+/// nave_plan.inc's order); the chest; the fight under the false sun is on; it is won.
+#define FLAG_NAVE_MIRROR 0xd6a
+#define FLAG_NAVE_ICE 0xd71
+#define FLAG_NAVE_LAMP 0xd75
+#define FLAG_NAVE_CHEST 0xd78
+#define FLAG_SUN_PENDING 0xd79
+#define FLAG_SUN_WON 0xd7a

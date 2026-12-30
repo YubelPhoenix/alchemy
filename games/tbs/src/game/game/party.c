@@ -394,6 +394,12 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 7]);
   if (index == ENEMY_ROW_ROYAL_SENTINEL)
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 1]);
+  /* Under the false sun too. */
+  if (GameFlag_Get(FLAG_SUN_PENDING) && (index == ENEMY_ROW_LETHE || index == ENEMY_ROW_NEMESIS)) {
+    unit->baseHp = unit->baseHp * (index == ENEMY_ROW_LETHE ? 43 : 39) / 100;
+    unit->baseAttack = unit->baseAttack * 62 / 100;
+    unit->hp = unit->hpMax = unit->baseHp;
+  }
   /* At Ropewalk Canyon they are two. */
   if (GameFlag_Get(FLAG_CANYON_PENDING) && (index == ENEMY_ROW_KERES || index == ENEMY_ROW_MELINOE)) {
     unit->baseHp = unit->baseHp * 40 / 100;

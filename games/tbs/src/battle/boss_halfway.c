@@ -74,6 +74,7 @@ static const struct HalfTurn sHalf[] = {
 #define HALF_DONE 4  ///< has had its turn of it
 #define HALF_KEEPS 8 ///< it came, and may come again
 #define HALF_BLOW 16 ///< each weapon hit that has landed, in bits 4 and 5
+#define HALF_SPOKE 64 ///< Nemesis has been asked
 #define HALF(unitId) (gBattleWork->half[(unitId) - FIRST_ENEMY_UNIT])
 
 static const struct HalfTurn *Half_Of(struct Unit *unit) {
@@ -111,14 +112,31 @@ static void Half_Flash(void) {
   REG_BLDCNT = blend;
 }
 
+/// Under the false sun Lethe asks to be helped up, and Nemesis's next turn answers her.
+static void Guard_HelpMeUp(s32 unitId, struct Unit *unit) {
+  s32 i;
+
+  if (unit->id != ENEMY_ID_FIRST + ENEMY_ROW_NEMESIS || (HALF(unitId) & HALF_SPOKE) || !GameFlag_GetFar(FLAG_SUN_PENDING) || unit->hp <= 0)
+    return;
+  for (i = 0; gBattleWork->enemyIds[i] != BATTLE_UNIT_LIST_END; i++)
+    if (gBattleWork->enemyIds[i] != BATTLE_UNIT_REMOVED && Unit_GetFar(gBattleWork->enemyIds[i])->id == ENEMY_ID_FIRST + ENEMY_ROW_LETHE && Unit_GetFar(gBattleWork->enemyIds[i])->hp > 0)
+      return;
+  HALF(unitId) |= HALF_SPOKE;
+  BattleMessage_ShowAndWaitFar(MsgSunHelp);
+  BattleMessage_ShowAndWaitFar(MsgSunNo);
+}
+
 /// A unit's turn has come. 1 when it spends it getting ready.
 s32 Half_TakesTurn(s32 unitId) {
   const struct HalfTurn *half;
   struct Unit *unit;
 
-  if (unitId <= ALLY_MAX || (HALF(unitId) & HALF_DONE))
+  if (unitId <= ALLY_MAX)
     return 0;
   unit = Unit_GetFar(unitId);
+  Guard_HelpMeUp(unitId, unit);
+  if (HALF(unitId) & HALF_DONE)
+    return 0;
   if (unit->hp <= 0 || unit->hp * 2 > unit->hpMax || (half = Half_Of(unit)) == 0)
     return 0;
   HALF(unitId) = HALF_DONE | HALF_READY | HALF_FRESH;

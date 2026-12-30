@@ -119,6 +119,7 @@ static void Story_AshLeaves(s32 who) {
     Event_WaitFramesFar(3);
   }
   Actor_ConfigureSpriteColorFar(who, SPRITE_COLOR_HIDDEN);
+  Story_Place(who, -64, -64); /* and her shadow with her */
 }
 
 /* ---- Venus Lighthouse. The two people who are inside it when the party climbs, before the original summit, which this does not touch.
@@ -2008,3 +2009,4 @@ void Office_Letter(void) { Office_Look(MsgOfficeLetter, FLAG_OFFICE_LETTER, sOff
 #include "story_violet.inc"
 #include "story_solace.inc"
 #include "story_canyon.inc"
+#include "story_cathedral.inc"

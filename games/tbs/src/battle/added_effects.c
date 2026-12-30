@@ -313,7 +313,7 @@ void Added_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32
     chance = sAdded[i].chance;
     if (IS_LEARNING_BOSS(target) && sAdded[i].effect != BRITTLE)
       chance = chance * 2 / 3;
-    if (added[sAdded[i].effect] != 0 || (Battle_RandomFar() & 0xffff) % 100 >= chance)
+    if (added[sAdded[i].effect] != 0 || (sAdded[i].effect == BRITTLE && Added_IsOwedTurn(targetId)) || (Battle_RandomFar() & 0xffff) % 100 >= chance)
       return;
     added[sAdded[i].effect] = sAdded[i].effect == WITHER    ? WITHER_ROUNDS + 1
                               : sAdded[i].effect == BRITTLE ? BRITTLE_ROUNDS + 1
@@ -406,6 +406,8 @@ s32 Added_Frozen(s32 unitId) { return ADDED(unitId)[BRITTLE] != 0; }
 void Added_BossHeld(s32 unitId) {
   struct Unit *unit = Unit_GetFar(unitId);
 
+  if (IS_PARTY_UNIT(unitId))
+    gBattleWork->lostTurn[unitId] = 1;
   if (unitId <= ALLY_MAX || !IS_LEARNING_BOSS(unit) || gBattleWork->isLink != 0)
     return;
   unit->sleep = 0;
@@ -415,6 +417,11 @@ void Added_BossHeld(s32 unitId) {
   BattleUnit_BuildStatusFlags(unitId, BattleObject_Get(unitId));
 }
 
+/// Whether one of the party has lost a turn and not had one since: nothing
+/// freezes, stuns or puts them to sleep until they have (a player's idea,
+/// 29 December 2026: the same one mustn't be held for ever).
+s32 Added_IsOwedTurn(s32 unitId) { return IS_PARTY_UNIT(unitId) && gBattleWork->isLink == 0 && gBattleWork->lostTurn[unitId] != 0; }
+
 /// A frozen unit's turn has come. 1 when it is lost.
 s32 Added_LosesTurn(s32 unitId) {
   if (unitId > ALLY_MAX && gBattleWork->breakDown[unitId - FIRST_ENEMY_UNIT] == 3) {
@@ -423,11 +430,16 @@ s32 Added_LosesTurn(s32 unitId) {
     BattleMessage_ShowAndWaitFar(MsgBreakTurn);
     return 1;
   }
-  if (!Added_Frozen(unitId))
+  if (!Added_Frozen(unitId)) {
+    if (IS_PARTY_UNIT(unitId))
+      gBattleWork->lostTurn[unitId] = 0;
     return 0;
+  }
   if (!IS_LEARNING_BOSS(Unit_GetFar(unitId))) {
     MessageArgument_PushFar(unitId, MESSAGE_ARGUMENT_ACTOR);
     BattleMessage_ShowAndWaitFar(MsgAddedFrozen);
+    if (IS_PARTY_UNIT(unitId))
+      gBattleWork->lostTurn[unitId] = 1;
     return 1;
   }
   ADDED(unitId)[BRITTLE] = 0;

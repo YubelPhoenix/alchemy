@@ -98,6 +98,7 @@ static const s32 sLowerWorldMarkers[] = {
     LOWER_ROW(LOWER_DUSKWATCH, MsgDuskName),
     LOWER_ROW(LOWER_SOLACE, MsgSolaceName),
     LOWER_ROW(LOWER_CANYON, MsgCanyonName),
+    LOWER_ROW(LOWER_CATHEDRAL, MsgSunName),
     -1, -1,
 };
 #undef LOWER_ROW
