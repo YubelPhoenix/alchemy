@@ -669,7 +669,7 @@ static void Arena_Talk(s32 fight, s32 when) {
       s32 face = sprite == SPRITE_ALDERWATCH_AJA || sprite == SPRITE_ASH_JENNA || sprite == SPRITE_KEGARE || sprite == SPRITE_SARAH || sprite == SPRITE_JEZERA_UNVEILED ||
                  sprite == SPRITE_HEART || sprite == SPRITE_MYSTERY_SEEN || sprite == SPRITE_MENARDI_ATROPOS || sprite == SPRITE_WRAITH_UNHOODED || sprite == SPRITE_VEYRA ||
                  sprite == SPRITE_MAELIS || sprite == SPRITE_VAELEN || sprite == SPRITE_ACHLYS || sprite == SPRITE_LETHE || sprite == SPRITE_NEMESIS ||
-                 sprite == SPRITE_MAKARIA || sprite == SPRITE_KERES || sprite == SPRITE_MELINOE || sprite == SPRITE_ALECTO || sprite == SPRITE_PERSEPHONE;
+                 sprite == SPRITE_MAKARIA || sprite == SPRITE_KERES || sprite == SPRITE_MELINOE || sprite == SPRITE_ALECTO || sprite == SPRITE_PERSEPHONE || sprite == SPRITE_KAELEN;
       s32 flag = sprite == SPRITE_ASH_JENNA ? FLAG_DARK_ASH_JENNA_SPEAKING : sprite == SPRITE_SARAH ? FLAG_DARK_SARAH_SPEAKING : 0;
       if (flag) GameFlag_Set(flag); /* their faces are asked for by a flag */
       Event_ShowMessageThenWait(actor | SPEAKER_WINDOW_ABOVE | (!face ? 0 : who == ARENA_SECOND ? SPEAKER_PORTRAIT_RIGHT : SPEAKER_PORTRAIT_LEFT), 0, 10); /* never over whoever is beside her */
