@@ -457,6 +457,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index >= ENEMY_ROW_MAKARIA && index <= ENEMY_ROW_ALECTO ? MsgEnemyMakaria + index - ENEMY_ROW_MAKARIA
                            : index >= ENEMY_ROW_FALLS_HERON && index <= ENEMY_ROW_GROTTO_MAW ? MsgEnemyFallsHeron + index - ENEMY_ROW_FALLS_HERON
                            : index == ENEMY_ROW_WHEELBACK ? MsgEnemyWheelback
+                           : index >= ENEMY_ROW_LONGLEGS && index <= ENEMY_ROW_OLD_GOLD ? MsgEnemyLonglegs + index - ENEMY_ROW_LONGLEGS
                            : index >= ENEMY_ROW_NIGHT_ORB && index <= ENEMY_ROW_SANCTUM_FIEND ? MsgEnemyNightOrb + index - ENEMY_ROW_NIGHT_ORB
                            : index >= ENEMY_ROW_SNOW_JACKAL && index <= ENEMY_ROW_STOKER ? MsgEnemySnowJackal + index - ENEMY_ROW_SNOW_JACKAL
                            : index >= ENEMY_ROW_CLIFF_APE && index <= ENEMY_ROW_FROST_TRUNK ? MsgEnemyCliffApe + index - ENEMY_ROW_CLIFF_APE

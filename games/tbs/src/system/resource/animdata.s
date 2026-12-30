@@ -132,4 +132,16 @@ gSpriteFrameCache_Sources:
 	.2byte ResourceId_SundialHawkSprites, 752
 	.2byte ResourceId_RiteKeeperSprites, 753
 	.2byte ResourceId_SanctumFiendSprites, 754
+	.2byte ResourceId_RareLonglegsSprites, 755
+	.2byte ResourceId_RareOldBriarSprites, 756
+	.2byte ResourceId_RareGrummSprites, 757
+	.2byte ResourceId_RareLinenJackSprites, 758
+	.2byte ResourceId_RareMarrowSprites, 759
+	.2byte ResourceId_RareBrandSprites, 760
+	.2byte ResourceId_RareVerdigrisSprites, 761
+	.2byte ResourceId_RareKingsmaneSprites, 762
+	.2byte ResourceId_RareHobnailSprites, 763
+	.2byte ResourceId_RareDeepwingSprites, 764
+	.2byte ResourceId_RareBurrtailSprites, 765
+	.2byte ResourceId_RareOldGoldSprites, 766
 	.2byte 0, 0

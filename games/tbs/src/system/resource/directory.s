@@ -1098,6 +1098,18 @@ Resource_DirectoryTable:
 	resource AqueductBackdrop, Battle_AqueductBackdrop
 	resource SurveyCavernBackdrop, Battle_SurveyCavernBackdrop
 	resource ObservatoryCliffsBackdrop, Battle_ObservatoryCliffsBackdrop
+	resource RareLonglegsSprites, Monster_RareLonglegsSprites
+	resource RareOldBriarSprites, Monster_RareOldBriarSprites
+	resource RareGrummSprites, Monster_RareGrummSprites
+	resource RareLinenJackSprites, Monster_RareLinenJackSprites
+	resource RareMarrowSprites, Monster_RareMarrowSprites
+	resource RareBrandSprites, Monster_RareBrandSprites
+	resource RareVerdigrisSprites, Monster_RareVerdigrisSprites
+	resource RareKingsmaneSprites, Monster_RareKingsmaneSprites
+	resource RareHobnailSprites, Monster_RareHobnailSprites
+	resource RareDeepwingSprites, Monster_RareDeepwingSprites
+	resource RareBurrtailSprites, Monster_RareBurrtailSprites
+	resource RareOldGoldSprites, Monster_RareOldGoldSprites
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

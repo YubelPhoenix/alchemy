@@ -1204,5 +1204,41 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_WING_FLUTTER, // Circle
     BATTLE_ANIM_WARD, // Raise Axe
     BATTLE_ANIM_GUARD, // On Guard
+    BATTLE_ANIM_MAD_DASH, // Bolt
+    BATTLE_ANIM_DELUDE, // Kick Dust
+    BATTLE_ANIM_QUAKE, // Stamp
+    BATTLE_ANIM_IMPACT, // Swallow
+    BATTLE_ANIM_SLEEP, // Pollen
+    BATTLE_ANIM_STICKY_GOO, // Bramble Lash
+    BATTLE_ANIM_IMPACT, // Bone Club
+    BATTLE_ANIM_BIND, // Bellow
+    BATTLE_ANIM_QUAKE, // Rockfall
+    BATTLE_ANIM_BIND, // Wrap Up
+    BATTLE_ANIM_DELUDE, // Tomb Dust
+    BATTLE_ANIM_FROST, // Cold Hand
+    BATTLE_ANIM_CURSE, // Rattle
+    BATTLE_ANIM_FLARE, // Grave Fire
+    BATTLE_ANIM_NUMBING_STING, // Skull Bolt
+    BATTLE_ANIM_WARD, // Paw the Ground
+    BATTLE_ANIM_MAD_DASH, // Gore
+    BATTLE_ANIM_FLARE, // Hot Iron
+    BATTLE_ANIM_GUARD, // Cloak
+    BATTLE_ANIM_STICKY_GOO, // Tarnish
+    BATTLE_ANIM_NUMBING_STING, // Green Lance
+    BATTLE_ANIM_BIND, // Roar
+    BATTLE_ANIM_IMPACT, // Maul
+    BATTLE_ANIM_NUMBING_STING, // Snake Tail
+    BATTLE_ANIM_CUTTING_EDGE, // Hook
+    BATTLE_ANIM_CUTTING_EDGE, // Reap
+    BATTLE_ANIM_DEMON_FIRE, // Forge Breath
+    BATTLE_ANIM_FLYING_ATTACK, // Carry Off
+    BATTLE_ANIM_DOUSE, // Black Brine
+    BATTLE_ANIM_BIND, // Deep Scream
+    BATTLE_ANIM_IMPACT, // Tail Swing
+    BATTLE_ANIM_NUMBING_STING, // Loose Spines
+    BATTLE_ANIM_IMPACT, // Crush Bite
+    BATTLE_ANIM_DEMON_FIRE, // Gilded Breath
+    BATTLE_ANIM_CUTTING_EDGE, // Tithe
+    BATTLE_ANIM_QUAKE, // Dead Weight
 };
 // clang-format on

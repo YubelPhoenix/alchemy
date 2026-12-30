@@ -1573,5 +1573,89 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .heavyImpact = 1,
         .defeatSound = 1,
     },
+    // Enemy id 258: Longlegs (creatures/rares.py).
+    {
+        .animation = 755,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 259: Old Briar (creatures/rares.py).
+    {
+        .animation = 756,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 260: Grumm (creatures/rares.py).
+    {
+        .animation = 757,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 261: Linen Jack (creatures/rares.py).
+    {
+        .animation = 758,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 262: Marrow (creatures/rares.py).
+    {
+        .animation = 759,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 263: Brand (creatures/rares.py).
+    {
+        .animation = 760,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 264: Verdigris (creatures/rares.py).
+    {
+        .animation = 761,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 265: Kingsmane (creatures/rares.py).
+    {
+        .animation = 762,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 266: Hobnail (creatures/rares.py).
+    {
+        .animation = 763,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 267: Deepwing (creatures/rares.py).
+    {
+        .animation = 764,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 268: Burrtail (creatures/rares.py).
+    {
+        .animation = 765,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 269: Old Gold (creatures/rares.py).
+    {
+        .animation = 766,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
 };
 // clang-format on

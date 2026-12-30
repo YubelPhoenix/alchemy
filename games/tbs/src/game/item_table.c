@@ -1841,30 +1841,78 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .element = ELEMENT_NONE,
         .abilityId = ABILITY_CATCH,
     },
-    // ?
-    {0},
-    // ?
-    {0},
-    // ?
-    {0},
-    // ?
-    {0},
-    // ?
-    {0},
-    // ?
-    {0},
-    // ?
-    {0},
-    // ?
-    {0},
-    // ?
-    {0},
-    // ?
-    {0},
-    // ?
-    {0},
-    // ?
-    {0},
+    // Long Plume (0xd0, an unused row in the original): Longlegs's, for a smith.
+    {
+        .price = 600,
+        .icon = 153,
+        .element = ELEMENT_NONE,
+    },
+    // Briar Heart (0xd1, an unused row in the original): Old Briar's, for a smith.
+    {
+        .price = 1000,
+        .icon = 155,
+        .element = ELEMENT_NONE,
+    },
+    // Grumm's Tusk (0xd2, an unused row in the original): Grumm's, for a smith.
+    {
+        .price = 1400,
+        .icon = 154,
+        .element = ELEMENT_NONE,
+    },
+    // Grave Linen (0xd3, an unused row in the original): Linen Jack's, for a smith.
+    {
+        .price = 1800,
+        .icon = 167,
+        .element = ELEMENT_NONE,
+    },
+    // Black Marrow (0xd4, an unused row in the original): Marrow's, for a smith.
+    {
+        .price = 2200,
+        .icon = 152,
+        .element = ELEMENT_NONE,
+    },
+    // Red Horn (0xd5, an unused row in the original): Brand's, for a smith.
+    {
+        .price = 2600,
+        .icon = 154,
+        .element = ELEMENT_NONE,
+    },
+    // Green Clasp (0xd6, an unused row in the original): Verdigris's, for a smith.
+    {
+        .price = 3000,
+        .icon = 170,
+        .element = ELEMENT_NONE,
+    },
+    // King's Mane (0xd7, an unused row in the original): Kingsmane's, for a smith.
+    {
+        .price = 3400,
+        .icon = 167,
+        .element = ELEMENT_NONE,
+    },
+    // Hob Iron (0xd8, an unused row in the original): Hobnail's, for a smith.
+    {
+        .price = 3800,
+        .icon = 161,
+        .element = ELEMENT_NONE,
+    },
+    // Deep Scale (0xd9, an unused row in the original): Deepwing's, for a smith.
+    {
+        .price = 4200,
+        .icon = 150,
+        .element = ELEMENT_NONE,
+    },
+    // Thorned Tail (0xda, an unused row in the original): Burrtail's, for a smith.
+    {
+        .price = 4600,
+        .icon = 155,
+        .element = ELEMENT_NONE,
+    },
+    // Gold Scale (0xdb, an unused row in the original): Old Gold's, for a smith.
+    {
+        .price = 5000,
+        .icon = 150,
+        .element = ELEMENT_NONE,
+    },
     // Venus Star
     {
         .flags = ITEM_INDISPENSABLE,

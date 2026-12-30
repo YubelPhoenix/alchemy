@@ -619,7 +619,8 @@ s32 Message_Decode(s32 script, s32 clear) {
                                 name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_UNDERTOW_THREE_JAWS &&
                      argument <= ABILITY_LAST)
-              Message_DecodeRaw(argument >= ABILITY_IMP_SNATCH ? MsgAbilityImpSnatch + (argument - ABILITY_IMP_SNATCH) :
+              Message_DecodeRaw(argument >= ABILITY_LONGLEGS_BOLT ? MsgAbilityLonglegsBolt + (argument - ABILITY_LONGLEGS_BOLT) :
+                                argument >= ABILITY_IMP_SNATCH ? MsgAbilityImpSnatch + (argument - ABILITY_IMP_SNATCH) :
                                 argument >= ABILITY_ORB_DIM ? MsgAbilityOrbDim + (argument - ABILITY_ORB_DIM) :
                                 argument >= ABILITY_JACKAL_HAMSTRING ? MsgAbilityJackalHamstring + (argument - ABILITY_JACKAL_HAMSTRING) :
                                 argument >= ABILITY_APE_ROCKFALL ? MsgAbilityApeRockfall + (argument - ABILITY_APE_ROCKFALL) :
@@ -1162,7 +1163,8 @@ s32 Message_Decode(s32 script, s32 clear) {
                                 name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_UNDERTOW_THREE_JAWS &&
                      argument <= ABILITY_LAST)
-              Message_DecodeRaw(argument >= ABILITY_IMP_SNATCH ? MsgAbilityImpSnatch + (argument - ABILITY_IMP_SNATCH) :
+              Message_DecodeRaw(argument >= ABILITY_LONGLEGS_BOLT ? MsgAbilityLonglegsBolt + (argument - ABILITY_LONGLEGS_BOLT) :
+                                argument >= ABILITY_IMP_SNATCH ? MsgAbilityImpSnatch + (argument - ABILITY_IMP_SNATCH) :
                                 argument >= ABILITY_ORB_DIM ? MsgAbilityOrbDim + (argument - ABILITY_ORB_DIM) :
                                 argument >= ABILITY_JACKAL_HAMSTRING ? MsgAbilityJackalHamstring + (argument - ABILITY_JACKAL_HAMSTRING) :
                                 argument >= ABILITY_APE_ROCKFALL ? MsgAbilityApeRockfall + (argument - ABILITY_APE_ROCKFALL) :

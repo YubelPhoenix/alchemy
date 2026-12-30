@@ -478,7 +478,7 @@ select_again:
       break;
     case ABILITY_TARGET_FOES:
       // Ashfall: a warning does nothing yet, so nobody seems worth it; anybody is.
-      if (abilityId == ABILITY_HAWK_CIRCLE || abilityId == ABILITY_HEADSMAN_RAISE_AXE)
+      if (abilityId == ABILITY_HAWK_CIRCLE || abilityId == ABILITY_HEADSMAN_RAISE_AXE || abilityId == ABILITY_BRAND_PAW)
         opponentTarget = BattleAI_ChooseRandomTarget(1);
       else
         opponentTarget = BattleAI_ChooseTarget(request->unitId, ability);

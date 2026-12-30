@@ -153,6 +153,24 @@ s32 Encounter_ResolveWorldMapZoneAndBackdrop(void *pos) {
 /// Called by Encounter_RollMapStep and Encounter_RollWorldMap; adds to
 /// gSaveBlock.encounterSteps, sets or clears work->encounterBias, and on a
 /// battle sets gSaveBlock.battleMusic.
+#include "heart_campaign.h"
+#include "enemy_ids.h"
+#include "rares.inc"
+/// One encounter in forty is the zone's rare monster instead, one in a hundred
+/// and twenty once it has been beaten; with the music of a boss.
+static s32 Encounter_Rare(s32 zone) {
+  u32 i;
+
+  for (i = 0; i < sizeof(sRares) / sizeof(sRares[0]); i++)
+    if (zone >= sRares[i].from && zone <= sRares[i].to) {
+      if (Random16() >= (GameFlag_GetFar(sRares[i].row + ENEMY_ID_FIRST - 256 + FLAG_ENEMY_WIDE_BEATEN) ? 65536 / 120 : 65536 / 40))
+        return 0;
+      gSaveBlock.battleMusic = zone >= 132 && zone < 148 ? MUS_NERETH_BOSS : MUS_BOSS_BATTLE;
+      return sRares[i].formation;
+    }
+  return 0;
+}
+
 s32 Encounter_CountStepsAndSelectFormation(s32 zone, s32 steps) {
   struct FieldWork *work;
   struct EncounterZone *entry;
@@ -248,7 +266,8 @@ s32 Encounter_CountStepsAndSelectFormation(s32 zone, s32 steps) {
   }
   sum = entry->enemies[i];
   Encounter_SelectBattleMusic(zone, i);
-  return sum;
+  i = Encounter_Rare(zone); // Ashfall
+  return i != 0 ? i : sum;
 }
 
 /// Rolls a random battle on the encounter zone of the ground underfoot.

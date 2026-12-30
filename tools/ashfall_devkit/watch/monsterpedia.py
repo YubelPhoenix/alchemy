@@ -20,6 +20,7 @@ def zones():
     for k, b, flag, z in zip(*[iter(w)]*4):
         if k > 0 and flag == -1: add(z, 'the World Map')
     for z in re.findall(r'ENCOUNTER_ZONE_(?:NERETH_GROUND|ZEALANDIA_GROUND|NAMARIS_GROUND|NERETH_SEA) = (\d+)', (play.ROOT/'games/tbs/include/unit/overworld/overworld.h').read_text()): add(int(z), 'Nereth')
+    for a, b, row in re.findall(r'\{(\d+), (\d+), FORMATION_\w+, (ENEMY_ROW_\w+)\}', (S/'overworld/overworld/rares.inc').read_text()): out.setdefault(E.val(row), set()).add('seldom, but always there')
     return out, F, why
 def check(write=False):
     lives, F, why = zones(); fought = {r for m in F.values() for r in m if r >= 0}; yes, no = ({int(k): v for k, v in why[q].items()} for q in ('counted', 'left out')); bad = []

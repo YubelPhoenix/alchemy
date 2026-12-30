@@ -35,7 +35,7 @@ static void Pressure_Tell(s32 unitId, s32 message) {
 }
 
 static s32 Pressure_Grabs(s32 abilityId) {
-  return abilityId == ABILITY_TRUNK_ROOT_GRIP || abilityId == ABILITY_MAW_GULP || abilityId == ABILITY_DRAKE_DIVE;
+  return abilityId == ABILITY_TRUNK_ROOT_GRIP || abilityId == ABILITY_MAW_GULP || abilityId == ABILITY_DRAKE_DIVE || abilityId == ABILITY_BRIAR_SWALLOW || abilityId == ABILITY_DEEPWING_CARRY;
 }
 static s32 Pressure_Guards(struct Unit *unit) {
   s32 row = UNIT_KIND(unit) - ENEMY_ID_FIRST;
@@ -223,7 +223,7 @@ void Pressure_StepInFront(struct BattleAction *request, s32 targetMode) {
 
 /// The move that comes only after its warning, and the warning.
 static s32 Pressure_Warning(s32 abilityId) {
-  return abilityId == ABILITY_HAWK_STOOP ? ABILITY_HAWK_CIRCLE : abilityId == ABILITY_HEADSMAN_EXECUTION ? ABILITY_HEADSMAN_RAISE_AXE : 0;
+  return abilityId == ABILITY_HAWK_STOOP ? ABILITY_HAWK_CIRCLE : abilityId == ABILITY_HEADSMAN_EXECUTION ? ABILITY_HEADSMAN_RAISE_AXE : abilityId == ABILITY_BRAND_GORE ? ABILITY_BRAND_PAW : 0;
 }
 
 /// What an enemy has picked, or what it does instead: the blow it has been
@@ -235,7 +235,7 @@ s32 Pressure_Choose(struct Unit *unit, s32 unitId, s32 abilityId) {
     return abilityId;
   if (gBattleWork->heldMark[place] != 0) {
     if (Unit_GetFar(gBattleWork->heldMark[place] - 1)->hp > 0)
-      return row == ENEMY_ROW_NERETH_HEADSMAN ? ABILITY_HEADSMAN_EXECUTION : ABILITY_HAWK_STOOP;
+      return row == ENEMY_ROW_NERETH_HEADSMAN ? ABILITY_HEADSMAN_EXECUTION : row == ENEMY_ROW_BRAND ? ABILITY_BRAND_GORE : ABILITY_HAWK_STOOP;
     gBattleWork->heldMark[place] = 0;
   }
   if (Pressure_Warning(abilityId) != 0)
@@ -339,7 +339,7 @@ void Pressure_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, 
   }
   if (!IS_PARTY_UNIT(targetId) || target->hp <= 0)
     return;
-  if (abilityId == ABILITY_HAWK_CIRCLE || abilityId == ABILITY_HEADSMAN_RAISE_AXE) {
+  if (abilityId == ABILITY_HAWK_CIRCLE || abilityId == ABILITY_HEADSMAN_RAISE_AXE || abilityId == ABILITY_BRAND_PAW) {
     gBattleWork->heldMark[place] = targetId + 1;
     Pressure_Tell(targetId, abilityId == ABILITY_HAWK_CIRCLE ? MsgPressureCircles : MsgPressureLooksAt);
   }

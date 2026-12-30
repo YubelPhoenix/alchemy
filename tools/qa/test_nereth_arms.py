@@ -5,12 +5,13 @@ R = Path(__file__).resolve().parents[2]; G = R/'games/tbs'
 def t(p): return (G/p).read_text()
 def test_unleash_ids_line_up():
     """each unleash has its number, its record, its animation and its name, in one order"""
-    ids = t('include/ability_ids.h'); mine = re.findall(r'  ABILITY_(\w+) = (0x\w+),', ids[ids.index('ABILITY_UNDYING_GRUDGE'):].join(['  ', ''])); n = 0x242+len(mine)
-    assert [int(v, 16) for _, v in mine] == list(range(0x242, n)) and f'ABILITY_LAST = ABILITY_{mine[-1][0]}' in ids
+    ids = t('include/ability_ids.h'); mine = []                       # some have their number written, the rest are one more than the last
+    for k, v in re.findall(r'^  ABILITY_(\w+)(?: = (0x\w+))?,', '  '+ids[ids.index('ABILITY_UNDYING_GRUDGE'):], re.M): mine.append((k, int(v, 16) if v else mine[-1][1]+1))
+    n = 0x242+len(mine); assert [v for _, v in mine] == list(range(0x242, n)) and f'ABILITY_LAST = ABILITY_{mine[-1][0]}' in ids
     staging = t('src/battle/ability_staging.c'); body = re.sub(r'//.*|/\*.*?\*/', '', staging[staging.rindex('[] = {')+6:staging.rindex('};')]); assert len([x for x in body.split(',') if x.strip()]) == n
     assert re.findall(r'BATTLE_ANIM_(\w+), // ', staging.split('// Lights Out')[0])[-9:-2] == ['UNDYING_GRUDGE', 'WEIGHT_OF_GUILT', 'WEIGHT_OF_GUILT', 'BONE_CHARGE', 'IMPACT', 'BONE_CHARGE', 'LAST_FARE']      # Thread of Life borrows Zagan's until Coatlicue is drawn; no item has it yet. Saltmaw's moves borrow theirs
     a = t('src/game/abilities.c'); assert len(re.findall(r'\n    \{', a.split('[] = {', 1)[1])) == n
-    names = re.findall(r'msgctxt "Msg(?:Unleash|Saltmaw|Dresk|Keeper|Moth)(\w+)"\nmsgid "(\d+)"\nmsgstr "(.*)"', t('text/en.po')); names = [x for x in names if int(x[1]) >= 15099 and x[0] != 'Relieved']; assert [int(i) for _, i, _ in names] == [*range(15099, 15105), *range(15340, 15344), *range(15445, 15448)] and [x.upper().replace(' ', '_') for _, _, x in names] == [k.replace('SALTMAW_', '').replace('DRESK_', '').replace('MOTH_', '').replace('KEEPER_BORE', 'BORE_THROUGH') for k, _ in mine if not k.startswith(('MAKARIA', 'KERES', 'MELINOE', 'ALECTO', 'ACHLYS_', 'LETHE_', 'NEMESIS_', 'SOLDIER_'))]      # the guard's: test_vaelens_guard.py
+    names = re.findall(r'msgctxt "Msg(?:Unleash|Saltmaw|Dresk|Keeper|Moth)(\w+)"\nmsgid "(\d+)"\nmsgstr "(.*)"', t('text/en.po')); names = [x for x in names if int(x[1]) >= 15099 and x[0] != 'Relieved']; assert [int(i) for _, i, _ in names] == [*range(15099, 15105), *range(15340, 15344), *range(15445, 15448)] and [x.upper().replace(' ', '_') for _, _, x in names] == [k.replace('SALTMAW_', '').replace('DRESK_', '').replace('MOTH_', '').replace('KEEPER_BORE', 'BORE_THROUGH') for k, _ in mine[:[k for k, _ in mine].index('UNDERTOW_THREE_JAWS')] if not k.startswith(('MAKARIA', 'KERES', 'MELINOE', 'ALECTO', 'ACHLYS_', 'LETHE_', 'NEMESIS_', 'SOLDIER_'))]      # the guard's: test_vaelens_guard.py
 def test_called_spirits_clear_the_field():
     assert re.search(r'abilityId >= ABILITY_UNDYING_GRUDGE && abilityId <= ABILITY_LAST &&\s+\(abilityId < ABILITY_SALTMAW_BRINE_BREATH \|\| abilityId > ABILITY_KEEPER_BORE\) &&\s+abilityId < ABILITY_MOTH_LAMP_DIVE\)\s+plan->staging = STAGING_SUMMON', t('src/battle/battle/turn.c'))
 def test_megaera_is_whole():

@@ -293,3 +293,63 @@ Monster_RiteKeeperSprites:
 	.global Monster_SanctumFiendSprites
 Monster_SanctumFiendSprites:
 	.incbin "games/tbs/src/graphics/monster/sanctum_fiend.frames.lz"
+
+	.balign 4, 0
+	.global Monster_RareLonglegsSprites
+Monster_RareLonglegsSprites:
+	.incbin "games/tbs/src/graphics/monster/rare_longlegs.frames.lz"
+
+	.balign 4, 0
+	.global Monster_RareOldBriarSprites
+Monster_RareOldBriarSprites:
+	.incbin "games/tbs/src/graphics/monster/rare_old_briar.frames.lz"
+
+	.balign 4, 0
+	.global Monster_RareGrummSprites
+Monster_RareGrummSprites:
+	.incbin "games/tbs/src/graphics/monster/rare_grumm.frames.lz"
+
+	.balign 4, 0
+	.global Monster_RareLinenJackSprites
+Monster_RareLinenJackSprites:
+	.incbin "games/tbs/src/graphics/monster/rare_linen_jack.frames.lz"
+
+	.balign 4, 0
+	.global Monster_RareMarrowSprites
+Monster_RareMarrowSprites:
+	.incbin "games/tbs/src/graphics/monster/rare_marrow.frames.lz"
+
+	.balign 4, 0
+	.global Monster_RareBrandSprites
+Monster_RareBrandSprites:
+	.incbin "games/tbs/src/graphics/monster/rare_brand.frames.lz"
+
+	.balign 4, 0
+	.global Monster_RareVerdigrisSprites
+Monster_RareVerdigrisSprites:
+	.incbin "games/tbs/src/graphics/monster/rare_verdigris.frames.lz"
+
+	.balign 4, 0
+	.global Monster_RareKingsmaneSprites
+Monster_RareKingsmaneSprites:
+	.incbin "games/tbs/src/graphics/monster/rare_kingsmane.frames.lz"
+
+	.balign 4, 0
+	.global Monster_RareHobnailSprites
+Monster_RareHobnailSprites:
+	.incbin "games/tbs/src/graphics/monster/rare_hobnail.frames.lz"
+
+	.balign 4, 0
+	.global Monster_RareDeepwingSprites
+Monster_RareDeepwingSprites:
+	.incbin "games/tbs/src/graphics/monster/rare_deepwing.frames.lz"
+
+	.balign 4, 0
+	.global Monster_RareBurrtailSprites
+Monster_RareBurrtailSprites:
+	.incbin "games/tbs/src/graphics/monster/rare_burrtail.frames.lz"
+
+	.balign 4, 0
+	.global Monster_RareOldGoldSprites
+Monster_RareOldGoldSprites:
+	.incbin "games/tbs/src/graphics/monster/rare_old_gold.frames.lz"

@@ -1335,51 +1335,51 @@ msgstr "Bestows Catch when equipped"
 
 msgctxt "message"
 msgid "00325"
-msgstr "?"
+msgstr "A feather as long as an arm; for a smith"
 
 msgctxt "message"
 msgid "00326"
-msgstr "?"
+msgstr "It still beats; for a smith"
 
 msgctxt "message"
 msgid "00327"
-msgstr "?"
+msgstr "Longer than a knife; for a smith"
 
 msgctxt "message"
 msgid "00328"
-msgstr "?"
+msgstr "It never comes undone; for a smith"
 
 msgctxt "message"
 msgid "00329"
-msgstr "?"
+msgstr "It eats the light; for a smith"
 
 msgctxt "message"
 msgid "00330"
-msgstr "?"
+msgstr "Warm to the touch; for a smith"
 
 msgctxt "message"
 msgid "00331"
-msgstr "?"
+msgstr "It holds what is put in it; for a smith"
 
 msgctxt "message"
 msgid "00332"
-msgstr "?"
+msgstr "No blade cuts it; for a smith"
 
 msgctxt "message"
 msgid "00333"
-msgstr "?"
+msgstr "Shoes for the dead; for a smith"
 
 msgctxt "message"
 msgid "00334"
-msgstr "?"
+msgstr "From far below; for a smith"
 
 msgctxt "message"
 msgid "00335"
-msgstr "?"
+msgstr "It never stops growing; for a smith"
 
 msgctxt "message"
 msgid "00336"
-msgstr "?"
+msgstr "Heavier than it looks; for a smith"
 
 msgctxt "message"
 msgid "00337"
@@ -2412,51 +2412,51 @@ msgstr "{article_class:6}Catch Beads"
 
 msgctxt "message"
 msgid "00594"
-msgstr "?"
+msgstr "{article_class:2}Long Plume"
 
 msgctxt "message"
 msgid "00595"
-msgstr "?"
+msgstr "{article_class:2}Briar Heart"
 
 msgctxt "message"
 msgid "00596"
-msgstr "?"
+msgstr "{article_class:6}Grumm's Tusk"
 
 msgctxt "message"
 msgid "00597"
-msgstr "?"
+msgstr "{article_class:2}Grave Linen"
 
 msgctxt "message"
 msgid "00598"
-msgstr "?"
+msgstr "{article_class:2}Black Marrow"
 
 msgctxt "message"
 msgid "00599"
-msgstr "?"
+msgstr "{article_class:2}Red Horn"
 
 msgctxt "message"
 msgid "00600"
-msgstr "?"
+msgstr "{article_class:2}Green Clasp"
 
 msgctxt "message"
 msgid "00601"
-msgstr "?"
+msgstr "{article_class:6}King's Mane"
 
 msgctxt "message"
 msgid "00602"
-msgstr "?"
+msgstr "{article_class:2}Hob Iron"
 
 msgctxt "message"
 msgid "00603"
-msgstr "?"
+msgstr "{article_class:2}Deep Scale"
 
 msgctxt "message"
 msgid "00604"
-msgstr "?"
+msgstr "{article_class:2}Thorned Tail"
 
 msgctxt "message"
 msgid "00605"
-msgstr "?"
+msgstr "{article_class:2}Gold Scale"
 
 msgctxt "message"
 msgid "00606"
@@ -83926,3 +83926,195 @@ msgstr "Every monster is\nin the Monsterpedia!"
 msgctxt "MsgBookNoRoom"
 msgid "16543"
 msgstr "Nobody has room for it.\nLook in here again\nwhen somebody does."
+
+msgctxt "MsgEnemyLonglegs"
+msgid "16544"
+msgstr "Longlegs"
+
+msgctxt "MsgEnemyOldBriar"
+msgid "16545"
+msgstr "Old Briar"
+
+msgctxt "MsgEnemyGrumm"
+msgid "16546"
+msgstr "Grumm"
+
+msgctxt "MsgEnemyLinenJack"
+msgid "16547"
+msgstr "Linen Jack"
+
+msgctxt "MsgEnemyMarrow"
+msgid "16548"
+msgstr "Marrow"
+
+msgctxt "MsgEnemyBrand"
+msgid "16549"
+msgstr "Brand"
+
+msgctxt "MsgEnemyVerdigris"
+msgid "16550"
+msgstr "Verdigris"
+
+msgctxt "MsgEnemyKingsmane"
+msgid "16551"
+msgstr "Kingsmane"
+
+msgctxt "MsgEnemyHobnail"
+msgid "16552"
+msgstr "Hobnail"
+
+msgctxt "MsgEnemyDeepwing"
+msgid "16553"
+msgstr "Deepwing"
+
+msgctxt "MsgEnemyBurrtail"
+msgid "16554"
+msgstr "Burrtail"
+
+msgctxt "MsgEnemyOldGold"
+msgid "16555"
+msgstr "Old Gold"
+
+msgctxt "MsgAbilityLonglegsBolt"
+msgid "16556"
+msgstr "Bolt"
+
+msgctxt "MsgAbilityLonglegsDust"
+msgid "16557"
+msgstr "Kick Dust"
+
+msgctxt "MsgAbilityLonglegsStamp"
+msgid "16558"
+msgstr "Stamp"
+
+msgctxt "MsgAbilityBriarSwallow"
+msgid "16559"
+msgstr "Swallow"
+
+msgctxt "MsgAbilityBriarPollen"
+msgid "16560"
+msgstr "Pollen"
+
+msgctxt "MsgAbilityBriarLash"
+msgid "16561"
+msgstr "Bramble Lash"
+
+msgctxt "MsgAbilityGrummBone"
+msgid "16562"
+msgstr "Bone Club"
+
+msgctxt "MsgAbilityGrummBellow"
+msgid "16563"
+msgstr "Bellow"
+
+msgctxt "MsgAbilityGrummRockfall"
+msgid "16564"
+msgstr "Rockfall"
+
+msgctxt "MsgAbilityLinenWrap"
+msgid "16565"
+msgstr "Wrap Up"
+
+msgctxt "MsgAbilityLinenDust"
+msgid "16566"
+msgstr "Tomb Dust"
+
+msgctxt "MsgAbilityLinenHand"
+msgid "16567"
+msgstr "Cold Hand"
+
+msgctxt "MsgAbilityMarrowRattle"
+msgid "16568"
+msgstr "Rattle"
+
+msgctxt "MsgAbilityMarrowFire"
+msgid "16569"
+msgstr "Grave Fire"
+
+msgctxt "MsgAbilityMarrowBolt"
+msgid "16570"
+msgstr "Skull Bolt"
+
+msgctxt "MsgAbilityBrandPaw"
+msgid "16571"
+msgstr "Paw the Ground"
+
+msgctxt "MsgAbilityBrandGore"
+msgid "16572"
+msgstr "Gore"
+
+msgctxt "MsgAbilityBrandIron"
+msgid "16573"
+msgstr "Hot Iron"
+
+msgctxt "MsgAbilityVerdigrisCloak"
+msgid "16574"
+msgstr "Cloak"
+
+msgctxt "MsgAbilityVerdigrisTarnish"
+msgid "16575"
+msgstr "Tarnish"
+
+msgctxt "MsgAbilityVerdigrisLance"
+msgid "16576"
+msgstr "Green Lance"
+
+msgctxt "MsgAbilityKingsmaneRoar"
+msgid "16577"
+msgstr "Roar"
+
+msgctxt "MsgAbilityKingsmaneMaul"
+msgid "16578"
+msgstr "Maul"
+
+msgctxt "MsgAbilityKingsmaneTail"
+msgid "16579"
+msgstr "Snake Tail"
+
+msgctxt "MsgAbilityHobnailHook"
+msgid "16580"
+msgstr "Hook"
+
+msgctxt "MsgAbilityHobnailReap"
+msgid "16581"
+msgstr "Reap"
+
+msgctxt "MsgAbilityHobnailForge"
+msgid "16582"
+msgstr "Forge Breath"
+
+msgctxt "MsgAbilityDeepwingCarry"
+msgid "16583"
+msgstr "Carry Off"
+
+msgctxt "MsgAbilityDeepwingBrine"
+msgid "16584"
+msgstr "Black Brine"
+
+msgctxt "MsgAbilityDeepwingScream"
+msgid "16585"
+msgstr "Deep Scream"
+
+msgctxt "MsgAbilityBurrtailSwing"
+msgid "16586"
+msgstr "Tail Swing"
+
+msgctxt "MsgAbilityBurrtailSpines"
+msgid "16587"
+msgstr "Loose Spines"
+
+msgctxt "MsgAbilityBurrtailBite"
+msgid "16588"
+msgstr "Crush Bite"
+
+msgctxt "MsgAbilityOldGoldBreath"
+msgid "16589"
+msgstr "Gilded Breath"
+
+msgctxt "MsgAbilityOldGoldClaw"
+msgid "16590"
+msgstr "Tithe"
+
+msgctxt "MsgAbilityOldGoldWeight"
+msgid "16591"
+msgstr "Dead Weight"
