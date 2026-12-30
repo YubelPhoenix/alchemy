@@ -461,6 +461,7 @@ finished:
   // and the per-frame sorting and the affine scanlines (block 10) go.
   BattleParty_ResetActiveRuntimeFields();
   Battle_ReservedNoOpF674();
+  Pressure_End(); // Ashfall: a stolen Djinni is back (pressure.c)
   DjinnRecovery_Tick();
   Battle_SetType(BATTLE_TYPE_NORMAL);
   Task_Remove(BattleObject_UpdateSpritePriorities);

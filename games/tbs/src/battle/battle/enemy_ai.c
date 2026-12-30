@@ -295,6 +295,9 @@ select_again:
       useItem = 0;
     }
   }
+  // Ashfall: a grab, a theft or a warned blow (pressure.c).
+  if (retry != 0 && useItem == 0)
+    abilityId = Pressure_Choose(unit, request->unitId, abilityId);
   if (punish != 0) {
     abilityId = ABILITY_ANNIHILATION;
     useItem = 0;
@@ -474,7 +477,11 @@ select_again:
       }
       break;
     case ABILITY_TARGET_FOES:
-      opponentTarget = BattleAI_ChooseTarget(request->unitId, ability);
+      // Ashfall: a warning does nothing yet, so nobody seems worth it; anybody is.
+      if (abilityId == ABILITY_HAWK_CIRCLE || abilityId == ABILITY_HEADSMAN_RAISE_AXE)
+        opponentTarget = BattleAI_ChooseRandomTarget(1);
+      else
+        opponentTarget = BattleAI_ChooseTarget(request->unitId, ability);
       if (opponentTarget == TARGET_PICK_SIDE_EMPTY) {
         opponentIsParty = 0;
         if (request->unitId <= (u32)ALLY_MAX)
@@ -482,7 +489,7 @@ select_again:
         opponentTarget = BattleAI_ChooseRandomTarget(opponentIsParty);
       }
       if (opponentTarget != TARGET_PICK_NONE) {
-        request->target = opponentTarget;
+        request->target = Pressure_Aim(request->unitId, abilityId, opponentTarget);
         needsChoice = 0;
       }
       break;

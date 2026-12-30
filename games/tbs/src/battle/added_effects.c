@@ -102,6 +102,7 @@ void Added_Clear(s32 unitId) {
     gBattleWork->breakLeft[i] = gBattleWork->breakFull[i] = gBattleWork->breakDown[i] = gBattleWork->half[i] = 0;
   }
 
+  Pressure_Clear(unitId);
   Added_Unbind(unitId);
   for (i = 0; i < 4; i++)
     ADDED(unitId)[i] = 0;
@@ -204,6 +205,7 @@ s32 Added_Damage(s32 targetId, s32 amount, s32 spell) {
     return amount;
   amount = Half_Damage(&gBattleWork->turn, targetId, amount);
   amount = Hunt_Damage(Unit_GetFar(targetId), targetId, amount, spell);
+  amount = Pressure_Damage(gBattleWork->turn.unitId, targetId, amount);
   /* "???" and Heart in the Umbral Rift strike with the arts of the Crucible, whose power is fixed: a party just come from the gate fell in four rounds. */
   if (IS_PARTY_UNIT(targetId) && gBattleWork->isLink == 0 && gBattleWork->formation == FORMATION_RIFT_PAIR)
     amount = amount * RIFT_PAIR_SHARE / 100;
@@ -272,6 +274,7 @@ void Added_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32
     Added_TakeShare(targetId);
   Half_After(target, plan, targetId, ability->element, damageDealt, spell);
   Hunt_After(target, plan, targetId, damageDealt, spell);
+  Pressure_After(target, plan, targetId, abilityId, damageDealt);
   if (target->hp <= 0) {
     Added_Clear(targetId);
     return;
@@ -401,6 +404,7 @@ void Added_RunRoundEnd(s32 unitId) {
       Added_RoundTell(unitId, MsgAddedBondEnd);
     }
   }
+  Pressure_RunRoundEnd(unitId);
 }
 
 s32 Added_Frozen(s32 unitId) { return ADDED(unitId)[BRITTLE] != 0; }
@@ -436,9 +440,11 @@ s32 Added_LosesTurn(s32 unitId) {
     return 1;
   }
   if (!Added_Frozen(unitId)) {
+    s32 lost = Pressure_LosesTurn(unitId);
+
     if (IS_PARTY_UNIT(unitId))
-      gBattleWork->lostTurn[unitId] = 0;
-    return 0;
+      gBattleWork->lostTurn[unitId] = lost;
+    return lost;
   }
   if (!IS_LEARNING_BOSS(Unit_GetFar(unitId))) {
     MessageArgument_PushFar(unitId, MESSAGE_ARGUMENT_ACTOR);
@@ -466,6 +472,8 @@ s32 Added_Colour(struct BattleObject *object, s32 own) {
     return SPRITE_COLOR_GREY;
   if (shown & 1 << BRITTLE)
     return SPRITE_COLOR_BLUE_TINT;
+  if (shown & SHOWN_FURIOUS && (gFrameCount & 31) < 12)
+    return SPRITE_COLOR_RED_TINT;
   if (shown & 1 << KINDLED && (gFrameCount & 31) < 12)
     return SPRITE_COLOR_RED_TINT;
   if (shown & 1 << WITHER && (gFrameCount & 127) >= 48)
@@ -479,6 +487,7 @@ void Added_Show(struct BattleObject *object) {
   struct Sprite *body = GetMotionRecord(object->actor, 0);
   s32 now, wanted;
 
+  Pressure_Show(object, SHOWN(object));
   if (body == 0 || body->entries[0] == 0)
     return;
   now = body->entries[0]->colorMode;
@@ -499,7 +508,7 @@ void Added_Show(struct BattleObject *object) {
 s32 Added_Icons(s32 unitId) {
   u8 *added = ADDED(unitId);
 
-  return Hunt_Icons(Unit_GetFar(unitId)) | (unitId > ALLY_MAX && gBattleWork->breakDown[unitId - FIRST_ENEMY_UNIT] != 0 ? SHOWN_DOWN : 0) | (added[WITHER] != 0) | (added[BRITTLE] != 0) << 1 | (added[KINDLED] != 0) << 2 | (added[BOND] != 0) << 3;
+  return Hunt_Icons(Unit_GetFar(unitId)) | Pressure_Icons(unitId) | (unitId > ALLY_MAX && gBattleWork->breakDown[unitId - FIRST_ENEMY_UNIT] != 0 ? SHOWN_DOWN : 0) | (added[WITHER] != 0) | (added[BRITTLE] != 0) << 1 | (added[KINDLED] != 0) << 2 | (added[BOND] != 0) << 3;
 }
 
 /// Bosses who fight side by side keep the same size beside each other while the

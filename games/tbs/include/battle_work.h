@@ -147,7 +147,14 @@ struct BattleWork {
   u8 breakLeft[6], breakFull[6], breakDown[6];
   u8 half[6]; ///< each enemy place: what it did at half its HP (boss_halfway.c)
   u8 lostTurn[8]; ///< each of the party: a turn went to ice, sleep or a stun, and none has been taken since
-  u8 unusedAfterActions[0x104 - 0x34 - 130]; ///< no code names it
+  /// pressure.c, for each enemy place: whom of the party it holds, plus one, the
+  /// rounds it still does and how much of its HP, of 100, it has lost since; the
+  /// rounds it still stands in front; whom it has marked, plus one; whether it is
+  /// furious; whose Djinni it has, plus one, and which (element in the top three
+  /// bits). Then a bit for each party object that isn't at its own place.
+  u8 heldGrab[6], heldGrabLeft[6], heldHurt[6], heldCover[6], heldMark[6], heldAngry[6], heldStolenFrom[6], heldStolen[6];
+  u8 heldAway;
+  u8 unusedAfterActions[0x104 - 0x34 - 130 - 49]; ///< no code names it
   /// The Mystery Leader's idle afterimages (battle/mystery_backdrop.c,
   /// struct MysteryGhosts): taken from the unused bytes above, zeroed with
   /// the rest of the battle's work.

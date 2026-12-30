@@ -13,4 +13,6 @@ Ours:
 - Each comes up where it belongs, waits, and goes away when the story has moved past it.
 - Titles are plain: a name or a thing.
 
+The prompt comes and goes (the author, 30 December 2026: "its selection is perminately there. tales games dont do that. the skit notification shows up then disappears. it will show up again when the trigger for new skit shows up"): a new talk's title is up for five and a half seconds, once. Select still plays it after that, until the story has moved past it.
+
 Built: each kind has its own round mark on the prompt, the title and the list (serious blue, light yellow, on the road green). One waiting talk starts at once with Select; with several, Select opens a list, newest first (Up and Down, A or Select plays, B or Start leaves).

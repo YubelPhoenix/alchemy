@@ -134,6 +134,7 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
     }
     // Ashfall: the foe the party aimed at may have fallen since (retarget.c).
     Retarget_FallenFoe(request, mode);
+    Pressure_StepInFront(request, mode); // or a guard may be in the way (pressure.c)
     // No target mode, and the user alone: the aimed unit, as one target.
     switch (mode) {
     case ABILITY_TARGET_ONE:

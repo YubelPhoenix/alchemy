@@ -4528,7 +4528,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
         .element = ELEMENT_NONE,
         .range = 1,
-        .power = 17,
+        .power = 32,
     },
     // Gore. Horn Raptor: horns first.
     {
@@ -5528,7 +5528,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
         .element = ELEMENT_JUPITER,
         .range = 1,
-        .power = 16,
+        .power = 34,
     },
     // Kneel. Rite Keeper.
     {
@@ -5563,6 +5563,36 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .effect = ABILITY_EFFECT_SEAL,
         .range = 1,
         .power = 14,
+    },
+    // Snatch. Thicket Imp: it takes a Djinni off somebody (battle/pressure.c).
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 9,
+    },
+    // Circle. Sundial Hawk: it has picked somebody; Stoop comes next.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .range = 1,
+    },
+    // Raise Axe, the Headsman's: the same, before Execution (battle/pressure.c).
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .range = 1,
+    },
+    // On Guard, Crown Armor's: it stands in front of the others (battle/pressure.c).
+    {
+        .targetMode = ABILITY_TARGET_SELF,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_UP,
+        .range = 1,
     },
 };
 // clang-format on

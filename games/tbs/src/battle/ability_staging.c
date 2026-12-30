@@ -1200,5 +1200,9 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_CUTTING_EDGE, // Four Knives
     BATTLE_ANIM_DEMON_FIRE, // Old Fire
     BATTLE_ANIM_CURSE, // Broken Oath
+    BATTLE_ANIM_MAD_DASH, // Snatch
+    BATTLE_ANIM_WING_FLUTTER, // Circle
+    BATTLE_ANIM_WARD, // Raise Axe
+    BATTLE_ANIM_GUARD, // On Guard
 };
 // clang-format on

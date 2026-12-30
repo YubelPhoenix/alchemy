@@ -83846,3 +83846,63 @@ msgstr "Old Fire"
 msgctxt "MsgAbilityFiendBrokenOath"
 msgid "16523"
 msgstr "Broken Oath"
+
+msgctxt "MsgAbilityImpSnatch"
+msgid "16524"
+msgstr "Snatch"
+
+msgctxt "MsgAbilityHawkCircle"
+msgid "16525"
+msgstr "Circle"
+
+msgctxt "MsgAbilityHeadsmanRaiseAxe"
+msgid "16526"
+msgstr "Raise Axe"
+
+msgctxt "MsgAbilityArmorOnGuard"
+msgid "16527"
+msgstr "On Guard"
+
+msgctxt "MsgPressureGrabbed"
+msgid "16528"
+msgstr "{argument_actor_name:1} is caught!"
+
+msgctxt "MsgPressureHeld"
+msgid "16529"
+msgstr "{argument_actor_name:1} can't get free!"
+
+msgctxt "MsgPressureSqueezed"
+msgid "16530"
+msgstr "{argument_actor_name:1} is crushed for {argument_signed_number} damage!"
+
+msgctxt "MsgPressureFree"
+msgid "16531"
+msgstr "{argument_actor_name:1} gets free!"
+
+msgctxt "MsgPressureGuards"
+msgid "16532"
+msgstr "{argument_actor_name:1} stands in front of the others!"
+
+msgctxt "MsgPressureInFront"
+msgid "16533"
+msgstr "{argument_actor_name:1} gets in the way!"
+
+msgctxt "MsgPressureStolen"
+msgid "16534"
+msgstr "{argument_actor_name:1} stole {argument_ability_name}!"
+
+msgctxt "MsgPressureBack"
+msgid "16535"
+msgstr "{argument_actor_name:1} gets {argument_ability_name} back!"
+
+msgctxt "MsgPressureCircles"
+msgid "16536"
+msgstr "It circles above {argument_actor_name:1}!"
+
+msgctxt "MsgPressureLooksAt"
+msgid "16537"
+msgstr "It looks at {argument_actor_name:1}!"
+
+msgctxt "MsgPressureFurious"
+msgid "16538"
+msgstr "{argument_actor_name:1} is furious!"

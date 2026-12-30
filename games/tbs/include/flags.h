@@ -4121,6 +4121,9 @@
 #define FLAG_ROOST_PAID 0xd1e
 #define FLAG_ROOST_JAR 0xd1f
 #define FLAG_ASHFALL_HARD 0xd20 ///< the difficulty in the settings menu: Hard
+/// Party talks whose title has been up for the player to see: this and the 47
+/// after it, by the talk's `id` (field/party_talk.c). To 0xdb3.
+#define FLAG_TALK_TOLD 0xd84
 /// Party talks that have been seen (field/party_talk.c).
 #define FLAG_TALK_BOOTS 0xd21
 #define FLAG_TALK_LINNA 0xd22

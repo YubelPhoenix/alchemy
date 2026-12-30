@@ -277,6 +277,20 @@ s32 Hunt_Damage(struct Unit *target, s32 targetId, s32 amount, s32 spell);
 void Hunt_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 damageDealt, s32 spell);
 s32 Hunt_Icons(struct Unit *unit);
 #define SHOWN_BARE 0x40 ///< in addedIcons: Wheelback's cart is gone
+#define SHOWN_HELD 0x20    ///< in addedIcons: a monster has hold of them
+#define SHOWN_FURIOUS 0x10 ///< in addedIcons: the last of its group
+s32 Pressure_LosesTurn(s32 unitId); // pressure.c
+s32 Pressure_IsHeld(s32 unitId);
+void Pressure_Clear(s32 unitId);
+void Pressure_End(void);
+void Pressure_StepInFront(struct BattleAction *request, s32 targetMode);
+s32 Pressure_Choose(struct Unit *unit, s32 unitId, s32 abilityId);
+s32 Pressure_Aim(s32 unitId, s32 abilityId, s32 target);
+s32 Pressure_Damage(s32 actorId, s32 targetId, s32 amount);
+void Pressure_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 abilityId, s32 damageDealt);
+void Pressure_RunRoundEnd(s32 unitId);
+s32 Pressure_Icons(s32 unitId);
+void Pressure_Show(struct BattleObject *object, s32 shown);
 s32 Added_LosesTurn(s32 unitId);
 void Added_BossHeld(s32 unitId);
 s32 Added_IsOwedTurn(s32 unitId);

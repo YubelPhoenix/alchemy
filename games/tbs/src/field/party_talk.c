@@ -1,7 +1,8 @@
 /// @file
 /// Party talks (Ashfall; the author, 29 December 2026, after the skits of the
 /// Tales games). When the four have something to say to one another its title
-/// waits at the bottom left of the field, and Select plays it. The map goes dark,
+/// comes up at the bottom left of the field for a few seconds, once, and Select
+/// plays it: then, or later, until the story has moved past it. The map goes dark,
 /// their portraits come in from the sides, and whoever is speaking stands
 /// forward. docs/party-talks.md says how one is written. In the ROM tail.
 #include "../overworld/overworld_internal.h"
@@ -26,6 +27,7 @@ struct TalkLine {
 };
 struct Talk {
   s32 title;
+  u8 id; ///< its own for good, below 48: FLAG_TALK_TOLD's place
   u8 kind;
   u8 cast[FACES]; ///< from left to right; NOBODY for the rest
   s16 from;       ///< the flag that brings it
@@ -216,32 +218,35 @@ static const struct TalkLine sShoe[] = {
     {MsgTalkShoe8, ISAAC, DROOP},
     {0, NOBODY, 0},
 };
-/// The oldest first: of those waiting the last is offered.
+/// The oldest first: of those waiting the last is offered. A new one takes the
+/// next id, wherever it is put.
 static const struct Talk sTalks[] = {
-    {MsgTalkRoad, TALK_ROAD, {GARET, ISAAC, NOBODY, NOBODY}, FLAG_SANCTUM_QUEST_ACCEPTED, FLAG_VAULT_MET_IVAN, FLAG_TALK_ROAD, sRoad},
-    {MsgTalkRead, TALK_LIGHT, {IVAN, GARET, ISAAC, NOBODY}, FLAG_GOMA_CAVE_IVAN_JOINED, FLAG_MIA_JOINED_PARTY, FLAG_TALK_READ, sRead},
-    {MsgTalkTrees, TALK_SERIOUS, {IVAN, GARET, ISAAC, NOBODY}, FLAG_TRET_DEFEATED, FLAG_SATUROS_BEATEN_AT_MERCURY, FLAG_TALK_TREES, sTrees},
-    {MsgTalkImil, TALK_ROAD, {IVAN, MIA, GARET, ISAAC}, FLAG_SATUROS_BEATEN_AT_MERCURY, FLAG_KALAY_REACHED, FLAG_TALK_IMIL, sImil},
-    {MsgTalkHeat, TALK_LIGHT, {IVAN, MIA, GARET, ISAAC}, FLAG_LAMAKAN_CAMP, FLAG_KALAY_REACHED, FLAG_TALK_HEAT, sHeat},
-    {MsgTalkColosso, TALK_SERIOUS, {GARET, ISAAC, IVAN, MIA}, FLAG_WON_COLOSSO, FLAG_IODEM_MET_WOUNDED_SOLDIERS, FLAG_TALK_COLOSSO, sColosso},
-    {MsgTalkHeart, TALK_SERIOUS, {IVAN, GARET, MIA, ISAAC}, FLAG_DARK_HEART_MET, FLAG_NERETH_DOOR_SEEN, FLAG_TALK_HEART, sHeart}, /* before anybody knows who Matthew is */
-    {MsgTalkSun, TALK_ROAD, {IVAN, MIA, GARET, ISAAC}, FLAG_LOWER_WORLD_PARTY_BELOW, FLAG_THRESH_WON, FLAG_TALK_SUN, sSun},
-    {MsgTalkMap, TALK_LIGHT, {IVAN, GARET, MIA, ISAAC}, LOWER_WORLD_FOUND_FLAG(LOWER_ELDERMERE), FLAG_LOCK_DROWNED, FLAG_TALK_MAP, sMap},
-    {MsgTalkBoots, TALK_LIGHT, {IVAN, GARET, ISAAC, MIA}, FLAG_REACH_TAMSIN_MET, FLAG_REACH_DRAINED, FLAG_TALK_BOOTS, sBoots},
-    {MsgTalkHuts, TALK_SERIOUS, {IVAN, GARET, MIA, ISAAC}, FLAG_ROOST_PAID, FLAG_REACH_DRAINED, FLAG_TALK_HUTS, sHuts},
-    {MsgTalkLinna, TALK_SERIOUS, {IVAN, MIA, GARET, ISAAC}, FLAG_LINNA_DEAD, 0, FLAG_TALK_LINNA, sLinna},
-    {MsgTalkShoe, TALK_LIGHT, {IVAN, GARET, MIA, ISAAC}, FLAG_GROTTO_DONE, FLAG_HAVEN_STEWARD_GONE, FLAG_TALK_SHOE, sShoe},
+    {MsgTalkRoad, 0, TALK_ROAD, {GARET, ISAAC, NOBODY, NOBODY}, FLAG_SANCTUM_QUEST_ACCEPTED, FLAG_VAULT_MET_IVAN, FLAG_TALK_ROAD, sRoad},
+    {MsgTalkRead, 1, TALK_LIGHT, {IVAN, GARET, ISAAC, NOBODY}, FLAG_GOMA_CAVE_IVAN_JOINED, FLAG_MIA_JOINED_PARTY, FLAG_TALK_READ, sRead},
+    {MsgTalkTrees, 2, TALK_SERIOUS, {IVAN, GARET, ISAAC, NOBODY}, FLAG_TRET_DEFEATED, FLAG_SATUROS_BEATEN_AT_MERCURY, FLAG_TALK_TREES, sTrees},
+    {MsgTalkImil, 3, TALK_ROAD, {IVAN, MIA, GARET, ISAAC}, FLAG_SATUROS_BEATEN_AT_MERCURY, FLAG_KALAY_REACHED, FLAG_TALK_IMIL, sImil},
+    {MsgTalkHeat, 4, TALK_LIGHT, {IVAN, MIA, GARET, ISAAC}, FLAG_LAMAKAN_CAMP, FLAG_KALAY_REACHED, FLAG_TALK_HEAT, sHeat},
+    {MsgTalkColosso, 5, TALK_SERIOUS, {GARET, ISAAC, IVAN, MIA}, FLAG_WON_COLOSSO, FLAG_IODEM_MET_WOUNDED_SOLDIERS, FLAG_TALK_COLOSSO, sColosso},
+    {MsgTalkHeart, 6, TALK_SERIOUS, {IVAN, GARET, MIA, ISAAC}, FLAG_DARK_HEART_MET, FLAG_NERETH_DOOR_SEEN, FLAG_TALK_HEART, sHeart}, /* before anybody knows who Matthew is */
+    {MsgTalkSun, 7, TALK_ROAD, {IVAN, MIA, GARET, ISAAC}, FLAG_LOWER_WORLD_PARTY_BELOW, FLAG_THRESH_WON, FLAG_TALK_SUN, sSun},
+    {MsgTalkMap, 8, TALK_LIGHT, {IVAN, GARET, MIA, ISAAC}, LOWER_WORLD_FOUND_FLAG(LOWER_ELDERMERE), FLAG_LOCK_DROWNED, FLAG_TALK_MAP, sMap},
+    {MsgTalkBoots, 9, TALK_LIGHT, {IVAN, GARET, ISAAC, MIA}, FLAG_REACH_TAMSIN_MET, FLAG_REACH_DRAINED, FLAG_TALK_BOOTS, sBoots},
+    {MsgTalkHuts, 10, TALK_SERIOUS, {IVAN, GARET, MIA, ISAAC}, FLAG_ROOST_PAID, FLAG_REACH_DRAINED, FLAG_TALK_HUTS, sHuts},
+    {MsgTalkLinna, 11, TALK_SERIOUS, {IVAN, MIA, GARET, ISAAC}, FLAG_LINNA_DEAD, 0, FLAG_TALK_LINNA, sLinna},
+    {MsgTalkShoe, 12, TALK_LIGHT, {IVAN, GARET, MIA, ISAAC}, FLAG_GROTTO_DONE, FLAG_HAVEN_STEWARD_GONE, FLAG_TALK_SHOE, sShoe},
 };
 #define TALKS ((s32)(sizeof(sTalks) / sizeof(sTalks[0])))
 
 /// What the field keeps between frames.
 struct Waiting {
   struct Window *window;
-  u16 calm; ///< frames with nothing going on
+  u16 calm; ///< frames with nothing going on, or that the title has been up
   s16 shown; ///< which title the window has, plus one
 };
 #define WAITING ((struct Waiting *)gFieldWork->waitingTalk)
 #define CALM_FRAMES 50
+#define PROMPT_FRAMES 330
+#define PROMPT_READ 100 ///< up for so long, it has been told, and isn't shown again
 
 static s32 Talk_Waits(const struct Talk *talk) {
   s32 i;
@@ -312,11 +317,20 @@ void Talk_Watch(void) {
     waiting->calm = 0;
     return;
   }
-  if (waiting->shown != 0 || waiting->calm > CALM_FRAMES)
+  waiting->calm++;
+  if (waiting->shown != 0) {
+    if (waiting->calm == PROMPT_READ)
+      GameFlag_SetFar(FLAG_TALK_TOLD + sTalks[waiting->shown - 1].id);
+    else if (waiting->calm > PROMPT_FRAMES)
+      Talk_HidePrompt();
     return;
-  if (++waiting->calm <= CALM_FRAMES)
+  }
+  if (waiting->calm <= CALM_FRAMES)
     return;
-  which = Talk_Next(TALKS);
+  waiting->calm = 0;
+  for (which = Talk_Next(TALKS); which >= 0; which = Talk_Next(which))
+    if (!GameFlag_GetFar(FLAG_TALK_TOLD + sTalks[which].id))
+      break;
   if (which < 0)
     return;
   Text_GetMessageSize(sTalks[which].title, &x, &y, &width, &height);
@@ -596,15 +610,13 @@ void Talk_Interrupt(void) {
     Talk_HidePrompt();
 }
 
-/// The field menu is asked for. With Select, and a title shown, that is played
-/// instead: 1.
+/// The field menu is asked for. With Select, and a talk that waits, whether its
+/// title is still up or not, that is played instead: 1.
 s32 Talk_Play(void) {
-  s32 which = WAITING->shown - 1;
+  s32 which;
 
-  if (which < 0)
-    return 0;
   Talk_HidePrompt();
-  if (gFieldWork->fieldMenu != SELECTED)
+  if (gFieldWork->fieldMenu != SELECTED || Talk_Next(TALKS) < 0)
     return 0;
   Sound_PlaySongFar(SE_MENU_CONFIRM);
   WorldMap_Freeze();
@@ -612,6 +624,7 @@ s32 Talk_Play(void) {
   which = Talk_Choose();
   if (which >= 0) {
     GameFlag_SetFar(sTalks[which].seen);
+    GameFlag_SetFar(FLAG_TALK_TOLD + sTalks[which].id);
     Talk_Run(&sTalks[which]);
   }
   WorldMap_Unfreeze();
