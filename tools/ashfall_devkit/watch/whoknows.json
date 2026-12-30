@@ -6,8 +6,7 @@
    "FLAG_KEGARE_ALTIN_GATE_WON",
    "FLAG_WEYARD_KEGARE_LALIVERO_TRUST",
    "FLAG_KEGARE_TWIN_SEEN"
-  ],
-  "MsgPersephoneIsaacWho": "Persephone means Vaelen, whom nobody has met or heard named before Namaris."
+  ]
  },
  "MsgDarkLamakanIsaacWait": {
   "of": "Ash Jenna",
@@ -123,5 +122,9 @@
  "MsgStewardWho": {
   "of": "Maelis",
   "why": "they have read her letter and never seen her; she says who she is"
+ },
+ "MsgPersephoneIsaacWho": {
+  "of": "Vaelen",
+  "why": "Persephone means Vaelen, whom nobody has met or heard named before Namaris."
  }
 }

@@ -427,7 +427,7 @@ static const struct Trigger sShipTriggers[] = {
 
 /* The Shoal-Market. 1 is the road; 2 the double hut, 3 the hut by the north pool, 4 the west hut, 5 the hut by the plank. */
 static const struct SceneEntrance sShoalEntrances[] = {
-    IN(1, 440, 40, FACING_SOUTH), IN(2, 120, 184, FACING_SOUTH), IN(3, 712, 152, FACING_SOUTH), IN(4, 232, 520, FACING_SOUTH), IN(5, 616, 504, FACING_SOUTH), IN(6, 144, 604, FACING_EAST), {SCENE_TABLE_END},
+    IN(1, 440, 40, FACING_SOUTH), IN(2, 120, 184, FACING_SOUTH), IN(3, 712, 152, FACING_SOUTH), IN(4, 232, 520, FACING_SOUTH), IN(5, 616, 504, FACING_SOUTH), IN(6, 200, 566, FACING_SOUTH), {SCENE_TABLE_END},
 };
 static const u32 sShoalExits[] = {
     SCENE_EXITS(ShoalMarket), SCENE_EXIT(1, LowerWorld, LOWER_WORLD_FROM(LOWER_SHOAL_MARKET)), SCENE_EXIT(2, ShoalMarketRooms, 2), SCENE_EXIT(3, ShoalMarketRooms, 3),
