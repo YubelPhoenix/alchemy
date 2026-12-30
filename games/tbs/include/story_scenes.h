@@ -191,4 +191,14 @@ void Infirm_Enter(void);
 void Infirm_DoorOpened(void);
 void Infirm_TalkToKegare(void);
 void Infirm_TalkToWraith(void);
+/* Duskwatch, in Namaris: the city, and its two houses in one room. */
+enum { ACTOR_DUSK_GUARD = ACTOR_FIRST_PLACED, ACTOR_DUSK_MAN, ACTOR_DUSK_PIM, ACTOR_DUSK_MELINOE, ACTOR_DUSK_WOMAN };
+enum { ACTOR_WARM_WOMAN = ACTOR_FIRST_PLACED, ACTOR_WARM_COATS, ACTOR_WARM_PIM, ACTOR_DUSK_INNKEEPER };
+void Dusk_TheGate(void);
+void Dusk_NotTonight(void);
+void Dusk_TheCoat(void);
+void Dusk_TalkToMan(void);
+void Dusk_AtTheGauge(void);
+void Dusk_FourDays(void);
+void Dusk_TalkToPim(void);
 #endif

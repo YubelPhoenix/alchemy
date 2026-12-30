@@ -1094,6 +1094,13 @@ enum {
   SPRITE_NERETH_GRAIN_CART = 0x2d4,
   SPRITE_NERETH_ODDA = 0x2d5,
   SPRITE_NERETH_CARTER = 0x2d6,
+  /* Duskwatch: the woman whose son was across the street, the man with the girls, the guard at the gate, the innkeeper; the two coats over the grate; its picture on the map */
+  SPRITE_NERETH_DUSK_WOMAN = 0x2d7,
+  SPRITE_NERETH_DUSK_MAN = 0x2d8,
+  SPRITE_NERETH_DUSK_GUARD = 0x2d9,
+  SPRITE_NERETH_DUSK_INNKEEPER = 0x2da,
+  SPRITE_NERETH_COATS = 0x2db,
+  SPRITE_NERETH_DUSKWATCH = 0x2dc,
   SPRITE_NERETH_DRILL_KEEPER = 0x27e, ///< on the map (0x27c and 0x27d are his battle sheets, Dresk's first)
 };
 

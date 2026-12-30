@@ -102,6 +102,10 @@ BRIDGE_FOLK = [('BRIDGE_MOTHER', a(117), s(162), (28, .5, .8), (262, .5, .8), 'W
 TWELFTH = 725
 HUNT_FOLK = [('ODDA', a(120), s(156), MOSS, TAR, 'WOMAN_1'), ('CARTER', a(118), s(133), RUST, DRIFT, 'MAN_1')]
 
+# Duskwatch: marble people, in ivory, wine and gold that has been mended.
+THIRTEENTH, IVORY, GOLD, WINE_D = 727, (40, .35, 1.12), (42, .75, .95), (345, .75, .78)
+DUSK_FOLK = [('DUSK_WOMAN', a(116), s(125), WINE_D, IVORY, 'WOMAN_1'), ('DUSK_MAN', s(133), s(156), GOLD, WINE_D, 'MAN_1'), ('DUSK_GUARD', s(152), s(113), IVORY, WINE_D, 'YOUNG_MAN_1'), ('DUSK_INNKEEPER', a(122), s(148), IVORY, GOLD, 'WOMAN_1')]
+
 def frames(k): return np.asarray(picture(k))[:32*FRAMES].reshape(FRAMES, 32, 32)
 def top(f): return np.nonzero(f.any(1))[0][0]
 
@@ -133,7 +137,7 @@ def person(head, body, warm, cool, pal):
 
 def made():
     im = picture(a(120)); flat = im.getpalette(); pal = np.array(flat[:672]).reshape(-1, 3)
-    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD), *enumerate(SHOAL_FOLK, FOURTH), *enumerate(LOCK_FOLK, FIFTH), *enumerate(TRENCH_FOLK, SIXTH), *enumerate(HIDDEN, SEVENTH), *enumerate(QUAY_FOLK, EIGHTH), *enumerate(ROOST_FOLK, NINTH), *enumerate(HAVEN_FOLK, TENTH), *enumerate(BRIDGE_FOLK, ELEVENTH), *enumerate(HUNT_FOLK, TWELFTH)]:
+    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD), *enumerate(SHOAL_FOLK, FOURTH), *enumerate(LOCK_FOLK, FIFTH), *enumerate(TRENCH_FOLK, SIXTH), *enumerate(HIDDEN, SEVENTH), *enumerate(QUAY_FOLK, EIGHTH), *enumerate(ROOST_FOLK, NINTH), *enumerate(HAVEN_FOLK, TENTH), *enumerate(BRIDGE_FOLK, ELEVENTH), *enumerate(HUNT_FOLK, TWELFTH), *enumerate(DUSK_FOLK, THIRTEENTH)]:
         px = person(head, body, warm, cool, pal)
         if name == 'ELIN':                                            # fair hair: Cale said so
             for dark, fair in ((219, 11), (36, 11), (59, 94), (51, 59), (58, 66)): px = np.where(px == dark, fair, px).astype(np.uint8)

@@ -1139,6 +1139,9 @@ main	rom_tail_03	games/tbs/text/messages	.rodata	en
 678	text	games/tbs/src/scene/entry/cascade_grotto
 678	text	games/tbs/src/scene/cascade_grotto
 678	text	games/tbs/src/scene/import/cascade_grotto
+688	text	games/tbs/src/scene/entry/namaris
+688	text	games/tbs/src/scene/namaris
+688	text	games/tbs/src/scene/import/namaris
 main	rom_tail_02	games/tbs/src/map/map_editor_parishmenderhome/map
 main	rom_tail_02	games/tbs/src/map/map_editor_parishpantry/map
 main	rom_tail_02	games/tbs/src/map/map_editor_veilrestfamilyhome/map
@@ -1235,6 +1238,8 @@ main	rom_tail_02	games/tbs/src/map/fab_reedhaven/map
 main	rom_tail_02	games/tbs/src/map/fab_reedhaven_hut/map
 main	rom_tail_02	games/tbs/src/map/fab_cascade_grotto/map
 main	rom_tail_02	games/tbs/src/map/fab_rope_bridge/map
+main	rom_tail_02	games/tbs/src/map/fab_duskwatch/map
+main	rom_tail_02	games/tbs/src/map/fab_duskwatch_rooms/map
 main	rom_tail_02	games/tbs/src/map/fab_laid_table/map
 main	rom_tail_02	games/tbs/src/map/fab_threshold_stones/map
 main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in10/map

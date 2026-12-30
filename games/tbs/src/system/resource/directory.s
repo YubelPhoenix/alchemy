@@ -1000,6 +1000,19 @@ Resource_DirectoryTable:
 	resource FallsHeronSprites, Monster_FallsHeronSprites
 	resource GrottoMawSprites, Monster_GrottoMawSprites
 	resource WheelbackSprites, Monster_WheelbackSprites
+	resource Field_FabDuskwatch, Field_FabDuskwatch
+	resource Field_FabDuskwatch_Palette, Field_FabDuskwatch_Palette
+	resource Field_FabDuskwatch_TilesA, Field_FabDuskwatch_TilesA
+	resource Field_FabDuskwatch_TilesB, Field_FabDuskwatch_TilesB
+	resource Field_FabDuskwatch_TilesC, Field_FabDuskwatch_TilesC
+	resource Field_FabDuskwatch_TilesD, Field_FabDuskwatch_TilesD
+	resource Field_FabDuskwatchRooms, Field_FabDuskwatchRooms
+	resource Field_FabDuskwatchRooms_Palette, Field_FabDuskwatchRooms_Palette
+	resource Field_FabDuskwatchRooms_TilesA, Field_FabDuskwatchRooms_TilesA
+	resource Field_FabDuskwatchRooms_TilesB, Field_FabDuskwatchRooms_TilesB
+	resource Field_FabDuskwatchRooms_TilesC, Field_FabDuskwatchRooms_TilesC
+	resource Field_FabDuskwatchRooms_TilesD, Field_FabDuskwatchRooms_TilesD
+	resource Overlay688, Resource_Overlay688 @ Namaris (scene/namaris.c)
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

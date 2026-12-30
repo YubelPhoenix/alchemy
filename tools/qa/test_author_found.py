@@ -88,6 +88,15 @@ def test_every_place_says_its_own_name():
         if not 2 < len(name) < 30 or '{' in name or '\\n' in name: bad.append((scene, n, name))
     assert not bad, bad
 
+def test_no_place_is_named_after_somewhere_else():
+    """The game takes the first row that fits, and an area's row fits every scene of the area: the Drowned Reach announced itself as Imil (found 29 December 2026)."""
+    root = Path(__file__).resolve().parents[2] / 'games/tbs/src'; area = {n: int(a, 0) for n, a in re.findall(r'^\s*scene (\w+), 0x[0-9a-f]+, (\w+),', (root/'field/scenes.s').read_text(), re.M)}
+    rules = (root/'overworld/scene_rules.s').read_text().split('gArea_NameRules:')[1].split('.global gScene_RestartRules')[0]; seen, late = set(), []
+    for kind, who, entrance in re.findall(r'^\s*(area_name|scene_name) (\w+), (-?\d+),', rules, re.M):
+        if kind == 'area_name' and entrance == '-1': seen.add(int(who, 0))
+        elif kind == 'scene_name' and area.get(who) in seen: late.append(who)
+    assert not late, late
+
 def test_a_menu_does_not_bring_weyards_colours_into_nereth():
     light = (ROOT/'games/tbs/src/scene/lower_world.c').read_text(); back = (ROOT/'games/tbs/src/field/field/world_map.c').read_text().split('void WorldMap_LoadAreaGraphics(void) {')[1].split('\n}')[0]
     assert 'gPaletteFadeWork->palette[i] = sColours[i];' in light and 'if (ASHFALL_IN_LOWER_WORLD)\n    decodeBuffer = (u8 *)gPaletteFadeWork->palette;' in back

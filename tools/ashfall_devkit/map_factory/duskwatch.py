@@ -15,10 +15,13 @@ W, H = L.W, L.H = D.W, D.H = 44, 42
 art, recolour, over = D.art, D.recolour, D.over
 WALL = 24                                                            # the row where the colonnade stands
 VENT = (19, 11)
-HOUSES = ((3, 7), (10, 3), (28, 5), (36, 3), (5, 16), (33, 15))       # warm
+HOUSES = ((2, 6), (10, 2), (28, 4), (37, 3), (6, 14), (33, 13))       # warm; the last two can be gone into
+DOOR = {2: (8, 19), 3: (35, 18)}
+GAUGE = (25, 17)
+START = (22, 40)
 OUTER = ((4, 28), (12, 32), (27, 29), (36, 32))                       # shut out
-STREETS = (((22, 43), (22, 20)), ((22, 13), (21.4, 6), (22.4, -1)), ((5.5, 14.6), (13, 15), (22, 14.4), (31, 13.4), (38.5, 11.4)), ((12.5, 10.5), (13, 15)), ((30.5, 12.2), (30.8, 13.6)), ((38.5, 10.2), (38.5, 11.6)), ((12.6, 26), (13, 15)), ((31, 26), (31, 13.4)))
-COLD = (((22, 43), (21.6, 34), (22, 24)), ((6.5, 35.4), (6.8, 37.4), (13, 40), (21.6, 40.4)), ((21.8, 34.6), (29.5, 36.6), (34, 40.4), (39, 40.2)), ((12.6, 24), (12.4, 31)), ((31, 24), (33.4, 30), (33, 37)))
+STREETS = (((22, 43), (22, 20)), ((22, 13), (21.4, 6), (22.4, -1)), ((4.6, 12.6), (4.8, 13.6), (13, 12.6), (22, 14.4), (31, 12.4), (39.6, 11.2), (39.6, 10)), ((12.6, 8.6), (13, 12.6)), ((12.8, 26), (13.2, 12.6)), ((31, 26), (30.8, 11)), ((8.5, 21), (13, 21.4)), ((35.6, 20.4), (31, 21)), ((22, 20.6), (13, 21.4)), ((22, 20.6), (31, 21)))
+COLD = (((22, 43), (21.6, 34), (22, 27.4)), ((6.5, 35.4), (6.8, 37.4), (13, 40), (21.6, 40.4)), ((21.8, 34.6), (29.5, 36.6), (34, 40.4), (39, 40.2)), ((12.6, 24), (12.4, 31)), ((31, 24), (33.4, 30), (33, 37)))
 FIRS = ((0, 29), (9.6, 26.6), (17.2, 27), (24.6, 36), (24.8, 26), (41.4, 27), (40.6, 24.6), (0.4, 37), (9.2, 36.4), (19, 32), (33.4, 27.2), (0, 0), (41.6, 13.4), (41.4, -1), (0.2, 20.4))
 ICE = ((2.2, 38.6), (34.4, 33), (17.6, 36.4), (1.6, 3), (41.4, 19), (26.6, 40))
 HEAPS = (12.6, 31)                                                    # the streets that were shut: whatever was nearest, piled between the columns
@@ -93,6 +96,7 @@ def compose():
     for x, n in ((-1, 5), (14.6, 2), (24.4, 2), (33, 5)): put(capped(span(n), 4, int(x) + 3), x, WALL - 1.5)
     for x in HEAPS:
         for q, dx, dz in ((L.item(D.CRATES), -1.9, 0), (L.item(D.CRATE), .2, .5), (L.item(L.BARREL), 1.1, .1), (L.item(L.WOODPILE), -1.2, 1), (L.item(D.CRATE), -.6, -.6), (L.item(L.BARREL), -2, 1.1)): put(capped(q, 2, int(x + dx * 5)), x + dx, WALL - .6 + dz)
+    g = piece((16, 34, 18, 39), marble, 32, 69)[:, 2:18]; g[g[..., 3] > 0] = g[g[..., 3] > 0]; cap = np.zeros((10, 16, 4), np.uint8); cap[:] = (72, 64, 96, 255); cap[1:9, 1:15] = (216, 208, 184, 255); cap[3:8, 7:9] = (184, 56, 56, 255); cap[1:3, 1:15] = (200, 232, 248, 255); cap[3:5, (2, 5, 12)] = (200, 232, 248, 255); put(np.concatenate([cap, g]), GAUGE[0], GAUGE[1] - 2)   # ice on it
     fir = lambda: recolour(lifted(art(127, (20, 11, 23, 16))), lambda h, l, s: (.60, l * .8, .3) if l > .6 else (.47, l * .55, .4) if h > .3 else (.07, l * .6, .3))
     b = art(199, (19, 7, 21, 9)); b[:9, :14] = 0; ice = recolour(lifted(b), lambda h, l, s: (.60, l * .85, .45))
     for x, z in FIRS: put(fir(), x, z)
@@ -105,14 +109,47 @@ def compose():
 
 
 def light(im):
+    if im.shape[2] == 4: out = im.copy(); out[..., :3] = lamp(im); return out
+    return lamp(im)
+
+
+def lamp(im):
     """amber round the vent, blue night beyond the colonnade"""
-    Z, X = np.mgrid[:H * 16, :W * 16] / 16; d = np.hypot((X - 22) / 21., (Z - 14.5) / 13.); k = np.clip(1.15 - d, 0, 1) ** .8; k = np.floor(k * 5) / 5; k[Z > WALL + 1.4] = 0
+    Z, X = np.mgrid[:H * 16, :W * 16] / 16; d = np.hypot((X - 22) / 21., (Z - 14.5) / 13.); k = np.clip(1.15 - d, 0, 1) ** .8; k = np.ceil(k * 3 - .15) / 3; k[Z > WALL + 1.4] = 0
     a, b = np.array([1.12, .98, .76]), np.array([.62, .68, .90]); f = b + (a - b) * k[..., None]
-    for x, z in HOUSES:                                              # somebody is home: the doorways are lit
-        q = (np.abs(X - x - 2.5) < .55) & (Z > z + 4.75) & (Z < z + 6.2); im[q, :3] = np.maximum(im[q, :3], np.array((224, 152, 72), np.uint8)); s_ = np.hypot((X - x - 2.5) / 1.7, (Z - z - 6.8) / .9) < 1; f[s_] = np.maximum(f[s_], (1.2, 1.02, .72))
+    for x, z in HOUSES[-2:]:                                         # the doors that stand open are lit
+        q = (np.abs(X - x - 2.5) < .5) & (Z > z + 4.9) & (Z < z + 6.); im[q, :3] = np.maximum(im[q, :3], np.array((224, 152, 72), np.uint8)); s_ = np.hypot((X - x - 2.5) / 1.7, (Z - z - 6.8) / .9) < 1; f[s_] = np.maximum(f[s_], (1.2, 1.02, .72))
     return np.clip(im[..., :3] * f, 0, 248).astype(np.uint8) & 248
 
 
+def walkable(high):
+    ev = np.full((H, W), 255)
+    for z, x in np.ndindex(H, W):
+        if (high[z * 16:z * 16 + 16, x * 16:x * 16 + 16, 3] > 0).mean() < .12: ev[z, x] = 0
+    ev[[0, H - 1]] = 255; ev[:, [0, W - 1]] = 255
+    ev[WALL - 1:WALL + 2] = 255                                      # what is between the columns is shut as well
+    ev[WALL - 1:WALL + 2, 20:24] = 0
+    ev[14:18, 20:24] = 255                                           # the vent
+    for n, (x, z) in DOOR.items(): ev[z, x - 1:x + 2] = 255; ev[z, x] = n; ev[z + 1, x] = 0; ev[z + 1, [x - 1, x + 1]] = 255
+    for x in range(20, 25): ev[H - 1, x] = 1; ev[H - 2, x] = 0
+    for x in range(20, 24): ev[0, x] = 4; ev[1, x] = 0                # north, to the forest
+    ev[GAUGE[1], GAUGE[0]] = 40
+    seen, todo = {START}, [START]
+    while todo:
+        x, z = todo.pop()
+        for q in ((x + 1, z), (x - 1, z), (x, z + 1), (x, z - 1)):
+            if q not in seen and 0 <= q[0] < W and 0 <= q[1] < H and ev[q[1], q[0]] != 255: seen.add(q); todo += [q] if ev[q[1], q[0]] == 0 else []
+    print('shut out', [(int(ev[z, x]), int(x), int(z)) for z, x in np.argwhere((ev != 255) & (ev != 0)) if (x, z) not in seen]); shut = [(int(x), int(z)) for z, x in np.argwhere(ev == 0) if (x, z) not in seen]; print('ground nobody can reach', len(shut), shut[:12])
+    for x, z in shut: ev[z, x] = 255
+    return ev
+
+
 if __name__ == '__main__':
-    p = argparse.ArgumentParser(description=__doc__); p.add_argument('--png'); a = p.parse_args(); low, high, mid = compose(); im = low.copy(); over(im, high, 0, 0)
-    if a.png: Image.fromarray(light(im)).resize((W * 32, H * 32), 0).save(a.png)
+    from tla_pieces import Canvas, pack
+    p = argparse.ArgumentParser(description=__doc__); p.add_argument('--png'); p.add_argument('--draft', action='store_true'); p.add_argument('--write', action='store_true'); a = p.parse_args(); low, high, mid = compose(); ev = walkable(high)
+    if a.draft: im = low.copy(); over(im, high, 0, 0); im = lamp(im); Image.fromarray(im).resize((W * 32, H * 32), 0).save(a.png); D.overlay(im, ev, a.png.replace('.png', '_walk.png'), 1); raise SystemExit
+    low, high = light(low), light(high); high[high[..., 3] == 0] = 0
+    for x, z in DOOR.values(): q = np.s_[z * 16 - 16:z * 16 + 16, x * 16:x * 16 + 16]; m = high[q][..., 3] > 0; low[q][m] = high[q][m]; high[q] = 0
+    D.sink(low, high, ev); low, high = D.balance(low, high, 1498); c = Canvas(W, H); c.event = ev; c.tiles = D.tiles(low, high, 13)
+    if a.png: im = D.picture(c, np.zeros((H * 16, W * 16, 3), np.uint8)); Image.fromarray(im).resize((W * 32, H * 32), 0).save(a.png); D.overlay(im, ev, a.png.replace('.png', '_walk.png'), 1)
+    if a.write: print(pack(c, 'fab_duskwatch', 'Field_FabDuskwatch', 'Our own city, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/duskwatch.py', (D.Mixed, D.source(91)), recolour=lambda key, n, v: list(v), split=True))

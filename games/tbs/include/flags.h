@@ -4159,3 +4159,14 @@
 #define FLAG_HUNT_WHEELBACK_PENDING 0xd3d
 #define FLAG_HUNT_WHEELBACK_WON 0xd3e
 #define FLAG_HUNT_WHEELBACK_PAID 0xd3f
+/// Duskwatch, in Namaris: the guard has let them in; they know about the coat; Mia has asked the man in the square; the fight with Melinoe is on; it is won and
+/// everybody knows how long there is; Pim has his doll and a bed; Bram has brought the party over.
+#define FLAG_DUSK_GATE 0xd40
+#define FLAG_DUSK_COAT 0xd41
+#define FLAG_DUSK_MAN 0xd42
+#define FLAG_DUSK_PENDING 0xd43
+#define FLAG_DUSK_WON 0xd44
+#define FLAG_DUSK_PIM 0xd45
+#define FLAG_HAVEN_SAILED 0xd46
+/// The lower world's places from the twenty-first on; eight flags, to 0xd4f.
+#define FLAG_LOWER_WORLD_FOUND_TWENTY_FIRST 0xd48

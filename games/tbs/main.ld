@@ -112,23 +112,23 @@ SECTIONS
            The Weighhouse and its nine people: 0x60 more, taken from the
            start of banks 05 and 06 alike (EN only). Mirehaven: 0x60 more. The Salt-Vein
            Catacombs: 0x40 more. The Ossuary: 0x20 more. Deep Berth and its twelve people: 0x80 more, and 0xa0 of bank 06.
-           The Drowned Reach's people: 05, 06 and 07 all start 0x200 later, out of 07's own room. */
+           The Drowned Reach's people: 05, 06 and 07 all start 0x200 later, out of 07's own room. Namaris: 0x200 more, the same way. */
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08098000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080a3e00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080a5800 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x080a2200 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080a2400 :
                                                                           0x080a1000);
         INCLUDE "rom_main_05.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080a7000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080b2600 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080b4000 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x080b0700 : /* the menu padding above is spent: 0xe0 of bank 06's own */
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080b0900 : /* the menu padding above is spent: 0xe0 of bank 06's own */
                                                                           0x080b0000);
         INCLUDE "rom_main_06.ld"
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x080ac000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x080b7600 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x080b9000 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x080b5600 : /* the Djinn screen for nine: 0xc0 of bank 06 */
+                     DEFINED(TBS_EDITION_EN)                            ? 0x080b5800 : /* the Djinn screen for nine: 0xc0 of bank 06 */
                                                                           0x080b5000);
         INCLUDE "rom_main_07.ld"
         /* Ashfall EN: expanded battle code exceeded the old bank by 0xa0.
@@ -195,7 +195,7 @@ SECTIONS
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08317000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x0831fe00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x08321800 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x08348000 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x08358000 :
                                                                           0x08320000);
         INCLUDE "rom_tail_02.ld"
         /* New sprites' frames that did not fit before 0x08320000 (layout.tsv

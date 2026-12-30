@@ -147,9 +147,9 @@ Maelis: "Don't get in that boat." / Garet: "Who are you?" / Maelis: "Maelis. I w
 After. Maelis: "Go on, then. Take it." / Isaac: "The registrar's still looking for you." / Maelis: "...Tell him to stop." / Isaac: "You tell him." She walks away along the beach.
 A light party talk for after the bridge, "One Shoe". Garet: "How do you lose one shoe?" / Ivan: "He was running." / Garet: "I run all the time. I've still got both." / Mia: "You lost a boot in Imil." / Garet: "That was snow!" / Isaac: "We should've given him a pair." / Mia: "He's gone, Isaac." / Isaac: "I know."
 
-## Part one, Duskwatch: the lines (drafted 29 December 2026, evening; "start namaris"; NOT yet approved)
+## Part one, Duskwatch: the lines (drafted 29 December 2026, evening; "start namaris"; approved 20:07 the same evening, and built: `scene/namaris.c`, `field/story_namaris.inc`)
 
-The ground is drafted in `map_factory/duskwatch.py`: a warm middle round the great vent, a colonnade where the warmth ends, two side streets blocked with furniture, dark houses under snow outside.
+The ground is `map_factory/duskwatch.py`: a warm middle round the great vent, a colonnade where the warmth ends, two side streets blocked with furniture, dark houses under snow outside.
 
 **1. The gate.** They walk up from the boat through the shut streets. Nobody is there. Guard: "You're from outside?" / Isaac: "We came by boat." / Guard: "How many?" / Garet: "Four." / Guard: "Come in, quick! You're letting the heat out."
 
@@ -161,3 +161,5 @@ The ground is drafted in `map_factory/duskwatch.py`: a warm middle round the gre
 After; her book is on the ground. Ivan: "She's been counting days. There are four left." / Man: "Four days until what?" / Isaac: "Until the heat runs out." / Woman: "You said it was getting warmer!" / Melinoe: "I know. I'm sorry." / Garet: "Where does the heat come from?" / Melinoe: "The cathedral, past the forest. Nobody's come back from there." / Isaac: "Then we'll go."
 
 **5. Pim.** Guard: "He walked in by himself. He won't talk to anybody." Isaac gives him the doll. Pim: "She said she'd remember my name." / Ivan: "Tess." / Isaac: "We remember it. You're Pim." / Garet: "Is he staying here on his own?" / Woman: "He can have my son's bed."
+
+Added in building, told to the author: Bram: "The tar's dry. Do you want to go now?" / "Get in, then. We'll tow your ship behind us." The guard, if they come before Melinoe is met or the steward has gone: "Nobody comes in tonight. Go back to your boat." After the four days are known, the guard: "They knocked for two nights. I was told not to open."; the woman: "Four days. Do they have more than that, where he is?"; the man: "Four days. What do I tell my girls?"; Pim, in the warm room: "Her other eye came off. The lady sewed it back on."; the innkeeper: "The beds are warm. That's all I can promise."

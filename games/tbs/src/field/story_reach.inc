@@ -159,7 +159,19 @@ static const s16 sByTheBoat[3][2] = {{300, 284}, {308, 262}, {328, 256}}; /* Gar
 void Haven_TalkToBram(void) {
   Event_StartFar();
   Actor_SetAngleTowardFar(B, I, 6);
-  if (GameFlag_GetFar(FLAG_HAVEN_DONE)) Story_Speak(B, MsgHavenBramTar, 0);
+  if (GameFlag_GetFar(FLAG_HAVEN_STEWARD_GONE)) { /* the tar is dry: over to Namaris, with their own ship behind */
+    if (Story_Ask(B, MsgHavenBramReady)) {
+      s32 berth = NerethBeach_Encode(NAMARIS_BERTH_X, NAMARIS_BERTH_Z, 3);
+      Story_Speak(B, MsgHavenBramOver, 0);
+      GameFlag_SetByteFar(FLAG_LOWER_WORLD_SHIP_BEACH_DATA0, berth & 255);
+      GameFlag_SetByteFar(FLAG_LOWER_WORLD_SHIP_BEACH_DATA1, berth >> 8 & 255);
+      GameFlag_SetByteFar(FLAG_LOWER_WORLD_SHIP_BEACH_DATA2, berth >> 16 & 255);
+      GameFlag_ClearFar(FLAG_LOWER_WORLD_SHIP_EAST_DOCK);
+      GameFlag_SetFar(FLAG_LOWER_WORLD_SHIP_BEACH);
+      GameFlag_SetFar(FLAG_HAVEN_SAILED);
+      Event_SetExitRequestFar(5);
+    } else Story_Speak(B, MsgHavenBramWait, 0);
+  } else if (GameFlag_GetFar(FLAG_HAVEN_DONE)) Story_Speak(B, MsgHavenBramTar, 0);
   else if (GameFlag_GetFar(FLAG_HAVEN_NAILS)) {
     Story_Speak(B, MsgHavenBramAll, 0);
     Story_Speak(I, MsgHavenIsaacLeave, 0);

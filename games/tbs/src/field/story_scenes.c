@@ -15,6 +15,7 @@
 #include "fixed_math.h"
 #include "text/msg_ids.h"
 #include "ashfall_lower_world.h"
+#include "nereth_beach_codec.h"
 #include "heap_slots.h"
 #include "field/fx_work.h"
 #include "io_reg.h"
@@ -2003,3 +2004,4 @@ void Office_Letter(void) { Office_Look(MsgOfficeLetter, FLAG_OFFICE_LETTER, sOff
 #include "story_mournhollow.inc"
 #include "story_reach.inc"
 #include "story_hunts.inc"
+#include "story_namaris.inc"

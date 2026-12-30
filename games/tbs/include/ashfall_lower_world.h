@@ -45,11 +45,13 @@ enum LowerWorldPlace {
   LOWER_DUNRATH, LOWER_HOLLOW_CROWN, LOWER_SEPULCHER, LOWER_HARBOUR_MERCY,
   LOWER_BLEAKWATCH, LOWER_MIREHAVEN, LOWER_THRESHOLD,
   LOWER_DEEP_BERTH, LOWER_SHOAL_MARKET, LOWER_LOCKWORKS,
-  LOWER_LAST_QUAYS, LOWER_UNDERTOW, LOWER_INFIRMARY, LOWER_HIGH_ROOST, LOWER_REEDHAVEN, LOWER_GROTTO, LOWER_PLACE_COUNT
+  LOWER_LAST_QUAYS, LOWER_UNDERTOW, LOWER_INFIRMARY, LOWER_HIGH_ROOST, LOWER_REEDHAVEN, LOWER_GROTTO,
+  LOWER_DUSKWATCH, LOWER_PLACE_COUNT
 };
-/* Eight flags stand together; the four places after them have a second row, the rest a third. */
+/* Eight flags stand together; the four places after them have a second row, eight a third, the rest a fourth. */
 #define LOWER_WORLD_FOUND_FLAG(place) ((place) < 8 ? FLAG_LOWER_WORLD_FOUND_FIRST + (place) : \
-  (place) < 12 ? FLAG_LOWER_WORLD_FOUND_NINTH + (place) - 8 : FLAG_LOWER_WORLD_FOUND_THIRTEENTH + (place) - 12)
+  (place) < 12 ? FLAG_LOWER_WORLD_FOUND_NINTH + (place) - 8 : (place) < 20 ? FLAG_LOWER_WORLD_FOUND_THIRTEENTH + (place) - 12 : \
+  FLAG_LOWER_WORLD_FOUND_TWENTY_FIRST + (place) - 20)
 #define LOWER_WORLD_FROM_FIRST 200
 /* Deep Berth stands on Zealandia's southern beach, on an overlay of its own. */
 #define DEEP_BERTH_X 11072
@@ -77,6 +79,13 @@ enum LowerWorldPlace {
 /* The Cascade Grotto, under the eastern mountains. */
 #define GROTTO_X 11660
 #define GROTTO_Z 1204
+/* Duskwatch, above the north-eastern beach of Namaris. */
+#define DUSKWATCH_X 12900
+#define DUSKWATCH_Z 1868
+/* Where Bram puts the party ashore, and their ship beside them (worldforge/nereth_landings.py: ashore is six cells north of the water). */
+#define NAMARIS_BERTH_X 13016
+#define NAMARIS_BERTH_Z 2028
+#define LOWER_WORLD_NAMARIS_BEACH 240
 /* Saves already hold 207 for the recovery entrance, so it stays there and the
  * places after the first seven come back one number later. */
 #define LOWER_WORLD_RECOVERY_ENTRANCE (LOWER_WORLD_FROM_FIRST + 7)

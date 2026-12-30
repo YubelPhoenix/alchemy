@@ -82894,3 +82894,223 @@ msgstr "Odda, Caer Vareth"
 msgctxt "MsgJournalAskWheelback"
 msgid "16285"
 msgstr "Kill Wheelback. It wears a grain\ncart, by the road at Eldermere."
+
+msgctxt "MsgDuskName"
+msgid "16286"
+msgstr "Duskwatch"
+
+msgctxt "MsgDuskGuardOutside"
+msgid "16287"
+msgstr "You're from outside?{end_wait}"
+
+msgctxt "MsgDuskIsaacBoat"
+msgid "16288"
+msgstr "We came by boat.{end_wait}"
+
+msgctxt "MsgDuskGuardMany"
+msgid "16289"
+msgstr "How many?{end_wait}"
+
+msgctxt "MsgDuskGaretFour"
+msgid "16290"
+msgstr "Four.{end_wait}"
+
+msgctxt "MsgDuskGuardIn"
+msgid "16291"
+msgstr "Come in, quick! You're\nletting the heat out.{end_wait}"
+
+msgctxt "MsgDuskGuardNot"
+msgid "16292"
+msgstr "Nobody comes in tonight.\nGo back to your boat.{end_wait}"
+
+msgctxt "MsgDuskGuardAfter"
+msgid "16293"
+msgstr "They knocked for two\nnights. I was told not to\nopen.{end_wait}"
+
+msgctxt "MsgDuskGuardIdle"
+msgid "16294"
+msgstr "Stay by the vent. It gets\nworse near the columns.{end_wait}"
+
+msgctxt "MsgDuskWomanSit"
+msgid "16295"
+msgstr "Sit down. You're blue.{end_wait}"
+
+msgctxt "MsgDuskMiaThanks"
+msgid "16296"
+msgstr "Thank you.{end_wait}"
+
+msgctxt "MsgDuskGaretCoat"
+msgid "16297"
+msgstr "This coat's frozen stiff.{end_wait}"
+
+msgctxt "MsgDuskWomanSon"
+msgid "16298"
+msgstr "That's my son's. He's just\nacross the street.{end_wait}"
+
+msgctxt "MsgDuskGaretBring"
+msgid "16299"
+msgstr "Should we bring it to him?{end_wait}"
+
+msgctxt "MsgDuskWomanClosed"
+msgid "16300"
+msgstr "They closed the street.{end_wait}"
+
+msgctxt "MsgDuskIsaacWho"
+msgid "16301"
+msgstr "Who did?{end_wait}"
+
+msgctxt "MsgDuskWomanMakaria"
+msgid "16302"
+msgstr "Makaria. There wasn't\nenough heat for everyone.{end_wait}"
+
+msgctxt "MsgDuskIvanWhere"
+msgid "16303"
+msgstr "Where is he now?{end_wait}"
+
+msgctxt "MsgDuskWomanWarm"
+msgid "16304"
+msgstr "Somewhere warm. He hasn't\nwritten yet.{end_wait}"
+
+msgctxt "MsgDuskWomanIdle"
+msgid "16305"
+msgstr "It'll be dry by the time he\ncomes for it.{end_wait}"
+
+msgctxt "MsgDuskWomanAfter"
+msgid "16306"
+msgstr "Four days. Do they have\nmore than that, where he\nis?{end_wait}"
+
+msgctxt "MsgDuskManGirls"
+msgid "16307"
+msgstr "My girls slept through the\nnight. I'd close that\nstreet again.{end_wait}"
+
+msgctxt "MsgDuskMiaPeople"
+msgid "16308"
+msgstr "What about the people in\nit?{end_wait}"
+
+msgctxt "MsgDuskManTry"
+msgid "16309"
+msgstr "I try not to think about it.{end_wait}"
+
+msgctxt "MsgDuskManAfter"
+msgid "16310"
+msgstr "Four days. What do I tell my\ngirls?{end_wait}"
+
+msgctxt "MsgDuskMelWarmer"
+msgid "16311"
+msgstr "It's warmer than yesterday!{end_wait}"
+
+msgctxt "MsgDuskIvanIce"
+msgid "16312"
+msgstr "There's ice on it.{end_wait}"
+
+msgctxt "MsgDuskMelHill"
+msgid "16313"
+msgstr "You're the ones from the\nhill.{end_wait}"
+
+msgctxt "MsgDuskMiaKnow"
+msgid "16314"
+msgstr "Does anybody here know?{end_wait}"
+
+msgctxt "MsgDuskMelVoice"
+msgid "16315"
+msgstr "Please keep your voice\ndown.{end_wait}"
+
+msgctxt "MsgDuskIsaacTell"
+msgid "16316"
+msgstr "Tell them. Or I will.{end_wait}"
+
+msgctxt "MsgDuskMelCant"
+msgid "16317"
+msgstr "I can't let you.{end_wait}"
+
+msgctxt "MsgDuskIvanDays"
+msgid "16318"
+msgstr "She's been counting days.\nThere are four left.{end_wait}"
+
+msgctxt "MsgDuskManUntil"
+msgid "16319"
+msgstr "Four days until what?{end_wait}"
+
+msgctxt "MsgDuskIsaacHeat"
+msgid "16320"
+msgstr "Until the heat runs out.{end_wait}"
+
+msgctxt "MsgDuskWomanSaid"
+msgid "16321"
+msgstr "You said it was getting\nwarmer!{end_wait}"
+
+msgctxt "MsgDuskMelSorry"
+msgid "16322"
+msgstr "I know. I'm sorry.{end_wait}"
+
+msgctxt "MsgDuskGaretFrom"
+msgid "16323"
+msgstr "Where does the heat come\nfrom?{end_wait}"
+
+msgctxt "MsgDuskMelCathedral"
+msgid "16324"
+msgstr "The cathedral, past the\nforest. Nobody's come back\nfrom there.{end_wait}"
+
+msgctxt "MsgDuskIsaacGo"
+msgid "16325"
+msgstr "Then we'll go.{end_wait}"
+
+msgctxt "MsgDuskGauge"
+msgid "16326"
+msgstr "There's ice on the glass.\nThe needle doesn't move.{end_wait}"
+
+msgctxt "MsgDuskGuardBoy"
+msgid "16327"
+msgstr "He walked in by himself. He\nwon't talk to anybody.{end_wait}"
+
+msgctxt "MsgDuskPimRemember"
+msgid "16328"
+msgstr "She said she'd remember my\nname.{end_wait}"
+
+msgctxt "MsgDuskIvanTess"
+msgid "16329"
+msgstr "Tess.{end_wait}"
+
+msgctxt "MsgDuskIsaacPim"
+msgid "16330"
+msgstr "We remember it. You're Pim.{end_wait}"
+
+msgctxt "MsgDuskGaretOwn"
+msgid "16331"
+msgstr "Is he staying here on his\nown?{end_wait}"
+
+msgctxt "MsgDuskWomanBed"
+msgid "16332"
+msgstr "He can have my son's bed.{end_wait}"
+
+msgctxt "MsgDuskPimAfter"
+msgid "16333"
+msgstr "Her other eye came off. The\nlady sewed it back on.{end_wait}"
+
+msgctxt "MsgDuskInn"
+msgid "16334"
+msgstr "The beds are warm. That's\nall I can promise.{end_wait}"
+
+msgctxt "MsgHavenBramReady"
+msgid "16335"
+msgstr "The tar's dry. Do you want\nto go now?{end_wait}"
+
+msgctxt "MsgHavenBramWait"
+msgid "16336"
+msgstr "She'll be here.{end_wait}"
+
+msgctxt "MsgHavenBramOver"
+msgid "16337"
+msgstr "Get in, then. We'll tow your\nship behind us.{end_wait}"
+
+msgctxt "MsgJournalGoalDusk"
+msgid "16338"
+msgstr "Duskwatch keeps the heat in by\nkeeping people out. Find out what's\nwrong with the vent."
+
+msgctxt "MsgJournalGoalCathedral"
+msgid "16339"
+msgstr "There are four days of heat left. It\ncomes from the cathedral, past the\nviolet forest."
+
+msgctxt "MsgJournalGoalLanded"
+msgid "16340"
+msgstr "Bram has put us ashore in Namaris.\nThere's a light in the west, above\nthe beach."

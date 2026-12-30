@@ -5,7 +5,7 @@
 enum { HAVEN_STEWARD = 90, HAVEN_STEWARD_AFTER };
 static const struct SceneEntrance sHavenEntrances[] = {IN(1, 296, 536, FACING_NORTH), IN(2, 216, 328, FACING_SOUTH), IN(HAVEN_FROM_FIGHT, 344, 352, FACING_NORTH), {SCENE_TABLE_END}};
 static const struct SceneEntrance sHavenHutEntrances[] = {IN(2, 88, 136, FACING_NORTH), {SCENE_TABLE_END}};
-static const u32 sHavenExits[] = {SCENE_EXITS(Reedhaven), SCENE_EXIT(1, LowerWorld, LOWER_WORLD_FROM(LOWER_REEDHAVEN)), SCENE_EXIT(2, ReedhavenHut, 2), SCENE_EXITS_END};
+static const u32 sHavenExits[] = {SCENE_EXITS(Reedhaven), SCENE_EXIT(1, LowerWorld, LOWER_WORLD_FROM(LOWER_REEDHAVEN)), SCENE_EXIT(2, ReedhavenHut, 2), SCENE_EXIT(5, LowerWorld, LOWER_WORLD_NAMARIS_BEACH), SCENE_EXITS_END};
 static const u32 sHavenHutExits[] = {SCENE_EXITS(ReedhavenHut), SCENE_EXIT(2, Reedhaven, 2), SCENE_EXITS_END};
 enum { HAVEN_MAN = ACTOR_HAVEN_CHILD + 1, HAVEN_COOK, HAVEN_HELPER, HAVEN_OLD_WOMAN = ACTOR_FIRST_PLACED };
 static const struct ActorTemplate sHavenActors[] = {
