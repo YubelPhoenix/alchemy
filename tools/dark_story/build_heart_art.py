@@ -196,3 +196,8 @@ _sheet = Image.open(DEST); _mended = Image.open(ROOT / "assets/heart/breathing_f
 if _sheet.getpalette()[:672] != _mended.getpalette()[:672]:
     raise SystemExit("breathing_fixed.png is not on the shared palette")
 _sheet.paste(_mended.crop((0, 0, 64, 64)), (0, 640)); _sheet.paste(_mended.crop((0, 64, 64, 128)), (0, 768)); _sheet.save(DEST)
+# And as she is struck, knocked back (22 December 2026): the script's own older pose had come back in every official build since.
+_sheet = Image.open(DEST); _struck = Image.open(ROOT / "assets/heart/knocked_back.png")
+if _sheet.getpalette()[:672] != _struck.getpalette()[:672]:
+    raise SystemExit("knocked_back.png is not on the shared palette")
+_sheet.paste(_struck, (0, 512)); _sheet.save(DEST)
