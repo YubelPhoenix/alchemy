@@ -95,23 +95,23 @@ e7ee eeee 5755 5575 8888 8888 4444 4444 4744 4474 7777 7777 7777 7777 4744 4477
 
 0000 ffff eeee 0e00 00ee eeee eeee eeee eeee 0e00 eeee eeee eeee 0000 0000 ffff
 0000 ffff eeee ee00 e0ee eeee eeee eeee eeee ee0e eeee eeee eeee 0000 0000 ffff
-0000 0fff eeee ee0e eeee eeee eeee eeee eeee ee0e eeee eeee eeee 0000 0000 ffff
-0000 00ff ffef ee0e eeee eeee eeee eeee eeee eeee eeee eeee eeee 0000 0000 ffff
+0000 0fff eeee ee0e eeee eeee eeee eeee eeee ee0e eeee eeee eeee 0000 000f ffff
+0000 00ff ffef ee0e eeee eeee eeee eeee eeee eeee eeee eeee eeee 0000 00ff ffff
 
-0000 0fff 0fff 0000 eeee eeee 0000 0000 eeee eeee eeee ffff 0000 0000 0000 fff0
-0000 ffff 0fff 0000 eeee eeee ffff 00ff eeee eeee eeee ffff 0000 0000 0000 ffff
-0000 ffff 0fff 0000 eeee eeee ffff 0fff eeee eeee eeee ffff 0000 0000 0000 ffff
-0000 ffff 0fff 0000 eeee eeee ffff 0fff eeee eeee eeee ffff 0000 0000 0000 ffff
+0000 0fff 0fff 0000 eeee eeee 0000 fff0 eeee eeee eeee ffff 0000 0000 0000 fff0
+0000 ffff 0fff 0000 eeee eeee ffff fff0 eeee eeee eeee ffff 0000 0000 0fff ffff
+0000 ffff 0fff 0000 eeee eeee ffff fff0 eeee eeee eeee ffff 0000 0000 ffff ffff
+0000 ffff 0fff 0000 eeee eeee ffff ff00 eeee eeee eeee ffff 0000 0000 ffff ffff
 
-0000 fff0 0000 0000 eeee eeee ffff ffff eeee eeee eeee 0000 ffff ffff 0000 0fff
-0000 fff0 ffff ff00 eeee eeee ffff ffff eeee eeee eeee 0000 ffff ffff 0000 0fff
-0000 fff0 ffff fff0 eeee eeee ffff ffff eeee eeee eeee 0000 ffff ffff 0000 0fff
-0000 fff0 ffff fff0 ffff ffff ffff 0fff ffff ffff eeee 0000 ffff ff00 0000 0fff
+0000 fff0 0000 ffff eeee eeee ffff ffff eeee eeee eeee 0000 ffff ffff 0000 0fff
+0000 fff0 ffff ffff eeee eeee ffff ffff eeee eeee eeee 0000 ffff ffff 0000 0fff
+0000 fff0 ffff ffff eeee eeee ffff ffff eeee eeee eeee 0000 ffff ffff 0000 0fff
+0000 fff0 ffff 0000 ffff ffff ffff 0fff ffff ffff eeee 0000 ffff ff00 0000 0fff
 
-0000 0000 0000 ffff 0000 ffff 0000 0000 ff00 0000 0fff 0000 0000 ffff ffff 0000
-0000 f000 0000 ffff 0000 ffff 0000 0000 ffff 0000 0fff 0000 0000 ffff ffff 0000
-0000 fff0 0000 ffff 0000 ffff 0000 0000 ffff 0000 00ff 0000 0000 ffff ffff 7000
-0000 ffff 0000 0000 0000 ffff 0000 0000 ffff 0000 0000 0000 0000 ffff ffff 7707
+0000 0000 0000 ffff 0000 ffff 0000 0fff ff00 0000 ff00 0000 0000 ffff ffff 0000
+0000 f000 0000 ffff 0000 ffff 0000 0fff ffff 0000 f000 0000 0000 ffff ffff 0000
+0000 fff0 0000 ffff 0000 ffff 0000 0fff ffff 0000 0000 0000 0000 ffff ffff 7000
+0000 ffff 0000 0000 0000 ffff 0000 0fff ffff 0000 0000 0000 0000 ffff ffff 7707
 
 0000 ffff fff0 0000 0000 ffff fff0 0000 0000 0000 0000 0000 0000 ffff 0000 0000
 0000 ffff fff0 0000 0000 ffff fff0 0000 0000 0007 7770 0700 0000 fff0 0000 0000
@@ -149,11 +149,11 @@ aaaa aaaa 44aa aa44 00a0 aa00 7777 7777 0070 0700 00ff ffff 00ff 0000 ffff ffff
 4044 4404 77aa aa77 00a0 0000 7777 7777 0000 0000 0000 0000 0000 0000 0000 0000
 
 0000 0000 7744 4477 aaaa aaaa aaaa aaaa 7777 7777 0000 0000 0000 0000 0000 0000
-0000 0000 7744 4477 0000 0000 aaaa aaaa 0000 0000 0000 0000 0000 0000 0000 0000
-0000 00a0 77aa aa77 0000 0000 aaaa aaaa 0000 0000 0000 0000 0000 0000 0000 0000
-0000 00a0 77aa aa77 0000 0000 aaaa aaaa 0000 0000 0000 0000 0000 0000 0000 0000
+0000 0000 7744 4477 0000 0000 aaaa aaaa 0000 0000 0000 0000 0000 fff0 0000 0000
+0000 00a0 77aa aa77 0000 0000 aaaa aaaa 0000 0000 0000 0000 0000 ffff 0000 f000
+0000 00a0 77aa aa77 0000 0000 aaaa aaaa 0000 0000 0000 0000 0000 ffff 0000 ff00
 
-0000 00a0 77aa aa77 0000 0000 aaaa aaaa 0000 0000 0000 0000 0000 0000 0000 0000
-0000 00a0 77aa aa77 0000 0000 aaaa aaaa 0000 0000 0000 0000 0000 0000 0000 0000
-0000 0000 7744 4477 0000 0000 aaaa aaaa 0000 0000 0000 0000 0000 0000 0000 0000
-0000 0000 7744 4477 aaaa aaaa aaaa aaaa 7077 7707 0000 0000 0000 0000 0000 0000
+0000 00a0 77aa aa77 0000 0000 aaaa aaaa 0000 0000 ff00 0fff 0000 00ff 0000 ffff
+0000 00a0 77aa aa77 0000 0000 aaaa aaaa 0000 0000 fff0 0fff 0000 000f 0000 ffff
+0000 0000 7744 4477 0000 0000 aaaa aaaa 0000 0000 fff0 0fff 0000 0000 0000 0fff
+0000 0000 7744 4477 aaaa aaaa aaaa aaaa 7077 7707 fff0 00ff 0000 0000 0000 0000

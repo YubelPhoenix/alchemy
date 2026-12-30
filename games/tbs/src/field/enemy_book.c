@@ -44,6 +44,7 @@ extern struct ActorSystemWork *gActorSystemWork;
 struct Book {
   u16 ids[KNOWN];
   s32 count;
+  s32 known, total; ///< of those that count
   struct Sprite *picture[2];
   u8 *frames;
   s32 room; ///< bytes for the picture's frames
@@ -104,31 +105,85 @@ static void Book_Move(s32 message, const struct Window *window, s32 y) {
   Book_Line(line, window, 0, y);
 }
 
+#include "enemy_book_counted.inc"
+
 /// The enemies beaten, in the order of the enemies' table. Of those that stand
 /// one after another under one name and one picture only the last is listed.
+/// And how many there are to beat, with those that can be missed for good left
+/// out of both numbers (tools/ashfall_devkit/watch/monsterpedia.py).
 static void Book_Gather(void) {
   struct Book *book = BOOK;
   u8 last[16];
-  s32 id, i, sprite, lastSprite = -1;
+  s32 id, i, sprite, lastSprite = -1, beaten = 0, counts = 0;
 
   last[0] = 0;
   for (id = ENEMY_ID_FIRST; id < KNOWN; id++) {
-    const u8 *name;
+    const u8 *name = Book_Meet(id)->name;
+    s32 isBeaten = GameFlag_GetFar(BEATEN_FLAG(id)) != 0, isCounted = sCounted[id >> 3] >> (id & 7) & 1;
 
-    if (!GameFlag_GetFar(BEATEN_FLAG(id)))
-      continue;
-    name = Book_Meet(id)->name;
-    if (name[0] == 0)
+    if (name[0] == 0 || !(isBeaten || isCounted))
       continue;
     sprite = BattleSprite_GetSprite(id);
     for (i = 0; i < 15 && name[i] == last[i] && name[i] != 0; i++)
       ;
-    if (!(i > 0 && name[i] == last[i] && sprite == lastSprite))
-      book->count++;
-    book->ids[book->count - 1] = id;
+    if (!(i > 0 && name[i] == last[i] && sprite == lastSprite)) {
+      book->total += counts;
+      book->known += counts && beaten;
+      beaten = counts = 0;
+    }
+    if (isBeaten) {
+      if (!beaten)
+        book->count++;
+      book->ids[book->count - 1] = id;
+    }
+    beaten |= isBeaten;
+    counts |= isCounted;
     for (i = 0; i < 15; i++)
       last[i] = name[i];
     lastSprite = sprite;
+  }
+  book->total += counts;
+  book->known += counts && beaten;
+}
+
+static u8 *Book_Number(u8 *to, s32 value) {
+  if (value >= 100)
+    *to++ = '0' + value / 100;
+  if (value >= 10)
+    *to++ = '0' + value / 10 % 10;
+  *to++ = '0' + value % 10;
+  return to;
+}
+
+/// "93 of 200", under the list.
+static void Book_DrawCount(struct Window *list) {
+  u8 text[16], *to = Book_Number(text, BOOK->known);
+
+  *to++ = ' ';
+  *to++ = 'o';
+  *to++ = 'f';
+  *to++ = ' ';
+  *Book_Number(to, BOOK->total) = 0;
+  Book_Small(text, list, 8, 128);
+}
+
+/// A quarter, a half, three quarters, all: something for each, once.
+static void Book_GivePrizes(s32 known, s32 total) {
+  static const struct {
+    s32 item;
+    s32 message;
+  } prizes[] = {{ITEM_WATER_OF_LIFE, MsgBookQuarter}, {ITEM_CLERICS_RING, MsgBookHalf}, {ITEM_HYPER_BOOTS, MsgBookThreeQuarters}, {ITEM_TRACKERS_BAND, MsgBookAll}};
+  s32 i;
+
+  for (i = 0; i < 4; i++) {
+    if (known * 4 < total * (i + 1) || GameFlag_GetFar(FLAG_BOOK_PRIZE + i))
+      continue;
+    FieldMessage_ShowFar(prizes[i].message, FIELD_MESSAGE_ZOOM);
+    if (PartyInventory_GiveItemFar(prizes[i].item, 0) == -1) {
+      FieldMessage_ShowFar(MsgBookNoRoom, FIELD_MESSAGE_ZOOM);
+      return;
+    }
+    GameFlag_SetFar(FLAG_BOOK_PRIZE + i);
   }
 }
 
@@ -316,6 +371,7 @@ static void Book_DrawList(struct Window *list, s32 top) {
   Window_ClearInteriorTiles(list, 0, 0, list->width * 8 - 16, list->height * 8 - 16);
   for (i = 0; i < ROWS && top + i < BOOK->count; i++)
     Book_Small(Book_Meet(BOOK->ids[top + i])->name, list, 8, i * 16 + 8);
+  Book_DrawCount(list);
 }
 
 static void Book_DrawElement(struct Window *facts, s32 message, s32 element, s32 y) {
@@ -390,7 +446,7 @@ void EnemyBook_Run(void) {
   struct Window *list, *picture, *facts;
   struct WindowSprite *hand;
   struct Book *book;
-  s32 at = 0, top = 0, page = 0, slot, draw = 3;
+  s32 at = 0, top = 0, page = 0, slot, draw = 3, known, total;
 
   book = AllocHeapSlotEwram(HEAP_SLOT_SETTINGS_MENU, sizeof(struct Book));
   Iwram_ClearWords(book, sizeof(struct Book));
@@ -462,6 +518,9 @@ void EnemyBook_Run(void) {
   Window_Close(picture, 2);
   Window_Close(list, 2);
   WaitFrames(3);
+  known = book->known;
+  total = book->total;
   FreeHeapSlot(HEAP_SLOT_ENEMY_UNITS);
   FreeHeapSlot(HEAP_SLOT_SETTINGS_MENU);
+  Book_GivePrizes(known, total);
 }

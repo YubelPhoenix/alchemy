@@ -1499,7 +1499,7 @@ msgstr "?"
 
 msgctxt "message"
 msgid "00366"
-msgstr "?"
+msgstr "Ring: Boosts everything; HP recovery"
 
 msgctxt "message"
 msgid "00367"
@@ -2576,7 +2576,7 @@ msgstr "?"
 
 msgctxt "message"
 msgid "00635"
-msgstr "?"
+msgstr "{article_class:2}Tracker's Band"
 
 msgctxt "message"
 msgid "00636"
@@ -83906,3 +83906,23 @@ msgstr "It looks at {argument_actor_name:1}!"
 msgctxt "MsgPressureFurious"
 msgid "16538"
 msgstr "{argument_actor_name:1} is furious!"
+
+msgctxt "MsgBookQuarter"
+msgid "16539"
+msgstr "A quarter of the monsters\nare in the Monsterpedia."
+
+msgctxt "MsgBookHalf"
+msgid "16540"
+msgstr "Half of the monsters\nare in the Monsterpedia."
+
+msgctxt "MsgBookThreeQuarters"
+msgid "16541"
+msgstr "Three quarters of the\nmonsters are in the\nMonsterpedia."
+
+msgctxt "MsgBookAll"
+msgid "16542"
+msgstr "Every monster is\nin the Monsterpedia!"
+
+msgctxt "MsgBookNoRoom"
+msgid "16543"
+msgstr "Nobody has room for it.\nLook in here again\nwhen somebody does."

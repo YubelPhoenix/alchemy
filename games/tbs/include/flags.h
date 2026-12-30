@@ -4124,6 +4124,8 @@
 /// Party talks whose title has been up for the player to see: this and the 47
 /// after it, by the talk's `id` (field/party_talk.c). To 0xdb3.
 #define FLAG_TALK_TOLD 0xd84
+/// The Monsterpedia's four prizes have been given (field/enemy_book.c). To 0xdb7.
+#define FLAG_BOOK_PRIZE 0xdb4
 /// Party talks that have been seen (field/party_talk.c).
 #define FLAG_TALK_BOOTS 0xd21
 #define FLAG_TALK_LINNA 0xd22

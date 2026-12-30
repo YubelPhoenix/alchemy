@@ -39,7 +39,7 @@ question without changing a line; reveal it later, in Namaris or at the Broken P
 | Zealandia | Undecided (Talia turns to the party's side) | A town, sunk by the drills |
 | Drowned Reach | Cassian: there was not room for everyone, so he drew lots; his daughter's name came up, and he keeps to it | The lower terraces |
 | Namaris | Solon, who already regrets it and helps the party | His people's heat |
-| Obsidian Expanse | Kaelen, trapped below with his own miners: Vaelen left him behind too | The miners |
+| Obsidian Expanse | Kaelen, a woman (the author, 30 December 2026: "make them female. golden sun lack females"), trapped below with her own miners: Vaelen left her behind too | The miners |
 
 Atropos supplies the lives the drills run on. The Wraith has watched one world end and knows what breaking the seal does; she may warn, never explain.
 

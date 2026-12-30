@@ -2049,8 +2049,21 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
     {0},
     // ?
     {0},
-    // ?
-    {0},
+    // Tracker's Band (0xf9, an unused row in the original): for the whole Monsterpedia. There is one.
+    {
+        .price = 20000,
+        .type = ITEM_TYPE_RING,
+        .flags = ITEM_RARE,
+        .equipMask = 0xff,
+        .icon = 170,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_SCALE_ATTACK, .amount = 11},
+            {.kind = EQUIP_EFFECT_SCALE_DEFENSE, .amount = 11},
+            {.kind = EQUIP_EFFECT_SCALE_AGILITY, .amount = 11},
+            {.kind = EQUIP_EFFECT_ADD_HP_REGEN, .amount = 20},
+        },
+    },
     // Mythril Shirt
     {
         .price = 2900,
