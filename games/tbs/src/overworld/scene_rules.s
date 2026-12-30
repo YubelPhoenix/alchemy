@@ -246,6 +246,7 @@ gArea_NameRules:
 	scene_name Lockworks, -1, 12858
 	scene_name RiftScarTrench, -1, 12971
 	scene_name NorthroadCaerVarethIn10, -1, 11389
+	scene_name NorthroadCaerVarethForge, -1, 11389
 	@ MsgOssuaryAreaLabel (12336) minus MsgDebugEntryName (2459).
 	scene_name OssuaryGallery, -1, 9877
 	scene_name OssuaryVault, -1, 9877

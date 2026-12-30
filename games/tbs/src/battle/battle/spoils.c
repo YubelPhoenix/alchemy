@@ -143,6 +143,7 @@ s32 BattleEnemy_RecordDefeat(s32 unitId, s32 djinnBonus) {
   if (GameFlag_GetFar(FLAG_MONSTER_BATTLE))
     return 0;
   GameFlag_SetFar(ENEMY_DEFEATED_FLAG(UNIT_KIND(unit)));
+  GameFlag_SetFar(FLAG_FORGE_COOLED); /* Ashfall: time enough for Brenna's work to cool */
   enemy = (struct EnemyDefinition *)Enemy_GetDefinitionFar(UNIT_KIND(unit));
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SARAH) {
     // Sarah's pay grows with her fights (gSarahStages); she leaves no item.

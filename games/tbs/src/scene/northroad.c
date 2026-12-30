@@ -607,9 +607,6 @@ static void Northroad_VeyraTalk(void) {
     Event_End();
 }
 /* The hunts (story_hunts.inc). */
-static void Northroad_HuntNotice(void) { STORY_CALL(Hunt_Notice, (void))() STORY_CALL_END; }
-static void Northroad_HuntOdda(void) { STORY_CALL(Hunt_Odda, (void))() STORY_CALL_END; }
-static void Northroad_HuntCarter(void) { STORY_CALL(Hunt_Carter, (void))() STORY_CALL_END; }
 static void Northroad_HuntWheelback(void) {
     s16 oldSpecial = gSaveBlock.special, oldMusic = gSaveBlock.battleMusic;
     Event_Start();

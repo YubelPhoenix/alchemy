@@ -328,8 +328,21 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .unleashAbility = ABILITY_VENGEANCE,
         .element = ELEMENT_NONE,
     },
-    // ?
-    {0},
+    // Plume Rapier (Ashfall): Brenna makes it out of what bird that ran left
+    {
+        .price = 12000,
+        .type = ITEM_TYPE_WEAPON,
+        .flags = ITEM_RARE,
+        .equipMask = 0x37,
+        .icon = 192,
+        .primaryBonus = 136,
+        .unleashChance = 7,
+        .unleashAbility = ABILITY_LONG_KICK,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_AGILITY, .amount = 20},
+        },
+    },
     // Moon Sword (Ashfall), found in Nereth
     {
         .price = 22000,
@@ -441,10 +454,36 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .unleashAbility = ABILITY_WEIGHT_OF_GUILT,
         .element = ELEMENT_NONE,
     },
-    // ?
-    {0},
-    // ?
-    {0},
+    // Red Horn Axe (Ashfall): Brenna makes it out of what bull left
+    {
+        .price = 17000,
+        .type = ITEM_TYPE_WEAPON,
+        .flags = ITEM_RARE,
+        .equipMask = 0x13,
+        .icon = 197,
+        .primaryBonus = 158,
+        .unleashChance = 7,
+        .unleashAbility = ABILITY_RED_RUSH,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_MARS_POWER, .amount = 10},
+        },
+    },
+    // Thorn Axe (Ashfall): Brenna makes it out of what lizard with the thorned tail left
+    {
+        .price = 23000,
+        .type = ITEM_TYPE_WEAPON,
+        .flags = ITEM_RARE,
+        .equipMask = 0x13,
+        .icon = 202,
+        .primaryBonus = 176,
+        .unleashChance = 7,
+        .unleashAbility = ABILITY_BURR_SWING,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_HP, .amount = 50},
+        },
+    },
     // ?
     {0},
     // Mace
@@ -544,10 +583,36 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .unleashAbility = ABILITY_LAST_FARE,
         .element = ELEMENT_NONE,
     },
-    // ?
-    {0},
-    // ?
-    {0},
+    // Tusk Mace (Ashfall): Brenna makes it out of what troll left
+    {
+        .price = 14000,
+        .type = ITEM_TYPE_WEAPON,
+        .flags = ITEM_RARE,
+        .equipMask = 0x1b,
+        .icon = 194,
+        .primaryBonus = 146,
+        .unleashChance = 7,
+        .unleashAbility = ABILITY_GRUMMS_CLUB,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_HP, .amount = 30},
+        },
+    },
+    // Hob Hammer (Ashfall): Brenna makes it out of what hob left
+    {
+        .price = 21000,
+        .type = ITEM_TYPE_WEAPON,
+        .flags = ITEM_RARE,
+        .equipMask = 0x1b,
+        .icon = 200,
+        .primaryBonus = 170,
+        .unleashChance = 7,
+        .unleashAbility = ABILITY_HOOK_AND_HAMMER,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_MARS_POWER, .amount = 15},
+        },
+    },
     // ?
     {0},
     // Wooden Stick
@@ -676,20 +741,112 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .primaryBonus = 10,
         .element = ELEMENT_NONE,
     },
-    // ?
-    {0},
-    // ?
-    {0},
-    // ?
-    {0},
-    // ?
-    {0},
-    // ?
-    {0},
-    // ?
-    {0},
-    // ?
-    {0},
+    // Briar Staff (Ashfall): Brenna makes it out of what flower that held people left
+    {
+        .price = 13000,
+        .type = ITEM_TYPE_WEAPON,
+        .flags = ITEM_RARE,
+        .equipMask = 0x2c,
+        .icon = 193,
+        .primaryBonus = 126,
+        .unleashChance = 7,
+        .unleashAbility = ABILITY_FULL_BLOOM,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_HP_REGEN, .amount = 12},
+        },
+    },
+    // Linen Ankh (Ashfall): Brenna makes it out of what man in bandages left
+    {
+        .price = 15000,
+        .type = ITEM_TYPE_WEAPON,
+        .flags = ITEM_RARE,
+        .equipMask = 0x2c,
+        .icon = 195,
+        .primaryBonus = 132,
+        .unleashChance = 7,
+        .unleashAbility = ABILITY_WRAPPED_UP,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_PP_REGEN, .amount = 3},
+        },
+    },
+    // Marrow Sword (Ashfall): Brenna makes it out of what skeleton with the staff left
+    {
+        .price = 16000,
+        .type = ITEM_TYPE_WEAPON,
+        .flags = ITEM_RARE,
+        .equipMask = 0x1b,
+        .icon = 196,
+        .primaryBonus = 152,
+        .unleashChance = 7,
+        .unleashAbility = ABILITY_MARROW_LIGHTS,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_PP, .amount = 25},
+        },
+    },
+    // Clasp Knife (Ashfall): Brenna makes it out of what thief in the green cloak left
+    {
+        .price = 18000,
+        .type = ITEM_TYPE_WEAPON,
+        .flags = ITEM_RARE,
+        .equipMask = 0x37,
+        .icon = 198,
+        .primaryBonus = 154,
+        .unleashChance = 7,
+        .unleashAbility = ABILITY_GREEN_ROT,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_UNLEASH_CHANCE, .amount = 10},
+        },
+    },
+    // Kingsmane Sword (Ashfall): Brenna makes it out of what lion left
+    {
+        .price = 20000,
+        .type = ITEM_TYPE_WEAPON,
+        .flags = ITEM_RARE,
+        .equipMask = 0x1b,
+        .icon = 199,
+        .primaryBonus = 164,
+        .unleashChance = 7,
+        .unleashAbility = ABILITY_KINGS_ROAR,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_LUCK, .amount = 10},
+        },
+    },
+    // Deep Rod (Ashfall): Brenna makes it out of what thing from the deep left
+    {
+        .price = 22000,
+        .type = ITEM_TYPE_WEAPON,
+        .flags = ITEM_RARE,
+        .equipMask = 0x2c,
+        .icon = 201,
+        .primaryBonus = 158,
+        .unleashChance = 7,
+        .unleashAbility = ABILITY_LOW_TIDE,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_MERCURY_POWER, .amount = 20},
+        },
+    },
+    // Goldscale Sword (Ashfall): Brenna makes it out of what gold dragon left
+    {
+        .price = 26000,
+        .type = ITEM_TYPE_WEAPON,
+        .flags = ITEM_RARE,
+        .equipMask = 0x1b,
+        .icon = 203,
+        .primaryBonus = 182,
+        .unleashChance = 7,
+        .unleashAbility = ABILITY_OLD_GOLD_FIRE,
+        .element = ELEMENT_NONE,
+        .effects = {
+            {.kind = EQUIP_EFFECT_ADD_MARS_POWER, .amount = 20},
+            {.kind = EQUIP_EFFECT_ADD_UNLEASH_CHANCE, .amount = 5},
+        },
+    },
     // ?
     {0},
     // ?
@@ -1844,19 +2001,19 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
     // Long Plume (0xd0, an unused row in the original): Longlegs's, for a smith.
     {
         .price = 600,
-        .icon = 153,
+        .icon = 204,
         .element = ELEMENT_NONE,
     },
     // Briar Heart (0xd1, an unused row in the original): Old Briar's, for a smith.
     {
         .price = 1000,
-        .icon = 155,
+        .icon = 205,
         .element = ELEMENT_NONE,
     },
     // Grumm's Tusk (0xd2, an unused row in the original): Grumm's, for a smith.
     {
         .price = 1400,
-        .icon = 154,
+        .icon = 206,
         .element = ELEMENT_NONE,
     },
     // Grave Linen (0xd3, an unused row in the original): Linen Jack's, for a smith.
@@ -1868,49 +2025,49 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
     // Black Marrow (0xd4, an unused row in the original): Marrow's, for a smith.
     {
         .price = 2200,
-        .icon = 152,
+        .icon = 207,
         .element = ELEMENT_NONE,
     },
     // Red Horn (0xd5, an unused row in the original): Brand's, for a smith.
     {
         .price = 2600,
-        .icon = 154,
+        .icon = 208,
         .element = ELEMENT_NONE,
     },
     // Green Clasp (0xd6, an unused row in the original): Verdigris's, for a smith.
     {
         .price = 3000,
-        .icon = 170,
+        .icon = 209,
         .element = ELEMENT_NONE,
     },
     // King's Mane (0xd7, an unused row in the original): Kingsmane's, for a smith.
     {
         .price = 3400,
-        .icon = 167,
+        .icon = 210,
         .element = ELEMENT_NONE,
     },
     // Hob Iron (0xd8, an unused row in the original): Hobnail's, for a smith.
     {
         .price = 3800,
-        .icon = 161,
+        .icon = 211,
         .element = ELEMENT_NONE,
     },
     // Deep Scale (0xd9, an unused row in the original): Deepwing's, for a smith.
     {
         .price = 4200,
-        .icon = 150,
+        .icon = 212,
         .element = ELEMENT_NONE,
     },
     // Thorned Tail (0xda, an unused row in the original): Burrtail's, for a smith.
     {
         .price = 4600,
-        .icon = 155,
+        .icon = 213,
         .element = ELEMENT_NONE,
     },
     // Gold Scale (0xdb, an unused row in the original): Old Gold's, for a smith.
     {
         .price = 5000,
-        .icon = 150,
+        .icon = 214,
         .element = ELEMENT_NONE,
     },
     // Venus Star

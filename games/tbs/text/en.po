@@ -619,7 +619,7 @@ msgstr "Light Blade: Unleashes Vengeance"
 
 msgctxt "message"
 msgid "00146"
-msgstr "?"
+msgstr "Blade: Unleashes Long Kick; Agility +20"
 
 msgctxt "message"
 msgid "00147"
@@ -663,11 +663,11 @@ msgstr "Axe: Unleashes Weight of Guilt"
 
 msgctxt "message"
 msgid "00157"
-msgstr "?"
+msgstr "Axe: Unleashes Red Rush; Mars +10"
 
 msgctxt "message"
 msgid "00158"
-msgstr "?"
+msgstr "Axe: Unleashes Burr Swing; HP +50"
 
 msgctxt "message"
 msgid "00159"
@@ -711,11 +711,11 @@ msgstr "Mace: Unleashes Last Fare"
 
 msgctxt "message"
 msgid "00169"
-msgstr "?"
+msgstr "Mace: Unleashes Grumm's Club; HP +30"
 
 msgctxt "message"
 msgid "00170"
-msgstr "?"
+msgstr "Mace: Unleashes Hook and Hammer; Mars +15"
 
 msgctxt "message"
 msgid "00171"
@@ -767,31 +767,31 @@ msgstr "Staff"
 
 msgctxt "message"
 msgid "00183"
-msgstr "?"
+msgstr "Staff: Unleashes Full Bloom; HP recovery"
 
 msgctxt "message"
 msgid "00184"
-msgstr "?"
+msgstr "Ankh: Unleashes Wrapped Up; PP recovery"
 
 msgctxt "message"
 msgid "00185"
-msgstr "?"
+msgstr "Sword: Unleashes Three Lights; PP +25"
 
 msgctxt "message"
 msgid "00186"
-msgstr "?"
+msgstr "Blade: Unleashes Green Rot, and often"
 
 msgctxt "message"
 msgid "00187"
-msgstr "?"
+msgstr "Sword: Unleashes King's Roar; Luck +10"
 
 msgctxt "message"
 msgid "00188"
-msgstr "?"
+msgstr "Staff: Unleashes Low Tide; Mercury +20"
 
 msgctxt "message"
 msgid "00189"
-msgstr "?"
+msgstr "Sword: Unleashes Old Gold; Mars +20"
 
 msgctxt "message"
 msgid "00190"
@@ -1696,7 +1696,7 @@ msgstr "{article_class:6}Tisiphone Edge"
 
 msgctxt "message"
 msgid "00415"
-msgstr "?"
+msgstr "{article_class:2}Plume Rapier"
 
 msgctxt "message"
 msgid "00416"
@@ -1740,11 +1740,11 @@ msgstr "{article_class:6}Weigher's Axe"
 
 msgctxt "message"
 msgid "00426"
-msgstr "?"
+msgstr "{article_class:2}Red Horn Axe"
 
 msgctxt "message"
 msgid "00427"
-msgstr "?"
+msgstr "{article_class:2}Thorn Axe"
 
 msgctxt "message"
 msgid "00428"
@@ -1788,11 +1788,11 @@ msgstr "{article_class:6}Ferryman's Mace"
 
 msgctxt "message"
 msgid "00438"
-msgstr "?"
+msgstr "{article_class:2}Tusk Mace"
 
 msgctxt "message"
 msgid "00439"
-msgstr "?"
+msgstr "{article_class:2}Hob Hammer"
 
 msgctxt "message"
 msgid "00440"
@@ -1844,31 +1844,31 @@ msgstr "{article_class:6}Shaman's Rod"
 
 msgctxt "message"
 msgid "00452"
-msgstr "?"
+msgstr "{article_class:2}Briar Staff"
 
 msgctxt "message"
 msgid "00453"
-msgstr "?"
+msgstr "{article_class:2}Linen Ankh"
 
 msgctxt "message"
 msgid "00454"
-msgstr "?"
+msgstr "{article_class:2}Marrow Sword"
 
 msgctxt "message"
 msgid "00455"
-msgstr "?"
+msgstr "{article_class:2}Clasp Knife"
 
 msgctxt "message"
 msgid "00456"
-msgstr "?"
+msgstr "{article_class:2}Kingsmane Sword"
 
 msgctxt "message"
 msgid "00457"
-msgstr "?"
+msgstr "{article_class:2}Deep Rod"
 
 msgctxt "message"
 msgid "00458"
-msgstr "?"
+msgstr "{article_class:2}Goldscale Sword"
 
 msgctxt "message"
 msgid "00459"
@@ -84498,3 +84498,135 @@ msgstr "I don't know.{end_wait}"
 msgctxt "MsgPersephoneKeepCount"
 msgid "16686"
 msgstr "Keep count. I will.{end_wait}"
+
+msgctxt "MsgUnleashLongKick"
+msgid "16687"
+msgstr "Long Kick"
+
+msgctxt "MsgUnleashFullBloom"
+msgid "16688"
+msgstr "Full Bloom"
+
+msgctxt "MsgUnleashGrummsClub"
+msgid "16689"
+msgstr "Grumm's Club"
+
+msgctxt "MsgUnleashWrappedUp"
+msgid "16690"
+msgstr "Wrapped Up"
+
+msgctxt "MsgUnleashMarrowLights"
+msgid "16691"
+msgstr "Three Lights"
+
+msgctxt "MsgUnleashRedRush"
+msgid "16692"
+msgstr "Red Rush"
+
+msgctxt "MsgUnleashGreenRot"
+msgid "16693"
+msgstr "Green Rot"
+
+msgctxt "MsgUnleashKingsRoar"
+msgid "16694"
+msgstr "King's Roar"
+
+msgctxt "MsgUnleashHookAndHammer"
+msgid "16695"
+msgstr "Hook and Hammer"
+
+msgctxt "MsgUnleashLowTide"
+msgid "16696"
+msgstr "Low Tide"
+
+msgctxt "MsgUnleashBurrSwing"
+msgid "16697"
+msgstr "Burr Swing"
+
+msgctxt "MsgUnleashOldGoldFire"
+msgid "16698"
+msgstr "Old Gold"
+
+msgctxt "MsgBrennaHello"
+msgid "16699"
+msgstr "I make swords and pots.{end_wait}"
+
+msgctxt "MsgBrennaSmell"
+msgid "16700"
+msgstr "I make swords and pots.\nWhat's that smell?{end_wait}"
+
+msgctxt "MsgBrennaWhat"
+msgid "16701"
+msgstr "What did you bring me?{end_wait}"
+
+msgctxt "MsgBrennaThing00"
+msgid "16702"
+msgstr "It's a feather. That bird\nwas taller than me.{end_wait}"
+
+msgctxt "MsgBrennaThing01"
+msgid "16703"
+msgstr "It's a Briar Heart. It's\nstill beating.{end_wait}"
+
+msgctxt "MsgBrennaThing02"
+msgid "16704"
+msgstr "It's a tusk. He really\ndidn't want to lose it.{end_wait}"
+
+msgctxt "MsgBrennaThing03"
+msgid "16705"
+msgstr "They're old bandages. He\nwas still wearing them.{end_wait}"
+
+msgctxt "MsgBrennaThing04"
+msgid "16706"
+msgstr "It's black marrow. It came\nout of a walking skeleton.{end_wait}"
+
+msgctxt "MsgBrennaThing05"
+msgid "16707"
+msgstr "It's a bull's horn. It's\nstill hot.{end_wait}"
+
+msgctxt "MsgBrennaThing06"
+msgid "16708"
+msgstr "It's a clasp off a cloak.\nIt turned my hands green.{end_wait}"
+
+msgctxt "MsgBrennaThing07"
+msgid "16709"
+msgstr "It's hair from a lion. He\nhad a snake for a tail.{end_wait}"
+
+msgctxt "MsgBrennaThing08"
+msgid "16710"
+msgstr "It's iron. A hob was\nusing it for a hook.{end_wait}"
+
+msgctxt "MsgBrennaThing09"
+msgid "16711"
+msgstr "It's a scale. It smells\nlike the bottom of the sea.{end_wait}"
+
+msgctxt "MsgBrennaThing10"
+msgid "16712"
+msgstr "It's the end of a tail.\nWatch the thorns.{end_wait}"
+
+msgctxt "MsgBrennaThing11"
+msgid "16713"
+msgstr "It's a dragon's scale. I\nthink it's real gold.{end_wait}"
+
+msgctxt "MsgBrennaGive"
+msgid "16714"
+msgstr "...Give it here.{end_wait}"
+
+msgctxt "MsgBrennaLater"
+msgid "16715"
+msgstr "Come back later. It has\nto cool.{end_wait}"
+
+msgctxt "MsgBrennaReady"
+msgid "16716"
+msgstr "It's done. Careful, it's\nsharp.{end_wait}"
+
+msgctxt "MsgBrennaHeavy"
+msgid "16717"
+msgstr "It's done. Careful, it's\nheavy.{end_wait}"
+
+msgctxt "MsgBrennaFull"
+msgid "16718"
+msgstr "You can't carry it. Make\nsome room first.{end_wait}"
+
+msgctxt "MsgBrennaNothing"
+msgid "16719"
+msgstr "Bring me something good\nand I'll make you a weapon.{end_wait}"

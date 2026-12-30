@@ -707,6 +707,18 @@ BattleAnimHandler gBattleAnim_Handlers[BATTLE_ANIM_COUNT - 1] = {
         BattleAnim_RunWeightOfGuilt, // called_spirits.c (Ashfall)
     [BATTLE_ANIM_LAST_FARE - 1] =
         BattleAnim_RunLastFare, // called_spirits.c (Ashfall)
+    [BATTLE_ANIM_LONG_KICK - 1] = BattleAnim_RunForgedBeast,
+    [BATTLE_ANIM_FULL_BLOOM - 1] = BattleAnim_RunForgedBeast,
+    [BATTLE_ANIM_GRUMMS_CLUB - 1] = BattleAnim_RunForgedBeast,
+    [BATTLE_ANIM_WRAPPED_UP - 1] = BattleAnim_RunForgedBeast,
+    [BATTLE_ANIM_MARROW_LIGHTS - 1] = BattleAnim_RunForgedBeast,
+    [BATTLE_ANIM_RED_RUSH - 1] = BattleAnim_RunForgedBeast,
+    [BATTLE_ANIM_GREEN_ROT - 1] = BattleAnim_RunForgedBeast,
+    [BATTLE_ANIM_KINGS_ROAR - 1] = BattleAnim_RunForgedBeast,
+    [BATTLE_ANIM_HOOK_AND_HAMMER - 1] = BattleAnim_RunForgedBeast,
+    [BATTLE_ANIM_LOW_TIDE - 1] = BattleAnim_RunForgedBeast,
+    [BATTLE_ANIM_BURR_SWING - 1] = BattleAnim_RunForgedBeast,
+    [BATTLE_ANIM_OLD_GOLD_FIRE - 1] = BattleAnim_RunForgedBeast,
 };
 
 // boreas.c, cybele.c and drain.c: Rock and ice animation geometry.

@@ -1117,6 +1117,12 @@ Resource_DirectoryTable:
 	resource NerethHouseBackdrop, Battle_NerethHouseBackdrop
 	resource KaelenSprites, Monster_KaelenSprites
 	resource PersephoneSprites, Monster_PersephoneSprites
+	resource Field_FabBrennaForge, Field_FabBrennaForge
+	resource Field_FabBrennaForge_Palette, Field_FabBrennaForge_Palette
+	resource Field_FabBrennaForge_TilesA, Field_FabBrennaForge_TilesA
+	resource Field_FabBrennaForge_TilesB, Field_FabBrennaForge_TilesB
+	resource Field_FabBrennaForge_TilesC, Field_FabBrennaForge_TilesC
+	resource Field_FabBrennaForge_TilesD, Field_FabBrennaForge_TilesD
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

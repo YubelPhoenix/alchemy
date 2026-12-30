@@ -4171,6 +4171,10 @@
 #define FLAG_HUNT_PAID(n) (0xdbb + 4 * (n))
 /// Persephone has risen out of the hole at Deep Berth and told them to keep count.
 #define FLAG_PERSEPHONE_MET 0xdc8
+/// Brenna, in Caer Vareth: they have met; what lies on her anvil has cooled (a battle has been won since); and she has material n, 0 to 11.
+#define FLAG_BRENNA_MET 0xdc9
+#define FLAG_FORGE_COOLED 0xdca
+#define FLAG_FORGE_HAS(n) (0xdcb + (n))
 /// Duskwatch, in Namaris: the guard has let them in; they know about the coat; Mia has asked the man in the square; the fight with Melinoe is on; it is won and
 /// everybody knows how long there is; Pim has his doll and a bed; Bram has brought the party over.
 #define FLAG_DUSK_GATE 0xd40

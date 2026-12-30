@@ -131,6 +131,18 @@ enum ItemId {
   ITEM_HYPER_BOOTS = 0x100,
   ITEM_TRACKERS_BAND = 0xf9,
   /* What the rare monsters leave (creatures/rares.py), for a smith. */
+  ITEM_PLUME_RAPIER = 0x1d, ///< Ashfall: Brenna's
+  ITEM_BRIAR_STAFF = 0x42, ///< Ashfall: Brenna's
+  ITEM_TUSK_MACE = 0x34, ///< Ashfall: Brenna's
+  ITEM_LINEN_ANKH = 0x43, ///< Ashfall: Brenna's
+  ITEM_MARROW_SWORD = 0x44, ///< Ashfall: Brenna's
+  ITEM_RED_HORN_AXE = 0x28, ///< Ashfall: Brenna's
+  ITEM_CLASP_KNIFE = 0x45, ///< Ashfall: Brenna's
+  ITEM_KINGSMANE_SWORD = 0x46, ///< Ashfall: Brenna's
+  ITEM_HOB_HAMMER = 0x35, ///< Ashfall: Brenna's
+  ITEM_DEEP_ROD = 0x47, ///< Ashfall: Brenna's
+  ITEM_THORN_AXE = 0x29, ///< Ashfall: Brenna's
+  ITEM_GOLDSCALE_SWORD = 0x48, ///< Ashfall: Brenna's
   ITEM_LONG_PLUME = 0xd0,
   ITEM_BRIAR_HEART = 0xd1,
   ITEM_GRUMMS_TUSK = 0xd2,

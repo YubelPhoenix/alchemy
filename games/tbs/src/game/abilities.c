@@ -6137,6 +6137,113 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 7,
         .power = 18,
     },
+    // Long Kick (Ashfall), the Plume Rapier's.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_STUN,
+        .range = 1,
+        .power = 62,
+    },
+    // Full Bloom (Ashfall), the Briar Staff's.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_SLEEP,
+        .range = 3,
+        .power = 48,
+    },
+    // Grumm's Club (Ashfall), the Tusk Mace's.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN,
+        .range = 1,
+        .power = 78,
+    },
+    // Wrapped Up (Ashfall), the Linen Ankh's.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_SEAL,
+        .range = 1,
+        .power = 70,
+    },
+    // Three Lights (Ashfall), the Marrow Sword's.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_MARS,
+        .effect = ABILITY_EFFECT_HAUNT,
+        .range = 1,
+        .power = 82,
+    },
+    // Red Rush (Ashfall), the Red Horn Axe's.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_MARS,
+        .range = 3,
+        .power = 66,
+    },
+    // Green Rot (Ashfall), the Clasp Knife's.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_VENOM,
+        .range = 1,
+        .power = 80,
+    },
+    // King's Roar (Ashfall), the Kingsmane Sword's.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_MARS,
+        .effect = ABILITY_EFFECT_ATTACK_DOWN,
+        .range = 5,
+        .power = 62,
+    },
+    // Hook and Hammer (Ashfall), the Hob Hammer's.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_MARS,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN_2,
+        .range = 1,
+        .power = 96,
+    },
+    // Low Tide (Ashfall), the Deep Rod's.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 5,
+        .power = 72,
+    },
+    // Burr Swing (Ashfall), the Thorn Axe's.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_VENOM,
+        .range = 3,
+        .power = 88,
+    },
+    // Old Gold (Ashfall), the Goldscale Sword's.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_MARS,
+        .effect = ABILITY_EFFECT_RESISTANCE_DOWN,
+        .range = 3,
+        .power = 100,
+    },
 };
 // clang-format on
 

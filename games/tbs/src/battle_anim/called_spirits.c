@@ -182,7 +182,8 @@ static void Spirit_Hit(struct SpiritStage *stage, s32 knockback, s32 shake,
   ANIM_FOR_EACH_TARGET(i, stage->args) {
     BattleAnim_TintBattler(stage->args->targets[i], SPRITE_COLOR_WHITE,
                            POSE_DAMAGE, i, SPIRIT_FLASH_FRAMES);
-    BattleMotion_ApplyKnockbackFar(stage->args->targets[i], knockback);
+    if (knockback >= 0)
+      BattleMotion_ApplyKnockbackFar(stage->args->targets[i], knockback);
   }
 }
 
@@ -442,3 +443,5 @@ void BattleAnim_RunLastFare(struct BattleAnimArgs *args) {
     Spirit_EndFrame(&stage);
   ANIM_FINISH_CANVAS();
 }
+
+#include "parts/forged_beasts.inc"

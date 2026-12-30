@@ -89,7 +89,7 @@ static int IsBelowScene(s32 scene) {
    * the ship was kept below: the flag says so, and they leave to Lalivero. */
   return (SCENES(NorthroadPortVeylan, NorthroadVeylanPilotHome) ||
           SCENES(NorthroadEldermere, NorthroadSepulcherF2) ||
-          scene == (s32)&SceneId_NorthroadCaerVarethIn10) &&
+          scene == (s32)&SceneId_NorthroadCaerVarethIn10 || scene == (s32)&SceneId_NorthroadCaerVarethForge) &&
          GameFlag_GetFar(FLAG_LOWER_WORLD_PARTY_BELOW);
 }
 enum { FORMATION_MYSTERY_RIFT = 362, FORMATION_MYSTERY_ROAD = 388, FORMATION_KEGARE_TOLBI = 384, FORMATION_ASH_JENNA_VALE = 386, FORMATION_ASH_JENNA_SUHALLA = 387, FORMATION_VENGEFUL_WRAITH = 390 };
@@ -123,7 +123,7 @@ int AshfallWorlds_Music(int scene) {
   if (scene == (s32)&SceneId_SaltVein || scene == (s32)&SceneId_UndertowCisterns || SCENES(NorthroadDunrathCitadelF1, NorthroadSepulcherF2) || SCENES(Lockworks, RiftScarTrench) || SCENES(CascadeGrotto, RopeBridge) || SCENES(VioletForest, FoundryHeart)) return MUS_NERETH_SEALS; /* its dungeons */
   if (scene == (s32)&SceneId_LaidTable) return MUS_NERETH_VAELEN;
   if (SCENES(Bleakwatch, Weighhouse)) return GameFlag_GetFar(FLAG_BLEAK_SAME_HAND) ? MUS_NERETH_LEVY : MUS_NERETH_LAMP;
-  if (SCENES(NorthroadCaerVareth, NorthroadCaerVarethIn09) || scene == (s32)&SceneId_NorthroadCaerVarethIn10) return MUS_NERETH_SEALS;
+  if (SCENES(NorthroadCaerVareth, NorthroadCaerVarethIn09) || scene == (s32)&SceneId_NorthroadCaerVarethIn10 || scene == (s32)&SceneId_NorthroadCaerVarethForge) return MUS_NERETH_SEALS;
   return 0;
 }
 #undef SCENES

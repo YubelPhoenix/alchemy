@@ -53,6 +53,25 @@ Base rules to change so that new bosses are not trivialised: repeated group heal
 - **A boss with company counts as beaten however many fell** (tools/qa/test_boss_company_results.py).
 - **Next:** a journal, the enemy book, party talks, hunts. No official promotional art in the talks: our own mugshots.
 
+## Brenna's twelve weapons (built 30 December 2026)
+
+In the domed house by Caer Vareth's gate (`Brenna_Talk` in `field/story_scenes.c`, room `map_factory/brenna_forge.py`). She takes what a rare monster leaves, and it has cooled once a battle has been won. Each weapon's Unleash calls the monster it came from (`battle_anim/parts/forged_beasts.inc`), drawn as large as when it is fought and never larger (the author). Another of the same material makes another of the same weapon.
+
+| Material | Weapon | Attack | Unleash |
+|---|---|---|---|
+| Long Plume | Plume Rapier | 136 | Long Kick: one enemy, may stun |
+| Briar Heart | Briar Staff | 126 | Full Bloom: three, may put to sleep |
+| Grumm's Tusk | Tusk Mace | 146 | Grumm's Club: one, defense down |
+| Grave Linen | Linen Ankh | 132 | Wrapped Up: one, seals Psynergy |
+| Black Marrow | Marrow Sword | 152 | Three Lights: one, may haunt |
+| Red Horn | Red Horn Axe | 158 | Red Rush: three |
+| Green Clasp | Clasp Knife | 154 | Green Rot: one, deadly poison, and howls more often |
+| King's Mane | Kingsmane Sword | 164 | King's Roar: everyone near, attack down |
+| Hob Iron | Hob Hammer | 170 | Hook and Hammer: one, defense down hard |
+| Deep Scale | Deep Rod | 158 | Low Tide: everyone near, may blind |
+| Thorned Tail | Thorn Axe | 176 | Burr Swing: three, deadly poison |
+| Gold Scale | Goldscale Sword | 182 | Old Gold: three, resistance down |
+
 ## The later four hunts (built 30 December 2026; lines approved by the author the same day)
 
 Each belongs to a town and to the person there who asks (`field/story_hunts.inc`), and each has one rule of its own (`battle/hunts.c`):
