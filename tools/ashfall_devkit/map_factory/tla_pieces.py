@@ -70,11 +70,12 @@ class Canvas:
                 self.event[Z, X] = e if e in (242, 243, 244, 245, 255) else 0
 
 
-def pack(c, folder, label, note, sources, sea=None, recolour=None, anims=None, split=False, first=(), run=None):
+def pack(c, folder, label, note, sources, sea=None, recolour=None, anims=None, split=False, first=(), run=None, first_high=(), seen=None):
     """Write the canvas as a map with its own art. `sea` is (Source, layer) for the ground under everything.
 
     With `split` the second layer's tiles are its own, laid from the far end of the three sheets: half as many again fit. `run` is (squares, tiles): where the water
-    goes another way than the sea, on tiles 0x7d8 to 0x7df (flowing.py moves them)."""
+    goes another way than the sea, on tiles 0x7d8 to 0x7df (flowing.py moves them). `seen` (wide, high) says that only that corner of the canvas is the place, and the rest are pictures
+    a scene copies from: one layer, and nothing above it."""
     out = MAPS / folder
     out.mkdir(exist_ok=True)
     sheet = np.zeros((1024 + 512, 64), np.uint8)                      # tiles 512 to 2047
@@ -123,6 +124,7 @@ def pack(c, folder, label, note, sources, sea=None, recolour=None, anims=None, s
         taken += 1
         return index[t[0]] | row(key) << 12
 
+    for t in reversed(first_high): word(t, 1)                         # and of the second layer: they fill the end of the sheets
     for t in first: word(t)                                           # tiles that must stand together, as moving ones do: from the second on
     mt, find = [(0, 0, 0, 0)], {(0, 0, 0, 0): 0}
 
@@ -155,8 +157,8 @@ def pack(c, folder, label, note, sources, sea=None, recolour=None, anims=None, s
             sheet[at - 512] = [px[(k // 32 * 8 + j) * w + k % 32 * 8 + i] for j in range(8) for i in range(8)]
     assert len(rows) <= 14, ('palette rows', len(rows))
     kinds = sorted({s for r in c.shape for s in r} | {(0, 0, 0, 0)})
-    g = [[[0, 255, 0] for _ in range(c.w * 2)] for _ in range(c.h * 2)]
-    for l, (ox, oz) in enumerate(((0, 0), (c.w, 0), (0, c.h))):
+    g = [[[0, 255, 0] for _ in range(c.w * (1 if seen else 2))] for _ in range(c.h * (1 if seen else 2))]
+    for l, (ox, oz) in enumerate(((0, 0),) if seen else ((0, 0), (c.w, 0), (0, c.h))):
         for z in range(c.h):
             for x in range(c.w):
                 g[z + oz][x + ox][0] = int(art[l][z, x])
@@ -170,7 +172,10 @@ def pack(c, folder, label, note, sources, sea=None, recolour=None, anims=None, s
     p.colours = np.array(rows + [[[0, 0, 0]] * 16] * (14 - len(rows)))
     p.save_art(out, [sheet[k:k + 512] for k in (0, 512, 1024)], sources[-1].files[4])
     p.header, p.w, p.h = [0, 0, 0, 0, 2, 1, 3, 1, 2 if split else 1, 2, 0, 0], c.w, c.h
+    if seen: p.w, p.h = seen
     p.write_source(out, folder, label, note, label, None, anims)
+    if seen:
+        q = out / 'map.s'; t = q.read_text(); a, b = f'map_layer {2 * p.w}, 0,', f'map_layer 0, {2 * p.h},'; assert a in t and b in t; q.write_text(t.replace(a, f'map_layer {2 * c.w}, 0,').replace(b, f'map_layer {2 * c.w}, 0,'))
     return dict(tiles=taken + 2048 - high, palettes=len(rows), squares=len(mt), shapes=len(kinds))
 
 

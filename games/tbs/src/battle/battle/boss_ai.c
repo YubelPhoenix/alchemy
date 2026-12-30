@@ -10,7 +10,7 @@
 ///    the stock action cycle's and 30..31 Ash Jenna's rush (AI_RUSH,
 ///    AI_PUNISHED), which nothing here touches.
 ///  - The per-round bits are cleared by BossAI_BeginRound, once a round.
-// Part of battle.c.
+// Its own object, in the open end of the ROM: the battle's bank is full.
 
 #include "../battle_internal.h"
 #include "sarah_stage.h"
@@ -180,7 +180,7 @@ static void BossLearn_BeginRound(void) {
       BOSS_SUMMONS(unit)--;
     if (BOSS_WARY(unit) != 0)
       BOSS_WARY(unit)--;
-    if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_CORVUS)
+    if (BossHelp_Row(unit) >= 0)
       BOSS_WIND(unit) &= BOSS_WIND(unit) & BOSS_CALLED_NOW ? ~BOSS_CALLED_NOW : ~BOSS_CALLED;
     if (BOSS_WIND(unit) & BOSS_HELD_ON)
       BOSS_WIND(unit) = BOSS_WIND_SPENT | (BOSS_WIND(unit) & ~7);
@@ -200,7 +200,7 @@ static void BossLearn_BeginRound(void) {
 /// not a move of its list. A plain Attack is looked up as ABILITY_ATTACK.
 static s32 BossAI_RequestSlot(struct Unit *unit, struct BattleAction *request) {
   struct EnemyDefinition *enemy =
-      (struct EnemyDefinition *)Enemy_GetDefinitionFar(unit->id);
+      (struct EnemyDefinition *)Enemy_GetDefinitionFar(UNIT_KIND(unit));
   s32 abilityId = request->parameter;
   s32 slot;
 
@@ -692,7 +692,7 @@ STATIC_ASSERT((HEART_BITS & BOSS_LAST_AIM_BITS) == 0);
 #define HEART_WAIT_MASK (7u << HEART_WAIT_SHIFT)
 
 // Only a living partner with a lower HP fraction takes priority.
-static struct Unit *BossAI_HeartPatient(struct Unit *heart) {
+struct Unit *BossAI_HeartPatient(struct Unit *heart) {
   struct Unit *other = 0;
   if (heart->id == ENEMY_ID_FIRST + 165)
     other = BossAI_FindRow(ENEMY_RIFT_MYSTERY_LEADER - ENEMY_ID_FIRST);
@@ -1180,7 +1180,7 @@ static s32 BossAI_AtroposChooseSlot(struct Unit *unit, s32 firstPick) {
 
 /// One-way phase transition, on the Wraith's next actual action selection.
 /// Keep the same HP pool and action count, and leave all other enemies alone.
-static void BossAI_WraithAwaken(struct Unit *unit, s32 unitId) {
+void BossAI_WraithAwaken(struct Unit *unit, s32 unitId) {
   u16 blend;
   s32 frame;
   if (unit->id != ENEMY_ID_FIRST + ENEMY_ROW_VENGEFUL_WRAITH ||
@@ -1386,7 +1386,7 @@ static s32 BossAI_GuardChooseSlot(struct Unit *unit, s32 firstPick) {
       return LETHE_HAMSTRING;
     if (GUARD_READY(LETHE_WHEEL) && roll < 128)
       return LETHE_WHEEL;
-    return GUARD_READY(LETHE_TWIN) && roll2 < 112 ? LETHE_TWIN : BossAI_Spread(3);
+    return GUARD_READY(LETHE_TWIN) && roll2 < 150 ? LETHE_TWIN : BossAI_Spread(3);
   }
   BossAI_GuardSide(&hurt, &plain, 2);
   if (unit->hp * 100 < unit->hpMax * 60 && GUARD_READY(NEMESIS_PRICE) && roll < 96)
@@ -1395,7 +1395,7 @@ static s32 BossAI_GuardChooseSlot(struct Unit *unit, s32 firstPick) {
     return NEMESIS_OATH;
   if (GUARD_READY(NEMESIS_RITES) && roll2 < (unit->hp * 2 < unit->hpMax ? 170 : 100))
     return NEMESIS_RITES;
-  return GUARD_READY(NEMESIS_TIDE) && roll2 < 200 ? NEMESIS_TIDE : BossAI_Spread(4);
+  return GUARD_READY(NEMESIS_TIDE) && roll2 < 170 ? NEMESIS_TIDE : BossAI_Spread(4);
 #undef GUARD_READY
 }
 
@@ -1478,7 +1478,7 @@ static s32 BossAI_SoldierChooseSlot(struct Unit *unit) {
     return SOLDIER_SURROUND;
   if (plain && (unit->aiActionIndex >> GUARD_WAIT_SHIFT(SOLDIER_ORDER) & 3) == 0 && roll >= 216)
     return SOLDIER_ORDER;
-  return SOLDIER_ATTACK;
+  return SOLDIER_ATTACK + (Battle_RandomFar() & 0xff) % 6; // his blade, one way or another
 }
 
 /// Whoever has been shut in, three times in four; not one who is guarding.
@@ -1553,47 +1553,6 @@ void BossAI_NoteTurn(struct BattleAction *request, s32 result) {
 /// every other enemy, without drawing a random number. Called by
 /// BattleAI_ChooseAction at an enemy's turn; firstPick is 0 on a re-pick after
 /// a refused move.
-/// A boss who has just picked something she has already shown tries a move
-/// nobody has seen instead, more often than not, until all of them are out.
-/// `fresh` leaves out what has a moment of its own: heals, dispels, the
-/// summon, and what is kept until a partner has fallen. The arena clears the
-/// bytes before each fight.
-s32 BossAI_Unused(struct Unit *unit, s32 unitId, s32 slot) {
-  u8 *shown = &gSaveBlock.unusedAfterPrizes[ARENA_SHOWN + (unitId & 7)];
-  s32 row = unit->id - ENEMY_ID_FIRST, fresh, i;
-
-  if (row == ENEMY_ROW_VENGEFUL_WRAITH)
-    fresh = unit->hp * 2 <= unit->hpMax ? 0x4f : 0x47;
-  else if (row == ENEMY_ROW_HEART)
-    fresh = 0xfd;
-  else if (unit->id == ENEMY_RIFT_MYSTERY_LEADER || row == ENEMY_ROW_MYSTERY_LEADER)
-    fresh = 0xfd;
-  else if (row == ENEMY_ROW_LETHE)
-    fresh = 0xff;
-  else if (row == ENEMY_ROW_ACHLYS)
-    fresh = 0xf6;
-  else if (row == ENEMY_ROW_NEMESIS)
-    fresh = 0xff;
-  else if (row == 165) {
-    /* Beside ??? she keeps her two greatest blows until she stands alone. */
-    struct Unit *other = BossAI_FindRow(ENEMY_RIFT_MYSTERY_LEADER - ENEMY_ID_FIRST);
-    fresh = other == 0 || other->hp <= 0 ? 0xfd : 0xd9;
-  }
-  else
-    return slot;
-  if ((fresh & ~*shown) == 0)
-    *shown = 0; /* all of them seen: round again, so that no move is forgotten late in a long fight */
-  fresh &= ~*shown;
-  if ((*shown >> slot) & 1 && fresh != 0 && (Battle_RandomFar() & 0xff) < 176) {
-    i = Battle_RandomFar() & 7;
-    while (!((fresh >> i) & 1))
-      i = (i + 1) & 7;
-    slot = i;
-  }
-  *shown |= 1 << slot;
-  return slot;
-}
-
 s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
   struct Unit *other;
 
@@ -1609,7 +1568,7 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
     }
   }
   /* A grown boss left alone against four doesn't stand and take it: twice a round. */
-  if (unit->level >= 28 && unit->actionsPerRound < 2 && IS_LEARNING_BOSS(unit) && !IS_MYSTERY_SOLO_ID(unit->id)) {
+  if (IS_LEARNING_BOSS(unit) && !IS_MYSTERY_SOLO_ID(unit->id) && (BossHelp_Row(unit) >= 0 ? unit->level >= 17 : unit->level >= 28 && unit->actionsPerRound < 2)) {
     s32 index, left = 0;
 
     for (index = 0; gBattleWork->enemyIds[index] != BATTLE_UNIT_LIST_END; index++)
@@ -1617,6 +1576,8 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
         left++;
     if (left == 1)
       unit->actionsPerRound = 2;
+    else if (BossHelp_Row(unit) >= 0 && unit->id != ENEMY_ID_FIRST + ENEMY_ROW_CORVUS && unit->id != ENEMY_ID_FIRST + ENEMY_ROW_UNDERTOW)
+      unit->actionsPerRound = 1; /* its company makes up the turns */
   }
   /* Vaelen, the last enemy of Nereth: below half she stops being patient. */
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_VAELEN && unit->hp * 2 <= unit->hpMax)
@@ -1658,8 +1619,10 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
     return BossAI_MothChooseSlot(unit, firstPick);
   if (IS_GUARD_ID(unit->id))
     return BossAI_GuardChooseSlot(unit, firstPick);
-  if ((unit)->id >= ENEMY_ID_FIRST + ENEMY_ROW_MAKARIA && (unit)->id <= ENEMY_ID_FIRST + ENEMY_ROW_ALECTO)
+  if ((unit)->id >= ENEMY_ID_FIRST + ENEMY_ROW_MAKARIA && (unit)->id <= ENEMY_ID_FIRST + ENEMY_ROW_UNDERTOW)
     return Four_ChooseSlot(unit, firstPick);
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_WHEELBACK || (unit->id == ENEMY_ID_WIDE && unit->enemyId >= ENEMY_ID_FIRST + ENEMY_ROW_SALTPAW && unit->enemyId <= ENEMY_ID_FIRST + ENEMY_ROW_PERSEPHONE))
+    return Hunt_ChooseSlot(unit);
   if (IS_KINGS_SOLDIER(unit))
     return BossAI_SoldierChooseSlot(unit);
   return slot;
@@ -1718,7 +1681,7 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
     return BossAI_MothChooseTarget(user, action, unitIds, count);
   if (IS_GUARD_ID(user->id) && userId > ALLY_MAX)
     return BossAI_GuardChooseTarget(user, action, unitIds, targetPositions, count);
-  if (((user)->id >= ENEMY_ID_FIRST + ENEMY_ROW_MAKARIA && (user)->id <= ENEMY_ID_FIRST + ENEMY_ROW_ALECTO) && userId > ALLY_MAX)
+  if (((user)->id >= ENEMY_ID_FIRST + ENEMY_ROW_MAKARIA && (user)->id <= ENEMY_ID_FIRST + ENEMY_ROW_UNDERTOW) && userId > ALLY_MAX)
     return Four_ChooseTarget(user, action, unitIds, count);
   if (IS_KINGS_SOLDIER(user) && userId > ALLY_MAX)
     return BossAI_SoldierChooseTarget(action, unitIds, count);
@@ -1924,4 +1887,42 @@ s32 BossAI_ChooseTarget(s32 userId, struct AbilityDefinition *action,
     return BossAI_HeartChooseTarget(user, action, unitIds, targetPositions,
                                     count);
   return BOSS_AIM_STOCK;
+}
+
+/// A boss who has just picked something she has already shown tries a move
+/// nobody has seen instead, more often than not, until all of them are out.
+s32 BossAI_Unused(struct Unit *unit, s32 unitId, s32 slot) {
+  u8 *shown = &gBattleWork->bossShownMoves[unitId & 7];
+  s32 row = UNIT_KIND(unit) - ENEMY_ID_FIRST, fresh, i;
+
+  if (row == ENEMY_ROW_VENGEFUL_WRAITH)
+    fresh = unit->hp * 2 <= unit->hpMax ? 0x4f : 0x47;
+  else if (row == ENEMY_ROW_HEART)
+    fresh = 0xfd;
+  else if (unit->id == ENEMY_RIFT_MYSTERY_LEADER || row == ENEMY_ROW_MYSTERY_LEADER)
+    fresh = 0xfd;
+  else if (row == ENEMY_ROW_LETHE)
+    fresh = 0xff;
+  else if (row == ENEMY_ROW_ACHLYS)
+    fresh = 0xf6;
+  else if (row == ENEMY_ROW_NEMESIS)
+    fresh = 0xff;
+  else if (row == 165) {
+    /* Beside ??? she keeps her two greatest blows until she stands alone. */
+    struct Unit *other = BossAI_FindRow(ENEMY_RIFT_MYSTERY_LEADER - ENEMY_ID_FIRST);
+    fresh = other == 0 || other->hp <= 0 ? 0xfd : 0xd9;
+  }
+  else
+    return slot;
+  if ((fresh & ~*shown) == 0)
+    *shown = 0; /* all of them seen: round again, so that no move is forgotten late in a long fight */
+  fresh &= ~*shown;
+  if ((*shown >> slot) & 1 && fresh != 0 && (Battle_RandomFar() & 0xff) < 176) {
+    i = Battle_RandomFar() & 7;
+    while (!((fresh >> i) & 1))
+      i = (i + 1) & 7;
+    slot = i;
+  }
+  *shown |= 1 << slot;
+  return slot;
 }

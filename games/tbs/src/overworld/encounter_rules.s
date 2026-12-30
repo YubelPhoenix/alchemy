@@ -224,4 +224,38 @@ gScene_EncounterRules:
 	encounter_rule SilentThreshold, -1, -1, 1, 136
 	encounter_rule SaltVein, -1, -1, 1, 137
 	encounter_rule RiftScarTrench, -1, -1, 1, 139
+	encounter_rule UndertowCisterns, -1, -1, 1, 141
+	encounter_rule CascadeGrotto, -1, -1, 1, 142
+	encounter_rule Canyon, -1, -1, 1, 143
+	encounter_rule VioletForest, -1, -1, 1, 145
+	encounter_rule Cathedral, -1, -1, 1, 146
+	encounter_rule Foundry, -1, -1, 1, 147
+	@ The older dungeons (30 December 2026: "you need to make sure your adding enemies to dungeons").
+	encounter_rule UmbralMemory, -1, -1, 1, 148
+	encounter_rule UmbralFractured, -1, -1, 1, 148
+	encounter_rule UmbralArchive, -1, -1, 1, 148
+	encounter_rule UmbralNexus, -1, -1, 1, 148
+	encounter_rule ForbiddenSanctum, -1, -1, 1, 149
+	encounter_rule ObservatoryExterior, -1, -1, 1, 150
+	encounter_rule ObservatoryAscent, -1, -1, 1, 150
+	encounter_rule ObservatoryHall, -1, -1, 1, 150
+	encounter_rule KalaySurveyCavern, -1, -1, 1, 151
+	encounter_rule SurveyCavernEntrance, -1, -1, 1, 151
+	encounter_rule SurveyCavernFlooded, -1, -1, 1, 151
+	encounter_rule SurveyCavernExcavation, -1, -1, 1, 151
+	encounter_rule SurveyCavernAncient, -1, -1, 1, 151
+	encounter_rule AqueductGallery, -1, -1, 1, 152
+	encounter_rule AqueductRegulator, -1, -1, 1, 152
+	encounter_rule GaolWard, -1, -1, 1, 153
+	encounter_rule GaolArchive, -1, -1, 1, 153
+	encounter_rule GaolServiceLower, -1, -1, 1, 153
+	encounter_rule GaolDetention, -1, -1, 1, 153
+	encounter_rule OssuaryGallery, -1, -1, 1, 154
+	encounter_rule OssuaryVault, -1, -1, 1, 154
+	encounter_rule NorthroadNytheraAccess, -1, -1, 1, 155
+	encounter_rule NorthroadNytheraReflection, -1, -1, 1, 155
+	encounter_rule NorthroadNytheraSpillway, -1, -1, 1, 155
+	encounter_rule NorthroadNytheraReceiver, -1, -1, 1, 155
+	encounter_rule EndlessStair, -1, -1, 1, 156
+	encounter_rule Lockworks, -1, -1, 1, 157
 	.2byte -1, -1, 0, 0	@ end

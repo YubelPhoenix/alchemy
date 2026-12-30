@@ -196,7 +196,7 @@ void BattleAnim_RunParticleStreams(struct BattleAnimArgs *args, s32 mode) {
   if (mode == PARTICLE_STREAMS_OUTER_SPACE) {
     for (i = 0; i != 2; i++) {
       struct Sprite *animation =
-          Sprite_CreateFar(483 + i * SPRITE_SECOND_PART);
+          Sprite_CreateFar(i == 0 ? SPRITE_FUSION_DRAGON : SPRITE_SECOND_PART(SPRITE_FUSION_DRAGON));
 
       work->animations[i] = animation;
       if (animation != 0) {

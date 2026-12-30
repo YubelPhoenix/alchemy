@@ -9,12 +9,14 @@
 #include "scene_ids.h"
 #include "scene_exits.h"
 #include "songs.h"
+#include "resource_ids.h"
 #include "audio_engine_symbols.h"
 #include "item_ids.h"
 #include "game/character_ids.h"
 #include "fixed_math.h"
 #include "text/msg_ids.h"
 #include "ashfall_lower_world.h"
+#include "nereth_beach_codec.h"
 #include "heap_slots.h"
 #include "field/fx_work.h"
 #include "io_reg.h"
@@ -30,7 +32,6 @@
 #include "farcall/runtime.h"
 #include "story_scenes.h"
 
-extern u8 ResourceId_GrasslandBackdrop;
 
 /* A conversation is a table of who says what, after how many frames. */
 struct StoryLine { s16 who, wait; s32 message; };
@@ -118,6 +119,7 @@ static void Story_AshLeaves(s32 who) {
     Event_WaitFramesFar(3);
   }
   Actor_ConfigureSpriteColorFar(who, SPRITE_COLOR_HIDDEN);
+  Story_Place(who, -64, -64); /* and her shadow with her */
 }
 
 /* ---- Venus Lighthouse. The two people who are inside it when the party climbs, before the original summit, which this does not touch.
@@ -2002,3 +2004,11 @@ void Office_Ledger(void) { Office_Look(MsgOfficeLedger, FLAG_OFFICE_LEDGER, sOff
 void Office_Letter(void) { Office_Look(MsgOfficeLetter, FLAG_OFFICE_LETTER, sOfficeLetter); }
 #include "story_mournhollow.inc"
 #include "story_reach.inc"
+#include "story_hunts.inc"
+#include "story_namaris.inc"
+#include "story_violet.inc"
+#include "story_solace.inc"
+#include "story_canyon.inc"
+#include "story_cathedral.inc"
+#include "story_foundry.inc"
+#include "story_fire.inc"

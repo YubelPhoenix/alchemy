@@ -959,7 +959,7 @@ msgstr "Robe: Resists Water; boosts HP recovery"
 
 msgctxt "message"
 msgid "00231"
-msgstr "?"
+msgstr "Made from a giant crab's shell"
 
 msgctxt "message"
 msgid "00232"
@@ -1335,51 +1335,51 @@ msgstr "Bestows Catch when equipped"
 
 msgctxt "message"
 msgid "00325"
-msgstr "?"
+msgstr "A feather as long as an arm; for a smith"
 
 msgctxt "message"
 msgid "00326"
-msgstr "?"
+msgstr "It still beats; for a smith"
 
 msgctxt "message"
 msgid "00327"
-msgstr "?"
+msgstr "Longer than a knife; for a smith"
 
 msgctxt "message"
 msgid "00328"
-msgstr "?"
+msgstr "It never comes undone; for a smith"
 
 msgctxt "message"
 msgid "00329"
-msgstr "?"
+msgstr "It eats the light; for a smith"
 
 msgctxt "message"
 msgid "00330"
-msgstr "?"
+msgstr "Warm to the touch; for a smith"
 
 msgctxt "message"
 msgid "00331"
-msgstr "?"
+msgstr "It holds what is put in it; for a smith"
 
 msgctxt "message"
 msgid "00332"
-msgstr "?"
+msgstr "No blade cuts it; for a smith"
 
 msgctxt "message"
 msgid "00333"
-msgstr "?"
+msgstr "Shoes for the dead; for a smith"
 
 msgctxt "message"
 msgid "00334"
-msgstr "?"
+msgstr "From far below; for a smith"
 
 msgctxt "message"
 msgid "00335"
-msgstr "?"
+msgstr "It never stops growing; for a smith"
 
 msgctxt "message"
 msgid "00336"
-msgstr "?"
+msgstr "Heavier than it looks; for a smith"
 
 msgctxt "message"
 msgid "00337"
@@ -1499,7 +1499,7 @@ msgstr "?"
 
 msgctxt "message"
 msgid "00366"
-msgstr "?"
+msgstr "Ring: Boosts everything; HP recovery"
 
 msgctxt "message"
 msgid "00367"
@@ -2036,7 +2036,7 @@ msgstr "{article_class:3}Oracle's Robe"
 
 msgctxt "message"
 msgid "00500"
-msgstr "?"
+msgstr "{article_class:2}Crabshell Shield"
 
 msgctxt "message"
 msgid "00501"
@@ -2412,51 +2412,51 @@ msgstr "{article_class:6}Catch Beads"
 
 msgctxt "message"
 msgid "00594"
-msgstr "?"
+msgstr "{article_class:2}Long Plume"
 
 msgctxt "message"
 msgid "00595"
-msgstr "?"
+msgstr "{article_class:2}Briar Heart"
 
 msgctxt "message"
 msgid "00596"
-msgstr "?"
+msgstr "{article_class:6}Grumm's Tusk"
 
 msgctxt "message"
 msgid "00597"
-msgstr "?"
+msgstr "{article_class:2}Grave Linen"
 
 msgctxt "message"
 msgid "00598"
-msgstr "?"
+msgstr "{article_class:2}Black Marrow"
 
 msgctxt "message"
 msgid "00599"
-msgstr "?"
+msgstr "{article_class:2}Red Horn"
 
 msgctxt "message"
 msgid "00600"
-msgstr "?"
+msgstr "{article_class:2}Green Clasp"
 
 msgctxt "message"
 msgid "00601"
-msgstr "?"
+msgstr "{article_class:6}King's Mane"
 
 msgctxt "message"
 msgid "00602"
-msgstr "?"
+msgstr "{article_class:2}Hob Iron"
 
 msgctxt "message"
 msgid "00603"
-msgstr "?"
+msgstr "{article_class:2}Deep Scale"
 
 msgctxt "message"
 msgid "00604"
-msgstr "?"
+msgstr "{article_class:2}Thorned Tail"
 
 msgctxt "message"
 msgid "00605"
-msgstr "?"
+msgstr "{article_class:2}Gold Scale"
 
 msgctxt "message"
 msgid "00606"
@@ -2576,7 +2576,7 @@ msgstr "?"
 
 msgctxt "message"
 msgid "00635"
-msgstr "?"
+msgstr "{article_class:2}Tracker's Band"
 
 msgctxt "message"
 msgid "00636"
@@ -3948,27 +3948,27 @@ msgstr "Bond"
 
 msgctxt "message"
 msgid "00973"
-msgstr "?"
+msgstr "Twin Blades"
 
 msgctxt "message"
 msgid "00974"
-msgstr "?"
+msgstr "Frozen Earth"
 
 msgctxt "message"
 msgid "00975"
-msgstr "?"
+msgstr "Firestorm"
 
 msgctxt "message"
 msgid "00976"
-msgstr "?"
+msgstr "Ice Storm"
 
 msgctxt "message"
 msgid "00977"
-msgstr "?"
+msgstr "Steam Burst"
 
 msgctxt "message"
 msgid "00978"
-msgstr "?"
+msgstr "Dust Storm"
 
 msgctxt "message"
 msgid "00979"
@@ -4120,27 +4120,27 @@ msgstr "Planet Diver"
 
 msgctxt "message"
 msgid "01016"
-msgstr "?"
+msgstr "Twin Blades"
 
 msgctxt "message"
 msgid "01017"
-msgstr "?"
+msgstr "Frozen Earth"
 
 msgctxt "message"
 msgid "01018"
-msgstr "?"
+msgstr "Firestorm"
 
 msgctxt "message"
 msgid "01019"
-msgstr "?"
+msgstr "Ice Storm"
 
 msgctxt "message"
 msgid "01020"
-msgstr "?"
+msgstr "Steam Burst"
 
 msgctxt "message"
 msgid "01021"
-msgstr "?"
+msgstr "Dust Storm"
 
 msgctxt "message"
 msgid "01022"
@@ -6071,27 +6071,27 @@ msgstr "Share damage with one ally."
 
 msgctxt "message"
 msgid "01492"
-msgstr "?"
+msgstr "With Garet. Takes both turns."
 
 msgctxt "message"
 msgid "01493"
-msgstr "?"
+msgstr "With Mia. Takes both turns."
 
 msgctxt "message"
 msgid "01494"
-msgstr "?"
+msgstr "With Ivan. Takes both turns."
 
 msgctxt "message"
 msgid "01495"
-msgstr "?"
+msgstr "With Ivan. Takes both turns."
 
 msgctxt "message"
 msgid "01496"
-msgstr "?"
+msgstr "With Garet. Takes both turns."
 
 msgctxt "message"
 msgid "01497"
-msgstr "?"
+msgstr "With Isaac. Takes both turns."
 
 msgctxt "message"
 msgid "01498"
@@ -12812,15 +12812,15 @@ msgstr "On"
 
 msgctxt "MsgAutoSleepLabel"
 msgid "03090"
-msgstr "Auto-Sleep"
+msgstr "Difficulty"
 
 msgctxt "MsgAutoSleepSetting"
 msgid "03091"
-msgstr "Off"
+msgstr "Normal"
 
 msgctxt "message"
 msgid "03092"
-msgstr "On"
+msgstr "Hard"
 
 msgctxt "MsgOptionHelp"
 msgid "03093"
@@ -12840,7 +12840,7 @@ msgstr "Turn voice sounds on or off."
 
 msgctxt "message"
 msgid "03097"
-msgstr "Turn auto-sleep on or off."
+msgstr "Set how hard the battles are."
 
 msgctxt "MsgDebugWentLevel"
 msgid "03098"
@@ -12884,7 +12884,7 @@ msgstr "Save your quest"
 
 msgctxt "message"
 msgid "03108"
-msgstr "Sleep"
+msgstr "Journal"
 
 msgctxt "MsgWorkspaceChangeSettings"
 msgid "03109"
@@ -77624,13 +77624,7 @@ msgstr ""
 
 msgctxt "MsgAqTablet"
 msgid "15173"
-msgstr "Water to Altin is shut\n"
-"off in the cistern, past\n"
-"the stone door in the\n"
-"north east.{page_break}"
-"One wheel turns the west\n"
-"fall. Two wheels turn\n"
-"the east fall.{end_wait}"
+msgstr "Water to Altin is shut off\nin the cistern.{page_break}It is past the stone door\nin the north east.{page_break}One wheel turns the west\nfall. Two wheels turn\nthe east fall.{end_wait}"
 
 msgctxt "MsgAqWheelStuck"
 msgid "15174"
@@ -80275,8 +80269,4238 @@ msgstr ""
 "She does. Let's find her\n"
 "first.{end_wait}"
 
-msgctxt "MsgArenaWelcome"
+msgctxt "MsgEnemyMakaria"
 msgid "15668"
+msgstr "Makaria"
+
+msgctxt "MsgEnemyKeres"
+msgid "15669"
+msgstr "Keres"
+
+msgctxt "MsgEnemyMelinoe"
+msgid "15670"
+msgstr "Melinoe"
+
+msgctxt "MsgEnemyAlecto"
+msgid "15671"
+msgstr "Alecto"
+
+msgctxt "MsgFourStillHeart"
+msgid "15672"
+msgstr "Still Heart"
+
+msgctxt "MsgFourLastMeasure"
+msgid "15673"
+msgstr "Last Measure"
+
+msgctxt "MsgFourMercysMark"
+msgid "15674"
+msgstr "Mercy's Mark"
+
+msgctxt "MsgFourFinalMercy"
+msgid "15675"
+msgstr "Final Mercy"
+
+msgctxt "MsgFourFirstLight"
+msgid "15676"
+msgstr "First Light"
+
+msgctxt "MsgFourCrosswind"
+msgid "15677"
+msgstr "Crosswind"
+
+msgctxt "MsgFourSetSpear"
+msgid "15678"
+msgstr "Set Spear"
+
+msgctxt "MsgFourFatalPursuit"
+msgid "15679"
+msgstr "Fatal Pursuit"
+
+msgctxt "MsgFourBorrowedLight"
+msgid "15680"
+msgstr "Borrowed Light"
+
+msgctxt "MsgFourFalseDawn"
+msgid "15681"
+msgstr "False Dawn"
+
+msgctxt "MsgFourEcho"
+msgid "15682"
+msgstr "Echo"
+
+msgctxt "MsgFourPhantomRequiem"
+msgid "15683"
+msgstr "Phantom Requiem"
+
+msgctxt "MsgFourRedReprisal"
+msgid "15684"
+msgstr "Red Reprisal"
+
+msgctxt "MsgFourBloodSpark"
+msgid "15685"
+msgstr "Blood Spark"
+
+msgctxt "MsgFourRaiseBlade"
+msgid "15686"
+msgstr "Raise Blade"
+
+msgctxt "MsgFourCrimsonJudgment"
+msgid "15687"
+msgstr "Crimson Judgment"
+
+msgctxt "MsgFourTellMercy"
+msgid "15688"
+msgstr "{argument_actor_name:1} is marked for mercy!"
+
+msgctxt "MsgFourTellPursuit"
+msgid "15689"
+msgstr "Keres sets her spear at {argument_actor_name:1}!"
+
+msgctxt "MsgFourTellEcho"
+msgid "15690"
+msgstr "An echo closes around {argument_actor_name:1}!"
+
+msgctxt "MsgFourTellJudgment"
+msgid "15691"
+msgstr "Alecto raises her blade!"
+
+msgctxt "MsgFourTellStill"
+msgid "15692"
+msgstr "Makaria waits for a spell!"
+
+msgctxt "MsgFourDrinks"
+msgid "15693"
+msgstr "Makaria drinks in the magic!"
+
+msgctxt "MsgFourTellReprisal"
+msgid "15694"
+msgstr "Alecto waits for a blow!"
+
+msgctxt "MsgFourReprisal"
+msgid "15695"
+msgstr "Alecto strikes back!"
+
+msgctxt "MsgFourBorrowed"
+msgid "15696"
+msgstr "Melinoe takes {argument_actor_name:1}'s strength!"
+
+msgctxt "MsgFourDawn"
+msgid "15697"
+msgstr "The Djinn rest a turn longer!"
+
+msgctxt "MsgFourEchoTakes"
+msgid "15698"
+msgstr "The echo takes {argument_signed_number} PP from {argument_actor_name:1}!"
+
+msgctxt "MsgFourCost"
+msgid "15699"
+msgstr "Her own blood lights the blade!"
+
+msgctxt "MsgUnderTitle"
+msgid "15700"
+msgstr "Undertow Cisterns"
+
+msgctxt "MsgUnderIvanLocked"
+msgid "15701"
+msgstr ""
+"These drains aren't broken.\n"
+"Somebody locked them.{end_wait}"
+
+msgctxt "MsgUnderIsaacLeft"
+msgid "15702"
+msgstr ""
+"Then nobody had to be left\n"
+"down there.{end_wait}"
+
+msgctxt "MsgUnderHeartSlow"
+msgid "15703"
+msgstr "You will be slower now.{end_wait}"
+
+msgctxt "MsgUnderMiaPeople"
+msgid "15704"
+msgstr ""
+"There are people down\n"
+"there!{end_wait}"
+
+msgctxt "MsgUnderHeartKnow"
+msgid "15705"
+msgstr ""
+"I know. Go to them, or\n"
+"follow me.{page_break}You cannot do both.{end_wait}"
+
+msgctxt "MsgUnderIsaacGo"
+msgid "15706"
+msgstr "We're going to them.{end_wait}"
+
+msgctxt "MsgUnderThreeJaws"
+msgid "15707"
+msgstr "Three Jaws"
+
+msgctxt "MsgAbilityDragUnderDrain"
+msgid "15708"
+msgstr "Drag Under"
+
+msgctxt "MsgAbilityBlackSprayDrain"
+msgid "15709"
+msgstr "Black Spray"
+
+msgctxt "MsgAbilityCoilDrain"
+msgid "15710"
+msgstr "Coil"
+
+msgctxt "MsgAbilityGrowBackDrain"
+msgid "15711"
+msgstr "Grow Back"
+
+msgctxt "MsgAbilityRisingWaterDrain"
+msgid "15712"
+msgstr "Rising Water"
+
+msgctxt "MsgAbilityUndertowDrain"
+msgid "15713"
+msgstr "Flood Tide"
+
+msgctxt "MsgAbilitySpineBurstDrain"
+msgid "15714"
+msgstr "Spine Burst"
+
+msgctxt "MsgAbilitySluiceGripDrain"
+msgid "15715"
+msgstr "Sluice Grip"
+
+msgctxt "MsgAbilityPipeWaterDrain"
+msgid "15716"
+msgstr "Pipe Water"
+
+msgctxt "MsgEnemyUndertow"
+msgid "15717"
+msgstr "Undertow"
+
+msgctxt "MsgEnemyDrainUrchin"
+msgid "15718"
+msgstr "Drain Urchin"
+
+msgctxt "MsgEnemySluiceCrab"
+msgid "15719"
+msgstr "Sluice Crab"
+
+msgctxt "MsgEnemyPipeSnail"
+msgid "15720"
+msgstr "Pipe Snail"
+
+msgctxt "MsgUnderTellRising"
+msgid "15721"
+msgstr "The water is rising!"
+
+msgctxt "MsgUnderFroze"
+msgid "15722"
+msgstr "The water freezes over!"
+
+msgctxt "MsgUnderGrew"
+msgid "15723"
+msgstr "A head grows back!"
+
+msgctxt "MsgDryTamsinDad"
+msgid "15724"
+msgstr ""
+"Dad? The water's going\n"
+"down.{end_wait}"
+
+msgctxt "MsgDryCassianName"
+msgid "15725"
+msgstr ""
+"I put your name in the\n"
+"bowl.{end_wait}"
+
+msgctxt "MsgDryTamsinThere"
+msgid "15726"
+msgstr "I know. I was there.{end_wait}"
+
+msgctxt "MsgDryCassianDrains"
+msgid "15727"
+msgstr ""
+"They told me the drains\n"
+"were broken. I never went\n"
+"and looked.{end_wait}"
+
+msgctxt "MsgDryTamsinBed"
+msgid "15728"
+msgstr ""
+"You can carry Mrs. Hale's\n"
+"bed. She can't manage the\n"
+"hill.{end_wait}"
+
+msgctxt "MsgDryBoy"
+msgid "15729"
+msgstr ""
+"I can't reach the ceiling\n"
+"anymore.{end_wait}"
+
+msgctxt "MsgDryMiaGood"
+msgid "15730"
+msgstr "Good.{end_wait}"
+
+msgctxt "MsgDrySeller"
+msgid "15731"
+msgstr ""
+"Everything's a bit damp.\n"
+"I'll knock something off\n"
+"the price.{end_wait}"
+
+msgctxt "MsgInfirmName"
+msgid "15732"
+msgstr "Sealed Infirmary"
+
+msgctxt "MsgInfirmGaretBar"
+msgid "15733"
+msgstr ""
+"The door was barred\n"
+"from the outside.{end_wait}"
+
+msgctxt "MsgInfirmIsaacOpen"
+msgid "15734"
+msgstr "Leave it open.{end_wait}"
+
+msgctxt "MsgInfirmMiaStayed"
+msgid "15735"
+msgstr "You stayed with them.{end_wait}"
+
+msgctxt "MsgInfirmKegareNobody"
+msgid "15736"
+msgstr "Nobody else did.{end_wait}"
+
+msgctxt "MsgInfirmMiaWorst"
+msgid "15737"
+msgstr ""
+"Show me who's worst.\n"
+"I'll start there.{end_wait}"
+
+msgctxt "MsgInfirmWomanTwo"
+msgid "15738"
+msgstr ""
+"There are two of you.\n"
+"Which one's been\n"
+"looking after me?{end_wait}"
+
+msgctxt "MsgInfirmKegareMe"
+msgid "15739"
+msgstr "Me.{end_wait}"
+
+msgctxt "MsgInfirmWomanName"
+msgid "15740"
+msgstr "What's your name, dear?{end_wait}"
+
+msgctxt "MsgInfirmKegareName"
+msgid "15741"
+msgstr "...Kegare.{end_wait}"
+
+msgctxt "MsgInfirmWomanThanks"
+msgid "15742"
+msgstr "Thank you, Kegare.{end_wait}"
+
+msgctxt "MsgInfirmGaretCold"
+msgid "15743"
+msgstr ""
+"It's freezing in here.\n"
+"Who put the stove out?{end_wait}"
+
+msgctxt "MsgInfirmKegareSword"
+msgid "15744"
+msgstr "A woman with a sword.\nShe took the fire from it.{page_break}She said other people\nneeded it more.{end_wait}"
+
+msgctxt "MsgInfirmMiaSorry"
+msgid "15745"
+msgstr "Did she say she was sorry?{end_wait}"
+
+msgctxt "MsgInfirmKegareTook"
+msgid "15746"
+msgstr "Yes. Then she took it.{end_wait}"
+
+msgctxt "MsgInfirmKegare"
+msgid "15747"
+msgstr ""
+"I keep the blankets on\n"
+"them. It helps a little.{end_wait}"
+
+msgctxt "MsgInfirmKegareMind"
+msgid "15748"
+msgstr ""
+"Nobody told me to stay.\n"
+"I wanted to.{end_wait}"
+
+msgctxt "MsgInfirmKegareAfter"
+msgid "15749"
+msgstr ""
+"Some of them went home.\n"
+"Their families came up\n"
+"and carried them.{end_wait}"
+
+msgctxt "MsgInfirmWoman"
+msgid "15750"
+msgstr ""
+"She sings when she thinks\n"
+"we're asleep.{end_wait}"
+
+msgctxt "MsgInfirmWomanAfter"
+msgid "15751"
+msgstr ""
+"The water's gone? Then I\n"
+"can go home to my house.{end_wait}"
+
+msgctxt "MsgInfirmOldMan"
+msgid "15752"
+msgstr ""
+"You opened the door.\n"
+"Please, take this. It\n"
+"was my wife's.{end_wait}"
+
+msgctxt "MsgInfirmOldManLater"
+msgid "15753"
+msgstr ""
+"My son said he'd come\n"
+"back for me. I still\n"
+"think he will.{end_wait}"
+
+msgctxt "MsgInfirmYoungWoman"
+msgid "15754"
+msgstr "Is the door really open?{end_wait}"
+
+msgctxt "MsgInfirmMan"
+msgid "15755"
+msgstr ""
+"I can hear the water\n"
+"through the wall.{end_wait}"
+
+msgctxt "MsgInfirmManAfter"
+msgid "15756"
+msgstr ""
+"I can't hear the water\n"
+"anymore.{end_wait}"
+
+msgctxt "MsgInfirmChild"
+msgid "15757"
+msgstr ""
+"Kegare tells us stories.\n"
+"They're all sad.{end_wait}"
+
+msgctxt "MsgInfirmStove"
+msgid "15758"
+msgstr ""
+"There's a hole where the\n"
+"fire was.{end_wait}"
+
+msgctxt "MsgInfirmBasin"
+msgid "15759"
+msgstr ""
+"Clean water. Somebody\n"
+"changes it every day.{end_wait}"
+
+msgctxt "MsgInfirmBed"
+msgid "15760"
+msgstr ""
+"The bed is made.\n"
+"Nobody is in it.{end_wait}"
+
+msgctxt "MsgInfirmWraithAsk"
+msgid "15761"
+msgstr ""
+"If you saw something\n"
+"terrible coming, would\n"
+"you tell anyone?{end_wait}"
+
+msgctxt "MsgInfirmIvanCourse"
+msgid "15762"
+msgstr "Of course I would.{end_wait}"
+
+msgctxt "MsgInfirmWraithDidnt"
+msgid "15763"
+msgstr "You didn't.{end_wait}"
+
+msgctxt "MsgInfirmQuayGranMind"
+msgid "15764"
+msgstr ""
+"My sister is in the\n"
+"infirmary up the shore.\n"
+"They barred the door.{end_wait}"
+
+msgctxt "MsgLinnaStop"
+msgid "15765"
+msgstr ""
+"I'm not supposed to let\n"
+"anyone in.{end_wait}"
+
+msgctxt "MsgLinnaPeople"
+msgid "15766"
+msgstr ""
+"There are people down\n"
+"there.{end_wait}"
+
+msgctxt "MsgLinnaEmpty"
+msgid "15767"
+msgstr "They told me it was empty.{page_break}But at night I hear\nsomeone singing.\nI sing back.{end_wait}"
+
+msgctxt "MsgLinnaName"
+msgid "15768"
+msgstr "What's your name?{end_wait}"
+
+msgctxt "MsgLinnaLinna"
+msgid "15769"
+msgstr ""
+"Linna. Go. Hurry, before\n"
+"my captain comes back.{end_wait}"
+
+msgctxt "MsgLinnaWait"
+msgid "15770"
+msgstr ""
+"I can keep the door open\n"
+"a little longer.{end_wait}"
+
+msgctxt "MsgLinnaMind"
+msgid "15771"
+msgstr ""
+"If there are people down\n"
+"there, she lied to us.{end_wait}"
+
+msgctxt "MsgLinnaDrains"
+msgid "15772"
+msgstr "Who opened the drains?{end_wait}"
+
+msgctxt "MsgLinnaIsaacDid"
+msgid "15773"
+msgstr "I did.{end_wait}"
+
+msgctxt "MsgLinnaLetIn"
+msgid "15774"
+msgstr "Who let you in?{end_wait}"
+
+msgctxt "MsgLinnaNobody"
+msgid "15775"
+msgstr "Nobody. I broke the door.{end_wait}"
+
+msgctxt "MsgLinnaTold"
+msgid "15776"
+msgstr "I let them in, Captain.{end_wait}"
+
+msgctxt "MsgLinnaThank"
+msgid "15777"
+msgstr "Thank you for telling me.{end_wait}"
+
+msgctxt "MsgLinnaKid"
+msgid "15778"
+msgstr "She was just a kid!{end_wait}"
+
+msgctxt "MsgLinnaOrders"
+msgid "15779"
+msgstr "She had orders.{end_wait}"
+
+msgctxt "MsgLinnaShut"
+msgid "15780"
+msgstr "The door's barred.{end_wait}"
+
+msgctxt "MsgLinnaHelp"
+msgid "15781"
+msgstr "Mia, help her!{end_wait}"
+
+msgctxt "MsgLinnaGone"
+msgid "15782"
+msgstr "I can't. Linna's gone.{end_wait}"
+
+msgctxt "MsgLinnaBoy"
+msgid "15783"
+msgstr "Where's the lady at the\ndrain? We sing at night.{page_break}She said she'd teach me\nthe rest of the song.{end_wait}"
+
+msgctxt "MsgMelinoeDown"
+msgid "15784"
+msgstr "The water went down today!{end_wait}"
+
+msgctxt "MsgMelinoeMan"
+msgid "15785"
+msgstr ""
+"Oh, good. I'll go and tell\n"
+"my wife.{end_wait}"
+
+msgctxt "MsgMelinoeBook"
+msgid "15786"
+msgstr ""
+"That's not what your book\n"
+"says. It says it's higher.{end_wait}"
+
+msgctxt "MsgMelinoePlease"
+msgid "15787"
+msgstr ""
+"I know. Please don't tell\n"
+"them.{end_wait}"
+
+msgctxt "MsgMelinoeWhy"
+msgid "15788"
+msgstr "Why not?{end_wait}"
+
+msgctxt "MsgMelinoeScared"
+msgid "15789"
+msgstr ""
+"They're scared. They can't\n"
+"sleep unless I say it.{end_wait}"
+
+msgctxt "MsgMelinoeHow"
+msgid "15790"
+msgstr "How long do they have?{end_wait}"
+
+msgctxt "MsgMelinoeNine"
+msgid "15791"
+msgstr "Nine days.{end_wait}"
+
+msgctxt "MsgMelinoeTalk"
+msgid "15792"
+msgstr ""
+"I'll tell them soon. Not\n"
+"today.{end_wait}"
+
+msgctxt "MsgMelinoeMind"
+msgid "15793"
+msgstr ""
+"I told everyone at home it\n"
+"was getting warmer.{end_wait}"
+
+msgctxt "MsgMelinoeLeft"
+msgid "15794"
+msgstr ""
+"The girl with the book\n"
+"left in the night. She\n"
+"didn't say goodbye.{end_wait}"
+
+msgctxt "MsgAlectoOil"
+msgid "15795"
+msgstr ""
+"That's all my oil. What do\n"
+"you need it for?{end_wait}"
+
+msgctxt "MsgAlectoSick"
+msgid "15796"
+msgstr "Sick people. They're cold.{end_wait}"
+
+msgctxt "MsgAlectoGaret"
+msgid "15797"
+msgstr "That's nice of you.{end_wait}"
+
+msgctxt "MsgAlectoFault"
+msgid "15798"
+msgstr ""
+"No, it isn't. It's my\n"
+"fault they're cold.{end_wait}"
+
+msgctxt "MsgAlectoWhere"
+msgid "15799"
+msgstr ""
+"Where are they? We can\n"
+"help.{end_wait}"
+
+msgctxt "MsgAlectoNo"
+msgid "15800"
+msgstr "I don't want help.{end_wait}"
+
+msgctxt "MsgAlectoSeller"
+msgid "15801"
+msgstr ""
+"She left twice what it\n"
+"costs.{end_wait}"
+
+msgctxt "MsgRoostName"
+msgid "15802"
+msgstr "High-Roost"
+
+msgctxt "MsgRoostCount"
+msgid "15803"
+msgstr ""
+"Six sacks. Count them if\n"
+"you want.{end_wait}"
+
+msgctxt "MsgRoostDid"
+msgid "15804"
+msgstr "I did.{end_wait}"
+
+msgctxt "MsgRoostGaretWhat"
+msgid "15805"
+msgstr "What's the grain for?{end_wait}"
+
+msgctxt "MsgRoostAjaGave"
+msgid "15806"
+msgstr ""
+"He gave up his place for\n"
+"six sacks of grain. I\n"
+"didn't force him.{end_wait}"
+
+msgctxt "MsgRoostGaretHungry"
+msgid "15807"
+msgstr "He was hungry!{end_wait}"
+
+msgctxt "MsgRoostAjaYes"
+msgid "15808"
+msgstr ""
+"Yes. That's why he sold\n"
+"it.{end_wait}"
+
+msgctxt "MsgRoostIsaacBack"
+msgid "15809"
+msgstr "How much to buy it back?{end_wait}"
+
+msgctxt "MsgRoostAjaPrice"
+msgid "15810"
+msgstr ""
+"A thousand coins. He can\n"
+"keep the grain. Well?{end_wait}"
+
+msgctxt "MsgRoostCantPay"
+msgid "15811"
+msgstr "I can't pay you back.{end_wait}"
+
+msgctxt "MsgRoostIsaacKnow"
+msgid "15812"
+msgstr "I know.{end_wait}"
+
+msgctxt "MsgRoostAjaHis"
+msgid "15813"
+msgstr "It's his again, then.{end_wait}"
+
+msgctxt "MsgRoostAjaShort"
+msgid "15814"
+msgstr "You don't have it.{end_wait}"
+
+msgctxt "MsgRoostAjaMine"
+msgid "15815"
+msgstr "Then it's mine tonight.{end_wait}"
+
+msgctxt "MsgRoostMiaWhere"
+msgid "15816"
+msgstr "Where will he go?{end_wait}"
+
+msgctxt "MsgRoostAjaDown"
+msgid "15817"
+msgstr "Back down.{end_wait}"
+
+msgctxt "MsgRoostAjaNext"
+msgid "15818"
+msgstr ""
+"There'll be somebody else\n"
+"tomorrow.{end_wait}"
+
+msgctxt "MsgRoostAjaDry"
+msgid "15819"
+msgstr ""
+"Nobody wants a hut now. I\n"
+"paid for all of these.{end_wait}"
+
+msgctxt "MsgRoostGaretGood"
+msgid "15820"
+msgstr "Good!{end_wait}"
+
+msgctxt "MsgRoostAjaMind"
+msgid "15821"
+msgstr ""
+"If I give it away, they'll\n"
+"all come. There isn't that\n"
+"much.{end_wait}"
+
+msgctxt "MsgRoostManWait"
+msgid "15822"
+msgstr "I gave my girl the first\nbowl.{page_break}She asked where we're\ngoing. I didn't know what\nto say.{end_wait}"
+
+msgctxt "MsgRoostManWoman"
+msgid "15823"
+msgstr "A woman came up here last\nmonth.{page_break}She said she'd take us\nsomewhere warm. She didn't\nwant any money.{end_wait}"
+
+msgctxt "MsgRoostManBrother"
+msgid "15824"
+msgstr ""
+"My brother went with her.\n"
+"I haven't heard from him.{end_wait}"
+
+msgctxt "MsgRoostManDry"
+msgid "15825"
+msgstr ""
+"We got the hut back.\n"
+"Nobody's buying now.{end_wait}"
+
+msgctxt "MsgRoostManMind"
+msgid "15826"
+msgstr ""
+"I counted those sacks four\n"
+"times.{end_wait}"
+
+msgctxt "MsgRoostGirl"
+msgid "15827"
+msgstr ""
+"Dad says we have to leave.\n"
+"He won't say where.{end_wait}"
+
+msgctxt "MsgRoostGirlStays"
+msgid "15828"
+msgstr ""
+"We're staying! Dad cried a\n"
+"bit.{end_wait}"
+
+msgctxt "MsgRoostGirlDry"
+msgid "15829"
+msgstr "I can see our old street!{end_wait}"
+
+msgctxt "MsgRoostBuyer"
+msgid "15830"
+msgstr ""
+"We gave our boat for this\n"
+"hut. It's dry, at least.{end_wait}"
+
+msgctxt "MsgRoostBuyerDry"
+msgid "15831"
+msgstr ""
+"The water's gone down. I\n"
+"want our boat back.{end_wait}"
+
+msgctxt "MsgRoostBuyerMind"
+msgid "15832"
+msgstr ""
+"My sister's still down\n"
+"there. There wasn't room\n"
+"for her.{end_wait}"
+
+msgctxt "MsgRoostBirds"
+msgid "15833"
+msgstr "There used to be hundreds\nof birds up here.{page_break}They left before the water\ncame.{end_wait}"
+
+msgctxt "MsgRoostBirdsDry"
+msgid "15834"
+msgstr ""
+"One came back this\n"
+"morning! Just one.{end_wait}"
+
+msgctxt "MsgRoostRing"
+msgid "15835"
+msgstr ""
+"I gave her my wedding\n"
+"ring. That paid for a\n"
+"month.{end_wait}"
+
+msgctxt "MsgRoostRingDry"
+msgid "15836"
+msgstr ""
+"She's keeping my ring. I\n"
+"don't care. I'm going\n"
+"home.{end_wait}"
+
+msgctxt "MsgRoostWatcher"
+msgid "15837"
+msgstr "I count the roofs down\nthere for her.{page_break}When one goes under, she\nputs the price up.{end_wait}"
+
+msgctxt "MsgRoostWatcherDry"
+msgid "15838"
+msgstr ""
+"There's nothing left to\n"
+"count.{end_wait}"
+
+msgctxt "MsgRoostBoy"
+msgid "15839"
+msgstr ""
+"See the roof with the hole\n"
+"in it? That's ours.{end_wait}"
+
+msgctxt "MsgRoostBoyDry"
+msgid "15840"
+msgstr ""
+"That's our street! It's\n"
+"all muddy!{end_wait}"
+
+msgctxt "MsgRoostList"
+msgid "15841"
+msgstr ""
+"It's a list of names.\n"
+"There's a price next to\n"
+"each one.{end_wait}"
+
+msgctxt "MsgRoostTrunk"
+msgid "15842"
+msgstr ""
+"Wet clothes. They've been\n"
+"put away wet.{end_wait}"
+
+msgctxt "MsgRoostBed"
+msgid "15843"
+msgstr ""
+"The bed's made. There's a\n"
+"price on the pillow.{end_wait}"
+
+msgctxt "MsgAddedWither"
+msgid "15844"
+msgstr "{argument_actor_name:1}'s wounds won't close!"
+
+msgctxt "MsgAddedWitherEnd"
+msgid "15845"
+msgstr "{argument_actor_name:1}'s wounds can heal again."
+
+msgctxt "MsgAddedBrittle"
+msgid "15846"
+msgstr "{argument_actor_name:1} is frozen!"
+
+msgctxt "MsgAddedBrittleEnd"
+msgid "15847"
+msgstr "{argument_actor_name:1} thaws."
+
+msgctxt "MsgAddedShatter"
+msgid "15848"
+msgstr "The ice on {argument_actor_name:1} shatters!"
+
+msgctxt "MsgAddedKindled"
+msgid "15849"
+msgstr "{argument_actor_name:1} catches fire!"
+
+msgctxt "MsgAddedKindledEnd"
+msgid "15850"
+msgstr "The fire on {argument_actor_name:1} goes out."
+
+msgctxt "MsgAddedBurns"
+msgid "15851"
+msgstr "{argument_actor_name:1} burns for {argument_signed_number} damage!"
+
+msgctxt "MsgAddedBond"
+msgid "15852"
+msgstr "{argument_actor_name:1} will share the pain!"
+
+msgctxt "MsgAddedBondEnd"
+msgid "15853"
+msgstr "{argument_actor_name:1} stands alone again."
+
+msgctxt "MsgAddedShare"
+msgid "15854"
+msgstr "{argument_actor_name:1} takes {argument_signed_number} of it!"
+
+msgctxt "MsgAddedFrozen"
+msgid "15855"
+msgstr "{argument_actor_name:1} is frozen solid!"
+
+msgctxt "MsgAddedBreaksOut"
+msgid "15856"
+msgstr "{argument_actor_name:1} breaks out of the ice!"
+
+msgctxt "MsgEnemyGaolGuard"
+msgid "15857"
+msgstr "Gaol Guard"
+
+msgctxt "MsgAddedHealLess"
+msgid "15858"
+msgstr "Healing {argument_actor_name:1} again helps less!"
+
+msgctxt "MsgBreakMore"
+msgid "15859"
+msgstr "{argument_actor_name:1} flinches!"
+
+msgctxt "MsgBreakOne"
+msgid "15860"
+msgstr "{argument_actor_name:1} is barely standing!"
+
+msgctxt "MsgBreakDown"
+msgid "15861"
+msgstr "{argument_actor_name:1} is down!"
+
+msgctxt "MsgBreakTurn"
+msgid "15862"
+msgstr "{argument_actor_name:1} can't get up!"
+
+msgctxt "MsgBreakUp"
+msgid "15863"
+msgstr "{argument_actor_name:1} is back up."
+
+msgctxt "MsgHalfAshJenna"
+msgid "15864"
+msgstr "Fire gathers in Ash Jenna's hands."
+
+msgctxt "MsgHalfApe"
+msgid "15865"
+msgstr "Rocks jump as {argument_actor_name:1} pounds the ground."
+
+msgctxt "MsgHalfManticore"
+msgid "15866"
+msgstr "Fire fills {argument_actor_name:1}'s throat."
+
+msgctxt "MsgHalfKraken"
+msgid "15867"
+msgstr "The water rises behind {argument_actor_name:1}."
+
+msgctxt "MsgHalfSaturosMercury"
+msgid "15868"
+msgstr "Fire builds over {argument_actor_name:1}'s head."
+
+msgctxt "MsgHalfHydros"
+msgid "15869"
+msgstr "{argument_actor_name:1} pulls the water in."
+
+msgctxt "MsgHalfToadonpa"
+msgid "15870"
+msgstr "{argument_actor_name:1} swells up."
+
+msgctxt "MsgHalfLizard"
+msgid "15871"
+msgstr "The wind turns around {argument_actor_name:1}."
+
+msgctxt "MsgHalfDragon"
+msgid "15872"
+msgstr "{argument_actor_name:1} gathers all its power."
+
+msgctxt "MsgHalfIce"
+msgid "15873"
+msgstr "Ice forms around {argument_actor_name:1}."
+
+msgctxt "MsgHalfSarah"
+msgid "15874"
+msgstr "{argument_actor_name:1} swings the pike far back."
+
+msgctxt "MsgHalfRocks"
+msgid "15875"
+msgstr "Rocks lift off the ground around {argument_actor_name:1}."
+
+msgctxt "MsgHalfLight"
+msgid "15876"
+msgstr "Sparks jump in {argument_actor_name:1}'s eye."
+
+msgctxt "MsgHalfSparks"
+msgid "15877"
+msgstr "Sparks run over {argument_actor_name:1}."
+
+msgctxt "MsgHalfBeast"
+msgid "15878"
+msgstr "{argument_actor_name:1} swallows the pool."
+
+msgctxt "MsgHalfJezera"
+msgid "15879"
+msgstr "{argument_actor_name:1} opens her wings wide."
+
+msgctxt "MsgHalfRusk"
+msgid "15880"
+msgstr "{argument_actor_name:1} lifts his sword high."
+
+msgctxt "MsgHalfReefback"
+msgid "15881"
+msgstr "Water runs up {argument_actor_name:1}'s shell."
+
+msgctxt "MsgHalfVaelen"
+msgid "15882"
+msgstr "{argument_actor_name:1}'s crown starts to burn."
+
+msgctxt "MsgHalfSaltmaw"
+msgid "15883"
+msgstr "{argument_actor_name:1} breathes in the brine."
+
+msgctxt "MsgHalfDresk"
+msgid "15884"
+msgstr "{argument_actor_name:1} runs for the sluice wheel."
+
+msgctxt "MsgHalfMoth"
+msgid "15885"
+msgstr "The wind picks up under {argument_actor_name:1}'s wings."
+
+msgctxt "MsgHalfLethe"
+msgid "15886"
+msgstr "{argument_actor_name:1}'s blade catches fire."
+
+msgctxt "MsgHalfNemesis"
+msgid "15887"
+msgstr "Black water climbs around {argument_actor_name:1}."
+
+msgctxt "MsgHalfStaggers"
+msgid "15888"
+msgstr "{argument_actor_name:1} staggers!"
+
+msgctxt "MsgHalfStopped"
+msgid "15889"
+msgstr "{argument_actor_name:1} loses hold of it!"
+
+msgctxt "MsgHalfStronger"
+msgid "15890"
+msgstr "{argument_actor_name:1} won't hold back now!"
+
+msgctxt "MsgRetryAsk"
+msgid "15891"
+msgstr "Fight this battle again?"
+
+msgctxt "MsgRetryGear"
+msgid "15892"
+msgstr "Change your gear or Djinn first?"
+
+msgctxt "MsgHalfBraces"
+msgid "15893"
+msgstr "{argument_actor_name:1} sets its feet and draws back."
+
+msgctxt "MsgDuoJoins"
+msgid "15894"
+msgstr "{argument_actor_name:1} joins in!"
+
+msgctxt "MsgTalkSelect"
+msgid "15895"
+msgstr "{button_icon:6}"
+
+msgctxt "MsgTalkBoots"
+msgid "15896"
+msgstr "Wet Boots"
+
+msgctxt "MsgTalkLinna"
+msgid "15897"
+msgstr "Linna"
+
+msgctxt "MsgTalkBoots1"
+msgid "15898"
+msgstr "What is that smell?{end_wait}"
+
+msgctxt "MsgTalkBoots2"
+msgid "15899"
+msgstr "What smell?{end_wait}"
+
+msgctxt "MsgTalkBoots3"
+msgid "15900"
+msgstr "It's your boots, Garet.{end_wait}"
+
+msgctxt "MsgTalkBoots4"
+msgid "15901"
+msgstr "They got wet. They'll dry.{end_wait}"
+
+msgctxt "MsgTalkBoots5"
+msgid "15902"
+msgstr "They got wet four days\nago.{end_wait}"
+
+msgctxt "MsgTalkBoots6"
+msgid "15903"
+msgstr "So they're nearly dry!{end_wait}"
+
+msgctxt "MsgTalkBoots7"
+msgid "15904"
+msgstr "Leave them outside\ntonight.{end_wait}"
+
+msgctxt "MsgTalkBoots8"
+msgid "15905"
+msgstr "Somebody'll take them!{end_wait}"
+
+msgctxt "MsgTalkBoots9"
+msgid "15906"
+msgstr "Nobody's going to take\nthem.{end_wait}"
+
+msgctxt "MsgTalkLinna1"
+msgid "15907"
+msgstr "You haven't said anything\nsince the drain.{end_wait}"
+
+msgctxt "MsgTalkLinna2"
+msgid "15908"
+msgstr "I've healed people who\nwere worse off.{end_wait}"
+
+msgctxt "MsgTalkLinna3"
+msgid "15909"
+msgstr "She was gone before you\ngot to her.{end_wait}"
+
+msgctxt "MsgTalkLinna4"
+msgid "15910"
+msgstr "You don't know that.{end_wait}"
+
+msgctxt "MsgTalkLinna5"
+msgid "15911"
+msgstr "I could hear her. Then I\ncouldn't.{end_wait}"
+
+msgctxt "MsgTalkLinna6"
+msgid "15912"
+msgstr "Isaac covered for her.\nWhy'd she go and tell?{end_wait}"
+
+msgctxt "MsgTalkLinna7"
+msgid "15913"
+msgstr "I don't know.{end_wait}"
+
+msgctxt "MsgTalkLinna8"
+msgid "15914"
+msgstr "She thought her captain\nwas a good person.{end_wait}"
+
+msgctxt "MsgTalkLinna9"
+msgid "15915"
+msgstr "So what do we do?{end_wait}"
+
+msgctxt "MsgTalkLinna10"
+msgid "15916"
+msgstr "Find out who gave the\norder.{end_wait}"
+
+msgctxt "MsgTalkSun"
+msgid "15917"
+msgstr "No Sun"
+
+msgctxt "MsgTalkSun1"
+msgid "15918"
+msgstr "What time is it?{end_wait}"
+
+msgctxt "MsgTalkSun2"
+msgid "15919"
+msgstr "I can't tell down here.{end_wait}"
+
+msgctxt "MsgTalkSun3"
+msgid "15920"
+msgstr "I'm hungry, so it's\nlunch.{end_wait}"
+
+msgctxt "MsgTalkSun4"
+msgid "15921"
+msgstr "You were hungry an hour\nago.{end_wait}"
+
+msgctxt "MsgTalkSun5"
+msgid "15922"
+msgstr "Then that was breakfast.{end_wait}"
+
+msgctxt "MsgTalkSun6"
+msgid "15923"
+msgstr "I miss mornings.{end_wait}"
+
+msgctxt "MsgTalkSun7"
+msgid "15924"
+msgstr "We'll see one again.{end_wait}"
+
+msgctxt "MsgTalkMap"
+msgid "15925"
+msgstr "The Map"
+
+msgctxt "MsgTalkMap1"
+msgid "15926"
+msgstr "It's left. I'm sure of it.{end_wait}"
+
+msgctxt "MsgTalkMap2"
+msgid "15927"
+msgstr "You're holding it upside\ndown.{end_wait}"
+
+msgctxt "MsgTalkMap3"
+msgid "15928"
+msgstr "I know that. I read it\nbetter this way.{end_wait}"
+
+msgctxt "MsgTalkMap4"
+msgid "15929"
+msgstr "How long has it been\nupside down?{end_wait}"
+
+msgctxt "MsgTalkMap5"
+msgid "15930"
+msgstr "...Since yesterday.{end_wait}"
+
+msgctxt "MsgTalkMap6"
+msgid "15931"
+msgstr "Give me the map.{end_wait}"
+
+msgctxt "MsgTalkHuts"
+msgid "15932"
+msgstr "The Huts"
+
+msgctxt "MsgTalkHuts1"
+msgid "15933"
+msgstr "She took his house for a\nbag of grain!{end_wait}"
+
+msgctxt "MsgTalkHuts2"
+msgid "15934"
+msgstr "He'd have starved without\nit.{end_wait}"
+
+msgctxt "MsgTalkHuts3"
+msgid "15935"
+msgstr "So she should've just\ngiven it to him!{end_wait}"
+
+msgctxt "MsgTalkHuts4"
+msgid "15936"
+msgstr "Nobody else gave him\nanything either.{end_wait}"
+
+msgctxt "MsgTalkHuts5"
+msgid "15937"
+msgstr "That doesn't make it\nright.{end_wait}"
+
+msgctxt "MsgTalkHuts6"
+msgid "15938"
+msgstr "I didn't say it did.{end_wait}"
+
+msgctxt "MsgTalkHuts7"
+msgid "15939"
+msgstr "He has it back. Let's make\nsure he can go home, too.{end_wait}"
+
+msgctxt "MsgJournalGoal"
+msgid "15940"
+msgstr "Where to go"
+
+msgctxt "MsgJournalAsked"
+msgid "15941"
+msgstr "Who asked for help"
+
+msgctxt "MsgJournalNobody"
+msgid "15942"
+msgstr "Nobody right now."
+
+msgctxt "MsgJournalTurn"
+msgid "15943"
+msgstr "{button_icon:3}{button_icon:4}"
+
+msgctxt "MsgJournalPlace0"
+msgid "15944"
+msgstr "Vale"
+
+msgctxt "MsgJournalGoal0"
+msgid "15945"
+msgstr "The boulder on Mt. Aleph is\ncoming down. Everyone has to\nget to the plaza."
+
+msgctxt "MsgJournalPlace1"
+msgid "15946"
+msgstr "Kraden's cottage"
+
+msgctxt "MsgJournalGoal1"
+msgid "15947"
+msgstr "Garet, Jenna and I are going to\nsee Kraden. He knows more about\nAlchemy than anyone in Vale."
+
+msgctxt "MsgJournalPlace2"
+msgid "15948"
+msgstr "Sol Sanctum"
+
+msgctxt "MsgJournalGoal2"
+msgid "15949"
+msgstr "Kraden wants to see what's inside\nSol Sanctum. We aren't supposed\nto go in, but we said we'd help."
+
+msgctxt "MsgJournalGoal3"
+msgid "15950"
+msgstr "Saturos and Menardi took the\nStars. They took Jenna and Kraden,\ntoo. Mt. Aleph is erupting, and we\nhave to get home."
+
+msgctxt "MsgJournalPlace4"
+msgid "15951"
+msgstr "Vault"
+
+msgctxt "MsgJournalGoal4"
+msgid "15952"
+msgstr "Saturos and Menardi have Jenna,\nKraden and three of the Stars.\nThey want to light the lighthouses.\nGaret and I are going after them.\nVault is the first town on the way."
+
+msgctxt "MsgJournalGoal5"
+msgid "15953"
+msgstr "Ivan's rod was stolen here. It\nbelongs to Master Hammet, and Ivan\nwon't go home without it."
+
+msgctxt "MsgJournalPlace6"
+msgid "15954"
+msgstr "Goma Cave"
+
+msgctxt "MsgJournalGoal6"
+msgid "15955"
+msgstr "The thieves are locked up and Ivan\nhas his rod back. The road north to\nBilibin goes through Goma Cave."
+
+msgctxt "MsgJournalPlace7"
+msgid "15956"
+msgstr "Kolima"
+
+msgctxt "MsgJournalGoal7"
+msgid "15957"
+msgstr "Everyone in Kolima has turned into\ntrees. Something in the forest did\nit, and nobody else can go in."
+
+msgctxt "MsgJournalPlace9"
+msgid "15958"
+msgstr "Imil"
+
+msgctxt "MsgJournalGoal9"
+msgid "15959"
+msgstr "Tret is himself again, but he's\ndying. The water of Hermes could\nheal him. It comes from Mercury\nLighthouse, up north by Imil."
+
+msgctxt "MsgJournalPlace10"
+msgid "15960"
+msgstr "Mercury Lighthouse"
+
+msgctxt "MsgJournalGoal10"
+msgid "15961"
+msgstr "Mia's family guards the lighthouse.\nSomebody has gone in, and it could\nbe Saturos. We can't let him light\nit."
+
+msgctxt "MsgJournalPlace11"
+msgid "15962"
+msgstr "The road to Kalay"
+
+msgctxt "MsgJournalGoal11"
+msgid "15963"
+msgstr "Mercury Lighthouse is lit, and\nSaturos got away. We're following\nhim east, past Fuchin, Xian and\nAltin, and then across the desert."
+
+msgctxt "MsgJournalPlace12"
+msgid "15964"
+msgstr "Kolima Forest"
+
+msgctxt "MsgJournalGoal12"
+msgid "15965"
+msgstr "Mercury Lighthouse is lit, and\nSaturos got away. The water of\nHermes is running again. Tret needs\nit before we go on."
+
+msgctxt "MsgJournalPlace13"
+msgid "15966"
+msgstr "Kalay Docks"
+
+msgctxt "MsgJournalGoal13"
+msgid "15967"
+msgstr "Saturos went across the Karagol\nSea with Jenna and Kraden. The ship\nto Tolbi leaves from the docks."
+
+msgctxt "MsgJournalPlace14"
+msgid "15968"
+msgstr "The Karagol Sea"
+
+msgctxt "MsgJournalGoal14"
+msgid "15969"
+msgstr "We have our tickets to Tolbi. The\nship will leave when the captain\nsays it can."
+
+msgctxt "MsgJournalPlace15"
+msgid "15970"
+msgstr "Tolbi"
+
+msgctxt "MsgJournalGoal15"
+msgid "15971"
+msgstr "Lord Babi rules Tolbi, and he's\nmissing. His soldiers are looking\nfor him everywhere."
+
+msgctxt "MsgJournalPlace16"
+msgid "15972"
+msgstr "Altmiller Cave"
+
+msgctxt "MsgJournalGoal16"
+msgid "15973"
+msgstr "There's a man in the cave who\ncan't move, and we can't see him.\nHe needs the draught he left\ndeeper inside."
+
+msgctxt "MsgJournalGoal17"
+msgid "15974"
+msgstr "Lord Babi is safe. The Colosso\nfinals are being held in Tolbi."
+
+msgctxt "MsgJournalPlace18"
+msgid "15975"
+msgstr "Babi's Palace"
+
+msgctxt "MsgJournalGoal18"
+msgid "15976"
+msgstr "Colosso is over. Lord Babi wants to\ntalk to us at the palace."
+
+msgctxt "MsgJournalPlace19"
+msgid "15977"
+msgstr "The road to Lalivero"
+
+msgctxt "MsgJournalGoal19"
+msgid "15978"
+msgstr "Babi sent Iodem with us to the\nlighthouse his men are building.\nSheba's on the same road, and so is\nSaturos. It goes south through\nGondowan and Suhalla."
+
+msgctxt "MsgJournalPlace20"
+msgid "15979"
+msgstr "Suhalla Desert"
+
+msgctxt "MsgJournalGoal20"
+msgid "15980"
+msgstr "The soldiers lost Sheba in a\nsandstorm. We have to cross the\ndesert to look for her."
+
+msgctxt "MsgJournalPlace21"
+msgid "15981"
+msgstr "Lalivero"
+
+msgctxt "MsgJournalGoal21"
+msgid "15982"
+msgstr "Somebody beat all the guards at\nSuhalla Gate. It has to be Saturos.\nThey went on toward Lalivero."
+
+msgctxt "MsgJournalPlace22"
+msgid "15983"
+msgstr "Venus Lighthouse"
+
+msgctxt "MsgJournalGoal22"
+msgid "15984"
+msgstr "They have Sheba. They went into the\nruins under Babi Lighthouse to get\nto Venus Lighthouse. We have to\nreach her before they light it."
+
+msgctxt "MsgJournalPlace23"
+msgid "15985"
+msgstr "Nereth or Venus Lighthouse"
+
+msgctxt "MsgJournalGoal23"
+msgid "15986"
+msgstr "There's a way down to Nereth in the\nTunnel Ruins. An hour up here is\ndays down there. Sheba and Venus\nLighthouse are still ahead of us."
+
+msgctxt "MsgJournalPlace24"
+msgid "15987"
+msgstr "Faran's house, Lalivero"
+
+msgctxt "MsgJournalGoal24"
+msgid "15988"
+msgstr "Venus Lighthouse is lit, and Sheba\nis gone. Her father should hear it\nfrom us."
+
+msgctxt "MsgJournalGoal25"
+msgid "15989"
+msgstr "Iodem asked us to meet him outside\nFaran's house."
+
+msgctxt "MsgJournalPlace26"
+msgid "15990"
+msgstr "Lalivero's wharf"
+
+msgctxt "MsgJournalGoal26"
+msgid "15991"
+msgstr "Babi's ship is waiting at the\nwharf. We're going to find Sheba,\nJenna and the others."
+
+msgctxt "MsgJournalPlace27"
+msgid "15992"
+msgstr "Port Veylan"
+
+msgctxt "MsgJournalGoal27"
+msgid "15993"
+msgstr "There's another world down here, and\nno sun. The violet crystal that\nhums in the graves at home comes\nfrom here. We want to know why.\nPort Veylan is the first town."
+
+msgctxt "MsgJournalPlace28"
+msgid "15994"
+msgstr "Caer Vareth"
+
+msgctxt "MsgJournalGoal28"
+msgid "15995"
+msgstr "The king of Varethia is dead, and\nthe court can't agree who rules\nnow. The royal tombs are at Hollow\nCrown."
+
+msgctxt "MsgJournalPlace29"
+msgid "15996"
+msgstr "The Sepulcher of Kings"
+
+msgctxt "MsgJournalGoal29"
+msgid "15997"
+msgstr "There's no king in the second\ncoffin. There's only violet\ncrystal. The oldest kings are in\nthe Sepulcher of Kings."
+
+msgctxt "MsgJournalGoal30"
+msgid "15998"
+msgstr "The first kings guarded a way\nbetween lands, and somebody has\nopened it. The court has to hear\nabout this."
+
+msgctxt "MsgJournalPlace31"
+msgid "15999"
+msgstr "Bleakwatch"
+
+msgctxt "MsgJournalGoal31"
+msgid "16000"
+msgstr "Maelis is gone. Her letter has a\nmark on it, a sun with a line under\nit. The same mark is on salt sacks\nfrom Bleakwatch, across the water."
+
+msgctxt "MsgJournalGoal32"
+msgid "16001"
+msgstr "Wen's brother Cale went away to\nwork, and his letters spell her\nname wrong. We told her we'd find\nout where he is."
+
+msgctxt "MsgJournalPlace33"
+msgid "16002"
+msgstr "The Weighhouse"
+
+msgctxt "MsgJournalGoal33"
+msgid "16003"
+msgstr "Corvus writes all the letters in\nBleakwatch. The people who are sent\naway go to the Weighhouse first."
+
+msgctxt "MsgJournalPlace34"
+msgid "16004"
+msgstr "The Silent Threshold"
+
+msgctxt "MsgJournalGoal34"
+msgid "16005"
+msgstr "Nine people got out of the\nWeighhouse. Cale isn't one of them.\nHe was taken to the Silent\nThreshold in spring. Mirehaven is\nout that way, too."
+
+msgctxt "MsgJournalGoal35"
+msgid "16006"
+msgstr "We stopped Corvus. The town still\ndoesn't know what he did."
+
+msgctxt "MsgJournalPlace36"
+msgid "16007"
+msgstr "Zealandia"
+
+msgctxt "MsgJournalGoal36"
+msgid "16008"
+msgstr "Everyone in Bleakwatch knows now.\nThe Weighhouse book says their salt\nwent to Zealandia. We'll need the\nship."
+
+msgctxt "MsgJournalPlace37"
+msgid "16009"
+msgstr "The Sunken Lockworks"
+
+msgctxt "MsgJournalGoal37"
+msgid "16010"
+msgstr "Talia makes everyone in Deep Berth\npay to keep the harbor dry. We want\nto see where the money goes. The\nlocks are up the river."
+
+msgctxt "MsgJournalGoal38"
+msgid "16011"
+msgstr "Nine people are shut in down there.\nDresk won't open the gates, because\nhe'd lose his drill."
+
+msgctxt "MsgJournalPlace39"
+msgid "16012"
+msgstr "The Rift-Scar Trench"
+
+msgctxt "MsgJournalGoal39"
+msgid "16013"
+msgstr "The drill has stopped and the\nworkers are out. There's a hole by\nDeep Berth where a town used to be.\nWe can climb down there now."
+
+msgctxt "MsgJournalGoal40"
+msgid "16014"
+msgstr "The order for the drill says 214\npeople lived on that hill. Talia's\ncopy says it was empty."
+
+msgctxt "MsgJournalPlace41"
+msgid "16015"
+msgstr "Deep Berth"
+
+msgctxt "MsgJournalGoal41"
+msgid "16016"
+msgstr "Talia signed for an empty hill, and\n214 people lived there. She has to\nsee the real order."
+
+msgctxt "MsgJournalPlace42"
+msgid "16017"
+msgstr "The Last Quays"
+
+msgctxt "MsgJournalGoal42"
+msgid "16018"
+msgstr "Talia told everyone the truth. The\nnext land is the Drowned Reach. We\ncan take the ship to the Last\nQuays."
+
+msgctxt "MsgJournalPlace43"
+msgid "16019"
+msgstr "The Undertow Cisterns"
+
+msgctxt "MsgJournalGoal43"
+msgid "16020"
+msgstr "There isn't room on the hill for\neveryone, so Cassian drew names.\nThe rest live where the water is\nrising. The drains are in the\nmountain behind the town."
+
+msgctxt "MsgJournalPlace44"
+msgid "16021"
+msgstr "The Drowned Reach"
+
+msgctxt "MsgJournalGoal44"
+msgid "16022"
+msgstr "The drains weren't broken. Somebody\nlocked them. The water is gone now,\nand people are going home."
+
+msgctxt "MsgJournalWho0"
+msgid "16023"
+msgstr "Woman, Kalay Docks"
+
+msgctxt "MsgJournalAsk0"
+msgid "16024"
+msgstr "Tell her daughter in Tolbi that\nthe tickets cost too much."
+
+msgctxt "MsgJournalAsk1"
+msgid "16025"
+msgstr "Ask the innkeeper to keep messages\nfor missing travelers."
+
+msgctxt "MsgJournalAsk2"
+msgid "16026"
+msgstr "Ask the bridge keeper about the\nfallen timber."
+
+msgctxt "MsgJournalWho3"
+msgid "16027"
+msgstr "Woodcutter, the north road"
+
+msgctxt "MsgJournalAsk3"
+msgid "16028"
+msgstr "Carry his wood to the refuge."
+
+msgctxt "MsgJournalWho4"
+msgid "16029"
+msgstr "Lunpa"
+
+msgctxt "MsgJournalAsk4"
+msgid "16030"
+msgstr "Find out if the food can go back to\nthe families."
+
+msgctxt "MsgJournalWho5"
+msgid "16031"
+msgstr "Altin"
+
+msgctxt "MsgJournalAsk5"
+msgid "16032"
+msgstr "Take food to the old woman and the\nminers."
+
+msgctxt "MsgJournalWho6"
+msgid "16033"
+msgstr "Mender, Alderwatch"
+
+msgctxt "MsgJournalAsk6"
+msgid "16034"
+msgstr "Take the blanket to the inn."
+
+msgctxt "MsgJournalWho7"
+msgid "16035"
+msgstr "Alderwatch"
+
+msgctxt "MsgJournalAsk7"
+msgid "16036"
+msgstr "Ask the scout, the inn and the gate\nabout the old roads."
+
+msgctxt "MsgJournalWho8"
+msgid "16037"
+msgstr "Tunnel guard, Kalay"
+
+msgctxt "MsgJournalAsk8"
+msgid "16038"
+msgstr "Take his report to the second\npalace guard."
+
+msgctxt "MsgJournalWho9"
+msgid "16039"
+msgstr "Kalay"
+
+msgctxt "MsgJournalAsk9"
+msgid "16040"
+msgstr "Warn the woman who's waiting for\nHammet."
+
+msgctxt "MsgJournalWho10"
+msgid "16041"
+msgstr "Sarah, Tolbi"
+
+msgctxt "MsgJournalAsk10"
+msgid "16042"
+msgstr "Find out if the passenger list is\nreal."
+
+msgctxt "MsgJournalWho11"
+msgid "16043"
+msgstr "A girl, Babi's Palace"
+
+msgctxt "MsgJournalAsk11"
+msgid "16044"
+msgstr "Tell someone who looks for missing\npeople."
+
+msgctxt "MsgJournalWho12"
+msgid "16045"
+msgstr "Soldier, Suhalla Gate"
+
+msgctxt "MsgJournalAsk12"
+msgid "16046"
+msgstr "Bring clean cloth for the wounded."
+
+msgctxt "MsgJournalWho13"
+msgid "16047"
+msgstr "Guard, Suhalla Gate"
+
+msgctxt "MsgJournalAsk13"
+msgid "16048"
+msgstr "Warn the workers by the lighthouse\nabout strangers."
+
+msgctxt "MsgJournalWho14"
+msgid "16049"
+msgstr "Guards, Lalivero"
+
+msgctxt "MsgJournalAsk14"
+msgid "16050"
+msgstr "Find out if the grain order is\nreal."
+
+msgctxt "MsgJournalWho15"
+msgid "16051"
+msgstr "Merchant, Kalay"
+
+msgctxt "MsgJournalAsk15"
+msgid "16052"
+msgstr "Take the lamp oil to the boatmen in\nLalivero."
+
+msgctxt "MsgJournalWho16"
+msgid "16053"
+msgstr "Boatmen, Lalivero"
+
+msgctxt "MsgJournalAsk16"
+msgid "16054"
+msgstr "Take the list of the missing to the\nmerchant in Kalay."
+
+msgctxt "MsgJournalWho17"
+msgid "16055"
+msgstr "Cook, Veilrest"
+
+msgctxt "MsgJournalAsk17"
+msgid "16056"
+msgstr "Fetch water for the kitchen."
+
+msgctxt "MsgJournalWho18"
+msgid "16057"
+msgstr "Register keeper, Port Veylan"
+
+msgctxt "MsgJournalAsk18"
+msgid "16058"
+msgstr "Ask the dockhand when the boat\nsailed."
+
+msgctxt "MsgJournalAsk19"
+msgid "16059"
+msgstr "Tell the families by the pier about\nthe boat."
+
+msgctxt "MsgJournalWho20"
+msgid "16060"
+msgstr "Dockhand, Port Veylan"
+
+msgctxt "MsgJournalAsk20"
+msgid "16061"
+msgstr "Warn Harbour Mercy that the shoals\nhave moved."
+
+msgctxt "MsgJournalWho21"
+msgid "16062"
+msgstr "Woman, Forsaken Parish"
+
+msgctxt "MsgJournalAsk21"
+msgid "16063"
+msgstr "Her sister Dara left last winter\nand never came back."
+
+msgctxt "MsgJournalWho22"
+msgid "16064"
+msgstr "Eldermere"
+
+msgctxt "MsgJournalAsk22"
+msgid "16065"
+msgstr "Ask the miller and the clerk about\nthe second levy."
+
+msgctxt "MsgJournalWho23"
+msgid "16066"
+msgstr "Nell, Caer Vareth"
+
+msgctxt "MsgJournalAsk23"
+msgid "16067"
+msgstr "Look for her father, Orrin. He\nwears a blue hat."
+
+msgctxt "MsgJournalWho24"
+msgid "16068"
+msgstr "Harbour Mercy"
+
+msgctxt "MsgJournalAsk24"
+msgid "16069"
+msgstr "The man from the sea has a mother\nsomewhere."
+
+msgctxt "MsgJournalWho25"
+msgid "16070"
+msgstr "Nan, Mirehaven"
+
+msgctxt "MsgJournalAsk25"
+msgid "16071"
+msgstr "Take her letter to her father in\nBleakwatch."
+
+msgctxt "MsgJournalWho26"
+msgid "16072"
+msgstr "Tilly, Mirehaven"
+
+msgctxt "MsgJournalAsk26"
+msgid "16073"
+msgstr "Find out what happened to the six\npeople in the salt mine."
+
+msgctxt "MsgJournalWho27"
+msgid "16074"
+msgstr "Old man, Shoal-Market"
+
+msgctxt "MsgJournalAsk27"
+msgid "16075"
+msgstr "Take the gate sign home to\nAlderwatch."
+
+msgctxt "MsgJournalWho28"
+msgid "16076"
+msgstr "Berit, Deep Berth"
+
+msgctxt "MsgJournalAsk28"
+msgid "16077"
+msgstr "Take her letter to the river at the\nbottom."
+
+msgctxt "MsgJournalWho29"
+msgid "16078"
+msgstr "High-Roost"
+
+msgctxt "MsgJournalAsk29"
+msgid "16079"
+msgstr "A man sold Aja his hut for grain.\nHe has nowhere to go."
+
+msgctxt "MsgBookTitle"
+msgid "16080"
+msgstr "Enemies"
+
+msgctxt "MsgBookEmpty"
+msgid "16081"
+msgstr "We haven't beaten anything\nyet.{end_wait}"
+
+msgctxt "MsgBookHp"
+msgid "16082"
+msgstr "HP: {argument_signed_number}"
+
+msgctxt "MsgBookWeak"
+msgid "16083"
+msgstr "Weak to"
+
+msgctxt "MsgBookStrong"
+msgid "16084"
+msgstr "Resists"
+
+msgctxt "MsgBookNothing"
+msgid "16085"
+msgstr "Nothing"
+
+msgctxt "MsgBookMoves"
+msgid "16086"
+msgstr "{button_icon:1}: Moves"
+
+msgctxt "MsgBookOnlyAttacks"
+msgid "16087"
+msgstr "It only attacks."
+
+msgctxt "MsgBookVenus"
+msgid "16088"
+msgstr "Venus"
+
+msgctxt "MsgBookMercury"
+msgid "16089"
+msgstr "Mercury"
+
+msgctxt "MsgBookMars"
+msgid "16090"
+msgstr "Mars"
+
+msgctxt "MsgBookJupiter"
+msgid "16091"
+msgstr "Jupiter"
+
+msgctxt "MsgTalkRoad"
+msgid "16092"
+msgstr "The Road"
+
+msgctxt "MsgTalkRoad1"
+msgid "16093"
+msgstr "Did you pack bread?{end_wait}"
+
+msgctxt "MsgTalkRoad2"
+msgid "16094"
+msgstr "No. Did you?{end_wait}"
+
+msgctxt "MsgTalkRoad3"
+msgid "16095"
+msgstr "I packed a blanket.{end_wait}"
+
+msgctxt "MsgTalkRoad4"
+msgid "16096"
+msgstr "My mom cried.{end_wait}"
+
+msgctxt "MsgTalkRoad5"
+msgid "16097"
+msgstr "Mine waited until I'd\nturned around.{end_wait}"
+
+msgctxt "MsgTalkRoad6"
+msgid "16098"
+msgstr "Do you think Jenna's all\nright?{end_wait}"
+
+msgctxt "MsgTalkRoad7"
+msgid "16099"
+msgstr "I don't know. Let's walk\nfaster.{end_wait}"
+
+msgctxt "MsgTalkRead"
+msgid "16100"
+msgstr "Mind Read"
+
+msgctxt "MsgTalkRead1"
+msgid "16101"
+msgstr "You're doing it again!{end_wait}"
+
+msgctxt "MsgTalkRead2"
+msgid "16102"
+msgstr "Doing what?{end_wait}"
+
+msgctxt "MsgTalkRead3"
+msgid "16103"
+msgstr "Reading my mind!{end_wait}"
+
+msgctxt "MsgTalkRead4"
+msgid "16104"
+msgstr "I'm not. You'd see me do\nit.{end_wait}"
+
+msgctxt "MsgTalkRead5"
+msgid "16105"
+msgstr "Then how'd you know I was\nhungry?{end_wait}"
+
+msgctxt "MsgTalkRead6"
+msgid "16106"
+msgstr "I heard your stomach.{end_wait}"
+
+msgctxt "MsgTalkRead7"
+msgid "16107"
+msgstr "What am I thinking now,\nthen?{end_wait}"
+
+msgctxt "MsgTalkRead8"
+msgid "16108"
+msgstr "That you're still hungry.{end_wait}"
+
+msgctxt "MsgTalkRead9"
+msgid "16109"
+msgstr "I knew that one, too.{end_wait}"
+
+msgctxt "MsgTalkTrees"
+msgid "16110"
+msgstr "The Trees"
+
+msgctxt "MsgTalkTrees1"
+msgid "16111"
+msgstr "I leaned on one of those\ntrees. Before we knew.{end_wait}"
+
+msgctxt "MsgTalkTrees2"
+msgid "16112"
+msgstr "You couldn't have known.{end_wait}"
+
+msgctxt "MsgTalkTrees3"
+msgid "16113"
+msgstr "What if he felt it?{end_wait}"
+
+msgctxt "MsgTalkTrees4"
+msgid "16114"
+msgstr "They cut Tret first. He\nwas angry.{end_wait}"
+
+msgctxt "MsgTalkTrees5"
+msgid "16115"
+msgstr "There were kids in that\nvillage, Ivan.{end_wait}"
+
+msgctxt "MsgTalkTrees6"
+msgid "16116"
+msgstr "I know. I'm not saying he\nwas right.{end_wait}"
+
+msgctxt "MsgTalkTrees7"
+msgid "16117"
+msgstr "The stones that did this\ncame from Mt. Aleph.{end_wait}"
+
+msgctxt "MsgTalkTrees8"
+msgid "16118"
+msgstr "And we were there.{end_wait}"
+
+msgctxt "MsgTalkTrees9"
+msgid "16119"
+msgstr "Yeah. Let's go find that\nwater.{end_wait}"
+
+msgctxt "MsgTalkImil"
+msgid "16120"
+msgstr "Imil"
+
+msgctxt "MsgTalkImil1"
+msgid "16121"
+msgstr "I keep thinking about\nMegan and Justin.{end_wait}"
+
+msgctxt "MsgTalkImil2"
+msgid "16122"
+msgstr "You taught them well.{end_wait}"
+
+msgctxt "MsgTalkImil3"
+msgid "16123"
+msgstr "I taught them cuts and\ncolds.{end_wait}"
+
+msgctxt "MsgTalkImil4"
+msgid "16124"
+msgstr "We could go back for a\nday.{end_wait}"
+
+msgctxt "MsgTalkImil5"
+msgid "16125"
+msgstr "If I go back, I'll stay.{end_wait}"
+
+msgctxt "MsgTalkImil6"
+msgid "16126"
+msgstr "Do you want to?{end_wait}"
+
+msgctxt "MsgTalkImil7"
+msgid "16127"
+msgstr "Yes.{end_wait}"
+
+msgctxt "MsgTalkImil8"
+msgid "16128"
+msgstr "But I was supposed to\nguard that lighthouse, and\nit's lit.{end_wait}"
+
+msgctxt "MsgTalkImil9"
+msgid "16129"
+msgstr "Then we'll stop them at\nthe next one.{end_wait}"
+
+msgctxt "MsgTalkHeat"
+msgid "16130"
+msgstr "The Heat"
+
+msgctxt "MsgTalkHeat1"
+msgid "16131"
+msgstr "Your face is really red,\nMia.{end_wait}"
+
+msgctxt "MsgTalkHeat2"
+msgid "16132"
+msgstr "I'm fine.{end_wait}"
+
+msgctxt "MsgTalkHeat3"
+msgid "16133"
+msgstr "Have you ever been\nanywhere warm?{end_wait}"
+
+msgctxt "MsgTalkHeat4"
+msgid "16134"
+msgstr "Imil has a summer.{end_wait}"
+
+msgctxt "MsgTalkHeat5"
+msgid "16135"
+msgstr "Is it hot?{end_wait}"
+
+msgctxt "MsgTalkHeat6"
+msgid "16136"
+msgstr "The snow gets softer.{end_wait}"
+
+msgctxt "MsgTalkHeat7"
+msgid "16137"
+msgstr "Take the cloak off, then!{end_wait}"
+
+msgctxt "MsgTalkHeat8"
+msgid "16138"
+msgstr "I'm fine.{end_wait}"
+
+msgctxt "MsgTalkHeat9"
+msgid "16139"
+msgstr "Somebody give her some\nwater.{end_wait}"
+
+msgctxt "MsgTalkColosso"
+msgid "16140"
+msgstr "Colosso"
+
+msgctxt "MsgTalkColosso1"
+msgid "16141"
+msgstr "You won Colosso! Why\naren't you happy?{end_wait}"
+
+msgctxt "MsgTalkColosso2"
+msgid "16142"
+msgstr "They cheered when he fell\ndown.{end_wait}"
+
+msgctxt "MsgTalkColosso3"
+msgid "16143"
+msgstr "They'd have cheered if\nyou had, too.{end_wait}"
+
+msgctxt "MsgTalkColosso4"
+msgid "16144"
+msgstr "I wouldn't have.{end_wait}"
+
+msgctxt "MsgTalkColosso5"
+msgid "16145"
+msgstr "I know. I heard you.{end_wait}"
+
+msgctxt "MsgTalkColosso6"
+msgid "16146"
+msgstr "Are you hurt?{end_wait}"
+
+msgctxt "MsgTalkColosso7"
+msgid "16147"
+msgstr "No. I'm tired of being\nhere.{end_wait}"
+
+msgctxt "MsgTalkColosso8"
+msgid "16148"
+msgstr "Saturos didn't stop to\nwatch. We should go.{end_wait}"
+
+msgctxt "MsgHavenName"
+msgid "16149"
+msgstr "Reedhaven"
+
+msgctxt "MsgHavenBramNames"
+msgid "16150"
+msgstr "Cassian asked for our\nnames. We gave him the\nbowl back and left.{end_wait}"
+
+msgctxt "MsgHavenIsaacWhere"
+msgid "16151"
+msgstr "Where will you go?{end_wait}"
+
+msgctxt "MsgHavenBramNamaris"
+msgid "16152"
+msgstr "Namaris. They say it's\nwarm there.{end_wait}"
+
+msgctxt "MsgHavenIvanWho"
+msgid "16153"
+msgstr "Who says that?{end_wait}"
+
+msgctxt "MsgHavenBramWoman"
+msgid "16154"
+msgstr "The woman who came about\nthe drains. She was very\nkind.{end_wait}"
+
+msgctxt "MsgHavenGaretBet"
+msgid "16155"
+msgstr "I bet she was.{end_wait}"
+
+msgctxt "MsgHavenBramNails"
+msgid "16156"
+msgstr "I'm out of nails.{page_break}There's a box in the Lower\nQuays' storehouse, but\nit's under water.{end_wait}"
+
+msgctxt "MsgHavenBramNailsDry"
+msgid "16157"
+msgstr "I'm out of nails. There's\na box in the storehouse in\nthe Lower Quays.{page_break}Can you bring it to me?{end_wait}"
+
+msgctxt "MsgHavenBramAll"
+msgid "16158"
+msgstr "That's all of it! She'll\nbe ready by morning.{end_wait}"
+
+msgctxt "MsgHavenIsaacLeave"
+msgid "16159"
+msgstr "Will you still leave?{end_wait}"
+
+msgctxt "MsgHavenBramTake"
+msgid "16160"
+msgstr "The water's down. Half of\nthem want to go home now.{page_break}You take the boat.{end_wait}"
+
+msgctxt "MsgHavenBramTar"
+msgid "16161"
+msgstr "The tar's still wet. Don't\nlean on her.{end_wait}"
+
+msgctxt "MsgHavenMan"
+msgid "16162"
+msgstr "That red board's my front\ndoor. I still knock on it.{end_wait}"
+
+msgctxt "MsgHavenManAfter"
+msgid "16163"
+msgstr "I guess I don't have a\nfront door now.{end_wait}"
+
+msgctxt "MsgHavenOldWoman"
+msgid "16164"
+msgstr "I packed the first day.\nI've been sitting on this\nbag ever since.{end_wait}"
+
+msgctxt "MsgHavenOldWomanAfter"
+msgid "16165"
+msgstr "I'm going home. Somebody\ncan carry the bag.{end_wait}"
+
+msgctxt "MsgHavenChildSun"
+msgid "16166"
+msgstr "Bram says there's a sun in\nNamaris. What does it do?{end_wait}"
+
+msgctxt "MsgHavenMiaSun"
+msgid "16167"
+msgstr "It keeps you warm. It's\nnice to sit in.{end_wait}"
+
+msgctxt "MsgHavenChildHurt"
+msgid "16168"
+msgstr "Does it hurt?{end_wait}"
+
+msgctxt "MsgHavenMiaLong"
+msgid "16169"
+msgstr "Only if you stay out too\nlong.{end_wait}"
+
+msgctxt "MsgHavenCook"
+msgid "16170"
+msgstr "Fish again. If you find\nanything that isn't fish,\nI'll trade you for it.{end_wait}"
+
+msgctxt "MsgHavenCookAfter"
+msgid "16171"
+msgstr "I'm cooking for the trip\nhome. It's fish.{end_wait}"
+
+msgctxt "MsgHavenHelper"
+msgid "16172"
+msgstr "We're out of nails. We\npulled these out of my\nmom's roof.{end_wait}"
+
+msgctxt "MsgHavenHelperAfter"
+msgid "16173"
+msgstr "Bram checks every nail\ntwice. He says you don't\nget to swim back.{end_wait}"
+
+msgctxt "MsgHavenLetter"
+msgid "16174"
+msgstr "\"There's room for you in\nNamaris. It's warm. Bring\nthe children. M.\"{end_wait}"
+
+msgctxt "MsgHavenGaretM"
+msgid "16175"
+msgstr "Who's M?{end_wait}"
+
+msgctxt "MsgHavenIvanM"
+msgid "16176"
+msgstr "It doesn't say.{end_wait}"
+
+msgctxt "MsgHavenNailBox"
+msgid "16177"
+msgstr "A box of iron nails.{end_wait}"
+
+msgctxt "MsgHavenNailTake"
+msgid "16178"
+msgstr "{protagonist_name} takes the box\nof nails.{end_wait}"
+
+msgctxt "MsgJournalWhoBram"
+msgid "16179"
+msgstr "Bram, Reedhaven"
+
+msgctxt "MsgJournalAskBram"
+msgid "16180"
+msgstr "Bring him the box of nails from the\nstorehouse in the Lower Quays."
+
+msgctxt "MsgJournalGoalBoat"
+msgid "16181"
+msgstr "Bram is giving us the boat to\nNamaris. The tar has to dry first."
+
+msgctxt "MsgTalkHeart"
+msgid "16182"
+msgstr "Heart"
+
+msgctxt "MsgTalkHeart1"
+msgid "16183"
+msgstr "She said you ruined her\nface.{end_wait}"
+
+msgctxt "MsgTalkHeart2"
+msgid "16184"
+msgstr "I heard her.{end_wait}"
+
+msgctxt "MsgTalkHeart3"
+msgid "16185"
+msgstr "Had you ever met her\nbefore?{end_wait}"
+
+msgctxt "MsgTalkHeart4"
+msgid "16186"
+msgstr "No. I'd remember.{end_wait}"
+
+msgctxt "MsgTalkHeart5"
+msgid "16187"
+msgstr "Then who's Matthew?{end_wait}"
+
+msgctxt "MsgTalkHeart6"
+msgid "16188"
+msgstr "I don't know. Somebody who\nlooks like me.{end_wait}"
+
+msgctxt "MsgTalkHeart7"
+msgid "16189"
+msgstr "She wasn't lying. She\nreally thinks it was you.{end_wait}"
+
+msgctxt "MsgTalkHeart8"
+msgid "16190"
+msgstr "{actor_name:4}, could you heal her\nface?{end_wait}"
+
+msgctxt "MsgTalkHeart9"
+msgid "16191"
+msgstr "No.{end_wait}"
+
+msgctxt "MsgTalkHeart10"
+msgid "16192"
+msgstr "I could close the wound.\nThat isn't what hurts her\nmost.{end_wait}"
+
+msgctxt "MsgTalkHeart11"
+msgid "16193"
+msgstr "She can't even look at you,\n{actor_name:1}. I can't heal that.{end_wait}"
+
+msgctxt "MsgTalkHeart12"
+msgid "16194"
+msgstr "...Then I'll keep telling\nher my name.{end_wait}"
+
+msgctxt "MsgGrottoName"
+msgid "16195"
+msgstr "Cascade Grotto"
+
+msgctxt "MsgGrottoGaretHer"
+msgid "16196"
+msgstr "Was that her?{end_wait}"
+
+msgctxt "MsgGrottoIvanLooked"
+msgid "16197"
+msgstr "She looked right at us.{end_wait}"
+
+msgctxt "MsgGrottoIsaacMove"
+msgid "16198"
+msgstr "Let's keep moving.{end_wait}"
+
+msgctxt "MsgGrottoIvanHeavy"
+msgid "16199"
+msgstr "I can't move this one.\nThere's too much water.{end_wait}"
+
+msgctxt "MsgBridgeMother"
+msgid "16200"
+msgstr "My husband's still back\nthere!{end_wait}"
+
+msgctxt "MsgBridgeRope"
+msgid "16201"
+msgstr "The rope won't take\nanother.{end_wait}"
+
+msgctxt "MsgBridgeWait"
+msgid "16202"
+msgstr "Wait! Wait for me!{end_wait}"
+
+msgctxt "MsgBridgeGaret"
+msgid "16203"
+msgstr "Hey! There's one more!{end_wait}"
+
+msgctxt "MsgBridgeAlways"
+msgid "16204"
+msgstr "There's always one more.{end_wait}"
+
+msgctxt "MsgBridgeSpear"
+msgid "16205"
+msgstr "Put the spear down.{end_wait}"
+
+msgctxt "MsgBridgeSnaps"
+msgid "16206"
+msgstr "If it snaps, all of them\nfall. Do you want that?{end_wait}"
+
+msgctxt "MsgBridgeHold"
+msgid "16207"
+msgstr "We'll hold the rope.{end_wait}"
+
+msgctxt "MsgBridgeMoving"
+msgid "16208"
+msgstr "You're not going to move,\nare you?{end_wait}"
+
+msgctxt "MsgBridgeNo"
+msgid "16209"
+msgstr "No.{end_wait}"
+
+msgctxt "MsgBridgeOw"
+msgid "16210"
+msgstr "Ow. All right, all right!\nLeave it up.{end_wait}"
+
+msgctxt "MsgBridgeLate"
+msgid "16211"
+msgstr "You're late!{end_wait}"
+
+msgctxt "MsgBridgeShoe"
+msgid "16212"
+msgstr "I lost a shoe.{end_wait}"
+
+msgctxt "MsgBridgeWhere"
+msgid "16213"
+msgstr "Where are you taking them?{end_wait}"
+
+msgctxt "MsgBridgeNamaris"
+msgid "16214"
+msgstr "Namaris. I bring them over,\nand a friend finds them a\nbed.{end_wait}"
+
+msgctxt "MsgBridgeBeds"
+msgid "16215"
+msgstr "Are there enough beds?{end_wait}"
+
+msgctxt "MsgBridgeGoing"
+msgid "16216"
+msgstr "...I should get going.{end_wait}"
+
+msgctxt "MsgAbilityHeronSkim"
+msgid "16217"
+msgstr "Skim"
+
+msgctxt "MsgAbilityMawGulp"
+msgid "16218"
+msgstr "Gulp"
+
+msgctxt "MsgEnemyFallsHeron"
+msgid "16219"
+msgstr "Falls Heron"
+
+msgctxt "MsgEnemyGrottoMaw"
+msgid "16220"
+msgstr "Grotto Maw"
+
+msgctxt "MsgRoostManFalls"
+msgid "16221"
+msgstr "They went east, to a cave\nwith waterfalls in it.{end_wait}"
+
+msgctxt "MsgJournalGoalFalls"
+msgid "16222"
+msgstr "A woman takes people away, and nobody\nhears from them again. She went east\nwith the last ones, to a cave with\nwaterfalls in it."
+
+msgctxt "MsgJournalGoalKeres"
+msgid "16223"
+msgstr "Keres takes families over the bridge\nand on to Namaris. We'll need a boat\nto follow them. Somebody might be\nbuilding one on the western beach."
+
+msgctxt "MsgStewardBoat"
+msgid "16224"
+msgstr "Don't get in that boat.{end_wait}"
+
+msgctxt "MsgStewardWho"
+msgid "16225"
+msgstr "Who are you?{end_wait}"
+
+msgctxt "MsgStewardMaelis"
+msgid "16226"
+msgstr "Maelis. I was the king's\nsteward.{end_wait}"
+
+msgctxt "MsgStewardLetter"
+msgid "16227"
+msgstr "We read your letter.{end_wait}"
+
+msgctxt "MsgStewardFinish"
+msgid "16228"
+msgstr "The one you didn't finish.{end_wait}"
+
+msgctxt "MsgStewardTold"
+msgid "16229"
+msgstr "I was told to let you\ncome. I'm not going to.{end_wait}"
+
+msgctxt "MsgStewardWhy"
+msgid "16230"
+msgstr "Why not?{end_wait}"
+
+msgctxt "MsgStewardSix"
+msgid "16231"
+msgstr "There are six places. One\nof them is mine.{end_wait}"
+
+msgctxt "MsgStewardWhere"
+msgid "16232"
+msgstr "Six places where?{end_wait}"
+
+msgctxt "MsgStewardBurn"
+msgid "16233"
+msgstr "Burn the boat.{end_wait}"
+
+msgctxt "MsgStewardLeave"
+msgid "16234"
+msgstr "Leave it alone!{end_wait}"
+
+msgctxt "MsgStewardTake"
+msgid "16235"
+msgstr "Go on, then. Take it.{end_wait}"
+
+msgctxt "MsgStewardLooking"
+msgid "16236"
+msgstr "The registrar's still\nlooking for you.{end_wait}"
+
+msgctxt "MsgStewardStop"
+msgid "16237"
+msgstr "...Tell him to stop.{end_wait}"
+
+msgctxt "MsgStewardYou"
+msgid "16238"
+msgstr "You tell him.{end_wait}"
+
+msgctxt "MsgJournalGoalSteward"
+msgid "16239"
+msgstr "Maelis was the king's steward. She\ntried to burn Bram's boat so we\ncouldn't get to Namaris. We can\nleave when the tar's dry."
+
+msgctxt "MsgTalkShoe"
+msgid "16240"
+msgstr "One Shoe"
+
+msgctxt "MsgTalkShoe1"
+msgid "16241"
+msgstr "How do you lose one shoe?{end_wait}"
+
+msgctxt "MsgTalkShoe2"
+msgid "16242"
+msgstr "He was running.{end_wait}"
+
+msgctxt "MsgTalkShoe3"
+msgid "16243"
+msgstr "I run all the time. I've\nstill got both.{end_wait}"
+
+msgctxt "MsgTalkShoe4"
+msgid "16244"
+msgstr "You lost a boot in Imil.{end_wait}"
+
+msgctxt "MsgTalkShoe5"
+msgid "16245"
+msgstr "That was snow!{end_wait}"
+
+msgctxt "MsgTalkShoe6"
+msgid "16246"
+msgstr "We should've given him a\npair.{end_wait}"
+
+msgctxt "MsgTalkShoe7"
+msgid "16247"
+msgstr "He's gone, {actor_name:1}.{end_wait}"
+
+msgctxt "MsgTalkShoe8"
+msgid "16248"
+msgstr "I know.{end_wait}"
+
+msgctxt "MsgAbilityCartSlam"
+msgid "16249"
+msgstr "Cart Slam"
+
+msgctxt "MsgAbilitySpiltGrain"
+msgid "16250"
+msgstr "Spilt Grain"
+
+msgctxt "MsgAbilityClawSnap"
+msgid "16251"
+msgstr "Claw Snap"
+
+msgctxt "MsgAbilitySidelong"
+msgid "16252"
+msgstr "Sidelong"
+
+msgctxt "MsgAbilityTrample"
+msgid "16253"
+msgstr "Trample"
+
+msgctxt "MsgEnemyWheelback"
+msgid "16254"
+msgstr "Wheelback"
+
+msgctxt "MsgHalfWheelback"
+msgid "16255"
+msgstr "{argument_actor_name:1} pulls its legs in and rocks back."
+
+msgctxt "MsgHuntCartSplits"
+msgid "16256"
+msgstr "The cart is splitting!"
+
+msgctxt "MsgHuntCartBreaks"
+msgid "16257"
+msgstr "The cart falls to pieces!"
+
+msgctxt "MsgHuntNotice"
+msgid "16258"
+msgstr "WHEELBACK{page_break}It took a grain cart off\nthe Eldermere road.{page_break}3000 coins. Ask the carter.\nOdda.{end_wait}"
+
+msgctxt "MsgHuntNoticeDone"
+msgid "16259"
+msgstr "WHEELBACK{page_break}Somebody has drawn a line\nthrough it.{end_wait}"
+
+msgctxt "MsgHuntOddaFight"
+msgid "16260"
+msgstr "Can you fight?{end_wait}"
+
+msgctxt "MsgHuntIsaacYes"
+msgid "16261"
+msgstr "Yes.{end_wait}"
+
+msgctxt "MsgHuntOddaPay"
+msgid "16262"
+msgstr "I put up the board. I pay\nfor whatever's on it.{end_wait}"
+
+msgctxt "MsgHuntGaretWhy"
+msgid "16263"
+msgstr "Why you?{end_wait}"
+
+msgctxt "MsgHuntOddaHusband"
+msgid "16264"
+msgstr "My husband did this work.\nHe didn't come home from\nthe last one.{end_wait}"
+
+msgctxt "MsgHuntGaretSorry"
+msgid "16265"
+msgstr "I'm sorry.{end_wait}"
+
+msgctxt "MsgHuntOddaBoard"
+msgid "16266"
+msgstr "Read the board. Say no if\nit's too much for you.{end_wait}"
+
+msgctxt "MsgHuntOddaCarter"
+msgid "16267"
+msgstr "Talk to the carter first.\nHe's seen it.{end_wait}"
+
+msgctxt "MsgHuntOddaDead"
+msgid "16268"
+msgstr "Is it dead?{end_wait}"
+
+msgctxt "MsgHuntGaretDead"
+msgid "16269"
+msgstr "Yeah.{end_wait}"
+
+msgctxt "MsgHuntOddaAll"
+msgid "16270"
+msgstr "All four of you came back?{end_wait}"
+
+msgctxt "MsgHuntMiaAll"
+msgid "16271"
+msgstr "All four.{end_wait}"
+
+msgctxt "MsgHuntOddaGood"
+msgid "16272"
+msgstr "Good. Good. Here's your\nmoney.{end_wait}"
+
+msgctxt "MsgHuntOddaShield"
+msgid "16273"
+msgstr "And this. My husband made\nit from the shell of\nanother one.{end_wait}"
+
+msgctxt "MsgHuntOddaAfter"
+msgid "16274"
+msgstr "I count everyone who comes\nback now.{end_wait}"
+
+msgctxt "MsgHuntCarterCart"
+msgid "16275"
+msgstr "It's wearing my cart.{end_wait}"
+
+msgctxt "MsgHuntGaretWearing"
+msgid "16276"
+msgstr "Wearing it?{end_wait}"
+
+msgctxt "MsgHuntCarterBack"
+msgid "16277"
+msgstr "I'd like it back, if\nthere's any left.{end_wait}"
+
+msgctxt "MsgHuntCarterWhere"
+msgid "16278"
+msgstr "It was lying by the road\nat Eldermere. It looked\nlike I'd tipped it over.{end_wait}"
+
+msgctxt "MsgHuntCarterAfter"
+msgid "16279"
+msgstr "You brought me a wheel!\nI only need three more.{end_wait}"
+
+msgctxt "MsgHuntIvanCart"
+msgid "16280"
+msgstr "That's the carter's cart.{end_wait}"
+
+msgctxt "MsgHuntGaretMoved"
+msgid "16281"
+msgstr "It moved!{end_wait}"
+
+msgctxt "MsgHuntGaretCart"
+msgid "16282"
+msgstr "So much for the cart.{end_wait}"
+
+msgctxt "MsgHuntMiaWheel"
+msgid "16283"
+msgstr "There's one good wheel.\nWe'll take him that.{end_wait}"
+
+msgctxt "MsgJournalWhoOdda"
+msgid "16284"
+msgstr "Odda, Caer Vareth"
+
+msgctxt "MsgJournalAskWheelback"
+msgid "16285"
+msgstr "Kill Wheelback. It wears a grain\ncart, by the road at Eldermere."
+
+msgctxt "MsgDuskName"
+msgid "16286"
+msgstr "Duskwatch"
+
+msgctxt "MsgDuskGuardOutside"
+msgid "16287"
+msgstr "You're from outside?{end_wait}"
+
+msgctxt "MsgDuskIsaacBoat"
+msgid "16288"
+msgstr "We came by boat.{end_wait}"
+
+msgctxt "MsgDuskGuardMany"
+msgid "16289"
+msgstr "How many?{end_wait}"
+
+msgctxt "MsgDuskGaretFour"
+msgid "16290"
+msgstr "Four.{end_wait}"
+
+msgctxt "MsgDuskGuardIn"
+msgid "16291"
+msgstr "Come in, quick! You're\nletting the heat out.{end_wait}"
+
+msgctxt "MsgDuskGuardNot"
+msgid "16292"
+msgstr "Nobody comes in tonight.\nGo back to your boat.{end_wait}"
+
+msgctxt "MsgDuskGuardAfter"
+msgid "16293"
+msgstr "They knocked for two\nnights. I was told not to\nopen.{end_wait}"
+
+msgctxt "MsgDuskGuardIdle"
+msgid "16294"
+msgstr "Stay by the vent. It gets\nworse near the columns.{end_wait}"
+
+msgctxt "MsgDuskWomanSit"
+msgid "16295"
+msgstr "Sit down. You're blue.{end_wait}"
+
+msgctxt "MsgDuskMiaThanks"
+msgid "16296"
+msgstr "Thank you.{end_wait}"
+
+msgctxt "MsgDuskGaretCoat"
+msgid "16297"
+msgstr "This coat's frozen stiff.{end_wait}"
+
+msgctxt "MsgDuskWomanSon"
+msgid "16298"
+msgstr "That's my son's. He's just\nacross the street.{end_wait}"
+
+msgctxt "MsgDuskGaretBring"
+msgid "16299"
+msgstr "Should we bring it to him?{end_wait}"
+
+msgctxt "MsgDuskWomanClosed"
+msgid "16300"
+msgstr "They closed the street.{end_wait}"
+
+msgctxt "MsgDuskIsaacWho"
+msgid "16301"
+msgstr "Who did?{end_wait}"
+
+msgctxt "MsgDuskWomanMakaria"
+msgid "16302"
+msgstr "Makaria. There wasn't\nenough heat for everyone.{end_wait}"
+
+msgctxt "MsgDuskIvanWhere"
+msgid "16303"
+msgstr "Where is he now?{end_wait}"
+
+msgctxt "MsgDuskWomanWarm"
+msgid "16304"
+msgstr "Somewhere warm. He hasn't\nwritten yet.{end_wait}"
+
+msgctxt "MsgDuskWomanIdle"
+msgid "16305"
+msgstr "It'll be dry by the time he\ncomes for it.{end_wait}"
+
+msgctxt "MsgDuskWomanAfter"
+msgid "16306"
+msgstr "Four days. Do they have\nmore than that, where he\nis?{end_wait}"
+
+msgctxt "MsgDuskManGirls"
+msgid "16307"
+msgstr "My girls slept through the\nnight. I'd close that\nstreet again.{end_wait}"
+
+msgctxt "MsgDuskMiaPeople"
+msgid "16308"
+msgstr "What about the people in\nit?{end_wait}"
+
+msgctxt "MsgDuskManTry"
+msgid "16309"
+msgstr "I try not to think about it.{end_wait}"
+
+msgctxt "MsgDuskManAfter"
+msgid "16310"
+msgstr "Four days. What do I tell my\ngirls?{end_wait}"
+
+msgctxt "MsgDuskMelWarmer"
+msgid "16311"
+msgstr "It's warmer than yesterday!{end_wait}"
+
+msgctxt "MsgDuskIvanIce"
+msgid "16312"
+msgstr "There's ice on it.{end_wait}"
+
+msgctxt "MsgDuskMelHill"
+msgid "16313"
+msgstr "You're the ones from the\nhill.{end_wait}"
+
+msgctxt "MsgDuskMiaKnow"
+msgid "16314"
+msgstr "Does anybody here know?{end_wait}"
+
+msgctxt "MsgDuskMelVoice"
+msgid "16315"
+msgstr "Please keep your voice\ndown.{end_wait}"
+
+msgctxt "MsgDuskIsaacTell"
+msgid "16316"
+msgstr "Tell them. Or I will.{end_wait}"
+
+msgctxt "MsgDuskMelCant"
+msgid "16317"
+msgstr "I can't let you.{end_wait}"
+
+msgctxt "MsgDuskIvanDays"
+msgid "16318"
+msgstr "She's been counting days.\nThere are four left.{end_wait}"
+
+msgctxt "MsgDuskManUntil"
+msgid "16319"
+msgstr "Four days until what?{end_wait}"
+
+msgctxt "MsgDuskIsaacHeat"
+msgid "16320"
+msgstr "Until the heat runs out.{end_wait}"
+
+msgctxt "MsgDuskWomanSaid"
+msgid "16321"
+msgstr "You said it was getting\nwarmer!{end_wait}"
+
+msgctxt "MsgDuskMelSorry"
+msgid "16322"
+msgstr "I know. I'm sorry.{end_wait}"
+
+msgctxt "MsgDuskGaretFrom"
+msgid "16323"
+msgstr "Where does the heat come\nfrom?{end_wait}"
+
+msgctxt "MsgDuskMelCathedral"
+msgid "16324"
+msgstr "The cathedral, past the\nforest. Nobody's come back\nfrom there.{end_wait}"
+
+msgctxt "MsgDuskIsaacGo"
+msgid "16325"
+msgstr "Then we'll go.{end_wait}"
+
+msgctxt "MsgDuskGauge"
+msgid "16326"
+msgstr "There's ice on the glass.\nThe needle doesn't move.{end_wait}"
+
+msgctxt "MsgDuskGuardBoy"
+msgid "16327"
+msgstr "He walked in by himself. He\nwon't talk to anybody.{end_wait}"
+
+msgctxt "MsgDuskPimRemember"
+msgid "16328"
+msgstr "She said she'd remember my\nname.{end_wait}"
+
+msgctxt "MsgDuskIvanTess"
+msgid "16329"
+msgstr "Tess.{end_wait}"
+
+msgctxt "MsgDuskIsaacPim"
+msgid "16330"
+msgstr "We remember it. You're Pim.{end_wait}"
+
+msgctxt "MsgDuskGaretOwn"
+msgid "16331"
+msgstr "Is he staying here on his\nown?{end_wait}"
+
+msgctxt "MsgDuskWomanBed"
+msgid "16332"
+msgstr "He can have my son's bed.{end_wait}"
+
+msgctxt "MsgDuskPimAfter"
+msgid "16333"
+msgstr "Her other eye came off. The\nlady sewed it back on.{end_wait}"
+
+msgctxt "MsgDuskInn"
+msgid "16334"
+msgstr "The beds are warm. That's\nall I can promise.{end_wait}"
+
+msgctxt "MsgHavenBramReady"
+msgid "16335"
+msgstr "The tar's dry. Do you want\nto go now?{end_wait}"
+
+msgctxt "MsgHavenBramWait"
+msgid "16336"
+msgstr "She'll be here.{end_wait}"
+
+msgctxt "MsgHavenBramOver"
+msgid "16337"
+msgstr "Get in, then. We'll tow your\nship behind us.{end_wait}"
+
+msgctxt "MsgJournalGoalDusk"
+msgid "16338"
+msgstr "Duskwatch keeps the heat in by\nkeeping people out. Find out what's\nwrong with the vent."
+
+msgctxt "MsgJournalGoalCathedral"
+msgid "16339"
+msgstr "There are four days of heat left. It\ncomes from the cathedral, past the\nviolet forest."
+
+msgctxt "MsgJournalGoalLanded"
+msgid "16340"
+msgstr "Bram has put us ashore in Namaris.\nThere's a light in the west, above\nthe beach."
+
+msgctxt "MsgVioletName"
+msgid "16341"
+msgstr "Violet Forest"
+
+msgctxt "MsgVioletTess"
+msgid "16342"
+msgstr "It's me! Tess!{end_wait}"
+
+msgctxt "MsgVioletGaretStay"
+msgid "16343"
+msgstr "Stay right there.{end_wait}"
+
+msgctxt "MsgVioletIvanAte"
+msgid "16344"
+msgstr "You ate with them. Then you\ngave them up.{end_wait}"
+
+msgctxt "MsgVioletBlanket"
+msgid "16345"
+msgstr "They gave me the good\nblanket. I felt a little\nbad.{end_wait}"
+
+msgctxt "MsgVioletNo"
+msgid "16346"
+msgstr "No, I didn't.{end_wait}"
+
+msgctxt "MsgVioletMiaPim"
+msgid "16347"
+msgstr "Where's Pim's mother?{end_wait}"
+
+msgctxt "MsgVioletFind"
+msgid "16348"
+msgstr "I don't know. I only find\nthem.{end_wait}"
+
+msgctxt "MsgVioletIsaacWay"
+msgid "16349"
+msgstr "Get out of our way.{end_wait}"
+
+msgctxt "MsgVioletCount"
+msgid "16350"
+msgstr "Run if you want. I'll count\nto twenty.{end_wait}"
+
+msgctxt "MsgVioletIsaacNot"
+msgid "16351"
+msgstr "We're not running.{end_wait}"
+
+msgctxt "MsgVioletOw"
+msgid "16352"
+msgstr "Ow! All right, you win this\none.{end_wait}"
+
+msgctxt "MsgVioletGaretAway"
+msgid "16353"
+msgstr "She's getting away!{end_wait}"
+
+msgctxt "MsgVioletIsaacLet"
+msgid "16354"
+msgstr "Let her go. We've got four\ndays.{end_wait}"
+
+msgctxt "MsgSolaceName"
+msgid "16355"
+msgstr "Solace-Terrace"
+
+msgctxt "MsgSolaceHello"
+msgid "16356"
+msgstr "Hello?{end_wait}"
+
+msgctxt "MsgSolaceFires"
+msgid "16357"
+msgstr "The fires are cold.{end_wait}"
+
+msgctxt "MsgSolaceStreet"
+msgid "16358"
+msgstr "There's a street name on\nthis door. It's from\nDuskwatch.{end_wait}"
+
+msgctxt "MsgSolaceSon"
+msgid "16359"
+msgstr "That's where her son lived.\nThe woman with the coat.{end_wait}"
+
+msgctxt "MsgSolaceMakaria"
+msgid "16360"
+msgstr "Makaria sent them here. She\nthinks they're safe.{end_wait}"
+
+msgctxt "MsgSolaceBlankets"
+msgid "16361"
+msgstr "They all brought blankets.{end_wait}"
+
+msgctxt "MsgSolaceBoy"
+msgid "16362"
+msgstr "The boy from the market. Did\nhe make it to Duskwatch?{end_wait}"
+
+msgctxt "MsgSolacePim"
+msgid "16363"
+msgstr "Pim? That was you?{end_wait}"
+
+msgctxt "MsgSolaceTell"
+msgid "16364"
+msgstr "Did he tell them?{end_wait}"
+
+msgctxt "MsgSolaceTwoDays"
+msgid "16365"
+msgstr "He couldn't talk for two\ndays.{end_wait}"
+
+msgctxt "MsgSolaceGood"
+msgid "16366"
+msgstr "Good. Then you know.{end_wait}"
+
+msgctxt "MsgSolaceMiaPeople"
+msgid "16367"
+msgstr "These people didn't do\nanything to you.{end_wait}"
+
+msgctxt "MsgSolaceOwnTown"
+msgid "16368"
+msgstr "I did my own town first. My\nmother was in there. I heard\nher.{end_wait}"
+
+msgctxt "MsgSolaceNext"
+msgid "16369"
+msgstr "You're not going to the next\none.{end_wait}"
+
+msgctxt "MsgSolaceEnough"
+msgid "16370"
+msgstr "That's enough.{end_wait}"
+
+msgctxt "MsgSolaceWho"
+msgid "16371"
+msgstr "Who's going to tell that\nwoman about her son?{end_wait}"
+
+msgctxt "MsgSolaceIWill"
+msgid "16372"
+msgstr "I will.{end_wait}"
+
+msgctxt "MsgSolaceShut"
+msgid "16373"
+msgstr "It's shut. There's a street\nname on it.{end_wait}"
+
+msgctxt "MsgSolaceBed"
+msgid "16374"
+msgstr "The bed's made.{end_wait}"
+
+msgctxt "MsgSolaceSoup"
+msgid "16375"
+msgstr "The soup is frozen.{end_wait}"
+
+msgctxt "MsgCanyonName"
+msgid "16376"
+msgstr "Ropewalk Canyon"
+
+msgctxt "MsgTellFound"
+msgid "16377"
+msgstr "We found where they sent\nhim.{end_wait}"
+
+msgctxt "MsgTellEating"
+msgid "16378"
+msgstr "Is he eating?{end_wait}"
+
+msgctxt "MsgTellNobody"
+msgid "16379"
+msgstr "There's nobody there. I'm\nsorry.{end_wait}"
+
+msgctxt "MsgTellColor"
+msgid "16380"
+msgstr "What color was his blanket?{end_wait}"
+
+msgctxt "MsgTellRed"
+msgid "16381"
+msgstr "Red.{end_wait}"
+
+msgctxt "MsgTellGave"
+msgid "16382"
+msgstr "I gave him that one.{end_wait}"
+
+msgctxt "MsgCanyonClosed"
+msgid "16383"
+msgstr "You again. The bridge is\nclosed.{end_wait}"
+
+msgctxt "MsgCanyonWhen"
+msgid "16384"
+msgstr "The people you brought over.\nWhen did you last hear from\nthem?{end_wait}"
+
+msgctxt "MsgCanyonBusy"
+msgid "16385"
+msgstr "They're busy. They're\nbuilding.{end_wait}"
+
+msgctxt "MsgCanyonEleven"
+msgid "16386"
+msgstr "I wrote to them eleven\ntimes.{end_wait}"
+
+msgctxt "MsgCanyonNotTold"
+msgid "16387"
+msgstr "You didn't tell me that.{end_wait}"
+
+msgctxt "MsgCanyonEmpty"
+msgid "16388"
+msgstr "We were there. It's empty.{end_wait}"
+
+msgctxt "MsgCanyonFriend"
+msgid "16389"
+msgstr "No. A friend looks after\nthem.{end_wait}"
+
+msgctxt "MsgCanyonRedHair"
+msgid "16390"
+msgstr "Red hair? Black armor?{end_wait}"
+
+msgctxt "MsgCanyonHow"
+msgid "16391"
+msgstr "...How do you know that?{end_wait}"
+
+msgctxt "MsgCanyonKilled"
+msgid "16392"
+msgstr "She killed them.{end_wait}"
+
+msgctxt "MsgCanyonShutUp"
+msgid "16393"
+msgstr "Shut up!{end_wait}"
+
+msgctxt "MsgCanyonCounted"
+msgid "16394"
+msgstr "I counted them across. Every\none.{end_wait}"
+
+msgctxt "MsgCanyonMakaria"
+msgid "16395"
+msgstr "Makaria doesn't know.{end_wait}"
+
+msgctxt "MsgCanyonTell"
+msgid "16396"
+msgstr "We'll tell her.{end_wait}"
+
+msgctxt "MsgCanyonGoOn"
+msgid "16397"
+msgstr "Go on. I'll leave the bridge\nup.{end_wait}"
+
+msgctxt "MsgCanyonRopeDown"
+msgid "16398"
+msgstr "Isaac took the rope down.{end_wait}"
+
+msgctxt "MsgCanyonNoRope"
+msgid "16399"
+msgstr "There's no rope on this\npost.{end_wait}"
+
+msgctxt "MsgEnemyCliffApe"
+msgid "16400"
+msgstr "Cliff Ape"
+
+msgctxt "MsgEnemyFrostTrunk"
+msgid "16401"
+msgstr "Frost Trunk"
+
+msgctxt "MsgAbilityApeRockfall"
+msgid "16402"
+msgstr "Rockfall"
+
+msgctxt "MsgAbilityTrunkRootGrip"
+msgid "16403"
+msgstr "Root Grip"
+
+msgctxt "MsgSunName"
+msgid "16404"
+msgstr "Cathedral of the Flame"
+
+msgctxt "MsgSunStop"
+msgid "16405"
+msgstr "Stop that. People are\nfreezing.{end_wait}"
+
+msgctxt "MsgSunIKnow"
+msgid "16406"
+msgstr "I know.{end_wait}"
+
+msgctxt "MsgSunWhy"
+msgid "16407"
+msgstr "Then why are you doing it?{end_wait}"
+
+msgctxt "MsgSunWayHome"
+msgid "16408"
+msgstr "I need the heat to open the\nway home.{end_wait}"
+
+msgctxt "MsgSunLastTime"
+msgid "16409"
+msgstr "Nobody answered you last\ntime.{end_wait}"
+
+msgctxt "MsgSunOnceMore"
+msgid "16410"
+msgstr "I'm going to call once more.{end_wait}"
+
+msgctxt "MsgSunFound"
+msgid "16411"
+msgstr "Found you!{end_wait}"
+
+msgctxt "MsgSunLeaveHer"
+msgid "16412"
+msgstr "Leave her. She isn't\nfinished.{end_wait}"
+
+msgctxt "MsgSunComeBack"
+msgid "16413"
+msgstr "She'll come back for me.{end_wait}"
+
+msgctxt "MsgSunSheWont"
+msgid "16414"
+msgstr "She won't.{end_wait}"
+
+msgctxt "MsgSunTheBoy"
+msgid "16415"
+msgstr "The boy at the market. What\nwas his name?{end_wait}"
+
+msgctxt "MsgSunWhatBoy"
+msgid "16416"
+msgstr "What boy?{end_wait}"
+
+msgctxt "MsgSunRemember"
+msgid "16417"
+msgstr "You said you'd remember it.{end_wait}"
+
+msgctxt "MsgSunDontKnow"
+msgid "16418"
+msgstr "...I don't know.{end_wait}"
+
+msgctxt "MsgSunPim"
+msgid "16419"
+msgstr "It's Pim.{end_wait}"
+
+msgctxt "MsgSunAnswer"
+msgid "16420"
+msgstr "Did they answer?{end_wait}"
+
+msgctxt "MsgSunNobody"
+msgid "16421"
+msgstr "...No.{end_wait}"
+
+msgctxt "MsgSunColder"
+msgid "16422"
+msgstr "It's still getting colder.{end_wait}"
+
+msgctxt "MsgSunPulling"
+msgid "16423"
+msgstr "Something else is still\npulling the heat out.{end_wait}"
+
+msgctxt "MsgSunHelp"
+msgid "16424"
+msgstr "Lethe: Nemesis! Help me up!"
+
+msgctxt "MsgSunNo"
+msgid "16425"
+msgstr "Nemesis: No."
+
+msgctxt "MsgJournalGoalHeat"
+msgid "16426"
+msgstr "The false sun is still dimming.\nFind out where the heat is going."
+
+msgctxt "MsgFoundryName"
+msgid "16427"
+msgstr "Mirror-Foundry"
+
+msgctxt "MsgFoundryGlare"
+msgid "16428"
+msgstr "The light comes back off\nthe mirrors. You can't see\na thing.{end_wait}"
+
+msgctxt "MsgFoundryDark"
+msgid "16429"
+msgstr "It's too dark to see the\nfloor.{end_wait}"
+
+msgctxt "MsgFoundryCloser"
+msgid "16430"
+msgstr "Don't come any closer.{end_wait}"
+
+msgctxt "MsgFoundryTaking"
+msgid "16431"
+msgstr "You're taking the heat from\nthe outer streets.{end_wait}"
+
+msgctxt "MsgFoundryNotEnough"
+msgid "16432"
+msgstr "There isn't enough for\neveryone.{end_wait}"
+
+msgctxt "MsgFoundryPicked"
+msgid "16433"
+msgstr "So you picked.{end_wait}"
+
+msgctxt "MsgFoundrySomebody"
+msgid "16434"
+msgstr "Somebody had to.{end_wait}"
+
+msgctxt "MsgFoundryDoing"
+msgid "16435"
+msgstr "What's she doing?{end_wait}"
+
+msgctxt "MsgFoundryClosing"
+msgid "16436"
+msgstr "Closing the outer line.\nFor good.{end_wait}"
+
+msgctxt "MsgFoundryPeople"
+msgid "16437"
+msgstr "People still live out\nthere!{end_wait}"
+
+msgctxt "MsgFoundrySouth"
+msgid "16438"
+msgstr "I'll send them south, with\nthe others.{end_wait}"
+
+msgctxt "MsgFoundryDont"
+msgid "16439"
+msgstr "Don't send anyone else.{end_wait}"
+
+msgctxt "MsgFoundryHold"
+msgid "16440"
+msgstr "Keep going, Alecto. I'll\nhold them.{end_wait}"
+
+msgctxt "MsgFoundryWarm"
+msgid "16441"
+msgstr "Hate me if you want.\nThey're warm.{end_wait}"
+
+msgctxt "MsgFoundryArent"
+msgid "16442"
+msgstr "No. They aren't.{end_wait}"
+
+msgctxt "MsgFoundryCounted"
+msgid "16443"
+msgstr "I sent them to a town in\nthe south. I counted them.{end_wait}"
+
+msgctxt "MsgFoundryThere"
+msgid "16444"
+msgstr "We were there.{end_wait}"
+
+msgctxt "MsgFoundrySaw"
+msgid "16445"
+msgstr "Then you saw them.{end_wait}"
+
+msgctxt "MsgFoundrySawAgain"
+msgid "16446"
+msgstr "You saw them.{end_wait}"
+
+msgctxt "MsgFoundryBeds"
+msgid "16447"
+msgstr "The beds were made.{end_wait}"
+
+msgctxt "MsgFoundryWho"
+msgid "16448"
+msgstr "Who told you it was safe?{end_wait}"
+
+msgctxt "MsgFoundryVaelen"
+msgid "16449"
+msgstr "...Vaelen did.{end_wait}"
+
+msgctxt "MsgFoundryOpen"
+msgid "16450"
+msgstr "I'll open the line.{end_wait}"
+
+msgctxt "MsgJournalGoalVaelen"
+msgid "16451"
+msgstr "The outer line is open, but the sun\nis still dim. Somebody left something\nrunning up in the cathedral."
+
+msgctxt "MsgFireCold"
+msgid "16452"
+msgstr "The pipe's still cold.{end_wait}"
+
+msgctxt "MsgFireRunning"
+msgid "16453"
+msgstr "That's the sun. Somebody\nleft something running up\nthere.{end_wait}"
+
+msgctxt "MsgFireStandBack"
+msgid "16454"
+msgstr "Stand back.{end_wait}"
+
+msgctxt "MsgFireThereYouAre"
+msgid "16455"
+msgstr "There you are, {actor_name:1}.\nStand back.{end_wait}"
+
+msgctxt "MsgFireBroke"
+msgid "16456"
+msgstr "You broke it!{end_wait}"
+
+msgctxt "MsgFireWasting"
+msgid "16457"
+msgstr "It was wasting good fire.\nI want it.{end_wait}"
+
+msgctxt "MsgFireTown"
+msgid "16458"
+msgstr "The town won't freeze now.{end_wait}"
+
+msgctxt "MsgJournalGoalFire"
+msgid "16459"
+msgstr "The sun is bright again. See how\nDuskwatch is doing."
+
+msgctxt "MsgFireThanks"
+msgid "16460"
+msgstr "Thank you.{end_wait}"
+
+msgctxt "MsgFireDont"
+msgid "16461"
+msgstr "Don't. I didn't do it for\nthem.{end_wait}"
+
+msgctxt "MsgFireTake"
+msgid "16462"
+msgstr "Are you going to take it?{end_wait}"
+
+msgctxt "MsgFireBigger"
+msgid "16463"
+msgstr "...It's bigger than I\nthought.{end_wait}"
+
+msgctxt "MsgFireColder"
+msgid "16464"
+msgstr "It's colder in here than it\nwas.{end_wait}"
+
+msgctxt "MsgFireStreet"
+msgid "16465"
+msgstr "The street's open again.{end_wait}"
+
+msgctxt "MsgFireGirls"
+msgid "16466"
+msgstr "...My girls have coats.{end_wait}"
+
+msgctxt "MsgFireBlanket"
+msgid "16467"
+msgstr "Do you want a blanket?{end_wait}"
+
+msgctxt "MsgFireGiveIt"
+msgid "16468"
+msgstr "Give it to Pim.{end_wait}"
+
+msgctxt "MsgFireDry"
+msgid "16469"
+msgstr "It's dry. Put it on.{end_wait}"
+
+msgctxt "MsgFireTooBig"
+msgid "16470"
+msgstr "It's too big.{end_wait}"
+
+msgctxt "MsgFireHimToo"
+msgid "16471"
+msgstr "It was too big for him,\ntoo.{end_wait}"
+
+msgctxt "MsgFireNames"
+msgid "16472"
+msgstr "Orsa Vell. Tam Vell.\nTheir girl, Lin.{end_wait}"
+
+msgctxt "MsgFireHowLong"
+msgid "16473"
+msgstr "How long is she going to do\nthat?{end_wait}"
+
+msgctxt "MsgFireSixtyTwo"
+msgid "16474"
+msgstr "There are sixty-two.{end_wait}"
+
+msgctxt "MsgFireStay"
+msgid "16475"
+msgstr "We'll stay.{end_wait}"
+
+msgctxt "MsgFireInfirmary"
+msgid "16476"
+msgstr "I'm taking this back to\nthe Infirmary.{end_wait}"
+
+msgctxt "MsgFireLetIn"
+msgid "16477"
+msgstr "They might not let you in.{end_wait}"
+
+msgctxt "MsgFireDoor"
+msgid "16478"
+msgstr "Then I'll leave it at the\ndoor.{end_wait}"
+
+msgctxt "MsgEnemySnowJackal"
+msgid "16479"
+msgstr "Snow Jackal"
+
+msgctxt "MsgEnemyRimeVulture"
+msgid "16480"
+msgstr "Rime Vulture"
+
+msgctxt "MsgEnemyThicketImp"
+msgid "16481"
+msgstr "Thicket Imp"
+
+msgctxt "MsgEnemyChoirKnight"
+msgid "16482"
+msgstr "Choir Knight"
+
+msgctxt "MsgEnemySlagScorpion"
+msgid "16483"
+msgstr "Slag Scorpion"
+
+msgctxt "MsgEnemyStoker"
+msgid "16484"
+msgstr "Stoker"
+
+msgctxt "MsgAbilityJackalHamstring"
+msgid "16485"
+msgstr "Hamstring"
+
+msgctxt "MsgAbilityVultureColdFeathers"
+msgid "16486"
+msgstr "Cold Feathers"
+
+msgctxt "MsgAbilityImpBarbedSnare"
+msgid "16487"
+msgstr "Barbed Snare"
+
+msgctxt "MsgAbilityKnightHush"
+msgid "16488"
+msgstr "Hush"
+
+msgctxt "MsgAbilityScorpionSlagSting"
+msgid "16489"
+msgstr "Slag Sting"
+
+msgctxt "MsgAbilityStokerOpenFurnace"
+msgid "16490"
+msgstr "Open Furnace"
+
+msgctxt "MsgAbilityJackalHowl"
+msgid "16491"
+msgstr "Howl"
+
+msgctxt "MsgAbilityVulturePickClean"
+msgid "16492"
+msgstr "Pick Clean"
+
+msgctxt "MsgAbilityImpThornDust"
+msgid "16493"
+msgstr "Thorn Dust"
+
+msgctxt "MsgAbilityKnightShieldWall"
+msgid "16494"
+msgstr "Shield Wall"
+
+msgctxt "MsgAbilityScorpionClawLock"
+msgid "16495"
+msgstr "Claw Lock"
+
+msgctxt "MsgAbilityStokerStoke"
+msgid "16496"
+msgstr "Stoke"
+
+msgctxt "MsgEnemyNightOrb"
+msgid "16497"
+msgstr "Night Orb"
+
+msgctxt "MsgEnemyGraveSprite"
+msgid "16498"
+msgstr "Grave Sprite"
+
+msgctxt "MsgEnemyRustBeetle"
+msgid "16499"
+msgstr "Rust Beetle"
+
+msgctxt "MsgEnemyCisternDrake"
+msgid "16500"
+msgstr "Cistern Drake"
+
+msgctxt "MsgEnemyLanternMole"
+msgid "16501"
+msgstr "Lantern Mole"
+
+msgctxt "MsgEnemyDustScorpion"
+msgid "16502"
+msgstr "Dust Scorpion"
+
+msgctxt "MsgEnemySundialHawk"
+msgid "16503"
+msgstr "Sundial Hawk"
+
+msgctxt "MsgEnemyRiteKeeper"
+msgid "16504"
+msgstr "Rite Keeper"
+
+msgctxt "MsgEnemySanctumFiend"
+msgid "16505"
+msgstr "Sanctum Fiend"
+
+msgctxt "MsgAbilityOrbDim"
+msgid "16506"
+msgstr "Dim"
+
+msgctxt "MsgAbilityOrbColdSpark"
+msgid "16507"
+msgstr "Cold Spark"
+
+msgctxt "MsgAbilitySpriteLullaby"
+msgid "16508"
+msgstr "Lullaby"
+
+msgctxt "MsgAbilitySpritePinprick"
+msgid "16509"
+msgstr "Pinprick"
+
+msgctxt "MsgAbilityBeetleRust"
+msgid "16510"
+msgstr "Rust"
+
+msgctxt "MsgAbilityBeetleScuttle"
+msgid "16511"
+msgstr "Scuttle"
+
+msgctxt "MsgAbilityDrakeFoulSpray"
+msgid "16512"
+msgstr "Foul Spray"
+
+msgctxt "MsgAbilityDrakeDive"
+msgid "16513"
+msgstr "Dive"
+
+msgctxt "MsgAbilityMoleLamp"
+msgid "16514"
+msgstr "Lamp Swing"
+
+msgctxt "MsgAbilityMoleCaveIn"
+msgid "16515"
+msgstr "Cave-In"
+
+msgctxt "MsgAbilityDustSting"
+msgid "16516"
+msgstr "Dry Sting"
+
+msgctxt "MsgAbilityDustDigIn"
+msgid "16517"
+msgstr "Dig In"
+
+msgctxt "MsgAbilityHawkNoon"
+msgid "16518"
+msgstr "Noon"
+
+msgctxt "MsgAbilityHawkStoop"
+msgid "16519"
+msgstr "Stoop"
+
+msgctxt "MsgAbilityKeeperKneel"
+msgid "16520"
+msgstr "Kneel"
+
+msgctxt "MsgAbilityKeeperFourKnives"
+msgid "16521"
+msgstr "Four Knives"
+
+msgctxt "MsgAbilityFiendOldFire"
+msgid "16522"
+msgstr "Old Fire"
+
+msgctxt "MsgAbilityFiendBrokenOath"
+msgid "16523"
+msgstr "Broken Oath"
+
+msgctxt "MsgAbilityImpSnatch"
+msgid "16524"
+msgstr "Snatch"
+
+msgctxt "MsgAbilityHawkCircle"
+msgid "16525"
+msgstr "Circle"
+
+msgctxt "MsgAbilityHeadsmanRaiseAxe"
+msgid "16526"
+msgstr "Raise Axe"
+
+msgctxt "MsgAbilityArmorOnGuard"
+msgid "16527"
+msgstr "On Guard"
+
+msgctxt "MsgPressureGrabbed"
+msgid "16528"
+msgstr "{argument_actor_name:1} is caught!"
+
+msgctxt "MsgPressureHeld"
+msgid "16529"
+msgstr "{argument_actor_name:1} can't get free!"
+
+msgctxt "MsgPressureSqueezed"
+msgid "16530"
+msgstr "{argument_actor_name:1} is crushed for {argument_signed_number} damage!"
+
+msgctxt "MsgPressureFree"
+msgid "16531"
+msgstr "{argument_actor_name:1} gets free!"
+
+msgctxt "MsgPressureGuards"
+msgid "16532"
+msgstr "{argument_actor_name:1} stands in front of the others!"
+
+msgctxt "MsgPressureInFront"
+msgid "16533"
+msgstr "{argument_actor_name:1} gets in the way!"
+
+msgctxt "MsgPressureStolen"
+msgid "16534"
+msgstr "{argument_actor_name:1} stole {argument_ability_name}!"
+
+msgctxt "MsgPressureBack"
+msgid "16535"
+msgstr "{argument_actor_name:1} gets {argument_ability_name} back!"
+
+msgctxt "MsgPressureCircles"
+msgid "16536"
+msgstr "It circles above {argument_actor_name:1}!"
+
+msgctxt "MsgPressureLooksAt"
+msgid "16537"
+msgstr "It looks at {argument_actor_name:1}!"
+
+msgctxt "MsgPressureFurious"
+msgid "16538"
+msgstr "{argument_actor_name:1} is furious!"
+
+msgctxt "MsgBookQuarter"
+msgid "16539"
+msgstr "A quarter of the monsters\nare in the Monsterpedia."
+
+msgctxt "MsgBookHalf"
+msgid "16540"
+msgstr "Half of the monsters\nare in the Monsterpedia."
+
+msgctxt "MsgBookThreeQuarters"
+msgid "16541"
+msgstr "Three quarters of the\nmonsters are in the\nMonsterpedia."
+
+msgctxt "MsgBookAll"
+msgid "16542"
+msgstr "Every monster is\nin the Monsterpedia!"
+
+msgctxt "MsgBookNoRoom"
+msgid "16543"
+msgstr "Nobody has room for it.\nLook in here again\nwhen somebody does."
+
+msgctxt "MsgEnemyLonglegs"
+msgid "16544"
+msgstr "Longlegs"
+
+msgctxt "MsgEnemyOldBriar"
+msgid "16545"
+msgstr "Old Briar"
+
+msgctxt "MsgEnemyGrumm"
+msgid "16546"
+msgstr "Grumm"
+
+msgctxt "MsgEnemyLinenJack"
+msgid "16547"
+msgstr "Linen Jack"
+
+msgctxt "MsgEnemyMarrow"
+msgid "16548"
+msgstr "Marrow"
+
+msgctxt "MsgEnemyBrand"
+msgid "16549"
+msgstr "Brand"
+
+msgctxt "MsgEnemyVerdigris"
+msgid "16550"
+msgstr "Verdigris"
+
+msgctxt "MsgEnemyKingsmane"
+msgid "16551"
+msgstr "Kingsmane"
+
+msgctxt "MsgEnemyHobnail"
+msgid "16552"
+msgstr "Hobnail"
+
+msgctxt "MsgEnemyDeepwing"
+msgid "16553"
+msgstr "Deepwing"
+
+msgctxt "MsgEnemyBurrtail"
+msgid "16554"
+msgstr "Burrtail"
+
+msgctxt "MsgEnemyOldGold"
+msgid "16555"
+msgstr "Old Gold"
+
+msgctxt "MsgAbilityLonglegsBolt"
+msgid "16556"
+msgstr "Bolt"
+
+msgctxt "MsgAbilityLonglegsDust"
+msgid "16557"
+msgstr "Kick Dust"
+
+msgctxt "MsgAbilityLonglegsStamp"
+msgid "16558"
+msgstr "Stamp"
+
+msgctxt "MsgAbilityBriarSwallow"
+msgid "16559"
+msgstr "Swallow"
+
+msgctxt "MsgAbilityBriarPollen"
+msgid "16560"
+msgstr "Pollen"
+
+msgctxt "MsgAbilityBriarLash"
+msgid "16561"
+msgstr "Bramble Lash"
+
+msgctxt "MsgAbilityGrummBone"
+msgid "16562"
+msgstr "Bone Club"
+
+msgctxt "MsgAbilityGrummBellow"
+msgid "16563"
+msgstr "Bellow"
+
+msgctxt "MsgAbilityGrummRockfall"
+msgid "16564"
+msgstr "Rockfall"
+
+msgctxt "MsgAbilityLinenWrap"
+msgid "16565"
+msgstr "Wrap Up"
+
+msgctxt "MsgAbilityLinenDust"
+msgid "16566"
+msgstr "Tomb Dust"
+
+msgctxt "MsgAbilityLinenHand"
+msgid "16567"
+msgstr "Cold Hand"
+
+msgctxt "MsgAbilityMarrowRattle"
+msgid "16568"
+msgstr "Rattle"
+
+msgctxt "MsgAbilityMarrowFire"
+msgid "16569"
+msgstr "Grave Fire"
+
+msgctxt "MsgAbilityMarrowBolt"
+msgid "16570"
+msgstr "Skull Bolt"
+
+msgctxt "MsgAbilityBrandPaw"
+msgid "16571"
+msgstr "Paw the Ground"
+
+msgctxt "MsgAbilityBrandGore"
+msgid "16572"
+msgstr "Gore"
+
+msgctxt "MsgAbilityBrandIron"
+msgid "16573"
+msgstr "Hot Iron"
+
+msgctxt "MsgAbilityVerdigrisCloak"
+msgid "16574"
+msgstr "Cloak"
+
+msgctxt "MsgAbilityVerdigrisTarnish"
+msgid "16575"
+msgstr "Tarnish"
+
+msgctxt "MsgAbilityVerdigrisLance"
+msgid "16576"
+msgstr "Green Lance"
+
+msgctxt "MsgAbilityKingsmaneRoar"
+msgid "16577"
+msgstr "Roar"
+
+msgctxt "MsgAbilityKingsmaneMaul"
+msgid "16578"
+msgstr "Maul"
+
+msgctxt "MsgAbilityKingsmaneTail"
+msgid "16579"
+msgstr "Snake Tail"
+
+msgctxt "MsgAbilityHobnailHook"
+msgid "16580"
+msgstr "Hook"
+
+msgctxt "MsgAbilityHobnailReap"
+msgid "16581"
+msgstr "Reap"
+
+msgctxt "MsgAbilityHobnailForge"
+msgid "16582"
+msgstr "Forge Breath"
+
+msgctxt "MsgAbilityDeepwingCarry"
+msgid "16583"
+msgstr "Carry Off"
+
+msgctxt "MsgAbilityDeepwingBrine"
+msgid "16584"
+msgstr "Black Brine"
+
+msgctxt "MsgAbilityDeepwingScream"
+msgid "16585"
+msgstr "Deep Scream"
+
+msgctxt "MsgAbilityBurrtailSwing"
+msgid "16586"
+msgstr "Tail Swing"
+
+msgctxt "MsgAbilityBurrtailSpines"
+msgid "16587"
+msgstr "Loose Spines"
+
+msgctxt "MsgAbilityBurrtailBite"
+msgid "16588"
+msgstr "Crush Bite"
+
+msgctxt "MsgAbilityOldGoldBreath"
+msgid "16589"
+msgstr "Gilded Breath"
+
+msgctxt "MsgAbilityOldGoldClaw"
+msgid "16590"
+msgstr "Tithe"
+
+msgctxt "MsgAbilityOldGoldWeight"
+msgid "16591"
+msgstr "Dead Weight"
+
+msgctxt "MsgEnemySaltpaw"
+msgid "16592"
+msgstr "Saltpaw"
+
+msgctxt "MsgEnemyFalseLamp"
+msgid "16593"
+msgstr "False Lamp"
+
+msgctxt "MsgEnemyOldThatch"
+msgid "16594"
+msgstr "Old Thatch"
+
+msgctxt "MsgEnemyBaker"
+msgid "16595"
+msgstr "The Baker"
+
+msgctxt "MsgAbilitySaltpawShower"
+msgid "16596"
+msgstr "Salt Shower"
+
+msgctxt "MsgAbilitySaltpawRake"
+msgid "16597"
+msgstr "Rake"
+
+msgctxt "MsgAbilitySaltpawDig"
+msgid "16598"
+msgstr "Dig Under"
+
+msgctxt "MsgAbilitySaltpawComeUp"
+msgid "16599"
+msgstr "Come Up"
+
+msgctxt "MsgAbilityLampBeckon"
+msgid "16600"
+msgstr "Beckon"
+
+msgctxt "MsgAbilityLampHarborLight"
+msgid "16601"
+msgstr "Harbor Light"
+
+msgctxt "MsgAbilityLampDeepBite"
+msgid "16602"
+msgstr "Deep Bite"
+
+msgctxt "MsgAbilityThatchSwoop"
+msgid "16603"
+msgstr "Swoop"
+
+msgctxt "MsgAbilityThatchRoofDrop"
+msgid "16604"
+msgstr "Roof Drop"
+
+msgctxt "MsgAbilityThatchStraw"
+msgid "16605"
+msgstr "Loose Straw"
+
+msgctxt "MsgAbilityBakerFlour"
+msgid "16606"
+msgstr "Flour Cloud"
+
+msgctxt "MsgAbilityBakerOvenSpit"
+msgid "16607"
+msgstr "Oven Spit"
+
+msgctxt "MsgAbilityBakerKnead"
+msgid "16608"
+msgstr "Knead"
+
+msgctxt "MsgHuntUnder"
+msgid "16609"
+msgstr "It goes under the salt!"
+
+msgctxt "MsgHuntLampOut"
+msgid "16610"
+msgstr "The lamp goes out!"
+
+msgctxt "MsgHuntLampLit"
+msgid "16611"
+msgstr "The lamp is lit again!"
+
+msgctxt "MsgHuntDown"
+msgid "16612"
+msgstr "It comes down!"
+
+msgctxt "MsgHuntUp"
+msgid "16613"
+msgstr "It is in the air again!"
+
+msgctxt "MsgHuntFlour"
+msgid "16614"
+msgstr "Flour hangs in the air."
+
+msgctxt "MsgHuntFlourUp"
+msgid "16615"
+msgstr "The flour goes up!"
+
+msgctxt "MsgHuntFlourDown"
+msgid "16616"
+msgstr "The flour settles."
+
+msgctxt "MsgHuntBurned"
+msgid "16617"
+msgstr "{argument_actor_name:1} takes {argument_signed_number} damage!"
+
+msgctxt "MsgHuntMaudWall"
+msgid "16618"
+msgstr "The wall's thinner every\nmorning. I've stopped\ntelling people.{end_wait}"
+
+msgctxt "MsgHuntMaudIsaac"
+msgid "16619"
+msgstr "Where does it come up?{end_wait}"
+
+msgctxt "MsgHuntMaudUnder"
+msgid "16620"
+msgstr "Under whoever's standing\nstill.{end_wait}"
+
+msgctxt "MsgHuntMoleIvan"
+msgid "16621"
+msgstr "The ground's moving.{end_wait}"
+
+msgctxt "MsgHuntMoleIsaac"
+msgid "16622"
+msgstr "Spread out.{end_wait}"
+
+msgctxt "MsgHuntMaudSlept"
+msgid "16623"
+msgstr "It didn't knock last\nnight. I slept.{end_wait}"
+
+msgctxt "MsgHuntMaudGood"
+msgid "16624"
+msgstr "Good.{end_wait}"
+
+msgctxt "MsgHuntMaudTake"
+msgid "16625"
+msgstr "Take this. It was in its\nstomach.{end_wait}"
+
+msgctxt "MsgHuntBeritLamps"
+msgid "16626"
+msgstr "We light the lamps so\nboats can find us.{page_break}Now something else is\ndoing it.{end_wait}"
+
+msgctxt "MsgHuntBeritMia"
+msgid "16627"
+msgstr "How many boats?{end_wait}"
+
+msgctxt "MsgHuntBeritThree"
+msgid "16628"
+msgstr "Three.{end_wait}"
+
+msgctxt "MsgHuntLampMia"
+msgid "16629"
+msgstr "There's a lamp out there.{end_wait}"
+
+msgctxt "MsgHuntLampGaret"
+msgid "16630"
+msgstr "There's no boat under it.{end_wait}"
+
+msgctxt "MsgHuntBeritBoats"
+msgid "16631"
+msgstr "Did you find the boats?{end_wait}"
+
+msgctxt "MsgHuntBeritNames"
+msgid "16632"
+msgstr "There were names on the\nwood. We wrote them down.{end_wait}"
+
+msgctxt "MsgHuntBeritThank"
+msgid "16633"
+msgstr "Thank you. I'll tell their\nfamilies.{end_wait}"
+
+msgctxt "MsgHuntAjaRoof"
+msgid "16634"
+msgstr "It took a roof. I had to\ngive the man his money\nback.{end_wait}"
+
+msgctxt "MsgHuntAjaSword"
+msgid "16635"
+msgstr "You've got a sword.{end_wait}"
+
+msgctxt "MsgHuntAjaFour"
+msgid "16636"
+msgstr "And you've got four\npeople.{end_wait}"
+
+msgctxt "MsgHuntNestIvan"
+msgid "16637"
+msgstr "That nest is made of\nhouses.{end_wait}"
+
+msgctxt "MsgHuntAjaHave"
+msgid "16638"
+msgstr "Did it have my roof?{end_wait}"
+
+msgctxt "MsgHuntAjaSome"
+msgid "16639"
+msgstr "...Some of it.{end_wait}"
+
+msgctxt "MsgHuntShopWater"
+msgid "16640"
+msgstr "It was fine when the water\nwas here.{end_wait}"
+
+msgctxt "MsgHuntShopIvan"
+msgid "16641"
+msgstr "We did that.{end_wait}"
+
+msgctxt "MsgHuntShopIsaac"
+msgid "16642"
+msgstr "Then we'll move it.{end_wait}"
+
+msgctxt "MsgHuntBakerGaret"
+msgid "16643"
+msgstr "Why is it covered in\nflour?{end_wait}"
+
+msgctxt "MsgHuntBakerMia"
+msgid "16644"
+msgstr "It's been eating the\nstock.{end_wait}"
+
+msgctxt "MsgHuntShopWhere"
+msgid "16645"
+msgstr "Where is it now?{end_wait}"
+
+msgctxt "MsgHuntShopSea"
+msgid "16646"
+msgstr "In the sea.{end_wait}"
+
+msgctxt "MsgHuntShopFree"
+msgid "16647"
+msgstr "Then you eat free.{end_wait}"
+
+msgctxt "MsgJournalWhoMaud"
+msgid "16648"
+msgstr "Maud, Bleakwatch"
+
+msgctxt "MsgJournalAskSaltpaw"
+msgid "16649"
+msgstr "Kill Saltpaw. It digs through\nthe salt wall at Bleakwatch."
+
+msgctxt "MsgJournalWhoBerit"
+msgid "16650"
+msgstr "Berit, Deep Berth"
+
+msgctxt "MsgJournalAskFalseLamp"
+msgid "16651"
+msgstr "Kill the False Lamp. Its light is\noff the pier at the Shoal-Market."
+
+msgctxt "MsgJournalWhoAja"
+msgid "16652"
+msgstr "Aja, High-Roost"
+
+msgctxt "MsgJournalAskOldThatch"
+msgid "16653"
+msgstr "Kill Old Thatch. It nests at the\ntop of High-Roost."
+
+msgctxt "MsgJournalWhoShop"
+msgid "16654"
+msgstr "Shopkeeper, the Lower Quays"
+
+msgctxt "MsgJournalAskBaker"
+msgid "16655"
+msgstr "Get the creature out of the\nbakery in the Lower Quays."
+
+msgctxt "MsgEnemyKaelen"
+msgid "16656"
+msgstr "Kaelen"
+
+msgctxt "MsgEnemyPersephone"
+msgid "16657"
+msgstr "Persephone"
+
+msgctxt "MsgAbilityKaelenOnGuard"
+msgid "16658"
+msgstr "On Guard"
+
+msgctxt "MsgAbilityKaelenLongThrust"
+msgid "16659"
+msgstr "Long Thrust"
+
+msgctxt "MsgAbilityKaelenCoatSweep"
+msgid "16660"
+msgstr "Coat Sweep"
+
+msgctxt "MsgAbilityKaelenFallingBlade"
+msgid "16661"
+msgstr "Falling Blade"
+
+msgctxt "MsgAbilityKaelenPommel"
+msgid "16662"
+msgstr "Pommel"
+
+msgctxt "MsgAbilityKaelenLastOrder"
+msgid "16663"
+msgstr "Last Order"
+
+msgctxt "MsgAbilityPersephoneFeeding"
+msgid "16664"
+msgstr "Feeding Time"
+
+msgctxt "MsgAbilityPersephoneTear"
+msgid "16665"
+msgstr "Tear"
+
+msgctxt "MsgAbilityPersephoneWingbeat"
+msgid "16666"
+msgstr "Wingbeat"
+
+msgctxt "MsgAbilityPersephoneStoop"
+msgid "16667"
+msgstr "Dead Drop"
+
+msgctxt "MsgAbilityPersephoneRedStare"
+msgid "16668"
+msgstr "Red Stare"
+
+msgctxt "MsgAbilityPersephonePack"
+msgid "16669"
+msgstr "Call the Pack"
+
+msgctxt "MsgAbilityPersephoneSwallow"
+msgid "16670"
+msgstr "Swallow"
+
+msgctxt "MsgAbilityPersephoneNightfall"
+msgid "16671"
+msgstr "Nightfall"
+
+msgctxt "MsgAbilityPersephoneLetThemOut"
+msgid "16672"
+msgstr "Let Them Out"
+
+msgctxt "MsgKaelenGuard"
+msgid "16673"
+msgstr "{argument_actor_name:1} raises her sword and waits."
+
+msgctxt "MsgKaelenAnswer"
+msgid "16674"
+msgstr "{argument_actor_name:1} hits back!"
+
+msgctxt "MsgKaelenOpen"
+msgid "16675"
+msgstr "Her guard breaks!"
+
+msgctxt "MsgHalfKaelen"
+msgid "16676"
+msgstr "{argument_actor_name:1} plants her feet."
+
+msgctxt "MsgHalfPersephone"
+msgid "16677"
+msgstr "Claws scratch at the ground on every side."
+
+msgctxt "MsgPersephoneOneOfMine"
+msgid "16678"
+msgstr "You killed one of mine.{end_wait}"
+
+msgctxt "MsgPersephoneGaretEating"
+msgid "16679"
+msgstr "It was eating people!{end_wait}"
+
+msgctxt "MsgPersephoneFeed"
+msgid "16680"
+msgstr "I know. That's what I\nfeed them.{end_wait}"
+
+msgctxt "MsgPersephoneMiaWhere"
+msgid "16681"
+msgstr "Where do you get them?{end_wait}"
+
+msgctxt "MsgPersephoneWoman"
+msgid "16682"
+msgstr "A woman sends them to me.\nShe's very polite.{end_wait}"
+
+msgctxt "MsgPersephoneIsaacWho"
+msgid "16683"
+msgstr "Who is she?{end_wait}"
+
+msgctxt "MsgPersephoneAskHer"
+msgid "16684"
+msgstr "Ask her when you meet her.{page_break}How many of mine have you\nkilled?{end_wait}"
+
+msgctxt "MsgPersephoneIvanCount"
+msgid "16685"
+msgstr "I don't know.{end_wait}"
+
+msgctxt "MsgPersephoneKeepCount"
+msgid "16686"
+msgstr "Keep count. I will.{end_wait}"
+
+msgctxt "MsgArenaWelcome"
+msgid "16687"
 msgstr ""
 "Welcome to The Crucible!\n"
 "Speak to a challenger\n"
@@ -80286,909 +84510,909 @@ msgstr ""
 "including pairs and beasts.{end_wait}"
 
 msgctxt "MsgArenaAsk"
-msgid "15669"
+msgid "16688"
 msgstr ""
 "Who do you want to fight?{end_wait}"
 
 msgctxt "MsgArenaHow"
-msgid "15670"
+msgid "16689"
 msgstr ""
 "How strong should you be?{end_wait}"
 
 msgctxt "MsgArenaLevelSet"
-msgid "15671"
+msgid "16690"
 msgstr ""
 "You're ready. Good luck.{end_wait}"
 
 msgctxt "MsgArenaWon"
-msgid "15672"
+msgid "16691"
 msgstr ""
 "You won!\n"
 "Everyone is healed.{end_wait}"
 
 msgctxt "MsgArenaLost"
-msgid "15673"
+msgid "16692"
 msgstr ""
 "You lost, but everyone\n"
 "is healed. Try again\n"
 "any time.{end_wait}"
 
 msgctxt "MsgArenaStar"
-msgid "15674"
+msgid "16693"
 msgstr ""
 "*"
 
 msgctxt "MsgArenaAja0"
-msgid "15675"
+msgid "16694"
 msgstr ""
 "Aja"
 
 msgctxt "MsgArenaAshJenna0"
-msgid "15676"
+msgid "16695"
 msgstr ""
 "Ash Jenna"
 
 msgctxt "MsgArenaKegare0"
-msgid "15677"
+msgid "16696"
 msgstr ""
 "Kegare"
 
 msgctxt "MsgArenaSarah0"
-msgid "15678"
+msgid "16697"
 msgstr ""
 "Sarah"
 
 msgctxt "MsgArenaJezera0"
-msgid "15679"
+msgid "16698"
 msgstr ""
 "Jezera"
 
 msgctxt "MsgArenaWraith0"
-msgid "15680"
+msgid "16699"
 msgstr ""
 "Vengeful Wraith"
 
 msgctxt "MsgArenaAtropos0"
-msgid "15681"
+msgid "16700"
 msgstr ""
 "Menardi Atropos"
 
 msgctxt "MsgArenaHeart0"
-msgid "15682"
+msgid "16701"
 msgstr ""
 "Heart"
 
 msgctxt "MsgArenaMystery0"
-msgid "15683"
+msgid "16702"
 msgstr ""
 "???"
 
 msgctxt "MsgArenaMystery1"
-msgid "15684"
+msgid "16703"
 msgstr ""
 "??? and Heart"
 
 msgctxt "MsgArenaVeyra0"
-msgid "15685"
+msgid "16704"
 msgstr ""
 "Veyra"
 
 msgctxt "MsgArenaCorvus0"
-msgid "15686"
+msgid "16705"
 msgstr ""
 "Corvus"
 
 msgctxt "MsgArenaDresk0"
-msgid "15687"
+msgid "16706"
 msgstr ""
 "Dresk"
 
 msgctxt "MsgArenaMaelis0"
-msgid "15688"
+msgid "16707"
 msgstr ""
 "Maelis"
 
 msgctxt "MsgArenaVaelen0"
-msgid "15689"
+msgid "16708"
 msgstr ""
 "Vaelen"
 
 msgctxt "MsgArenaVaelen1"
-msgid "15690"
+msgid "16709"
 msgstr ""
 "Vaelen and Achlys"
 
 msgctxt "MsgArenaLethe0"
-msgid "15691"
+msgid "16710"
 msgstr ""
 "Lethe"
 
 msgctxt "MsgArenaLethe1"
-msgid "15692"
+msgid "16711"
 msgstr ""
 "Lethe and Nemesis"
 
 msgctxt "MsgArenaNemesis0"
-msgid "15693"
+msgid "16712"
 msgstr ""
 "Nemesis"
 
 msgctxt "MsgArenaNemesis1"
-msgid "15694"
+msgid "16713"
 msgstr ""
 "Nemesis and Achlys"
 
 msgctxt "MsgArenaAchlys0"
-msgid "15695"
+msgid "16714"
 msgstr ""
 "Achlys"
 
 msgctxt "MsgArenaSaltmaw0"
-msgid "15696"
+msgid "16715"
 msgstr ""
 "Saltmaw"
 
 msgctxt "MsgArenaMoth0"
-msgid "15697"
+msgid "16716"
 msgstr ""
 "Lamp Moth"
 
 msgctxt "MsgArenaSentinel0"
-msgid "15698"
+msgid "16717"
 msgstr ""
 "Royal Sentinel"
 
 msgctxt "MsgArenaRusk0"
-msgid "15699"
+msgid "16718"
 msgstr ""
 "Captain Rusk"
 
 msgctxt "MsgArenaGolem0"
-msgid "15700"
+msgid "16719"
 msgstr ""
 "Rift Golem"
 
 msgctxt "MsgArenaDune0"
-msgid "15701"
+msgid "16720"
 msgstr ""
 "Dune Sentinel"
 
 msgctxt "MsgArenaLens0"
-msgid "15702"
+msgid "16721"
 msgstr ""
 "Lens Sentinel"
 
 msgctxt "MsgArenaRite0"
-msgid "15703"
+msgid "16722"
 msgstr ""
 "Rite Warden"
 
 msgctxt "MsgArenaBeast0"
-msgid "15704"
+msgid "16723"
 msgstr ""
 "Cistern Beast"
 
 msgctxt "MsgArenaOssuary0"
-msgid "15705"
+msgid "16724"
 msgstr ""
 "Ossuary Guards"
 
 msgctxt "MsgArenaPageUp"
-msgid "15706"
+msgid "16725"
 msgstr ""
 "Left and Right: more"
 
 msgctxt "MsgArenaLv30"
-msgid "15707"
+msgid "16726"
 msgstr ""
 "Level 30, 20 Djinn"
 
 msgctxt "MsgArenaLv36"
-msgid "15708"
+msgid "16727"
 msgstr ""
 "Level 36, 28 Djinn"
 
 msgctxt "MsgArenaLv45"
-msgid "15709"
+msgid "16728"
 msgstr ""
 "Level 45, 36 Djinn"
 
 msgctxt "MsgArenaSaid000"
-msgid "15710"
+msgid "16729"
 msgstr ""
 "Matthew.{end_wait}"
 
 msgctxt "MsgArenaSaid001"
-msgid "15711"
+msgid "16730"
 msgstr ""
 "Heart, it's me.\n"
 "It's {actor_name:1}.{end_wait}"
 
 msgctxt "MsgArenaSaid002"
-msgid "15712"
+msgid "16731"
 msgstr ""
 "Do you know what it's\n"
 "like? People see my face,\n"
 "and then they look away.{end_wait}"
 
 msgctxt "MsgArenaSaid003"
-msgid "15713"
+msgid "16732"
 msgstr ""
 "I'm not looking away.{end_wait}"
 
 msgctxt "MsgArenaSaid004"
-msgid "15714"
+msgid "16733"
 msgstr ""
 "Then look!{page_break}"
 "Look at what you did\n"
 "to me, Matthew!{end_wait}"
 
 msgctxt "MsgArenaSaid005"
-msgid "15715"
+msgid "16734"
 msgstr ""
 "I had a world\n"
 "of my own once.{end_wait}"
 
 msgctxt "MsgArenaSaid006"
-msgid "15716"
+msgid "16735"
 msgstr ""
 "What happened to it?{end_wait}"
 
 msgctxt "MsgArenaSaid007"
-msgid "15717"
+msgid "16736"
 msgstr ""
 "I lost it.{end_wait}"
 
 msgctxt "MsgArenaSaid008"
-msgid "15718"
+msgid "16737"
 msgstr ""
 "And you think\n"
 "we'll lose ours?{end_wait}"
 
 msgctxt "MsgArenaSaid009"
-msgid "15719"
+msgid "16738"
 msgstr ""
 "I'd like to be wrong.\n"
 "Show me.{end_wait}"
 
 msgctxt "MsgArenaSaid010"
-msgid "15720"
+msgid "16739"
 msgstr ""
 "He's here. Matthew's here.{end_wait}"
 
 msgctxt "MsgArenaSaid011"
-msgid "15721"
+msgid "16740"
 msgstr ""
 "Heart. Get behind me.{end_wait}"
 
 msgctxt "MsgArenaSaid012"
-msgid "15722"
+msgid "16741"
 msgstr ""
 "No! I've waited too long!{end_wait}"
 
 msgctxt "MsgArenaSaid013"
-msgid "15723"
+msgid "16742"
 msgstr ""
 "Both of them? At once?!{end_wait}"
 
 msgctxt "MsgArenaSaid014"
-msgid "15724"
+msgid "16743"
 msgstr ""
 "I can't hold her back,\n"
 "{actor_name:1}. Defend yourselves.{end_wait}"
 
 msgctxt "MsgArenaSaid015"
-msgid "15725"
+msgid "16744"
 msgstr ""
 "Look at you. All your\n"
 "friends are still alive.{end_wait}"
 
 msgctxt "MsgArenaSaid016"
-msgid "15726"
+msgid "16745"
 msgstr ""
 "Do I know you?{end_wait}"
 
 msgctxt "MsgArenaSaid017"
-msgid "15727"
+msgid "16746"
 msgstr ""
 "You taught me how\n"
 "to use the wind.{end_wait}"
 
 msgctxt "MsgArenaSaid018"
-msgid "15728"
+msgid "16747"
 msgstr ""
 "I've never taught anybody.{end_wait}"
 
 msgctxt "MsgArenaSaid019"
-msgid "15729"
+msgid "16748"
 msgstr ""
 "Not yet.{end_wait}"
 
 msgctxt "MsgArenaSaid020"
-msgid "15730"
+msgid "16749"
 msgstr ""
 "{actor_name:3}, what's she\n"
 "talking about?{end_wait}"
 
 msgctxt "MsgArenaSaid021"
-msgid "15731"
+msgid "16750"
 msgstr ""
 "This is the end\n"
 "for you, Dad.{end_wait}"
 
 msgctxt "MsgArenaSaid022"
-msgid "15732"
+msgid "16751"
 msgstr ""
 "{actor_name:3}, get back!{end_wait}"
 
 msgctxt "MsgArenaSaid023"
-msgid "15733"
+msgid "16752"
 msgstr ""
 "You still look for me\n"
 "in every crowd, don't you?{end_wait}"
 
 msgctxt "MsgArenaSaid024"
-msgid "15734"
+msgid "16753"
 msgstr ""
 "I look for Jenna.{end_wait}"
 
 msgctxt "MsgArenaSaid025"
-msgid "15735"
+msgid "16754"
 msgstr ""
 "I am Jenna.{end_wait}"
 
 msgctxt "MsgArenaSaid026"
-msgid "15736"
+msgid "16755"
 msgstr ""
 "What happened to you?{end_wait}"
 
 msgctxt "MsgArenaSaid027"
-msgid "15737"
+msgid "16756"
 msgstr ""
 "Everyone I loved died.\n"
 "Nobody came.{end_wait}"
 
 msgctxt "MsgArenaSaid028"
-msgid "15738"
+msgid "16757"
 msgstr ""
 "You came yourself.\n"
 "I thought you'd\n"
 "send someone.{end_wait}"
 
 msgctxt "MsgArenaSaid029"
-msgid "15739"
+msgid "16758"
 msgstr ""
 "There isn't anyone else.{end_wait}"
 
 msgctxt "MsgArenaSaid030"
-msgid "15740"
+msgid "16759"
 msgstr ""
 "No. There never is,\n"
 "with people like you.{end_wait}"
 
 msgctxt "MsgArenaSaid031"
-msgid "15741"
+msgid "16760"
 msgstr ""
 "People like us?{end_wait}"
 
 msgctxt "MsgArenaSaid032"
-msgid "15742"
+msgid "16761"
 msgstr ""
 "The ones who can't\n"
 "leave things alone.{end_wait}"
 
 msgctxt "MsgArenaSaid033"
-msgid "15743"
+msgid "16762"
 msgstr ""
 "{actor_name:1}, help!\n"
 "She's the fake one!{end_wait}"
 
 msgctxt "MsgArenaSaid034"
-msgid "15744"
+msgid "16763"
 msgstr ""
 "Do I really\n"
 "sound like that?{end_wait}"
 
 msgctxt "MsgArenaSaid035"
-msgid "15745"
+msgid "16764"
 msgstr ""
 "I can tell you two\n"
 "apart, you know.{end_wait}"
 
 msgctxt "MsgArenaSaid036"
-msgid "15746"
+msgid "16765"
 msgstr ""
 "Of course you can.\n"
 "Everyone can,\n"
 "sooner or later.{end_wait}"
 
 msgctxt "MsgArenaSaid037"
-msgid "15747"
+msgid "16766"
 msgstr ""
 "Why does it always\n"
 "have to be her?{end_wait}"
 
 msgctxt "MsgArenaSaid038"
-msgid "15748"
+msgid "16767"
 msgstr ""
 "I almost turned\n"
 "back this time.{end_wait}"
 
 msgctxt "MsgArenaSaid039"
-msgid "15749"
+msgid "16768"
 msgstr ""
 "Did you hear\n"
 "something about her?{end_wait}"
 
 msgctxt "MsgArenaSaid040"
-msgid "15750"
+msgid "16769"
 msgstr ""
 "No. That's three towns\n"
 "now. Nobody's seen her.{end_wait}"
 
 msgctxt "MsgArenaSaid041"
-msgid "15751"
+msgid "16770"
 msgstr ""
 "You should get some rest.{end_wait}"
 
 msgctxt "MsgArenaSaid042"
-msgid "15752"
+msgid "16771"
 msgstr ""
 "If I stop,\n"
 "I start thinking.\n"
 "So let's not stop.{end_wait}"
 
 msgctxt "MsgArenaSaid043"
-msgid "15753"
+msgid "16772"
 msgstr ""
 "You came back.\n"
 "Nobody ever comes back.{end_wait}"
 
 msgctxt "MsgArenaSaid044"
-msgid "15754"
+msgid "16773"
 msgstr ""
 "I need to get past you.{end_wait}"
 
 msgctxt "MsgArenaSaid045"
-msgid "15755"
+msgid "16774"
 msgstr ""
 "I know. I've been thinking\n"
 "about your heartbeat.{end_wait}"
 
 msgctxt "MsgArenaSaid046"
-msgid "15756"
+msgid "16775"
 msgstr ""
 "That's... kind of creepy.{end_wait}"
 
 msgctxt "MsgArenaSaid047"
-msgid "15757"
+msgid "16776"
 msgstr ""
 "Is it? It's the nicest\n"
 "thing I know how to say.{end_wait}"
 
 msgctxt "MsgArenaSaid048"
-msgid "15758"
+msgid "16777"
 msgstr ""
 "Four of you.\n"
 "I used to count, too.{end_wait}"
 
 msgctxt "MsgArenaSaid049"
-msgid "15759"
+msgid "16778"
 msgstr ""
 "Count what?{end_wait}"
 
 msgctxt "MsgArenaSaid050"
-msgid "15760"
+msgid "16779"
 msgstr ""
 "How many of us were left.{end_wait}"
 
 msgctxt "MsgArenaSaid051"
-msgid "15761"
+msgid "16780"
 msgstr ""
 "Left where?{end_wait}"
 
 msgctxt "MsgArenaSaid052"
-msgid "15762"
+msgid "16781"
 msgstr ""
 "Home.\n"
 "It was so cold there.{end_wait}"
 
 msgctxt "MsgArenaSaid053"
-msgid "15763"
+msgid "16782"
 msgstr ""
 "I stood outside the\n"
 "king's door every night.{end_wait}"
 
 msgctxt "MsgArenaSaid054"
-msgid "15764"
+msgid "16783"
 msgstr ""
 "Were you there\n"
 "when he died?{end_wait}"
 
 msgctxt "MsgArenaSaid055"
-msgid "15765"
+msgid "16784"
 msgstr ""
 "No. They'd sent me away.{end_wait}"
 
 msgctxt "MsgArenaSaid056"
-msgid "15766"
+msgid "16785"
 msgstr ""
 "You think Maelis did it.{end_wait}"
 
 msgctxt "MsgArenaSaid057"
-msgid "15767"
+msgid "16786"
 msgstr ""
 "I want to hear it\n"
 "from her. Please move.{end_wait}"
 
 msgctxt "MsgArenaSaid058"
-msgid "15768"
+msgid "16787"
 msgstr ""
 "Not with your sword out.{end_wait}"
 
 msgctxt "MsgArenaSaid059"
-msgid "15769"
+msgid "16788"
 msgstr ""
 "We had lunch together.\n"
 "Every day, for six years.{end_wait}"
 
 msgctxt "MsgArenaSaid060"
-msgid "15770"
+msgid "16789"
 msgstr ""
 "You and the king.{end_wait}"
 
 msgctxt "MsgArenaSaid061"
-msgid "15771"
+msgid "16790"
 msgstr ""
 "They told me I could bring\n"
 "him home. So I signed it.{end_wait}"
 
 msgctxt "MsgArenaSaid062"
-msgid "15772"
+msgid "16791"
 msgstr ""
 "You let that thing in!{end_wait}"
 
 msgctxt "MsgArenaSaid063"
-msgid "15773"
+msgid "16792"
 msgstr ""
 "I know what I did!{end_wait}"
 
 msgctxt "MsgArenaSaid064"
-msgid "15774"
+msgid "16793"
 msgstr ""
 "Four hundred\n"
 "people live here.\n"
 "I know all their names.{end_wait}"
 
 msgctxt "MsgArenaSaid065"
-msgid "15775"
+msgid "16794"
 msgstr ""
 "What about the ones\n"
 "you sent away?{end_wait}"
 
 msgctxt "MsgArenaSaid066"
-msgid "15776"
+msgid "16795"
 msgstr ""
 "Thirty-one.\n"
 "I know theirs, too.{end_wait}"
 
 msgctxt "MsgArenaSaid067"
-msgid "15777"
+msgid "16796"
 msgstr ""
 "You wrote to\n"
 "their families.\n"
 "You said they were happy.{end_wait}"
 
 msgctxt "MsgArenaSaid068"
-msgid "15778"
+msgid "16797"
 msgstr ""
 "What would you\n"
 "have written?{end_wait}"
 
 msgctxt "MsgArenaSaid069"
-msgid "15779"
+msgid "16798"
 msgstr ""
 "Get away from that wheel!{end_wait}"
 
 msgctxt "MsgArenaSaid070"
-msgid "15780"
+msgid "16799"
 msgstr ""
 "There are nine people\n"
 "behind that gate!{end_wait}"
 
 msgctxt "MsgArenaSaid071"
-msgid "15781"
+msgid "16800"
 msgstr ""
 "That's three years\n"
 "of work down there!{end_wait}"
 
 msgctxt "MsgArenaSaid072"
-msgid "15782"
+msgid "16801"
 msgstr ""
 "The water's rising. Move.{end_wait}"
 
 msgctxt "MsgArenaSaid073"
-msgid "15783"
+msgid "16802"
 msgstr ""
 "You look tired, {actor_name:1}.{end_wait}"
 
 msgctxt "MsgArenaSaid074"
-msgid "15784"
+msgid "16803"
 msgstr ""
 "I'm fine.{end_wait}"
 
 msgctxt "MsgArenaSaid075"
-msgid "15785"
+msgid "16804"
 msgstr ""
 "I've carried\n"
 "a lot of people.\n"
 "I always run out of hands.{end_wait}"
 
 msgctxt "MsgArenaSaid076"
-msgid "15786"
+msgid "16805"
 msgstr ""
 "So you choose who\n"
 "gets left behind.{end_wait}"
 
 msgctxt "MsgArenaSaid077"
-msgid "15787"
+msgid "16806"
 msgstr ""
 "Someone has to.\n"
 "Come with me. There's\n"
 "room for all four of you.{end_wait}"
 
 msgctxt "MsgArenaSaid078"
-msgid "15788"
+msgid "16807"
 msgstr ""
 "And everybody else?{end_wait}"
 
 msgctxt "MsgArenaSaid079"
-msgid "15789"
+msgid "16808"
 msgstr ""
 "No. I'm sorry.{end_wait}"
 
 msgctxt "MsgArenaSaid080"
-msgid "15790"
+msgid "16809"
 msgstr ""
 "Then we're not going.{end_wait}"
 
 msgctxt "MsgArenaSaid081"
-msgid "15791"
+msgid "16810"
 msgstr ""
 "They refused you.\n"
 "They're traitors.{end_wait}"
 
 msgctxt "MsgArenaSaid082"
-msgid "15792"
+msgid "16811"
 msgstr ""
 "They're frightened,\n"
 "Achlys. Be kind.{end_wait}"
 
 msgctxt "MsgArenaSaid083"
-msgid "15793"
+msgid "16812"
 msgstr ""
 "She isn't going\n"
 "to be kind.{end_wait}"
 
 msgctxt "MsgArenaSaid084"
-msgid "15794"
+msgid "16813"
 msgstr ""
 "Everyone, get ready.{end_wait}"
 
 msgctxt "MsgArenaSaid085"
-msgid "15795"
+msgid "16814"
 msgstr ""
 "Your names are on my list.{end_wait}"
 
 msgctxt "MsgArenaSaid086"
-msgid "15796"
+msgid "16815"
 msgstr ""
 "What did we do?{end_wait}"
 
 msgctxt "MsgArenaSaid087"
-msgid "15797"
+msgid "16816"
 msgstr ""
 "You're on the list.{end_wait}"
 
 msgctxt "MsgArenaSaid088"
-msgid "15798"
+msgid "16817"
 msgstr ""
 "That's not a reason!{end_wait}"
 
 msgctxt "MsgArenaSaid089"
-msgid "15799"
+msgid "16818"
 msgstr ""
 "She wouldn't put you\n"
 "there without one.{end_wait}"
 
 msgctxt "MsgArenaSaid090"
-msgid "15800"
+msgid "16819"
 msgstr "Please, help me! She\nkilled everyone!{end_wait}"
 
 msgctxt "MsgArenaSaid091"
-msgid "15801"
+msgid "16820"
 msgstr "Who did? Where is she?{end_wait}"
 
 msgctxt "MsgArenaSaid092"
-msgid "15802"
+msgid "16821"
 msgstr "{actor_name:4}, get back. It was\nher.{end_wait}"
 
 msgctxt "MsgArenaSaid093"
-msgid "15803"
+msgid "16822"
 msgstr "You read minds. That's not\nfair.{page_break}I cried at the gate of the\nlast town, and they let me\nin.{page_break}There's nobody left to\nopen it now.{end_wait}"
 
 msgctxt "MsgArenaSaid094"
-msgid "15804"
+msgid "16823"
 msgstr "You let them see your\nface.{end_wait}"
 
 msgctxt "MsgArenaSaid095"
-msgid "15805"
+msgid "16824"
 msgstr "They won't be telling\nanybody.{end_wait}"
 
 msgctxt "MsgArenaSaid096"
-msgid "15806"
+msgid "16825"
 msgstr "There are four of us!{end_wait}"
 
 msgctxt "MsgArenaSaid097"
-msgid "15807"
+msgid "16826"
 msgstr "There were forty in the\nlast town.{end_wait}"
 
 msgctxt "MsgArenaSaid098"
-msgid "15808"
+msgid "16827"
 msgstr ""
 "One of you gets to live.{end_wait}"
 
 msgctxt "MsgArenaSaid099"
-msgid "15809"
+msgid "16828"
 msgstr ""
 "Why only one?{end_wait}"
 
 msgctxt "MsgArenaSaid100"
-msgid "15810"
+msgid "16829"
 msgstr ""
 "Somebody has to tell\n"
 "the next town.\n"
 "I usually pick a child.{end_wait}"
 
 msgctxt "MsgArenaSaid101"
-msgid "15811"
+msgid "16830"
 msgstr ""
 "What is wrong with you?!{end_wait}"
 
 msgctxt "MsgArenaSaid102"
-msgid "15812"
+msgid "16831"
 msgstr ""
 "My mother was in the\n"
 "first town. I heard her.{end_wait}"
 
 msgctxt "MsgArenaSaid103"
-msgid "15813"
+msgid "16832"
 msgstr ""
 "The Archon\n"
 "wants them dead.{end_wait}"
 
 msgctxt "MsgArenaSaid104"
-msgid "15814"
+msgid "16833"
 msgstr ""
 "She wants a lot of things.{end_wait}"
 
 msgctxt "MsgArenaSaid105"
-msgid "15815"
+msgid "16834"
 msgstr ""
 "Do you even\n"
 "believe in her?{end_wait}"
 
 msgctxt "MsgArenaSaid106"
-msgid "15816"
+msgid "16835"
 msgstr ""
 "No.{end_wait}"
 
 msgctxt "MsgArenaSaid107"
-msgid "15817"
+msgid "16836"
 msgstr ""
 "Then why are you here?{end_wait}"
 
 msgctxt "MsgArenaSaid108"
-msgid "15818"
+msgid "16837"
 msgstr ""
 "She lets me.{end_wait}"
 
 msgctxt "MsgArenaSaid109"
-msgid "15819"
+msgid "16838"
 msgstr ""
 "Give me back my ledgers!{end_wait}"
 
 msgctxt "MsgArenaSaid110"
-msgid "15820"
+msgid "16839"
 msgstr ""
 "There are people\n"
 "crossed out in here.{end_wait}"
 
 msgctxt "MsgArenaSaid111"
-msgid "15821"
+msgid "16840"
 msgstr ""
 "I fed that town when\n"
 "nobody else would!{end_wait}"
 
 msgctxt "MsgArenaSaid112"
-msgid "15822"
+msgid "16841"
 msgstr ""
 "You fed the ones\n"
 "who kept quiet.{end_wait}"
 
 msgctxt "MsgArenaSaid113"
-msgid "15823"
+msgid "16842"
 msgstr ""
 "Why won't you stay down...{end_wait}"
 
 msgctxt "MsgArenaSaid114"
-msgid "15824"
+msgid "16843"
 msgstr ""
 "Because I'm not him.{end_wait}"
 
 msgctxt "MsgArenaSaid115"
-msgid "15825"
+msgid "16844"
 msgstr ""
 "You have his eyes.{end_wait}"
 
 msgctxt "MsgArenaSaid116"
-msgid "15826"
+msgid "16845"
 msgstr ""
 "That's enough, Heart.{end_wait}"
 
 msgctxt "MsgArenaSaid117"
-msgid "15827"
+msgid "16846"
 msgstr ""
 "Come on, {actor_name:1}.\n"
 "Let her be.{end_wait}"
 
 msgctxt "MsgArenaSaid118"
-msgid "15828"
+msgid "16847"
 msgstr ""
 "Good. I was afraid\n"
 "you'd be weaker.{end_wait}"
 
 msgctxt "MsgArenaCrucible"
-msgid "15829"
+msgid "16848"
 msgstr "The Crucible"
 
 msgctxt "MsgArenaComplete"
-msgid "15830"
+msgid "16849"
 msgstr ""
-"You've won all 37 fights\n"
+"You've won all 39 fights\n"
 "in The Crucible!{page_break}"
 "Thank you for playing.\n"
 "Stay and fight as long\n"
 "as you like.{end_wait}"
 
 msgctxt "MsgArenaSaid119"
-msgid "15831"
+msgid "16850"
 msgstr ""
 "You were afraid for us?{end_wait}"
 
 msgctxt "MsgArenaSaid120"
-msgid "15832"
+msgid "16851"
 msgstr ""
 "Don't tell Heart.{end_wait}"
 
 msgctxt "MsgArenaSaid121"
-msgid "15833"
+msgid "16852"
 msgstr ""
 "Are you hurt?{end_wait}"
 
 msgctxt "MsgArenaSaid122"
-msgid "15834"
+msgid "16853"
 msgstr ""
 "Don't. You don't get\n"
 "to worry about me.{end_wait}"
 
 msgctxt "MsgArenaSaid123"
-msgid "15835"
+msgid "16854"
 msgstr ""
 "Please. What did I do?{end_wait}"
 
 msgctxt "MsgArenaSaid124"
-msgid "15836"
+msgid "16855"
 msgstr ""
 "You let go of my hand.{page_break}"
 "Everyone was gone.\n"
@@ -81198,105 +85422,105 @@ msgstr ""
 "you to save me.{end_wait}"
 
 msgctxt "MsgArenaSaid125"
-msgid "15837"
+msgid "16856"
 msgstr ""
 "That... hasn't\n"
 "happened to me.{end_wait}"
 
 msgctxt "MsgArenaSaid126"
-msgid "15838"
+msgid "16857"
 msgstr ""
 "I know that!{end_wait}"
 
 msgctxt "MsgArenaSaid127"
-msgid "15839"
+msgid "16858"
 msgstr ""
 "I know.{end_wait}"
 
 msgctxt "MsgArenaSaid128"
-msgid "15840"
+msgid "16859"
 msgstr ""
 "I'm sorry anyway.{end_wait}"
 
 msgctxt "MsgArenaSaid129"
-msgid "15841"
+msgid "16860"
 msgstr ""
 "Stop.\n"
 "You sound just like him.{end_wait}"
 
 msgctxt "MsgArenaSaid130"
-msgid "15842"
+msgid "16861"
 msgstr ""
 "{actor_name:3}? You all right?{end_wait}"
 
 msgctxt "MsgArenaSaid131"
-msgid "15843"
+msgid "16862"
 msgstr ""
 "No. I don't think so.{end_wait}"
 
 msgctxt "MsgArenaSaid132"
-msgid "15844"
+msgid "16863"
 msgstr ""
 "I would have come.{end_wait}"
 
 msgctxt "MsgArenaSaid133"
-msgid "15845"
+msgid "16864"
 msgstr ""
 "You couldn't.\n"
 "I'd already buried you.{end_wait}"
 
 msgctxt "MsgArenaSaid134"
-msgid "15846"
+msgid "16865"
 msgstr ""
 "Jenna...{end_wait}"
 
 msgctxt "MsgArenaSaid135"
-msgid "15847"
+msgid "16866"
 msgstr ""
 "Don't. Don't say it\n"
 "like you know me.{end_wait}"
 
 msgctxt "MsgArenaSaid136"
-msgid "15848"
+msgid "16867"
 msgstr ""
 "You're hurt. Let me see.{end_wait}"
 
 msgctxt "MsgArenaSaid137"
-msgid "15849"
+msgid "16868"
 msgstr ""
 "Don't touch me.{end_wait}"
 
 msgctxt "MsgArenaSaid138"
-msgid "15850"
+msgid "16869"
 msgstr ""
 "You don't have to do\n"
 "everything alone.{end_wait}"
 
 msgctxt "MsgArenaSaid139"
-msgid "15851"
+msgid "16870"
 msgstr ""
 "I underestimated\n"
 "someone like you once.\n"
 "It cost me everything.{end_wait}"
 
 msgctxt "MsgArenaSaid140"
-msgid "15852"
+msgid "16871"
 msgstr ""
 "You're bleeding.\n"
 "Hold still.{end_wait}"
 
 msgctxt "MsgArenaSaid141"
-msgid "15853"
+msgid "16872"
 msgstr ""
 "Why? I tried to kill you.{end_wait}"
 
 msgctxt "MsgArenaSaid142"
-msgid "15854"
+msgid "16873"
 msgstr ""
 "Hold still, please.{end_wait}"
 
 msgctxt "MsgArenaSaid143"
-msgid "15855"
+msgid "16874"
 msgstr ""
 "I've done this too,\n"
 "you know. For sick people.{page_break}"
@@ -81304,466 +85528,466 @@ msgstr ""
 "\"Thank you, {actor_name:4}.\"{end_wait}"
 
 msgctxt "MsgArenaSaid144"
-msgid "15856"
+msgid "16875"
 msgstr ""
 "What should\n"
 "they have said?{end_wait}"
 
 msgctxt "MsgArenaSaid145"
-msgid "15857"
+msgid "16876"
 msgstr ""
 "...Kegare.\n"
 "My name is Kegare.{end_wait}"
 
 msgctxt "MsgArenaSaid146"
-msgid "15858"
+msgid "16877"
 msgstr ""
 "Thank you for\n"
 "helping them, Kegare.{end_wait}"
 
 msgctxt "MsgArenaSaid147"
-msgid "15859"
+msgid "16878"
 msgstr ""
 "Want some company\n"
 "for a while?{end_wait}"
 
 msgctxt "MsgArenaSaid148"
-msgid "15860"
+msgid "16879"
 msgstr ""
 "...Yeah.\n"
 "Just for a little while.{end_wait}"
 
 msgctxt "MsgArenaSaid149"
-msgid "15861"
+msgid "16880"
 msgstr ""
 "You could tell us\n"
 "about her. If you want.{end_wait}"
 
 msgctxt "MsgArenaSaid150"
-msgid "15862"
+msgid "16881"
 msgstr ""
 "She hates the cold.\n"
 "That's what I keep\n"
 "thinking about.{end_wait}"
 
 msgctxt "MsgArenaSaid151"
-msgid "15863"
+msgid "16882"
 msgstr ""
 "You could have killed me.{end_wait}"
 
 msgctxt "MsgArenaSaid152"
-msgid "15864"
+msgid "16883"
 msgstr ""
 "I didn't want to.{end_wait}"
 
 msgctxt "MsgArenaSaid153"
-msgid "15865"
+msgid "16884"
 msgstr ""
 "I don't understand\n"
 "you people at all.{end_wait}"
 
 msgctxt "MsgArenaSaid154"
-msgid "15866"
+msgid "16885"
 msgstr ""
 "You could ask us.{end_wait}"
 
 msgctxt "MsgArenaSaid155"
-msgid "15867"
+msgid "16886"
 msgstr ""
 "...Perhaps I will.{end_wait}"
 
 msgctxt "MsgArenaSaid156"
-msgid "15868"
+msgid "16887"
 msgstr ""
 "The people you lost...\n"
 "who were they?{end_wait}"
 
 msgctxt "MsgArenaSaid157"
-msgid "15869"
+msgid "16888"
 msgstr ""
 "I didn't lose them,\n"
 "little one.\n"
 "I put them in the fire.{end_wait}"
 
 msgctxt "MsgArenaSaid158"
-msgid "15870"
+msgid "16889"
 msgstr ""
 "Did it help?{end_wait}"
 
 msgctxt "MsgArenaSaid159"
-msgid "15871"
+msgid "16890"
 msgstr ""
 "For a while.{end_wait}"
 
 msgctxt "MsgArenaSaid160"
-msgid "15872"
+msgid "16891"
 msgstr ""
 "Here. Catch your breath.{end_wait}"
 
 msgctxt "MsgArenaSaid161"
-msgid "15873"
+msgid "16892"
 msgstr ""
 "What if she tells\n"
 "me she's sorry?{end_wait}"
 
 msgctxt "MsgArenaSaid162"
-msgid "15874"
+msgid "16893"
 msgstr ""
 "Would that be so bad?{end_wait}"
 
 msgctxt "MsgArenaSaid163"
-msgid "15875"
+msgid "16894"
 msgstr ""
 "I wouldn't know\n"
 "what to do.{end_wait}"
 
 msgctxt "MsgArenaSaid164"
-msgid "15876"
+msgid "16895"
 msgstr ""
 "He sat down in his chair,\n"
 "and he said my name.{page_break}"
 "And I knew it wasn't him.{end_wait}"
 
 msgctxt "MsgArenaSaid165"
-msgid "15877"
+msgid "16896"
 msgstr ""
 "I'm so sorry.{end_wait}"
 
 msgctxt "MsgArenaSaid166"
-msgid "15878"
+msgid "16897"
 msgstr ""
 "I still brought him lunch.{end_wait}"
 
 msgctxt "MsgArenaSaid167"
-msgid "15879"
+msgid "16898"
 msgstr ""
 "Veyra's looking for you.{end_wait}"
 
 msgctxt "MsgArenaSaid168"
-msgid "15880"
+msgid "16899"
 msgstr ""
 "I know. I can't face her.{end_wait}"
 
 msgctxt "MsgArenaSaid169"
-msgid "15881"
+msgid "16900"
 msgstr ""
 "The children wave to me,\n"
 "you know. Every morning.{end_wait}"
 
 msgctxt "MsgArenaSaid170"
-msgid "15882"
+msgid "16901"
 msgstr ""
 "They won't tomorrow.{end_wait}"
 
 msgctxt "MsgArenaSaid171"
-msgid "15883"
+msgid "16902"
 msgstr ""
 "...No. I suppose not.{end_wait}"
 
 msgctxt "MsgArenaSaid172"
-msgid "15884"
+msgid "16903"
 msgstr ""
 "Are they out?{end_wait}"
 
 msgctxt "MsgArenaSaid173"
-msgid "15885"
+msgid "16904"
 msgstr ""
 "All nine of them.{end_wait}"
 
 msgctxt "MsgArenaSaid174"
-msgid "15886"
+msgid "16905"
 msgstr ""
 "I'd have gone\n"
 "back for them.{end_wait}"
 
 msgctxt "MsgArenaSaid175"
-msgid "15887"
+msgid "16906"
 msgstr ""
 "No, you wouldn't have.{end_wait}"
 
 msgctxt "MsgArenaSaid176"
-msgid "15888"
+msgid "16907"
 msgstr ""
 "You think I don't\n"
 "hear them?{end_wait}"
 
 msgctxt "MsgArenaSaid177"
-msgid "15889"
+msgid "16908"
 msgstr ""
 "Hear who?{end_wait}"
 
 msgctxt "MsgArenaSaid178"
-msgid "15890"
+msgid "16909"
 msgstr ""
 "The ones I left.{end_wait}"
 
 msgctxt "MsgArenaSaid179"
-msgid "15891"
+msgid "16910"
 msgstr ""
 "Then help us go\n"
 "back for them.{end_wait}"
 
 msgctxt "MsgArenaSaid180"
-msgid "15892"
+msgid "16911"
 msgstr ""
 "...I used to\n"
 "talk like that.{end_wait}"
 
 msgctxt "MsgArenaSaid181"
-msgid "15893"
+msgid "16912"
 msgstr ""
 "I'm sorry. I failed you.\n"
 "I'm so sorry.{end_wait}"
 
 msgctxt "MsgArenaSaid182"
-msgid "15894"
+msgid "16913"
 msgstr ""
 "Get up. You did well.{end_wait}"
 
 msgctxt "MsgArenaSaid183"
-msgid "15895"
+msgid "16914"
 msgstr ""
 "She'd die for you.{end_wait}"
 
 msgctxt "MsgArenaSaid184"
-msgid "15896"
+msgid "16915"
 msgstr ""
 "I know.\n"
 "That's why I never ask.{end_wait}"
 
 msgctxt "MsgArenaSaid185"
-msgid "15897"
+msgid "16916"
 msgstr ""
 "I can't face\n"
 "her like this.{end_wait}"
 
 msgctxt "MsgArenaSaid186"
-msgid "15898"
+msgid "16917"
 msgstr ""
 "Then don't.\n"
 "Stay here a while.{end_wait}"
 
 msgctxt "MsgArenaSaid187"
-msgid "15899"
+msgid "16918"
 msgstr ""
 "...You'd let me?{end_wait}"
 
 msgctxt "MsgArenaSaid188"
-msgid "15900"
+msgid "16919"
 msgstr "Nobody's ever hit me back\nbefore.{end_wait}"
 
 msgctxt "MsgArenaSaid189"
-msgid "15901"
+msgid "16920"
 msgstr "You only pick people who\ncan't.{end_wait}"
 
 msgctxt "MsgArenaSaid190"
-msgid "15902"
+msgid "16921"
 msgstr "I pick people who are\nkind. It's quicker.{end_wait}"
 
 msgctxt "MsgArenaSaid191"
-msgid "15903"
+msgid "16922"
 msgstr "You missed the healer.{end_wait}"
 
 msgctxt "MsgArenaSaid192"
-msgid "15904"
+msgid "16923"
 msgstr "I was saving her for last.{end_wait}"
 
 msgctxt "MsgArenaSaid193"
-msgid "15905"
+msgid "16924"
 msgstr "It's over! You lost!{end_wait}"
 
 msgctxt "MsgArenaSaid194"
-msgid "15906"
+msgid "16925"
 msgstr "Today.{end_wait}"
 
 msgctxt "MsgArenaSaid195"
-msgid "15907"
+msgid "16926"
 msgstr "I know all your faces now.\nThat's what I came for.{end_wait}"
 
 msgctxt "MsgArenaSaid196"
-msgid "15908"
+msgid "16927"
 msgstr ""
 "Strange.{end_wait}"
 
 msgctxt "MsgArenaSaid197"
-msgid "15909"
+msgid "16928"
 msgstr ""
 "The girl from the last\n"
 "town. Did she make it?{end_wait}"
 
 msgctxt "MsgArenaSaid198"
-msgid "15910"
+msgid "16929"
 msgstr ""
 "She did.\n"
 "She still won't talk.{end_wait}"
 
 msgctxt "MsgArenaSaid199"
-msgid "15911"
+msgid "16930"
 msgstr ""
 "Good. Then you know.{end_wait}"
 
 msgctxt "MsgArenaSaid200"
-msgid "15912"
+msgid "16931"
 msgstr ""
 "The names Lethe gave me...\n"
 "Were they really traitors?{end_wait}"
 
 msgctxt "MsgArenaSaid201"
-msgid "15913"
+msgid "16932"
 msgstr ""
 "Then they must have\n"
 "done something else.{end_wait}"
 
 msgctxt "MsgArenaSaid202"
-msgid "15914"
+msgid "16933"
 msgstr ""
 "They didn't do anything.{end_wait}"
 
 msgctxt "MsgArenaSaid203"
-msgid "15915"
+msgid "16934"
 msgstr ""
 "They must have!{end_wait}"
 
 msgctxt "MsgArenaSaid204"
-msgid "15916"
+msgid "16935"
 msgstr ""
 "They used to salute me.{end_wait}"
 
 msgctxt "MsgArenaSaid205"
-msgid "15917"
+msgid "16936"
 msgstr ""
 "They were scared\n"
 "of you, Rusk.{end_wait}"
 
 msgctxt "MsgArenaSaid206"
-msgid "15918"
+msgid "16937"
 msgstr ""
 "Get up, {actor_name:3}.\n"
 "I'm not finished with you.{end_wait}"
 
 msgctxt "MsgArenaSaid207"
-msgid "15919"
+msgid "16938"
 msgstr ""
 "{actor_name:1}. You came back.{end_wait}"
 
 msgctxt "MsgArenaSaid208"
-msgid "15920"
+msgid "16939"
 msgstr ""
 "I said any time.{end_wait}"
 
 msgctxt "MsgArenaSaid209"
-msgid "15921"
+msgid "16940"
 msgstr ""
 "How are you\n"
 "feeling, Heart?{end_wait}"
 
 msgctxt "MsgArenaSaid210"
-msgid "15922"
+msgid "16941"
 msgstr ""
 "Better, I think.\n"
 "Don't go easy on me.{end_wait}"
 
 msgctxt "MsgArenaSaid211"
-msgid "15923"
+msgid "16942"
 msgstr ""
 "{actor_name:1}.\n"
 "We've been practicing.{end_wait}"
 
 msgctxt "MsgArenaSaid212"
-msgid "15924"
+msgid "16943"
 msgstr ""
 "She talked me into it.{end_wait}"
 
 msgctxt "MsgArenaSaid213"
-msgid "15925"
+msgid "16944"
 msgstr ""
 "You two look different.{end_wait}"
 
 msgctxt "MsgArenaSaid214"
-msgid "15926"
+msgid "16945"
 msgstr ""
 "Do we?{end_wait}"
 
 msgctxt "MsgArenaSaid215"
-msgid "15927"
+msgid "16946"
 msgstr ""
 "Ready when you are.{end_wait}"
 
 msgctxt "MsgArenaSaid216"
-msgid "15928"
+msgid "16947"
 msgstr ""
 "You're still too\n"
 "strong for me.{end_wait}"
 
 msgctxt "MsgArenaSaid217"
-msgid "15929"
+msgid "16948"
 msgstr ""
 "You're getting better.{end_wait}"
 
 msgctxt "MsgArenaSaid218"
-msgid "15930"
+msgid "16949"
 msgstr ""
 "...Thank you.{end_wait}"
 
 msgctxt "MsgArenaSaid219"
-msgid "15931"
+msgid "16950"
 msgstr ""
 "Again, Heart?{end_wait}"
 
 msgctxt "MsgArenaSaid220"
-msgid "15932"
+msgid "16951"
 msgstr ""
 "Again.{end_wait}"
 
 msgctxt "MsgArenaSaid221"
-msgid "15933"
+msgid "16952"
 msgstr ""
 "Give us a minute first!{end_wait}"
 
 msgctxt "MsgArenaSaid222"
-msgid "15934"
+msgid "16953"
 msgstr ""
 "It's you...{end_wait}"
 
 msgctxt "MsgArenaSaid223"
-msgid "15935"
+msgid "16954"
 msgstr ""
 "Heart. We've been over\n"
 "this. I'm not Matthew.{end_wait}"
 
 msgctxt "MsgArenaSaid224"
-msgid "15936"
+msgid "16955"
 msgstr ""
 "I know, {actor_name:1}...{end_wait}"
 
 msgctxt "MsgArenaSaid225"
-msgid "15937"
+msgid "16956"
 msgstr ""
 "She called you {actor_name:1}.{end_wait}"
 
 msgctxt "MsgArenaSaid226"
-msgid "15938"
+msgid "16957"
 msgstr ""
 "I can't believe it!{end_wait}"
 
 msgctxt "MsgArenaSaid227"
-msgid "15939"
+msgid "16958"
 msgstr ""
 "This is sudden.{end_wait}"
 
 msgctxt "MsgArenaSaid228"
-msgid "15940"
+msgid "16959"
 msgstr ""
 "I always knew\n"
 "you weren't him.{end_wait}"
 
 msgctxt "MsgArenaSaid229"
-msgid "15941"
+msgid "16960"
 msgstr ""
 "Then why?{end_wait}"
 
 msgctxt "MsgArenaSaid230"
-msgid "15942"
+msgid "16961"
 msgstr ""
 "I couldn't come to terms\n"
 "with what happened.{page_break}"
@@ -81774,218 +85998,90 @@ msgstr ""
 "mean much.{end_wait}"
 
 msgctxt "MsgArenaSaid231"
-msgid "15943"
+msgid "16962"
 msgstr ""
 "But I'm sorry for\n"
 "everything, {actor_name:1}.{end_wait}"
 
 msgctxt "MsgArenaSaid232"
-msgid "15944"
+msgid "16963"
 msgstr ""
 "{actor_name:1}... I was going to\n"
 "kill her for the betrayal.{end_wait}"
 
 msgctxt "MsgArenaSaid233"
-msgid "15945"
+msgid "16964"
 msgstr ""
 "What stopped you?{end_wait}"
 
 msgctxt "MsgArenaSaid234"
-msgid "15946"
+msgid "16965"
 msgstr ""
 "I told myself I still\n"
 "had a use for her.{end_wait}"
 
 msgctxt "MsgArenaSaid235"
-msgid "15947"
+msgid "16966"
 msgstr ""
 "...Told yourself?{end_wait}"
 
 msgctxt "MsgArenaSaid236"
-msgid "15948"
+msgid "16967"
 msgstr ""
 "Heart.{end_wait}"
 
 msgctxt "MsgArenaSaid237"
-msgid "15949"
+msgid "16968"
 msgstr ""
 "I forgive you.{end_wait}"
 
 msgctxt "MsgArenaSaid238"
-msgid "15950"
+msgid "16969"
 msgstr "You've served me well,\nHeart.{end_wait}"
 
 msgctxt "MsgArenaSaid239"
-msgid "15951"
+msgid "16970"
 msgstr ""
 "You've never said\n"
 "that to me before.{end_wait}"
 
 msgctxt "MsgArenaSaid240"
-msgid "15952"
+msgid "16971"
 msgstr ""
 "No. I should have.{end_wait}"
 
 msgctxt "MsgArenaSaid241"
-msgid "15953"
+msgid "16972"
 msgstr "Will you fight me, {actor_name:1}?{page_break}Not him. You.{end_wait}"
 
 msgctxt "MsgArenaSaid242"
-msgid "15954"
+msgid "16973"
 msgstr ""
 "Any time.{end_wait}"
 
-msgctxt "MsgEnemyMakaria"
-msgid "15955"
-msgstr "Makaria"
-
-msgctxt "MsgEnemyKeres"
-msgid "15956"
-msgstr "Keres"
-
-msgctxt "MsgEnemyMelinoe"
-msgid "15957"
-msgstr "Melinoe"
-
-msgctxt "MsgEnemyAlecto"
-msgid "15958"
-msgstr "Alecto"
-
-msgctxt "MsgFourStillHeart"
-msgid "15959"
-msgstr "Still Heart"
-
-msgctxt "MsgFourLastMeasure"
-msgid "15960"
-msgstr "Last Measure"
-
-msgctxt "MsgFourMercysMark"
-msgid "15961"
-msgstr "Mercy's Mark"
-
-msgctxt "MsgFourFinalMercy"
-msgid "15962"
-msgstr "Final Mercy"
-
-msgctxt "MsgFourFirstLight"
-msgid "15963"
-msgstr "First Light"
-
-msgctxt "MsgFourCrosswind"
-msgid "15964"
-msgstr "Crosswind"
-
-msgctxt "MsgFourSetSpear"
-msgid "15965"
-msgstr "Set Spear"
-
-msgctxt "MsgFourFatalPursuit"
-msgid "15966"
-msgstr "Fatal Pursuit"
-
-msgctxt "MsgFourBorrowedLight"
-msgid "15967"
-msgstr "Borrowed Light"
-
-msgctxt "MsgFourFalseDawn"
-msgid "15968"
-msgstr "False Dawn"
-
-msgctxt "MsgFourEcho"
-msgid "15969"
-msgstr "Echo"
-
-msgctxt "MsgFourPhantomRequiem"
-msgid "15970"
-msgstr "Phantom Requiem"
-
-msgctxt "MsgFourRedReprisal"
-msgid "15971"
-msgstr "Red Reprisal"
-
-msgctxt "MsgFourBloodSpark"
-msgid "15972"
-msgstr "Blood Spark"
-
-msgctxt "MsgFourRaiseBlade"
-msgid "15973"
-msgstr "Raise Blade"
-
-msgctxt "MsgFourCrimsonJudgment"
-msgid "15974"
-msgstr "Crimson Judgment"
-
-msgctxt "MsgFourTellMercy"
-msgid "15975"
-msgstr "{argument_actor_name:1} is marked for mercy!"
-
-msgctxt "MsgFourTellPursuit"
-msgid "15976"
-msgstr "Keres sets her spear at {argument_actor_name:1}!"
-
-msgctxt "MsgFourTellEcho"
-msgid "15977"
-msgstr "An echo closes around {argument_actor_name:1}!"
-
-msgctxt "MsgFourTellJudgment"
-msgid "15978"
-msgstr "Alecto raises her blade!"
-
-msgctxt "MsgFourTellStill"
-msgid "15979"
-msgstr "Makaria waits for a spell!"
-
-msgctxt "MsgFourDrinks"
-msgid "15980"
-msgstr "Makaria drinks in the magic!"
-
-msgctxt "MsgFourTellReprisal"
-msgid "15981"
-msgstr "Alecto waits for a blow!"
-
-msgctxt "MsgFourReprisal"
-msgid "15982"
-msgstr "Alecto strikes back!"
-
-msgctxt "MsgFourBorrowed"
-msgid "15983"
-msgstr "Melinoe takes {argument_actor_name:1}'s strength!"
-
-msgctxt "MsgFourDawn"
-msgid "15984"
-msgstr "The Djinn rest a turn longer!"
-
-msgctxt "MsgFourEchoTakes"
-msgid "15985"
-msgstr "The echo takes {argument_signed_number} PP from {argument_actor_name:1}!"
-
-msgctxt "MsgFourCost"
-msgid "15986"
-msgstr "Her own blood lights the blade!"
-
 msgctxt "MsgFourSaid00"
-msgid "15987"
+msgid "16974"
 msgstr ""
 "You look cold.{end_wait}"
 
 msgctxt "MsgFourSaid01"
-msgid "15988"
+msgid "16975"
 msgstr ""
 "We're fine.{end_wait}"
 
 msgctxt "MsgFourSaid02"
-msgid "15989"
+msgid "16976"
 msgstr ""
 "So did the others.\n"
 "Then they lay down.{end_wait}"
 
 msgctxt "MsgFourSaid03"
-msgid "15990"
+msgid "16977"
 msgstr ""
 "Why didn't you wake them?{end_wait}"
 
 msgctxt "MsgFourSaid04"
-msgid "15991"
+msgid "16978"
 msgstr ""
 "I was holding the door.{page_break}"
 "Draw your sword.\n"
@@ -81993,202 +86089,202 @@ msgstr ""
 "someone still standing.{end_wait}"
 
 msgctxt "MsgFourSaid05"
-msgid "15992"
+msgid "16979"
 msgstr ""
 "Which one of\n"
 "you is fastest?{end_wait}"
 
 msgctxt "MsgFourSaid06"
-msgid "15993"
+msgid "16980"
 msgstr ""
 "Me!{end_wait}"
 
 msgctxt "MsgFourSaid07"
-msgid "15994"
+msgid "16981"
 msgstr ""
 "It's me, {actor_name:2}.{end_wait}"
 
 msgctxt "MsgFourSaid08"
-msgid "15995"
+msgid "16982"
 msgstr ""
 "Thank you.\n"
 "I'll start with him.{end_wait}"
 
 msgctxt "MsgFourSaid09"
-msgid "15996"
+msgid "16983"
 msgstr ""
 "You all look very\n"
 "strong today.{end_wait}"
 
 msgctxt "MsgFourSaid10"
-msgid "15997"
+msgid "16984"
 msgstr ""
 "You don't mean that.{end_wait}"
 
 msgctxt "MsgFourSaid11"
-msgid "15998"
+msgid "16985"
 msgstr ""
 "No. But people stand\n"
 "still when I say it.{end_wait}"
 
 msgctxt "MsgFourSaid12"
-msgid "15999"
+msgid "16986"
 msgstr ""
 "Do you ever\n"
 "tell the truth?{end_wait}"
 
 msgctxt "MsgFourSaid13"
-msgid "16000"
+msgid "16987"
 msgstr ""
 "I write it down.\n"
 "Nobody asks to read it.{end_wait}"
 
 msgctxt "MsgFourSaid14"
-msgid "16001"
+msgid "16988"
 msgstr ""
 "Hit me first.{end_wait}"
 
 msgctxt "MsgFourSaid15"
-msgid "16002"
+msgid "16989"
 msgstr ""
 "Go on. Everyone wants to.\n"
 "We'll both feel better.{end_wait}"
 
 msgctxt "MsgFourSaid16"
-msgid "16003"
+msgid "16990"
 msgstr ""
 "I don't hit people\n"
 "because they ask.{end_wait}"
 
 msgctxt "MsgFourSaid17"
-msgid "16004"
+msgid "16991"
 msgstr ""
 "Then I'll give\n"
 "you a reason.{end_wait}"
 
 msgctxt "MsgFourSaid18"
-msgid "16005"
+msgid "16992"
 msgstr ""
 "Take your time.\n"
 "We're in no hurry.{end_wait}"
 
 msgctxt "MsgFourSaid19"
-msgid "16006"
+msgid "16993"
 msgstr ""
 "I am.{end_wait}"
 
 msgctxt "MsgFourSaid20"
-msgid "16007"
+msgid "16994"
 msgstr ""
 "She is.\n"
 "I'm sorry about her.{end_wait}"
 
 msgctxt "MsgFourSaid21"
-msgid "16008"
+msgid "16995"
 msgstr ""
 "That's the first true\n"
 "thing you've said.{end_wait}"
 
 msgctxt "MsgFourSaid22"
-msgid "16009"
+msgid "16996"
 msgstr ""
 "Let me go first.{end_wait}"
 
 msgctxt "MsgFourSaid23"
-msgid "16010"
+msgid "16997"
 msgstr ""
 "No. You go first\n"
 "every time.{end_wait}"
 
 msgctxt "MsgFourSaid24"
-msgid "16011"
+msgid "16998"
 msgstr ""
 "Somebody has to get hurt.{end_wait}"
 
 msgctxt "MsgFourSaid25"
-msgid "16012"
+msgid "16999"
 msgstr ""
 "It doesn't have to be you.{end_wait}"
 
 msgctxt "MsgFourSaid26"
-msgid "16013"
+msgid "17000"
 msgstr ""
 "I counted them.\n"
 "Every night. I still do.{end_wait}"
 
 msgctxt "MsgFourSaid27"
-msgid "16014"
+msgid "17001"
 msgstr ""
 "How many?{end_wait}"
 
 msgctxt "MsgFourSaid28"
-msgid "16015"
+msgid "17002"
 msgstr ""
 "I stopped learning\n"
 "their names, so I\n"
 "could keep counting.{end_wait}"
 
 msgctxt "MsgFourSaid29"
-msgid "16016"
+msgid "17003"
 msgstr ""
 "Tell us one you remember.{end_wait}"
 
 msgctxt "MsgFourSaid30"
-msgid "16017"
+msgid "17004"
 msgstr ""
 "Nobody ever asked me that.{end_wait}"
 
 msgctxt "MsgFourSaid31"
-msgid "16018"
+msgid "17005"
 msgstr ""
 "You kept up.{end_wait}"
 
 msgctxt "MsgFourSaid32"
-msgid "16019"
+msgid "17006"
 msgstr ""
 "You knocked me\n"
 "down four times!{end_wait}"
 
 msgctxt "MsgFourSaid33"
-msgid "16020"
+msgid "17007"
 msgstr ""
 "And you got up five.{end_wait}"
 
 msgctxt "MsgFourSaid34"
-msgid "16021"
+msgid "17008"
 msgstr ""
 "I told them it was\n"
 "getting warmer.{end_wait}"
 
 msgctxt "MsgFourSaid35"
-msgid "16022"
+msgid "17009"
 msgstr ""
 "Was it?{end_wait}"
 
 msgctxt "MsgFourSaid36"
-msgid "16023"
+msgid "17010"
 msgstr ""
 "They smiled.\n"
 "I'd say it again.{end_wait}"
 
 msgctxt "MsgFourSaid37"
-msgid "16024"
+msgid "17011"
 msgstr ""
 "I've said that\n"
 "to people too.{end_wait}"
 
 msgctxt "MsgFourSaid38"
-msgid "16025"
+msgid "17012"
 msgstr ""
 "That's all?{end_wait}"
 
 msgctxt "MsgFourSaid39"
-msgid "16026"
+msgid "17013"
 msgstr ""
 "That's all.{end_wait}"
 
 msgctxt "MsgFourSaid40"
-msgid "16027"
+msgid "17014"
 msgstr ""
 "I took the last fire\n"
 "out of a sickroom.{page_break}"
@@ -82196,144 +86292,176 @@ msgstr ""
 "me harder than that.{end_wait}"
 
 msgctxt "MsgFourSaid41"
-msgid "16028"
+msgid "17015"
 msgstr ""
 "Hitting you won't\n"
 "keep them warm.{end_wait}"
 
 msgctxt "MsgFourSaid42"
-msgid "16029"
+msgid "17016"
 msgstr ""
 "No. It won't.{end_wait}"
 
 msgctxt "MsgFourSaid43"
-msgid "16030"
+msgid "17017"
 msgstr ""
 "You said they were tired!{end_wait}"
 
 msgctxt "MsgFourSaid44"
-msgid "16031"
+msgid "17018"
 msgstr ""
 "I said they looked tired.{end_wait}"
 
 msgctxt "MsgFourSaid45"
-msgid "16032"
+msgid "17019"
 msgstr ""
 "Are you hurt?{end_wait}"
 
 msgctxt "MsgFourSaid46"
-msgid "16033"
+msgid "17020"
 msgstr ""
 "I'm fine.{end_wait}"
 
 msgctxt "MsgFourSaid47"
-msgid "16034"
+msgid "17021"
 msgstr ""
 "I didn't ask if\n"
 "you were fine.{end_wait}"
 
 msgctxt "MsgFourSaid48"
-msgid "16035"
+msgid "17022"
 msgstr ""
 "My arm.{end_wait}"
 
 msgctxt "MsgFourSaid49"
-msgid "16036"
+msgid "17023"
 msgstr ""
 "Let me see it.{end_wait}"
 
 msgctxt "MsgArenaMakaria"
-msgid "16037"
+msgid "17024"
 msgstr "Makaria"
 
 msgctxt "MsgArenaKeres"
-msgid "16038"
+msgid "17025"
 msgstr "Keres"
 
 msgctxt "MsgArenaMelinoe"
-msgid "16039"
+msgid "17026"
 msgstr "Melinoe"
 
 msgctxt "MsgArenaAlecto"
-msgid "16040"
+msgid "17027"
 msgstr "Alecto"
 
 msgctxt "MsgArenaKeresPair"
-msgid "16041"
+msgid "17028"
 msgstr "Keres, Melinoe"
 
 msgctxt "MsgArenaMakariaPair"
-msgid "16042"
+msgid "17029"
 msgstr "Makaria, Alecto"
 
 msgctxt "MsgFourSaid50"
-msgid "16043"
+msgid "17030"
 msgstr "Everyone, stay together.{end_wait}"
 
 msgctxt "MsgFourSaid51"
-msgid "16044"
+msgid "17031"
 msgstr "Run if you want. I'll\ncount to twenty.{end_wait}"
 
 msgctxt "MsgFourSaid52"
-msgid "16045"
+msgid "17032"
 msgstr "Weren't you ever sorry?{end_wait}"
 
 msgctxt "MsgFourSaid53"
-msgid "16046"
+msgid "17033"
 msgstr "Once. I was little.{end_wait}"
 
 msgctxt "MsgFourSaid54"
-msgid "16047"
+msgid "17034"
 msgstr "She isn't lying.{end_wait}"
 
-msgctxt "MsgAddedWither"
-msgid "16048"
-msgstr "{argument_actor_name:1}'s wounds won't close!"
+msgctxt "MsgArenaKaelen"
+msgid "17035"
+msgstr "Kaelen"
 
-msgctxt "MsgAddedWitherEnd"
-msgid "16049"
-msgstr "{argument_actor_name:1}'s wounds can heal again."
+msgctxt "MsgArenaPersephone"
+msgid "17036"
+msgstr "Persephone"
 
-msgctxt "MsgAddedBrittle"
-msgid "16050"
-msgstr "{argument_actor_name:1} is frozen!"
+msgctxt "MsgKaelenSaid00"
+msgid "17037"
+msgstr "Vaelen told me not to let\nyou through.{end_wait}"
 
-msgctxt "MsgAddedBrittleEnd"
-msgid "16051"
-msgstr "{argument_actor_name:1} thaws."
+msgctxt "MsgKaelenSaid01"
+msgid "17038"
+msgstr "We don't want to fight you.{end_wait}"
 
-msgctxt "MsgAddedShatter"
-msgid "16052"
-msgstr "The ice on {argument_actor_name:1} shatters!"
+msgctxt "MsgKaelenSaid02"
+msgid "17039"
+msgstr "I don't want to either.{end_wait}"
 
-msgctxt "MsgAddedKindled"
-msgid "16053"
-msgstr "{argument_actor_name:1} catches fire!"
+msgctxt "MsgKaelenSaid03"
+msgid "17040"
+msgstr "Then let us past!{end_wait}"
 
-msgctxt "MsgAddedKindledEnd"
-msgid "16054"
-msgstr "The fire on {argument_actor_name:1} goes out."
+msgctxt "MsgKaelenSaid04"
+msgid "17041"
+msgstr "I can't. I gave her my\nword.{end_wait}"
 
-msgctxt "MsgAddedBurns"
-msgid "16055"
-msgstr "{argument_actor_name:1} burns for {argument_signed_number} damage!"
+msgctxt "MsgKaelenSaid05"
+msgid "17042"
+msgstr "That's enough. I can't lift\nmy arm.{end_wait}"
 
-msgctxt "MsgAddedBond"
-msgid "16056"
-msgstr "{argument_actor_name:1} will share the pain!"
+msgctxt "MsgKaelenSaid06"
+msgid "17043"
+msgstr "Let me look at it.{end_wait}"
 
-msgctxt "MsgAddedBondEnd"
-msgid "16057"
-msgstr "{argument_actor_name:1} stands alone again."
+msgctxt "MsgKaelenSaid07"
+msgid "17044"
+msgstr "You sound like my sister.{end_wait}"
 
-msgctxt "MsgAddedShare"
-msgid "16058"
-msgstr "{argument_actor_name:1} takes {argument_signed_number} of it!"
+msgctxt "MsgKaelenSaid08"
+msgid "17045"
+msgstr "You have a sister?{end_wait}"
 
-msgctxt "MsgAddedFrozen"
-msgid "16059"
-msgstr "{argument_actor_name:1} is frozen solid!"
+msgctxt "MsgKaelenSaid09"
+msgid "17046"
+msgstr "She works in the mine.\nShe's younger than you are.{end_wait}"
 
-msgctxt "MsgAddedBreaksOut"
-msgid "16060"
-msgstr "{argument_actor_name:1} breaks out of the ice!"
+msgctxt "MsgPerseSaid00"
+msgid "17047"
+msgstr "You came to me. That saves\nme a walk.{end_wait}"
+
+msgctxt "MsgPerseSaid01"
+msgid "17048"
+msgstr "You feed people to your\nmonsters.{end_wait}"
+
+msgctxt "MsgPerseSaid02"
+msgid "17049"
+msgstr "They have to eat something.{end_wait}"
+
+msgctxt "MsgPerseSaid03"
+msgid "17050"
+msgstr "Doesn't it bother you?{end_wait}"
+
+msgctxt "MsgPerseSaid04"
+msgid "17051"
+msgstr "No. I like to watch.{end_wait}"
+
+msgctxt "MsgPerseSaid05"
+msgid "17052"
+msgstr "That hurt. Nobody's hurt me\nin a very long time.{end_wait}"
+
+msgctxt "MsgPerseSaid06"
+msgid "17053"
+msgstr "Good!{end_wait}"
+
+msgctxt "MsgPerseSaid07"
+msgid "17054"
+msgstr "Please, stop doing this.{end_wait}"
+
+msgctxt "MsgPerseSaid08"
+msgid "17055"
+msgstr "No. I'll breed something\nbigger, and you'll be the\nfirst it eats.{end_wait}"

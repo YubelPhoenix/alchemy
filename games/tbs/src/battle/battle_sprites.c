@@ -1400,5 +1400,306 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .heavyImpact = 1,
         .defeatSound = 4, // a woman's fall
     },
+    // Enemy id 233: Undertow (creatures/drains.py).
+    {
+        .animation = 677,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 2,
+        .effectHeight = 60,
+    },
+    // Enemy id 234: Drain Urchin, the same way.
+    {
+        .animation = 678,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    // Enemy id 235: Sluice Crab, the same way.
+    {
+        .animation = 679,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 236: Pipe Snail, the same way.
+    {
+        .animation = 680,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    // Enemy id 237: a gaol guard: the soldier's drawing in plain grey.
+    {
+        .animation = 653,
+        .palette = 6, // SPRITE_COLOR_GREY
+        .attackAnim = 5,
+        .defeatSound = 4,
+    },
+    // Enemy id 238: Falls Heron (creatures/falls.py).
+    {
+        .animation = 721,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    // Enemy id 239: Grotto Maw, the same way.
+    {
+        .animation = 722,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 240: Wheelback (creatures/hunts.py); frames 12 to 23 are without the cart.
+    {
+        .animation = 723,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 241: Cliff Ape (creatures/canyon.py).
+    {
+        .animation = 734,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 242: Frost Trunk, the same way.
+    {
+        .animation = 735,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 243: Snow Jackal (creatures/namaris_beasts.py).
+    {
+        .animation = 740,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 244: Rime Vulture (creatures/namaris_beasts.py).
+    {
+        .animation = 741,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 245: Thicket Imp (creatures/namaris_beasts.py).
+    {
+        .animation = 742,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 246: Choir Knight (creatures/namaris_beasts.py).
+    {
+        .animation = 743,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 247: Slag Scorpion (creatures/namaris_beasts.py).
+    {
+        .animation = 744,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 248: Stoker (creatures/namaris_beasts.py).
+    {
+        .animation = 745,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 249: Night Orb (creatures/weyard_beasts.py).
+    {
+        .animation = 746,
+        .isSmall = 1,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    // Enemy id 250: Grave Sprite (creatures/weyard_beasts.py).
+    {
+        .animation = 747,
+        .isSmall = 1,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    // Enemy id 251: Rust Beetle (creatures/weyard_beasts.py).
+    {
+        .animation = 748,
+        .isSmall = 1,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    // Enemy id 252: Cistern Drake (creatures/weyard_beasts.py).
+    {
+        .animation = 749,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 253: Lantern Mole (creatures/weyard_beasts.py).
+    {
+        .animation = 750,
+        .isSmall = 1,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    // Enemy id 254: Dust Scorpion (creatures/weyard_beasts.py).
+    {
+        .animation = 751,
+        .isSmall = 1,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    // Enemy id 255: Sundial Hawk (creatures/weyard_beasts.py).
+    {
+        .animation = 752,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 256: Rite Keeper (creatures/weyard_beasts.py).
+    {
+        .animation = 753,
+        .isSmall = 1,
+        .attackAnim = 3,
+        .defeatSound = 1,
+    },
+    // Enemy id 257: Sanctum Fiend (creatures/weyard_beasts.py).
+    {
+        .animation = 754,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 258: Longlegs (creatures/rares.py).
+    {
+        .animation = 755,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 259: Old Briar (creatures/rares.py).
+    {
+        .animation = 756,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 260: Grumm (creatures/rares.py).
+    {
+        .animation = 757,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 261: Linen Jack (creatures/rares.py).
+    {
+        .animation = 758,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 262: Marrow (creatures/rares.py).
+    {
+        .animation = 759,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 263: Brand (creatures/rares.py).
+    {
+        .animation = 760,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 264: Verdigris (creatures/rares.py).
+    {
+        .animation = 761,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 265: Kingsmane (creatures/rares.py).
+    {
+        .animation = 762,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 266: Hobnail (creatures/rares.py).
+    {
+        .animation = 763,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 267: Deepwing (creatures/rares.py).
+    {
+        .animation = 764,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 268: Burrtail (creatures/rares.py).
+    {
+        .animation = 765,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 269: Old Gold (creatures/rares.py).
+    {
+        .animation = 766,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 270: Saltpaw (creatures/hunts.py).
+    {
+        .animation = 767,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 271: False Lamp (creatures/hunts.py).
+    {
+        .animation = 768,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 272: Old Thatch (creatures/hunts.py).
+    {
+        .animation = 769,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 273: The Baker (creatures/hunts.py).
+    {
+        .animation = 770,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 274: Kaelen (creatures/kaelen_persephone.py).
+    {
+        .animation = 775,
+        .attackAnim = 5,
+        .attackHop = 0,
+        .heavyImpact = 1,
+        .defeatSound = 4, // a woman's fall
+    },
+    // Enemy id 275: Persephone (creatures/kaelen_persephone.py).
+    {
+        .animation = 776,
+        .attackAnim = 5,
+        .attackHop = 6,
+        .heavyImpact = 1,
+        .defeatSound = 4, // a woman's fall
+    },
 };
 // clang-format on

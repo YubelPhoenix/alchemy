@@ -12,7 +12,7 @@ extern u16 gBattleFormation_LevelMatchedEnemies[];
 
 /// The rows of gFormations: through the last one formations.c defines. A
 /// formation past it falls back to formation 1 (tools/qa/test_formation_count.py).
-#define FORMATION_COUNT (FORMATION_MAKARIA_ALECTO + 1)
+#define FORMATION_COUNT (FORMATION_LAST + 1)
 
 // How many name letters tell the enemies of one class apart: 26 in Japanese,
 // 9 in the localizations.
@@ -345,7 +345,7 @@ s32 BattleEnemy_ReleaseNameLetter(s32 unitId) {
   if (unit->classId != CLASS_NONE)
     return;
 
-  classId = unit->id;
+  classId = UNIT_KIND(unit);
   for (index = 0; index < count; index++) {
     if (battle->enemyKinds[index] == classId)
       break;
@@ -389,7 +389,7 @@ s32 BattleEnemy_LetterFirstOfKind(s32 classId) {
     nameByte = unit->side;
     if (nameByte != BATTLE_SIDE_ENEMY)
       continue;
-    if (unit->id != classId)
+    if (UNIT_KIND(unit) != classId)
       continue;
     // nameByte still holds BATTLE_SIDE_ENEMY here, used as the index after
     // the letter; nameIndex holds the terminator, 0.
@@ -424,7 +424,7 @@ s32 BattleFormation_GetRandomMember(s32 recordId) {
   s32 *choicesBase;
   s32 *choiceCursor;
   u8 *maximumCount;
-  u8 *memberId;
+  u16 *memberId;
   u32 choiceCount;
   s32 remainingMembers;
 

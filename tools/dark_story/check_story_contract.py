@@ -828,9 +828,9 @@ def check_live_sequential_dialogue() -> None:
 def check_integrated_gameplay() -> None:
     """Catch the omission of tested Claude AI, boss stats and sprite facing."""
     ai = read("games/tbs/src/battle/battle/boss_ai.c")
-    battle = read("games/tbs/src/battle/battle.c")
-    require('#include "battle/boss_ai.c"' in battle,
-            "Tactical boss AI implementation not included in battle.c")
+    battle = read("games/tbs/objects.tsv")
+    require("games/tbs/src/battle/battle/boss_ai\n" in battle,
+            "Tactical boss AI implementation is not built")
     for symbol in ("BOSS_AI_KEGARE", "BOSS_AI_ASH_JENNA", "BOSS_AI_HEART"):
         require(re.search(r"#define\s+" + symbol + r"\s+1\b", ai) is not None,
                 f"Missing or disabled tactical boss AI: {symbol}")

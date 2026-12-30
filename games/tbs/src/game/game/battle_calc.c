@@ -256,7 +256,7 @@ s32 BattleAbility_IsWeakToEffect(const struct Unit *target, s32 effectId) {
 
   if (target->classId == CLASS_NONE) {
     weakEffects =
-        ((const struct EnemyDefinition *)Enemy_GetDefinition(target->id))
+        ((const struct EnemyDefinition *)Enemy_GetDefinition(UNIT_KIND(target)))
             ->weakEffects;
     for (weaknessIndex = 0; weaknessIndex < 3; weaknessIndex++) {
       if (*weakEffects == effectId)

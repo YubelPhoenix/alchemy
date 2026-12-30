@@ -263,12 +263,13 @@ enum FieldMessageFlag {
 /// (counted from Save your quest even when only Change settings shows).
 enum PauseMenuEntry {
   PAUSE_MENU_SAVE_QUEST = 0,
-  PAUSE_MENU_SLEEP = 1,
-  PAUSE_MENU_CHANGE_SETTINGS = 2,
+  PAUSE_MENU_JOURNAL = 1, ///< Ashfall: in the place of Sleep
+  PAUSE_MENU_ENEMY_BOOK = 2, ///< Ashfall
+  PAUSE_MENU_CHANGE_SETTINGS = 3,
   // The debug entries.
-  PAUSE_MENU_ROUGH_MENU = 3,
-  PAUSE_MENU_RECOVERY_TEST = 4,
-  PAUSE_MENU_RESTART_QUEST = 5
+  PAUSE_MENU_ROUGH_MENU = 4,
+  PAUSE_MENU_RECOVERY_TEST = 5,
+  PAUSE_MENU_RESTART_QUEST = 6
 };
 
 /// The kinds of icon the selection screen lists (SelectionNode.kind) and

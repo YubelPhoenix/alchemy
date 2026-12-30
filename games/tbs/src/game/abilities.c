@@ -1446,35 +1446,65 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 1,
         .ppCost = 6,
     },
-    // ?
+    // Twin Blades: Isaac and Garet (battle/duo.c)
     {
-        .targetMode = ABILITY_TARGET_ONE,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
         .element = ELEMENT_VENUS,
+        .icon = 137,
+        .range = 1,
+        .ppCost = 12,
+        .power = 55,
     },
-    // ?
+    // Frozen Earth: Isaac and Mia
     {
-        .targetMode = ABILITY_TARGET_ONE,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
         .element = ELEMENT_VENUS,
+        .icon = 6,
+        .range = 2,
+        .ppCost = 14,
+        .power = 110,
     },
-    // ?
+    // Firestorm: Garet and Ivan
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .element = ELEMENT_MARS,
+        .icon = 44,
+        .range = 3,
+        .ppCost = 16,
+        .power = 95,
     },
-    // ?
+    // Ice Storm: Mia and Ivan
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .icon = 23,
+        .range = 3,
+        .ppCost = 18,
+        .power = 95,
     },
-    // ?
+    // Steam Burst: Mia and Garet
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .icon = 26,
+        .range = 3,
+        .ppCost = 18,
+        .power = 95,
     },
-    // ?
+    // Dust Storm: Ivan and Isaac
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .element = ELEMENT_JUPITER,
+        .icon = 59,
+        .range = 2,
+        .ppCost = 14,
+        .power = 110,
     },
     // Dragon Cloud
     {
@@ -1851,35 +1881,59 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .ppCost = 7,
         .power = 36,
     },
-    // ?
+    // Twin Blades, Garet's part
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK,
+        .element = ELEMENT_MARS,
+        .icon = 138,
+        .range = 1,
+        .power = 55,
     },
-    // ?
+    // Frozen Earth, Mia's part
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .icon = 21,
+        .range = 2,
+        .power = 110,
     },
-    // ?
+    // Firestorm, Ivan's part
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .element = ELEMENT_JUPITER,
+        .icon = 59,
+        .range = 3,
+        .power = 95,
     },
-    // ?
+    // Ice Storm, Ivan's part
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .element = ELEMENT_JUPITER,
+        .icon = 53,
+        .range = 3,
+        .power = 95,
     },
-    // ?
+    // Steam Burst, Garet's part
     {
-        .targetMode = ABILITY_TARGET_ONE,
-        .element = ELEMENT_VENUS,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
+        .element = ELEMENT_MARS,
+        .icon = 42,
+        .range = 3,
+        .power = 95,
     },
-    // ?
+    // Dust Storm, Isaac's part
     {
-        .targetMode = ABILITY_TARGET_ONE,
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_DAMAGE,
         .element = ELEMENT_VENUS,
+        .icon = 13,
+        .range = 2,
+        .power = 110,
     },
     // ?
     {
@@ -4474,7 +4528,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
         .element = ELEMENT_NONE,
         .range = 1,
-        .power = 17,
+        .power = 32,
     },
     // Gore. Horn Raptor: horns first.
     {
@@ -5084,6 +5138,1004 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .element = ELEMENT_MARS,
         .range = 5,
         .power = 235,
+    },
+    // Three Jaws. Undertow: one head each, on three.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MERCURY,
+        .range = 3,
+        .power = 8,
+    },
+    // Drag Under. Undertow: it pulls one of them down, and he is slow to rise.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_AGILITY_DOWN,
+        .range = 1,
+        .power = 13,
+    },
+    // Black Spray. Undertow: what lay at the bottom of the drain, in everybody's eyes.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 5,
+        .power = 55,
+    },
+    // Coil. Undertow: it winds itself round its own heads.
+    {
+        .targetMode = ABILITY_TARGET_SELF,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_DEFENSE_UP_2,
+        .range = 1,
+    },
+    // Grow Back. Undertow: a hurt head heals (namaris_four.c says how much).
+    {
+        .targetMode = ABILITY_TARGET_SELF,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_MERCURY,
+        .range = 1,
+    },
+    // Rising Water. Undertow: the drain fills; what comes of it is next turn, unless somebody freezes it.
+    {
+        .targetMode = ABILITY_TARGET_SELF,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_MERCURY,
+        .range = 1,
+    },
+    // Undertow. Undertow: all that water, going out at once.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_AGILITY_DOWN,
+        .range = 5,
+        .power = 160,
+    },
+    // Spine Burst. Drain Urchin: its spines, on three.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .range = 3,
+        .power = 7,
+    },
+    // Sluice Grip. Sluice Crab: it takes hold and does not let go.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_STUN,
+        .range = 1,
+        .power = 12,
+    },
+    // Pipe Water. Pipe Snail: foul water, over three.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ENEMY_DAMAGE,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_POISON,
+        .range = 3,
+        .power = 70,
+    },
+    // Skim. Falls Heron: low over the water, with both wings, and the spray goes in three faces.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 3,
+        .power = 7,
+    },
+    // Gulp. Grotto Maw: half of what it takes, it keeps.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_DRAIN_HALF_HP,
+        .range = 1,
+        .power = 12,
+    },
+    // Cart Slam. Wheelback: it swings the whole cart round into somebody.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_STUN,
+        .range = 1,
+        .power = 14,
+    },
+    // Spilt Grain. Wheelback: a sack bursts over everyone.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 7,
+        .power = 6,
+    },
+    // Claw Snap. Wheelback: through whatever they have on.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN,
+        .range = 1,
+        .power = 13,
+    },
+    // Sidelong. Wheelback without its cart: sideways through three of them.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_AGILITY_DOWN,
+        .range = 3,
+        .power = 8,
+    },
+    // Trample. Wheelback: what it gets ready for at half its HP.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .range = 7,
+        .power = 10,
+    },
+    // Rockfall. Cliff Ape: a piece of the ledge, and whoever it lands beside.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_STUN,
+        .range = 3,
+        .power = 9,
+    },
+    // Root Grip. Frost Trunk: it holds on, and lives on what it holds.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DRAIN_HALF_HP,
+        .range = 1,
+        .power = 12,
+    },
+    // Hamstring. Snow Jackal: one of them low, at the back of the leg.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_AGILITY_DOWN,
+        .range = 1,
+        .power = 13,
+    },
+    // Cold Feathers. Rime Vulture: a wing full of frost over three of them.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_ATTACK_DOWN,
+        .range = 3,
+        .power = 9,
+    },
+    // Barbed Snare. Thicket Imp: a loop of thorn, and then the knife.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_STUN,
+        .range = 1,
+        .power = 12,
+    },
+    // Hush. Choir Knight: whoever it strikes cannot call their Psynergy.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_SEAL,
+        .range = 3,
+        .power = 8,
+    },
+    // Slag Sting. Slag Scorpion: what is in the tail is still molten.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .effect = ABILITY_EFFECT_VENOM,
+        .range = 1,
+        .power = 13,
+    },
+    // Open Furnace. Stoker: it opens its mouth.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .range = 7,
+        .power = 8,
+    },
+    // Howl. Snow Jackal: the whole pack hits harder.
+    {
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_ATTACK_UP,
+        .range = ABILITY_RANGE_ALL,
+        .power = 0,
+    },
+    // Pick Clean. Rime Vulture: it eats half of what it takes.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DRAIN_HALF_HP,
+        .range = 1,
+        .power = 12,
+    },
+    // Thorn Dust. Thicket Imp: thrown in three faces.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 3,
+        .power = 8,
+    },
+    // Shield Wall. Choir Knight: its whole side is harder to hurt.
+    {
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_UP,
+        .range = ABILITY_RANGE_ALL,
+        .power = 0,
+    },
+    // Claw Lock. Slag Scorpion: it holds on and crushes what they wear.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN,
+        .range = 1,
+        .power = 14,
+    },
+    // Stoke. Stoker: its whole side burns hotter.
+    {
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_MARS,
+        .effect = ABILITY_EFFECT_ATTACK_UP,
+        .range = ABILITY_RANGE_ALL,
+        .power = 0,
+    },
+    // Dim. Night Orb: it takes the light away.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 3,
+        .power = 5,
+    },
+    // Cold Spark. Night Orb.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MERCURY,
+        .range = 1,
+        .power = 13,
+    },
+    // Lullaby. Grave Sprite: it sings to one of them.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_SLEEP,
+        .range = 1,
+        .power = 8,
+    },
+    // Pinprick. Grave Sprite.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_POISON,
+        .range = 1,
+        .power = 12,
+    },
+    // Rust. Rust Beetle: it eats at what they wear.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN,
+        .range = 1,
+        .power = 12,
+    },
+    // Scuttle. Rust Beetle: through three of them.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 3,
+        .power = 8,
+    },
+    // Foul Spray. Cistern Drake: what stands in the cistern.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_POISON,
+        .range = 3,
+        .power = 8,
+    },
+    // Dive. Cistern Drake.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_STUN,
+        .range = 1,
+        .power = 13,
+    },
+    // Lamp Swing. Lantern Mole: the lamp on its tail, in somebody's face.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 1,
+        .power = 13,
+    },
+    // Cave-In. Lantern Mole: it knows which stone holds the roof.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .range = 7,
+        .power = 7,
+    },
+    // Dry Sting. Dust Scorpion.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_POISON,
+        .range = 1,
+        .power = 13,
+    },
+    // Dig In. Dust Scorpion: all of them, down to the eyes.
+    {
+        .targetMode = ABILITY_TARGET_ALLIES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_UP,
+        .range = ABILITY_RANGE_ALL,
+    },
+    // Noon. Sundial Hawk: it puts the sun behind it.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 5,
+        .power = 9,
+    },
+    // Stoop. Sundial Hawk.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .range = 1,
+        .power = 34,
+    },
+    // Kneel. Rite Keeper.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_ATTACK_DOWN,
+        .range = 3,
+        .power = 8,
+    },
+    // Four Knives. Rite Keeper: one for each hand.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 15,
+    },
+    // Old Fire. Sanctum Fiend.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .range = 7,
+        .power = 9,
+    },
+    // Broken Oath. Sanctum Fiend: one of them cannot call their Psynergy.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_SEAL,
+        .range = 1,
+        .power = 14,
+    },
+    // Snatch. Thicket Imp: it takes a Djinni off somebody (battle/pressure.c).
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 9,
+    },
+    // Circle. Sundial Hawk: it has picked somebody; Stoop comes next.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .range = 1,
+    },
+    // Raise Axe, the Headsman's: the same, before Execution (battle/pressure.c).
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .range = 1,
+    },
+    // On Guard, Crown Armor's: it stands in front of the others (battle/pressure.c).
+    {
+        .targetMode = ABILITY_TARGET_SELF,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_UP,
+        .range = 1,
+    },
+    // Bolt, Longlegs: straight at one of them.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 16,
+    },
+    // Kick Dust, Longlegs.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 5,
+        .power = 7,
+    },
+    // Stamp, Longlegs.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN,
+        .range = 3,
+        .power = 10,
+    },
+    // Swallow, Old Briar: it holds on to whoever it gets (battle/pressure.c).
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DRAIN_HALF_HP,
+        .range = 1,
+        .power = 13,
+    },
+    // Pollen, Old Briar.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_SLEEP,
+        .range = 5,
+        .power = 6,
+    },
+    // Bramble Lash, Old Briar.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_POISON,
+        .range = 3,
+        .power = 11,
+    },
+    // Bone Club, Grumm.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_STUN,
+        .range = 1,
+        .power = 16,
+    },
+    // Bellow, Grumm.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_ATTACK_DOWN,
+        .range = 7,
+        .power = 6,
+    },
+    // Rockfall, Grumm: he hits the roof.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .range = 5,
+        .power = 11,
+    },
+    // Wrap Up, Linen Jack.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_AGILITY_DOWN,
+        .range = 1,
+        .power = 13,
+    },
+    // Tomb Dust, Linen Jack.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_POISON,
+        .range = 7,
+        .power = 7,
+    },
+    // Cold Hand, Linen Jack.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MERCURY,
+        .range = 1,
+        .power = 18,
+    },
+    // Rattle, Marrow: it is hard to think while it goes on.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_SEAL,
+        .range = 3,
+        .power = 8,
+    },
+    // Grave Fire, Marrow.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .range = 5,
+        .power = 12,
+    },
+    // Skull Bolt, Marrow.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 1,
+        .power = 17,
+    },
+    // Paw the Ground, Brand: it has picked somebody; Gore comes next (battle/pressure.c).
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .range = 1,
+    },
+    // Gore, Brand.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 32,
+    },
+    // Hot Iron, Brand.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN,
+        .range = 3,
+        .power = 12,
+    },
+    // Cloak, Verdigris.
+    {
+        .targetMode = ABILITY_TARGET_SELF,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_UP,
+        .range = 1,
+    },
+    // Tarnish, Verdigris.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN,
+        .range = 7,
+        .power = 8,
+    },
+    // Green Lance, Verdigris.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .range = 1,
+        .power = 20,
+    },
+    // Roar, Kingsmane.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_ATTACK_DOWN,
+        .range = 7,
+        .power = 8,
+    },
+    // Maul, Kingsmane.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 21,
+    },
+    // Snake Tail, Kingsmane: the tail bites by itself.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_VENOM,
+        .range = 1,
+        .power = 14,
+    },
+    // Hook, Hobnail.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_STUN,
+        .range = 1,
+        .power = 16,
+    },
+    // Reap, Hobnail: all across.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 5,
+        .power = 13,
+    },
+    // Forge Breath, Hobnail.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .range = 7,
+        .power = 10,
+    },
+    // Carry Off, Deepwing: it takes hold of one of them (battle/pressure.c).
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 15,
+    },
+    // Black Brine, Deepwing.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MERCURY,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 5,
+        .power = 12,
+    },
+    // Deep Scream, Deepwing.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_AGILITY_DOWN,
+        .range = 7,
+        .power = 8,
+    },
+    // Tail Swing, Burrtail.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 5,
+        .power = 14,
+    },
+    // Loose Spines, Burrtail.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_POISON,
+        .range = 7,
+        .power = 9,
+    },
+    // Crush Bite, Burrtail.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN,
+        .range = 1,
+        .power = 20,
+    },
+    // Gilded Breath, Old Gold.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .range = 7,
+        .power = 13,
+    },
+    // Tithe, Old Gold: it takes its share.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DRAIN_HALF_HP,
+        .range = 1,
+        .power = 19,
+    },
+    // Dead Weight, Old Gold.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_AGILITY_DOWN,
+        .range = 7,
+        .power = 9,
+    },
+    // Salt Shower, Saltpaw.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 5,
+        .power = 8,
+    },
+    // Rake, Saltpaw.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 14,
+    },
+    // Dig Under, Saltpaw: nothing reaches it down there (battle/hunts.c).
+    {
+        .targetMode = ABILITY_TARGET_SELF,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .range = 1,
+    },
+    // Come Up, Saltpaw: beneath whoever stood still.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .range = 3,
+        .power = 14,
+    },
+    // Beckon, False Lamp.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_SLEEP,
+        .range = 3,
+        .power = 6,
+    },
+    // Harbor Light, False Lamp.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .range = 7,
+        .power = 8,
+    },
+    // Deep Bite, False Lamp.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 16,
+    },
+    // Swoop, Old Thatch.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 15,
+    },
+    // Roof Drop, Old Thatch: it lets go of somebody's house.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_STUN,
+        .range = 5,
+        .power = 9,
+    },
+    // Loose Straw, Old Thatch.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 7,
+        .power = 7,
+    },
+    // Flour Cloud, the Baker: and then no fire (battle/hunts.c).
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 7,
+        .power = 5,
+    },
+    // Oven Spit, the Baker.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .range = 3,
+        .power = 8,
+    },
+    // Knead, the Baker.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN,
+        .range = 1,
+        .power = 15,
+    },
+    // On Guard, Kaelen: a weapon is mostly turned aside, and answered; a spell breaks it (battle/hunts.c).
+    {
+        .targetMode = ABILITY_TARGET_SELF,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .range = 1,
+    },
+    // Long Thrust, Kaelen.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 17,
+    },
+    // Coat Sweep, Kaelen.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 3,
+        .power = 11,
+    },
+    // Falling Blade, Kaelen: whoever is nearest to falling.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 16,
+    },
+    // Pommel, Kaelen.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_STUN,
+        .range = 1,
+        .power = 12,
+    },
+    // Last Order, Kaelen, at half her HP (boss_halfway.c).
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 7,
+        .power = 15,
+    },
+    // Feeding Time, Persephone.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DRAIN_HP,
+        .range = 1,
+        .power = 300,
+    },
+    // Tear, Persephone.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_DOWN,
+        .range = 1,
+        .power = 18,
+    },
+    // Wingbeat, Persephone, in the air.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_JUPITER,
+        .effect = ABILITY_EFFECT_DELUSION,
+        .range = 7,
+        .power = 9,
+    },
+    // Dead Drop, Persephone, in the air.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 16,
+    },
+    // Red Stare, Persephone.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_STUN,
+        .range = 3,
+        .power = 6,
+    },
+    // Call the Pack, Persephone: her monsters go over everybody.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .range = 7,
+        .power = 11,
+    },
+    // Swallow, Persephone: she holds on to whoever it is (battle/pressure.c).
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DRAIN_HALF_HP,
+        .range = 1,
+        .power = 13,
+    },
+    // Nightfall, Persephone: the hardest single blow there is ("she doesnt have a hard hitting move like rangarok", the author, 30 December 2026).
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 46,
+    },
+    // Let Them Out, Persephone, at half her HP (boss_halfway.c).
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .range = 7,
+        .power = 18,
     },
 };
 // clang-format on

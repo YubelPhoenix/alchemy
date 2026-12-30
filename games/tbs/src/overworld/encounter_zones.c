@@ -861,43 +861,43 @@ const struct EncounterZone gEncounterZones[] = {
     {
         .rate = 70,
         .level = 28,
-        .enemies = {FORMATION_NERETH_WOLVES, FORMATION_NERETH_RAPTORS, FORMATION_NERETH_WYVERN, FORMATION_NERETH_LITTLE_DEATHS, FORMATION_NERETH_HEADSMAN_PACK},
-        .weights = {4, 4, 3, 2, 1},
+        .enemies = {FORMATION_NERETH_WOLVES, FORMATION_NERETH_RAPTORS, FORMATION_NERETH_WYVERN, FORMATION_NERETH_LITTLE_DEATHS, FORMATION_NERETH_HEADSMAN_PACK, FORMATION_NERETH_WOLF_RAPTORS, FORMATION_NERETH_WYVERN_WOLVES, FORMATION_NERETH_HEADSMAN_WOLVES},
+        .weights = {4, 4, 3, 2, 1, 4, 3, 2},
     },
     // 133: Hollow Crown, beyond the sealed arch: the dead, and what sits on tombs.
     {
         .rate = 48,
         .level = 28,
-        .enemies = {FORMATION_NERETH_SOUL_ARMY, FORMATION_NERETH_HEADSMAN, FORMATION_NERETH_LITTLE_DEATHS, FORMATION_NERETH_ARMOR_HAUNTED},
-        .weights = {4, 3, 2, 2},
+        .enemies = {FORMATION_NERETH_SOUL_ARMY, FORMATION_NERETH_HEADSMAN, FORMATION_NERETH_LITTLE_DEATHS, FORMATION_NERETH_ARMOR_HAUNTED, FORMATION_NERETH_SOUL_DEATHS, FORMATION_NERETH_HEADSMAN_SOULS, FORMATION_NERETH_ARMOR_SOUL_DEATH},
+        .weights = {4, 3, 2, 2, 4, 3, 2},
     },
     // 134: Sepulcher of Kings: the stone that guards the first kings.
     {
         .rate = 48,
         .level = 29,
-        .enemies = {FORMATION_NERETH_SOUL_ARMY, FORMATION_NERETH_ARMOR_ESCORT, FORMATION_NERETH_ARMOR_HAUNTED},
-        .weights = {4, 4, 3},
+        .enemies = {FORMATION_NERETH_SOUL_ARMY, FORMATION_NERETH_ARMOR_ESCORT, FORMATION_NERETH_ARMOR_HAUNTED, FORMATION_NERETH_SOUL_DEATHS, FORMATION_NERETH_HEADSMAN_SOULS, FORMATION_NERETH_ARMOR_SOUL_DEATH, FORMATION_NERETH_LITTLE_DEATHS},
+        .weights = {4, 4, 3, 3, 2, 3, 2},
     },
     // 135: Nereth's sea, met while sailing.
     {
         .rate = 40,
         .level = 29,
-        .enemies = {FORMATION_NERETH_WRECKERS, FORMATION_NERETH_LAMP_JELLIES, FORMATION_NERETH_WRECKER_LIGHTS, FORMATION_NERETH_REEFBACK},
-        .weights = {4, 3, 3, 2},
+        .enemies = {FORMATION_NERETH_WRECKERS, FORMATION_NERETH_LAMP_JELLIES, FORMATION_NERETH_WRECKER_LIGHTS, FORMATION_NERETH_REEFBACK, FORMATION_NERETH_REEFBACK_LIGHTS, FORMATION_NERETH_WYVERN_WRECKER},
+        .weights = {4, 3, 3, 2, 3, 2},
     },
     // 136: the Silent Threshold's sea cave: lights that lead people wrong.
     {
         .rate = 54,
         .level = 28,
-        .enemies = {FORMATION_NERETH_LAMP_JELLIES, FORMATION_NERETH_WRECKER_LIGHTS, FORMATION_NERETH_LITTLE_DEATHS},
-        .weights = {4, 4, 2},
+        .enemies = {FORMATION_NERETH_LAMP_JELLIES, FORMATION_NERETH_WRECKER_LIGHTS, FORMATION_NERETH_LITTLE_DEATHS, FORMATION_NERETH_DEATH_LIGHTS, FORMATION_NERETH_WRECKERS, FORMATION_NERETH_WRECKER_DEATH},
+        .weights = {4, 4, 2, 3, 2, 2},
     },
     // 137: the Salt-Vein Catacombs.
     {
         .rate = 50,
         .level = 28,
-        .enemies = {FORMATION_NERETH_SALT_LICE, FORMATION_NERETH_SALT_LOUSE_LIGHTS, FORMATION_NERETH_LITTLE_DEATHS},
-        .weights = {5, 3, 1},
+        .enemies = {FORMATION_NERETH_SALT_LICE, FORMATION_NERETH_SALT_LOUSE_LIGHTS, FORMATION_NERETH_LITTLE_DEATHS, FORMATION_NERETH_LICE_DEATH, FORMATION_NERETH_SOUL_ARMY, FORMATION_NERETH_LICE_SOUL, FORMATION_NERETH_LOUSE_SOUL_LIGHT},
+        .weights = {5, 3, 1, 3, 2, 3, 2},
     },
     // 138: the wrong grave in the Ossuary, asked for by its scene only.
     {
@@ -908,15 +908,134 @@ const struct EncounterZone gEncounterZones[] = {
     {
         .rate = 46,
         .level = 30,
-        .enemies = {FORMATION_NERETH_SOOT_MOTHS, FORMATION_NERETH_SOOT_MOTH_DEATHS, FORMATION_NERETH_LITTLE_DEATHS},
-        .weights = {5, 3, 1},
+        .enemies = {FORMATION_NERETH_SOOT_MOTHS, FORMATION_NERETH_SOOT_MOTH_DEATHS, FORMATION_NERETH_LITTLE_DEATHS, FORMATION_NERETH_MOTH_RAPTORS, FORMATION_NERETH_WYVERN_MOTH, FORMATION_NERETH_MOTH_SOUL_DEATH},
+        .weights = {5, 3, 1, 3, 2, 2},
     },
     // 140: Zealandia's open ground: what the drills drove up out of the trench.
     {
         .rate = 70,
         .level = 29,
-        .enemies = {FORMATION_NERETH_SOOT_MOTHS, FORMATION_NERETH_RAPTORS, FORMATION_NERETH_WYVERN, FORMATION_NERETH_SOOT_MOTH_DEATHS, FORMATION_NERETH_HEADSMAN_PACK},
-        .weights = {4, 4, 3, 2, 1},
+        .enemies = {FORMATION_NERETH_SOOT_MOTHS, FORMATION_NERETH_RAPTORS, FORMATION_NERETH_WYVERN, FORMATION_NERETH_SOOT_MOTH_DEATHS, FORMATION_NERETH_HEADSMAN_PACK, FORMATION_NERETH_MOTH_RAPTORS, FORMATION_NERETH_WYVERN_MOTH, FORMATION_NERETH_HEADSMAN_MOTHS},
+        .weights = {4, 4, 3, 2, 1, 3, 3, 2},
+    },
+    // 141: the Undertow Cisterns.
+    {
+        .rate = 40,
+        .level = 32,
+        .enemies = {FORMATION_DRAIN_URCHINS, FORMATION_SLUICE_CRAB_SNAILS, FORMATION_DRAIN_SNAIL_URCHINS, FORMATION_SLUICE_CRABS, FORMATION_CRAB_URCHINS, FORMATION_CRAB_SNAIL_URCHIN, FORMATION_URCHIN_LIGHTS, FORMATION_SNAIL_LIGHTS},
+        .weights = {4, 4, 4, 2, 4, 3, 3, 2},
+    },
+    // 142: the Cascade Grotto.
+    {
+        .rate = 40,
+        .level = 33,
+        .enemies = {FORMATION_FALLS_HERONS, FORMATION_GROTTO_MAW_HERONS, FORMATION_GROTTO_LAMPS, FORMATION_GROTTO_MAWS, FORMATION_HERON_LIGHTS, FORMATION_MAW_HERON_LIGHT, FORMATION_WRECKER_HERONS, FORMATION_MAW_URCHINS},
+        .weights = {4, 4, 3, 2, 3, 3, 3, 2},
+    },
+    // 143: Ropewalk Canyon.
+    {
+        .rate = 40,
+        .level = 36,
+        .enemies = {FORMATION_CLIFF_APES, FORMATION_TRUNK_APE, FORMATION_APE_HERONS, FORMATION_FROST_TRUNKS, FORMATION_TRUNK_RAPTORS, FORMATION_WYVERN_APE, FORMATION_APE_JACKALS, FORMATION_APE_TRUNK_RAPTOR},
+        .weights = {4, 4, 3, 2, 3, 2, 3, 2},
+    },
+    // 144: Namaris's open ground.
+    {
+        .rate = 62,
+        .level = 37,
+        .enemies = {FORMATION_SNOW_JACKALS, FORMATION_VULTURE_JACKALS, FORMATION_RIME_VULTURES, FORMATION_TRUNK_APE, FORMATION_JACKAL_WOLVES, FORMATION_VULTURE_RAPTORS, FORMATION_APE_JACKALS, FORMATION_HEADSMAN_JACKALS},
+        .weights = {4, 4, 2, 2, 3, 3, 3, 2},
+    },
+    // 145: the violet forest.
+    {
+        .rate = 30,
+        .level = 37,
+        .enemies = {FORMATION_THICKET_IMPS, FORMATION_TRUNK_IMPS, FORMATION_FROST_TRUNKS, FORMATION_IMP_JACKALS, FORMATION_VULTURE_IMPS, FORMATION_APE_IMPS, FORMATION_TRUNK_DEATHS, FORMATION_TRUNK_IMP_JACKAL},
+        .weights = {4, 4, 2, 3, 3, 3, 2, 2},
+    },
+    // 146: the Cathedral of the Unsetting Flame's nave.
+    {
+        .rate = 30,
+        .level = 37,
+        .enemies = {FORMATION_CHOIR_KNIGHTS, FORMATION_KNIGHT_DEATHS, FORMATION_KNIGHT_SOULS, FORMATION_KNIGHT_ARMOR, FORMATION_KNIGHT_MOTHS, FORMATION_KNIGHT_SOUL_DEATH, FORMATION_NERETH_SOUL_DEATHS},
+        .weights = {4, 4, 4, 2, 3, 3, 3},
+    },
+    // 147: the Mirror-Foundry's works.
+    {
+        .rate = 32,
+        .level = 37,
+        .enemies = {FORMATION_SLAG_SCORPIONS, FORMATION_STOKER_SCORPION, FORMATION_STOKERS, FORMATION_SCORPION_MOTHS, FORMATION_STOKER_MOTHS, FORMATION_KNIGHT_SCORPIONS, FORMATION_STOKER_SCORPION_MOTH},
+        .weights = {4, 4, 2, 4, 3, 2, 3},
+    },
+    // 148: the Rift's last rooms: the memory, the broken hall, the archive and the crossing.
+    {
+        .rate = 38,
+        .level = 28,
+        .enemies = {FORMATION_SANCTUM_FIEND_KEEPERS, FORMATION_RITE_KEEPERS, 333, 339, 334, 343, FORMATION_SANCTUM_FIENDS},
+        .weights = {4, 4, 3, 3, 2, 2, 1},
+    },
+    // 149: the Forbidden Sanctum.
+    {
+        .rate = 34,
+        .level = 32,
+        .enemies = {FORMATION_RITE_KEEPERS, FORMATION_SANCTUM_FIEND_KEEPERS, FORMATION_SANCTUM_FIENDS, 342, 343, 337},
+        .weights = {4, 4, 2, 2, 3, 2},
+    },
+    // 150: the Observatory.
+    {
+        .rate = 40,
+        .level = 29,
+        .enemies = {FORMATION_DUST_SCORPIONS, FORMATION_HAWK_SCORPIONS, FORMATION_SUNDIAL_HAWKS, 341, 344, 337},
+        .weights = {4, 4, 2, 3, 2, 2},
+    },
+    // 151: the Survey Cavern.
+    {
+        .rate = 40,
+        .level = 20,
+        .enemies = {FORMATION_LANTERN_MOLES, 313, 316, 257, 235, 320},
+        .weights = {4, 3, 3, 3, 2, 2},
+    },
+    // 152: the Sunken Aqueduct.
+    {
+        .rate = 40,
+        .level = 18,
+        .enemies = {FORMATION_CISTERN_DRAKES, 212, 211, FORMATION_DRAKE_MANOWARS, 274, 235, 210},
+        .weights = {4, 3, 3, 3, 2, 2, 2},
+    },
+    // 153: the Forgotten Gaol, past the room where the captives are brought in.
+    {
+        .rate = 38,
+        .level = 17,
+        .enemies = {FORMATION_RUST_BEETLES, FORMATION_GUARD_BEETLES, FORMATION_GAOL_GUARDS, 235, 250, 270, 187},
+        .weights = {4, 3, 2, 3, 3, 3, 2},
+    },
+    // 154: the Ossuary.
+    {
+        .rate = 38,
+        .level = 15,
+        .enemies = {FORMATION_GRAVE_SPRITES, FORMATION_GHOST_SPRITES, FORMATION_GHOSTS, 186, 231, 232, 204},
+        .weights = {4, 4, 3, 2, 3, 2, 3},
+    },
+    // 155: Nythera's works. Isaac and Garet may come here by themselves.
+    {
+        .rate = 32,
+        .level = 6,
+        .enemies = {FORMATION_NIGHT_ORB_PAIR, FORMATION_NIGHT_ORBS, 63, 26, 35, 72},
+        .weights = {4, 3, 3, 3, 2, 2},
+    },
+    // 156: the Endless Stair.
+    {
+        .rate = 42,
+        .level = 28,
+        .enemies = {434, 435, FORMATION_NERETH_SOUL_DEATHS, 433, 439, 333},
+        .weights = {4, 3, 4, 2, 3, 2},
+    },
+    // 157: the Lockworks, between the gates.
+    {
+        .rate = 32,
+        .level = 30,
+        .enemies = {FORMATION_LOCK_CRAB_MOTHS, FORMATION_LOCK_SNAIL_MOTHS, FORMATION_SLUICE_CRAB_SNAILS, 454, FORMATION_SNAIL_LIGHTS, FORMATION_CRAB_URCHINS},
+        .weights = {4, 4, 3, 3, 2, 2},
     },
 };
 // clang-format on

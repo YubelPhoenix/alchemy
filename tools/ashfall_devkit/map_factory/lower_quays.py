@@ -133,7 +133,7 @@ def walkable(k, high, deck, state):
     ev = np.full((H, W), 255)
     for z, x in np.ndindex(H, W):
         c = np.s_[z * 16:z * 16 + 16, x * 16:x * 16 + 16]; clear = (high[c][..., 3] > 0).mean() < .1
-        if clear and (deck[z, x] or state == 'dry' and np.isin(k[c], (UPPER, WET)).mean() > .8): ev[z, x] = 0
+        if clear and (deck[z, x] or state == 'dry' and np.isin(k[c], (UPPER, WET)).mean() > .45): ev[z, x] = 0
     ev[[0, H - 1]] = 255; ev[:, [0, W - 1]] = 255
     for x, z in LAMPS[state]: ev[z, x] = 255
     for n, (x, z) in doors(state).items():

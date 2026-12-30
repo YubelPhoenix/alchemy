@@ -395,8 +395,17 @@ struct Unit {
   /// Set by the challenge effect: an enemy with it never chooses to flee.
   s8 challenge;
   u8 paddingBeforeEnemyId; ///< up to the halfword enemyId starts on
-  u16 enemyId; ///< Not named by any TBS code; TLA reads it as the unit's id.
+  /// Ashfall: a byte holds no more enemies. One past the last that fits has
+  /// ENEMY_ID_WIDE for its id and its own here: read it with UNIT_KIND.
+  u16 enemyId;
 };
+#define ENEMY_ID_WIDE 255
+#ifdef BATTLE_BANK /* the battle's own code has no room for it twenty times over */
+s32 BattleUnit_Kind(const struct Unit *unit);
+#define UNIT_KIND(unit) BattleUnit_Kind(unit)
+#else
+#define UNIT_KIND(unit) ((unit)->id == ENEMY_ID_WIDE ? (unit)->enemyId : (unit)->id)
+#endif
 
 /// Ashfall: what a boss remembers of this battle, in bytes no other code uses
 /// (an enemy unit is cleared when it is set, and never saved). See
@@ -412,10 +421,10 @@ struct Unit {
 #define BOSS_STOOD_TALL 1 ///< above half its HP when the round began
 #define BOSS_HELD_ON 2    ///< a blow that would have felled it did not
 #define BOSS_WIND_SPENT 4 ///< and that happens once
-/// Corvus: he called for wardens this round (both bits) or the last (the first).
+/// A boss with helpers (Corvus): it called for them this round (both bits) or the last (the first).
 #define BOSS_CALLED 8
 #define BOSS_CALLED_NOW 16
-/// Corvus: how many wardens have answered him. A warden: which kind he is
+/// How many have answered it. A warden: which kind he is
 /// (sWardenNames, target_exec.c), plus one; 0 for the two who began with him.
 #define BOSS_WARDENS_SHIFT 5
 #define BOSS_WARDENS(unit) (BOSS_WIND(unit) >> BOSS_WARDENS_SHIFT)

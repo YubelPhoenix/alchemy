@@ -58,7 +58,7 @@ const s8 gSettingsMenu_SpeechFrames[2] = {
 };
 
 const s8 gSettingsMenu_SleepFrames[2] = {
-    0x27, 0x28,
+    3, 14, // Ashfall: Normal and Hard, a shield and a sword
 };
 
 /// The window colour presets SELECT cycles through on the settings menu: the
@@ -72,10 +72,10 @@ const u8 gSettingsMenu_BrightnessPresets[6] = {
 };
 
 /// The sprite frame of each entry's icon in the Pause menu (Save your quest,
-/// Sleep, Change settings, and the debug entries after them). The menu shows
+/// Journal, Change settings, and the debug entries after them). The menu shows
 /// at most six; nothing reads the last two.
 const s8 gPauseMenu_IconFrames[8] = {
-    0x29, 0x2a, 0x2b, 0x0b, 0x0b, 0x0b, 0x00, 0x00,
+    0x29, 0x2d, 0x0f, 0x2b, 0x0b, 0x0b, 0x0b, 0x00,
 };
 
 /// {character, portrait} pairs of the playable characters, ending in -1, which

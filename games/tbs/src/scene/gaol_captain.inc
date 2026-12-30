@@ -35,7 +35,7 @@ static void GaolCaptain_Meet(void) {
 /* On every load of the ward: settle a finished battle, or take him away. */
 static void GaolCaptain_Arrive(void) {
  s32 won=GameFlag_Get(FLAG_GAOL_CAPTAIN_PENDING) && gSaveBlock.entrance == GAOL_CAPTAIN_RETURN &&
-         !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) && gSaveBlock.sequenceResult == 2;
+         !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) && (gSaveBlock.sequenceResult > 0 && gSaveBlock.sequenceResult < 99); /* however many guards came */
  GameFlag_Clear(FLAG_GAOL_CAPTAIN_PENDING);
  if (GameFlag_Get(FLAG_GAOL_ARCHIVE_READ) || won) GameFlag_Set(FLAG_GAOL_CAPTAIN_BEATEN);
  if (!Actor_GetById(GAOL_CAPTAIN)) return;

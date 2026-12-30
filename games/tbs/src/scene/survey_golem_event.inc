@@ -58,7 +58,7 @@ static s32 SurveyGolem_RequestBattle(const struct SurveyGolemConfig *cfg) {
     gSaveBlock.battleMusic = oldMusic;
     return 0;
   }
-  gSaveBlock.special = (u16)(s32)&ResourceId_SolSanctumBackdrop;
+  gSaveBlock.special = (u16)(s32)&ResourceId_SurveyCavernBackdrop;
   /* A newly requested battle cannot inherit an earlier victory. */
   gSaveBlock.sequenceResult = 0;
   Battle_SetType(BATTLE_TYPE_SCRIPTED);

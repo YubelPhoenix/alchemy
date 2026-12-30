@@ -43,3 +43,6 @@ Every area needs `approve.py` whatever its verdict. Blackmere is done.
 - One stock cottage serves as Eldermere 01 and 06, the Veilrest family home, the Veylan lodging and the Veylan storehouse.
 - Nine plain log rooms: the Waystation refuge, storehouse and home, four in Mournhollow, the Veilrest infirmary and the Parish shelter.
 - Alderwatch, Parish and the other cottages are sound.
+
+## 30 December 2026
+The Waystation's storehouse, Nythera's entrance hall and three Mournhollow houses drawn anew. The Kalay Survey Cavern's flat box (row 0xcc) is no longer reached. The Rift's Fountain, Memory and Beacon copy Weyard on purpose: the scenes say so.

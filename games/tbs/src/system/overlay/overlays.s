@@ -1746,3 +1746,38 @@ Resource_Overlay5E8:
 Resource_Overlay613:
 	.incbin "overlays/resource_613.lz"
 	.balign 4, 0
+
+	.global Resource_Overlay678
+Resource_Overlay678:
+	.incbin "overlays/resource_678.lz"
+	.balign 4, 0
+
+	.global Resource_Overlay688
+Resource_Overlay688:
+	.incbin "overlays/resource_688.lz"
+	.balign 4, 0
+
+	.global Resource_Overlay68F
+Resource_Overlay68F:
+	.incbin "overlays/resource_68f.lz"
+	.balign 4, 0
+
+	.global Resource_Overlay69C
+Resource_Overlay69C:
+	.incbin "overlays/resource_69c.lz"
+	.balign 4, 0
+
+	.global Resource_Overlay6A3
+Resource_Overlay6A3:
+	.incbin "overlays/resource_6a3.lz"
+	.balign 4, 0
+
+	.global Resource_Overlay6B2
+Resource_Overlay6B2:
+	.incbin "overlays/resource_6b2.lz"
+	.balign 4, 0
+
+	.global Resource_Overlay6BF
+Resource_Overlay6BF:
+	.incbin "overlays/resource_6bf.lz"
+	.balign 4, 0

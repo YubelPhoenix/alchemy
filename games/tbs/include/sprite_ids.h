@@ -1057,6 +1057,61 @@ enum {
   SPRITE_KERES = 0x2a2,
   SPRITE_MELINOE = 0x2a3,
   SPRITE_ALECTO = 0x2a4,
+  SPRITE_UNDERTOW = 0x2a9, ///< on the map, before its fight (0x2a5 to 0x2a8 are battle sheets: creatures/drains.py)
+  SPRITE_NERETH_LAST_QUAYS = 0x2aa, ///< their pictures on Nereth's map (sprites/nereth_icons.py)
+  SPRITE_NERETH_UNDERTOW_DRAIN = 0x2ab,
+  SPRITE_SICK_OLD_WOMAN = 0x2ac, ///< heads on the pillows (sprites/infirmary_people.py)
+  SPRITE_SICK_OLD_MAN = 0x2ad,
+  SPRITE_SICK_WOMAN = 0x2ae,
+  SPRITE_SICK_MAN = 0x2af,
+  SPRITE_SICK_CHILD = 0x2b0,
+  SPRITE_NERETH_INFIRMARY = 0x2b1,
+  SPRITE_LINNA = 0x2b2, ///< the young guard at the Undertow's door (sprites/linna.py), and on the ground
+  SPRITE_LINNA_FALLEN = 0x2b3,
+  /* High-Roost (map_factory/nereth_people.py), and its picture on the map */
+  SPRITE_NERETH_ROOST_MAN = 0x2b4,
+  SPRITE_NERETH_ROOST_GIRL = 0x2b5,
+  SPRITE_NERETH_ROOST_BUYER = 0x2b6,
+  SPRITE_NERETH_ROOST_BIRD_MAN = 0x2b7,
+  SPRITE_NERETH_ROOST_RING_WOMAN = 0x2b8,
+  SPRITE_NERETH_ROOST_WATCHER = 0x2b9,
+  SPRITE_NERETH_ROOST_BOY = 0x2ba,
+  SPRITE_NERETH_HIGH_ROOST = 0x2bb,
+  /* Reedhaven, and its picture on the map */
+  SPRITE_NERETH_BRAM = 0x2c6,
+  SPRITE_NERETH_HAVEN_MAN = 0x2c7,
+  SPRITE_NERETH_HAVEN_CHILD = 0x2c8,
+  SPRITE_NERETH_HAVEN_COOK = 0x2c9,
+  SPRITE_NERETH_HAVEN_HELPER = 0x2ca,
+  SPRITE_NERETH_HAVEN_OLD_WOMAN = 0x2cb,
+  SPRITE_NERETH_REEDHAVEN = 0x2cc,
+  /* the family at the Cascade Grotto's bridge, and the grotto's picture on the map */
+  SPRITE_NERETH_BRIDGE_MOTHER = 0x2cd,
+  SPRITE_NERETH_BRIDGE_GIRL = 0x2ce,
+  SPRITE_NERETH_BRIDGE_MAN = 0x2cf,
+  SPRITE_NERETH_CASCADE_GROTTO = 0x2d0,
+  /* the hunts: 0x2d3 is Wheelback's battle sheet; the grain cart as it lies on the road; Odda, who pays, and the carter */
+  SPRITE_NERETH_GRAIN_CART = 0x2d4,
+  SPRITE_HUNT_SALT_HEAP = 0x303, ///< the later hunts, where they lie (creatures/hunts.py)
+  SPRITE_HUNT_LAMP = 0x304,
+  SPRITE_HUNT_THATCH = 0x305,
+  SPRITE_HUNT_BAKER = 0x306,
+  SPRITE_KAELEN = 0x309, ///< on the map; 0x307 and 0x308 are the battle sheets (creatures/kaelen_persephone.py)
+  SPRITE_PERSEPHONE = 0x30a,
+  SPRITE_NERETH_ODDA = 0x2d5,
+  SPRITE_NERETH_CARTER = 0x2d6,
+  /* Duskwatch: the woman whose son was across the street, the man with the girls, the guard at the gate, the innkeeper; the two coats over the grate; its picture on the map */
+  SPRITE_NERETH_DUSK_WOMAN = 0x2d7,
+  SPRITE_NERETH_DUSK_MAN = 0x2d8,
+  SPRITE_NERETH_DUSK_GUARD = 0x2d9,
+  SPRITE_NERETH_DUSK_INNKEEPER = 0x2da,
+  SPRITE_NERETH_COATS = 0x2db,
+  SPRITE_NERETH_DUSKWATCH = 0x2dc,
+  SPRITE_NERETH_SOLACE = 0x2dd, ///< Solace-Terrace on the map
+  SPRITE_NERETH_CANYON = 0x2e0, ///< Ropewalk Canyon on the map (0x2de and 0x2df are its monsters in battle)
+  SPRITE_LETHE_DOWN = 0x2e1, ///< on the floor (story_people/lethe_down.py)
+  SPRITE_NERETH_CATHEDRAL = 0x2e2,
+  SPRITE_NERETH_FOUNDRY = 0x2e3,
   SPRITE_NERETH_DRILL_KEEPER = 0x27e, ///< on the map (0x27c and 0x27d are his battle sheets, Dresk's first)
 };
 

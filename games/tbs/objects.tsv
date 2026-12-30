@@ -54,7 +54,6 @@ main	rom_main_01	games/tbs/src/field/map_grid_data
 main	rom_main_01	games/tbs/src/field/griddata
 main	rom_main_01	games/tbs/src/field/actor_script
 main	rom_main_01	games/tbs/src/field/operand
-main	rom_main_01	games/tbs/src/field/maps
 main	rom_main_02	games/tbs/src/system/far_call/WINDOW
 main	rom_main_02	games/tbs/src/graphics/text/decode_symbol
 main	rom_main_02	games/tbs/src/window/glyph_arm	.text
@@ -95,7 +94,6 @@ main	rom_main_04	games/tbs/src/system/far_call/OVERWORLD
 main	rom_main_04	games/tbs/src/overworld/overworld
 main	rom_main_04	games/tbs/src/overworld/event_commands
 main	rom_main_04	games/tbs/src/overworld/arcspark
-main	rom_main_04	games/tbs/src/overworld/encounter_zones
 main	rom_main_04	games/tbs/src/overworld/encounter_rules
 main	rom_main_04	games/tbs/src/overworld/zonedata
 main	rom_main_04	games/tbs/src/overworld/scene_rules
@@ -178,6 +176,8 @@ main	rom_tail_02	games/tbs/sound/songs/mus_nereth_caer_vareth	.rodata
 main	rom_tail_02	games/tbs/sound/songs/mus_nereth_battle	.rodata
 main	rom_tail_02	games/tbs/sound/songs/mus_nereth_boss	.rodata
 main	rom_tail_02	games/tbs/sound/songs/mus_nereth_vaelen	.rodata
+main	rom_tail_02	games/tbs/sound/songs/mus_nereth_maelis	.rodata
+main	rom_tail_02	games/tbs/sound/songs/mus_nereth_maelis_battle	.rodata
 main	rom_tail_02	games/tbs/sound/songs/mus_nereth_veyra	.rodata
 main	rom_tail_02	games/tbs/sound/songs/mus_nereth_veyra_battle	.rodata
 main	rom_tail_02	games/tbs/sound/songs/mus_nereth_vaelen_battle	.rodata
@@ -465,6 +465,9 @@ main	rom_tail_02	games/tbs/src/battle/mystery_backdrop
 main	rom_tail_02	games/tbs/src/battle/party_join
 main	rom_tail_02	games/tbs/src/battle/namaris_four
 main	rom_tail_02	games/tbs/src/battle/retarget
+main	rom_tail_02	games/tbs/src/battle/pressure
+main	rom_tail_02	games/tbs/src/overworld/encounter_zones
+main	rom_tail_02	games/tbs/src/battle/battle/boss_ai
 main	rom_tail_02	games/tbs/src/battle/regenerate
 main	rom_tail_02	games/tbs/sound/songs/mus_fight_together	.rodata
 main	rom_tail_02	games/tbs/src/graphics/ui/ui
@@ -1138,6 +1141,27 @@ main	rom_tail_03	games/tbs/text/messages	.rodata	en
 613	text	games/tbs/src/scene/entry/drowned_reach
 613	text	games/tbs/src/scene/drowned_reach
 613	text	games/tbs/src/scene/import/drowned_reach
+678	text	games/tbs/src/scene/entry/cascade_grotto
+678	text	games/tbs/src/scene/cascade_grotto
+678	text	games/tbs/src/scene/import/cascade_grotto
+688	text	games/tbs/src/scene/entry/namaris
+688	text	games/tbs/src/scene/namaris
+688	text	games/tbs/src/scene/import/namaris
+68f	text	games/tbs/src/scene/entry/violet_forest
+68f	text	games/tbs/src/scene/violet_forest
+68f	text	games/tbs/src/scene/import/violet_forest
+69c	text	games/tbs/src/scene/entry/solace
+69c	text	games/tbs/src/scene/solace
+69c	text	games/tbs/src/scene/import/solace
+6a3	text	games/tbs/src/scene/entry/canyon
+6a3	text	games/tbs/src/scene/canyon
+6a3	text	games/tbs/src/scene/import/canyon
+6b2	text	games/tbs/src/scene/entry/cathedral
+6b2	text	games/tbs/src/scene/cathedral
+6b2	text	games/tbs/src/scene/import/cathedral
+6bf	text	games/tbs/src/scene/entry/foundry
+6bf	text	games/tbs/src/scene/foundry
+6bf	text	games/tbs/src/scene/import/foundry
 main	rom_tail_02	games/tbs/src/map/map_editor_parishmenderhome/map
 main	rom_tail_02	games/tbs/src/map/map_editor_parishpantry/map
 main	rom_tail_02	games/tbs/src/map/map_editor_veilrestfamilyhome/map
@@ -1225,6 +1249,25 @@ main	rom_tail_02	games/tbs/src/map/fab_quays_rooms/map
 main	rom_tail_02	games/tbs/src/map/fab_lower_quays/map
 main	rom_tail_02	games/tbs/src/map/fab_lower_quays_dry/map
 main	rom_tail_02	games/tbs/src/map/fab_lower_rooms/map
+main	rom_tail_02	games/tbs/src/field/maps
+main	rom_tail_02	games/tbs/src/map/fab_undertow/map
+main	rom_tail_02	games/tbs/src/map/fab_infirmary/map
+main	rom_tail_02	games/tbs/src/map/fab_high_roost/map
+main	rom_tail_02	games/tbs/src/map/fab_high_roost_huts/map
+main	rom_tail_02	games/tbs/src/map/fab_reedhaven/map
+main	rom_tail_02	games/tbs/src/map/fab_reedhaven_hut/map
+main	rom_tail_02	games/tbs/src/map/fab_cascade_grotto/map
+main	rom_tail_02	games/tbs/src/map/fab_rope_bridge/map
+main	rom_tail_02	games/tbs/src/map/fab_duskwatch/map
+main	rom_tail_02	games/tbs/src/map/fab_duskwatch_rooms/map
+main	rom_tail_02	games/tbs/src/map/fab_violet_forest/map
+main	rom_tail_02	games/tbs/src/map/fab_solace/map
+main	rom_tail_02	games/tbs/src/map/fab_solace_hut/map
+main	rom_tail_02	games/tbs/src/map/fab_canyon/map
+main	rom_tail_02	games/tbs/src/map/fab_cathedral/map
+main	rom_tail_02	games/tbs/src/map/fab_sun_room/map
+main	rom_tail_02	games/tbs/src/map/fab_foundry/map
+main	rom_tail_02	games/tbs/src/map/fab_foundry_heart/map
 main	rom_tail_02	games/tbs/src/map/fab_laid_table/map
 main	rom_tail_02	games/tbs/src/map/fab_threshold_stones/map
 main	rom_tail_02	games/tbs/src/map/fab_caer_vareth_in10/map
@@ -1238,3 +1281,10 @@ main	rom_tail_02	games/tbs/src/field/another_vale_film
 main	rom_tail_02	games/tbs/src/graphics/another_vale_film
 main	rom_tail_02	games/tbs/src/battle_anim/parts/vengeance
 main	rom_tail_02	games/tbs/src/battle/added_effects
+main	rom_tail_02	games/tbs/src/battle/boss_halfway
+main	rom_tail_02	games/tbs/src/battle/hunts
+main	rom_tail_02	games/tbs/src/battle/battle_retry
+main	rom_tail_02	games/tbs/src/battle/duo
+main	rom_tail_02	games/tbs/src/field/party_talk
+main	rom_tail_02	games/tbs/src/field/journal
+main	rom_tail_02	games/tbs/src/field/enemy_book

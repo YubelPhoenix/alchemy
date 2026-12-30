@@ -130,13 +130,31 @@ struct BattleWork {
   u8 unusedAfterPlacement[2]; ///< no code names it
   /// The actions chosen for the turn.
   struct BattleAction actions[BATTLE_ACTION_CAPACITY];
+  u8 bossShownMoves[8];                 ///< per-slot moves already shown in battle
   /// Ashfall (battle/added_effects.c): Wither, Brittle, Kindled and Bond on each
   /// unit, the party's eight places and the enemies' six; the icons each battle
   /// object shows of them; and what a bound partner is about to take.
   u8 added[14][4];
   u8 addedIcons[14];
   s16 addedShare;
-  u8 unusedAfterActions[0x104 - 0x34 - 72]; ///< no code names it
+  /// Ashfall, against a boss only: how used to being healed each of the party is
+  /// (added_effects.c), and the rounds since each one's weapon last howled.
+  u8 healed[8];
+  u8 howled[8];
+  u8 howlsAgain, healTold;
+  /// Break: for each enemy place, the hits of its weak element it can still
+  /// take, how many it had, and the rounds it is still down.
+  u8 breakLeft[6], breakFull[6], breakDown[6];
+  u8 half[6]; ///< each enemy place: what it did at half its HP (boss_halfway.c)
+  u8 lostTurn[8]; ///< each of the party: a turn went to ice, sleep or a stun, and none has been taken since
+  /// pressure.c, for each enemy place: whom of the party it holds, plus one, the
+  /// rounds it still does and how much of its HP, of 100, it has lost since; the
+  /// rounds it still stands in front; whom it has marked, plus one; whether it is
+  /// furious; whose Djinni it has, plus one, and which (element in the top three
+  /// bits). Then a bit for each party object that isn't at its own place.
+  u8 heldGrab[6], heldGrabLeft[6], heldHurt[6], heldCover[6], heldMark[6], heldAngry[6], heldStolenFrom[6], heldStolen[6];
+  u8 heldAway;
+  u8 unusedAfterActions[0x104 - 0x34 - 130 - 49]; ///< no code names it
   /// The Mystery Leader's idle afterimages (battle/mystery_backdrop.c,
   /// struct MysteryGhosts): taken from the unused bytes above, zeroed with
   /// the rest of the battle's work.

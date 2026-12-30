@@ -142,7 +142,7 @@ static void SurveyAncient_Alcove(void) {
   oldSpecial=gSaveBlock.special; oldMusic=gSaveBlock.battleMusic;
   Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SURVEY_ALCOVE,0);
   if (gFieldWork->encounter == FORMATION_SURVEY_ALCOVE) {
-    gSaveBlock.special=(u16)(s32)&ResourceId_SolSanctumBackdrop;
+    gSaveBlock.special=(u16)(s32)&ResourceId_SurveyCavernBackdrop;
     /* Do not leave an unrelated previous victory count armed. */
     gSaveBlock.sequenceResult=0;
     GameFlag_Set(FLAG_SURVEY_ALCOVE_PENDING);

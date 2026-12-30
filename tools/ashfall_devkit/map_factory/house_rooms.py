@@ -78,10 +78,12 @@ class House:
                 if m != s.D.blank[s.D.shine]: s.art[s.D.shine][z+j, x+i] = m
     def colours(s, l):
         hd = s.D.d['header']; return {(e >> 12)*16+v for m in np.unique(s.art[l] & 4095) for e in s.D.mt[int(m)] if e & 1023 for v in set(viewer.tile_pixels(s.D.d['art'], hd[7+l]*512+(e & 1023), e)) if v}
+    def free(s, *cells):
+        for x, z in cells: s.ground[z, x] = (0, 0)
     def solid(s, *cells):
         for x, z in cells: s.ground[z, x] = (WALL, 0)
-    def read(s, *cells):
-        for x, z in cells: s.ground[z, x] = (READ, s.D.shapes.index((0, 2, 0, 0)))
+    def read(s, *cells, k=READ):
+        for x, z in cells: s.ground[z, x] = (k, s.D.shapes.index((0, 2, 0, 0)))
     def flip(s): s.turn = True; s.art = [a[:, ::-1] ^ 4096 for a in s.art]; s.ground = s.ground[:, ::-1].copy(); return s
     def spot(s, px, pz): return (s.w*16-px if s.turn else px)+s.off[0]*16, pz+s.off[1]*16
 
@@ -130,7 +132,7 @@ def write(s, folder, colour):
         im = Image.open(s.D.P.path(s.D.P.source(s.D.P.labels['Tileset_Set24Palette'], 'PALETTE'))); light, solid = s.colours(s.D.shine), s.colours(0) | s.colours(s.D.things)      # the glow keeps its own colours, frame by frame
         p = im.getpalette(); q = list(p)
         for i in range(len(p)//3):
-            if i in solid-light: q[i*3:i*3+3] = colour(p[i*3:i*3+3]) if callable(colour) else tint(p[i*3:i*3+3], *colour)
+            if i in solid-light or getattr(colour, 'all', False): q[i*3:i*3+3] = colour(p[i*3:i*3+3]) if callable(colour) else tint(p[i*3:i*3+3], *colour)
         im.putpalette(q); im.save(base/'palette.png')
 
 def picture(s, palette=None):
@@ -226,7 +228,28 @@ def parish_pantry(D):
     s.put(JAR, 8, 9); s.put(TABLE, 2, 8); return s.flip(), dict(door=(6, 11), who=[(5, 8)]), COLD
 PANS = (16, 22, 2, 2)
 
-HOUSES = {'BlackmereHome': (blackmere_home, 'blackmerehome'), 'BlackmereFamilyHome': (blackmere_family, 'blackmere_familyhome'), 'BlackmereWorkshop': (blackmere_workshop, 'blackmere_workshop'),
+# Mournhollow, where nobody has lived for years: no fire, no light at the windows, the colours gone out of everything.
+def faded(c): g = .3*c[0]+.59*c[1]+.11*c[2]; return [int(max(0, min(248, (g+(v-g)*.42)*k)))//8*8 for v, k in zip(c, (.80, .80, .86))]
+faded.all = True      # two of the houses share one palette
+def dark(s): s.art[s.D.shine][:] = s.D.blank[s.D.shine]; return s
+
+def mournhollow_home(D):
+    """The large home: two rooms with a wall between, beds made, and two cups still on the table."""
+    s = shell(D, 'E'); s.put(BED, 9, 4); s.put(BED_WIDE, 2, 12); s.put(BOOKS, 2, 4); s.put(TABLE_STOOLS, 10, 9); s.put(JAR, 13, 5); s.put(BASKET, 2, 9); s.put(CRATES, 4, 6); s.put(RUG, 3, 9, block=False)
+    s.free((12, 4), (13, 6), (13, 7), (6, 13), (7, 13)); s.solid((10, 9), (10, 10), (5, 12)); s.read((11, 9), (12, 9), (11, 10), (12, 10)); return dark(s), dict(door=(10, 15), who=[(11, 12), (4, 10)]), faded
+
+def mournhollow_east(D):
+    """The people who ate here: one room, the stove, a bare table and the flour sack that was never filled again."""
+    s = shell(D, 'A'); s.put(HEARTH, 7, 0); s.put(TABLE, 4, 7); s.put(STOOL, 3, 8); s.put(STOOL, 6, 7); s.put(BED, 10, 5); s.put(POTS_L, 1, 4); s.put(BASKET, 6, 8); s.put(BUNDLE, 10, 8); s.put(RUG, 7, 9, block=False)
+    s.free((2, 10)); s.read((4, 7), (5, 7), (4, 8), (5, 8), (6, 8)); return dark(s.flip()), dict(door=(8, 11), who=[(5, 9)]), faded
+
+def mournhollow_provisioner(D):
+    """A long shop: the counter with the last delivery's paper on it, and hardly anything behind it."""
+    s = shell(D, 'B'); s.put(COUNTER_L, 2, 8); s.put(PANS, 4, 1); s.put(CRATES, 7, 6); s.put(BASKET, 8, 8); s.put(CRATES_B, 2, 12); s.put(BUNDLE, 8, 12); s.put(BASKET, 2, 6)
+    s.solid((2, 8), (3, 8)); s.read((3, 9), (4, 9), (5, 9)); s.read((7, 7), (8, 7), (8, 8), k=51); return dark(s), dict(door=(6, 16), who=[(5, 11), (6, 7)]), faded
+
+HOUSES = {'MournhollowHome': (mournhollow_home, 'mournhollowhome'), 'MournhollowEastHome': (mournhollow_east, 'mournholloweasthome'), 'MournhollowProvisioner': (mournhollow_provisioner, 'mournhollowprovisioner'),
+          'BlackmereHome': (blackmere_home, 'blackmerehome'), 'BlackmereFamilyHome': (blackmere_family, 'blackmere_familyhome'), 'BlackmereWorkshop': (blackmere_workshop, 'blackmere_workshop'),
           'BlackmereDepot': (blackmere_depot, 'blackmeredepot'), 'VeilrestLodging': (veilrest_lodging, 'veilrestlodging'), 'VeilrestKitchen': (veilrest_kitchen, 'veilrestkitchen'),
           'VeilrestFamilyHome': (veilrest_family, 'veilrestfamilyhome'), 'VeilrestProvisioner': (veilrest_provisioner, 'veilrestprovisioner'),
           'ParishMenderHome': (parish_mender, 'parishmenderhome'), 'ParishPantry': (parish_pantry, 'parishpantry')}

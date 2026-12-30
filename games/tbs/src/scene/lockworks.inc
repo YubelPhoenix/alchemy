@@ -344,7 +344,7 @@ static void Lockworks_Initialize(void) {
   if (!GameFlag_Get(FLAG_KEEP_PARTY_POSITION) && gSaveBlock.entrance == 1)
     for (index = 0; index < LOCK_COUNT; index++) GameFlag_Clear(sLocks[index].flag);
   for (index = 0; index < LOCK_COUNT; index++) Lock_Settle(&sLocks[index]);
-  if (gSaveBlock.entrance != LOCK_FROM_FIGHT || gSaveBlock.sequenceResult != 3) GameFlag_Clear(FLAG_LOCK_DRESK_PENDING); /* the result counts the beaten */
+  if (gSaveBlock.entrance != LOCK_FROM_FIGHT || (gSaveBlock.sequenceResult <= 0 || gSaveBlock.sequenceResult >= 99)) GameFlag_Clear(FLAG_LOCK_DRESK_PENDING); /* the result counts the beaten, called helpers too */
   if (GameFlag_Get(FLAG_LOCK_DROWNED)) {
     Lock_SinkDresksBars();
     Lock_FloodShaft(1);

@@ -106,4 +106,48 @@ gSpriteFrameCache_Sources:
 	.2byte ResourceId_KeresSprites, 670
 	.2byte ResourceId_MelinoeSprites, 671
 	.2byte ResourceId_AlectoSprites, 672
+	.2byte ResourceId_UndertowSprites, 677
+	.2byte ResourceId_DrainUrchinSprites, 678
+	.2byte ResourceId_SluiceCrabSprites, 679
+	.2byte ResourceId_PipeSnailSprites, 680
+	.2byte ResourceId_KrakenRightSprites, 708
+	.2byte ResourceId_FusionDragonRightSprites, 709
+	.2byte ResourceId_FallsHeronSprites, 721
+	.2byte ResourceId_GrottoMawSprites, 722
+	.2byte ResourceId_WheelbackSprites, 723
+	.2byte ResourceId_CliffApeSprites, 734
+	.2byte ResourceId_FrostTrunkSprites, 735
+	.2byte ResourceId_SnowJackalSprites, 740
+	.2byte ResourceId_RimeVultureSprites, 741
+	.2byte ResourceId_ThicketImpSprites, 742
+	.2byte ResourceId_ChoirKnightSprites, 743
+	.2byte ResourceId_SlagScorpionSprites, 744
+	.2byte ResourceId_StokerSprites, 745
+	.2byte ResourceId_NightOrbSprites, 746
+	.2byte ResourceId_GraveSpriteSprites, 747
+	.2byte ResourceId_RustBeetleSprites, 748
+	.2byte ResourceId_CisternDrakeSprites, 749
+	.2byte ResourceId_LanternMoleSprites, 750
+	.2byte ResourceId_DustScorpionSprites, 751
+	.2byte ResourceId_SundialHawkSprites, 752
+	.2byte ResourceId_RiteKeeperSprites, 753
+	.2byte ResourceId_SanctumFiendSprites, 754
+	.2byte ResourceId_RareLonglegsSprites, 755
+	.2byte ResourceId_RareOldBriarSprites, 756
+	.2byte ResourceId_RareGrummSprites, 757
+	.2byte ResourceId_RareLinenJackSprites, 758
+	.2byte ResourceId_RareMarrowSprites, 759
+	.2byte ResourceId_RareBrandSprites, 760
+	.2byte ResourceId_RareVerdigrisSprites, 761
+	.2byte ResourceId_RareKingsmaneSprites, 762
+	.2byte ResourceId_RareHobnailSprites, 763
+	.2byte ResourceId_RareDeepwingSprites, 764
+	.2byte ResourceId_RareBurrtailSprites, 765
+	.2byte ResourceId_RareOldGoldSprites, 766
+	.2byte ResourceId_SaltpawSprites, 767
+	.2byte ResourceId_FalseLampSprites, 768
+	.2byte ResourceId_OldThatchSprites, 769
+	.2byte ResourceId_BakerSprites, 770
+	.2byte ResourceId_KaelenSprites, 775
+	.2byte ResourceId_PersephoneSprites, 776
 	.2byte 0, 0

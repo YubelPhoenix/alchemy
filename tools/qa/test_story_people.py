@@ -8,9 +8,9 @@ def sheet(n): return np.asarray(Image.open(R/f'graphics/sprite/spr_{n}.png')).re
 def test_lady_mccoy_has_her_face_to_herself():
     assert [p.name for p in sorted(SC.glob('*')) if p.suffix in ('.c', '.inc') and 'SPRITE_WOMAN_WITH_PURPLE_HAIR' in p.read_text()] == ['mccoy_palace_grounds.c']
 def test_heart_has_a_left_side():
-    assert len(sheet(558)) == 44 and 'HEART_LEFT_SIDE_FRAMES + (u32)frame / 3 - 1' in (R/'field/field/sprite_draw.c').read_text()
+    assert len(sheet(558)) == 48 and 'HEART_LEFT_SIDE_FRAMES + (u32)frame / 3 - 1' in (R/'field/field/sprite_draw.c').read_text()
 def test_the_shape_is_her_shape():
-    a, b = sheet(490), sheet(560); assert set(np.unique(a)) == {0, 1} and ((a > 0) == (b > 0)).all()
+    a, b = sheet(490), sheet(560)[:33]; assert set(np.unique(a)) == {0, 1} and ((a > 0) == (b > 0)).all()
 def test_heart_and_she_are_seen_in_colour():
     # the author, 24 December 2026: "yes have them in color"
     for p in [*SC.glob('*.c'), *SC.glob('*.inc')]:

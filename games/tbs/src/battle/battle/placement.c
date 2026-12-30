@@ -59,9 +59,9 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
   // character fighting on the enemy side (a link opponent, a unit id above
   // ALLY_MAX) takes palette 1.
   if (unit->classId == CLASS_NONE) {
-    sprite = BattleSprite_GetSprite(unit->id);
+    sprite = BattleSprite_GetSprite(UNIT_KIND(unit));
     if (registeredSprite == 0)
-      palette = BattleSprite_GetPalette(unit->id);
+      palette = BattleSprite_GetPalette(UNIT_KIND(unit));
     else
       sprite = registeredSprite;
   } else {
@@ -94,7 +94,7 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
   // matching EN function by 148 bytes, so each case keeps its own store.
   // Bandit and Orc Captain are set to 1.0 again.
   actor->scale = Q16_ONE;
-  switch (unit->id) {
+  switch (UNIT_KIND(unit)) {
   // "???" (the author, 22 December 2026): alone outside Venus Lighthouse 1.15 was
   // too large and 1.06 a tad too small; in the Rift she stands level with Heart.
   case ENEMY_ID_FIRST + ENEMY_ROW_MYSTERY_LEADER:
@@ -113,10 +113,16 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
   case ENEMY_ID_FIRST + ENEMY_ROW_NERETH_WYVERN: // these two fight alone
   case ENEMY_ID_FIRST + ENEMY_ROW_NERETH_REEFBACK:
   case ENEMY_ID_FIRST + ENEMY_ROW_ROYAL_SENTINEL:
+  case ENEMY_ID_FIRST + ENEMY_ROW_WHEELBACK:
+  case ENEMY_ID_FIRST + ENEMY_ROW_SALTPAW:
+  case ENEMY_ID_FIRST + ENEMY_ROW_FALSE_LAMP:
+  case ENEMY_ID_FIRST + ENEMY_ROW_OLD_THATCH:
+  case ENEMY_ID_FIRST + ENEMY_ROW_BAKER:
     actor->scale = 0x14ccc;
     break;
   case ENEMY_ID_FIRST + ENEMY_ROW_SALTMAW:
   case ENEMY_ID_FIRST + ENEMY_ROW_LAMP_MOTH:
+  case ENEMY_ID_FIRST + ENEMY_ROW_UNDERTOW:
     actor->scale = 0x18000;
     break;
   case ENEMY_KILLER_APE:
@@ -270,7 +276,7 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
   actor->active = 0;
   actor->fading = 0;
   actor->shadow = BATTLE_SHADOW_SPRITE;
-  classId = unit->id;
+  classId = UNIT_KIND(unit);
   actor->overlay = weaponSprite;
 
   // Isaac and Garet draw a Machete as part of their own sprite, with no
@@ -373,7 +379,7 @@ void BattlePlacement_LayoutEnemies(u16 *actorIds, s32 count, s32 *xPositions,
       spacing = 25;
       if (!IS_PLACEHOLDER_ID(actorIds[index])) {
         actor = Unit_GetFar(actorIds[index]);
-        spacing = BattleSprite_IsSmall(actor->id) ? 27 : 38;
+        spacing = BattleSprite_IsSmall(UNIT_KIND(actor)) ? 27 : 38;
         // The first place keeps -80 whatever its class.
         if (actor->id == ENEMY_FUSION_DRAGON || actor->id == ENEMY_KRAKEN) {
           xPositions[index] = -50;
@@ -386,7 +392,7 @@ void BattlePlacement_LayoutEnemies(u16 *actorIds, s32 count, s32 *xPositions,
     if (!IS_PLACEHOLDER_ID(actorIds[index])) {
       struct Unit *actor = Unit_GetFar(actorIds[index]);
 
-      spacing = BattleSprite_IsSmall(actor->id) ? 27 : 38;
+      spacing = BattleSprite_IsSmall(UNIT_KIND(actor)) ? 27 : 38;
     }
     z -= spacing / 2;
   }

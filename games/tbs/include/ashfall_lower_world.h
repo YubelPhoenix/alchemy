@@ -44,11 +44,14 @@ enum LowerWorldPlace {
   LOWER_PASSAGE, LOWER_PORT_VEYLAN, LOWER_ELDERMERE, LOWER_CAER_VARETH,
   LOWER_DUNRATH, LOWER_HOLLOW_CROWN, LOWER_SEPULCHER, LOWER_HARBOUR_MERCY,
   LOWER_BLEAKWATCH, LOWER_MIREHAVEN, LOWER_THRESHOLD,
-  LOWER_DEEP_BERTH, LOWER_SHOAL_MARKET, LOWER_LOCKWORKS, LOWER_PLACE_COUNT
+  LOWER_DEEP_BERTH, LOWER_SHOAL_MARKET, LOWER_LOCKWORKS,
+  LOWER_LAST_QUAYS, LOWER_UNDERTOW, LOWER_INFIRMARY, LOWER_HIGH_ROOST, LOWER_REEDHAVEN, LOWER_GROTTO,
+  LOWER_DUSKWATCH, LOWER_SOLACE, LOWER_CANYON, LOWER_CATHEDRAL, LOWER_FOUNDRY, LOWER_PLACE_COUNT
 };
-/* Eight flags stand together; the four places after them have a second row, the rest a third. */
+/* Eight flags stand together; the four places after them have a second row, eight a third, the rest a fourth. */
 #define LOWER_WORLD_FOUND_FLAG(place) ((place) < 8 ? FLAG_LOWER_WORLD_FOUND_FIRST + (place) : \
-  (place) < 12 ? FLAG_LOWER_WORLD_FOUND_NINTH + (place) - 8 : FLAG_LOWER_WORLD_FOUND_THIRTEENTH + (place) - 12)
+  (place) < 12 ? FLAG_LOWER_WORLD_FOUND_NINTH + (place) - 8 : (place) < 20 ? FLAG_LOWER_WORLD_FOUND_THIRTEENTH + (place) - 12 : \
+  FLAG_LOWER_WORLD_FOUND_TWENTY_FIRST + (place) - 20)
 #define LOWER_WORLD_FROM_FIRST 200
 /* Deep Berth stands on Zealandia's southern beach, on an overlay of its own. */
 #define DEEP_BERTH_X 11072
@@ -59,6 +62,42 @@ enum LowerWorldPlace {
 /* The Sunken Lockworks, where the river bends between the two. */
 #define LOCKWORKS_X 10940
 #define LOCKWORKS_Z 4236
+/* The Drowned Reach: the Last Quays above the southern beach, where the ship lands, and the drain at the foot of the mountain behind them. */
+#define LAST_QUAYS_X 10378
+#define LAST_QUAYS_Z 1526
+#define UNDERTOW_X 10096
+#define UNDERTOW_Z 1332
+/* The Sealed Infirmary, on the shore where nobody has to pass it. */
+#define INFIRMARY_X 10560
+#define INFIRMARY_Z 1268
+/* High-Roost, under the mountains east of the bridges. */
+#define HIGH_ROOST_X 10716
+#define HIGH_ROOST_Z 1352
+/* Reedhaven, on the long western beach. */
+#define REEDHAVEN_X 9312
+#define REEDHAVEN_Z 1248
+/* The Cascade Grotto, under the eastern mountains. */
+#define GROTTO_X 11660
+#define GROTTO_Z 1204
+/* Duskwatch, above the north-eastern beach of Namaris. */
+#define DUSKWATCH_X 12900
+#define DUSKWATCH_Z 1868
+/* Solace-Terrace, on the open ground past the forest. */
+#define SOLACE_X 12740
+#define SOLACE_Z 1616
+/* Ropewalk Canyon, east along the same shore. */
+#define CANYON_X 12880
+#define CANYON_Z 1628
+/* The cathedral, at the head of the inlet. */
+#define CATHEDRAL_X 12620
+#define CATHEDRAL_Z 1712
+/* The Mirror-Foundry, on the neck of land above Duskwatch. */
+#define FOUNDRY_X 12935
+#define FOUNDRY_Z 1786
+/* Where Bram puts the party ashore, and their ship beside them (worldforge/nereth_landings.py: ashore is six cells north of the water). */
+#define NAMARIS_BERTH_X 13016
+#define NAMARIS_BERTH_Z 2028
+#define LOWER_WORLD_NAMARIS_BEACH 240
 /* Saves already hold 207 for the recovery entrance, so it stays there and the
  * places after the first seven come back one number later. */
 #define LOWER_WORLD_RECOVERY_ENTRANCE (LOWER_WORLD_FROM_FIRST + 7)

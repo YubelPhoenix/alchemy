@@ -366,6 +366,9 @@ void BattleTurnOrder_Sort(struct BattleAction *entries, s32 count) {
   for (actionIndex = 0; actionIndex < count; actionIndex++) {
     struct BattleAction *entry = &entries[actionIndex];
 
+    // Ashfall: a warned blow comes last, so that everyone can answer it.
+    if (Half_GoesLast(entry->unitId))
+      entry->priority = -1000;
     if (entry->command == COMMAND_DJINN) {
       struct AbilityDefinition *action;
 
@@ -400,6 +403,7 @@ void BattleTurnOrder_Sort(struct BattleAction *entries, s32 count) {
       }
     }
   } while (swapCount != 0);
+  Duo_PairUp(entries, count); // Ashfall: duo.c
 
   // A rush: Ash Jenna moves up to just behind the first action, ahead of the
   // rest of the party (her line cannot be the very first thing of a round).

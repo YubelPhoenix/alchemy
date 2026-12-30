@@ -133,10 +133,13 @@ class Story(Game):
                 s.message_seen = True
                 if s.speaker() == getattr(s, 'talk_target', None):
                     s.spoke = True
+            elif up and s.busy() and getattr(s, 'talk_target', None) is not None and s.speaker() == s.talk_target:
+                s.message_seen = s.spoke = True                  # one plain line opens a window of its own, not the field's message box
             if not s.free():
                 calm = 0
                 if s.field() and menu > 2: s.hold(['B'], 4); s.advance(.3)          # a menu he opened by mistake
                 elif up == 1 and s.field() and not s.busy() and sign < 5: s.advance(.25); sign += .25          # a town's name goes away by itself, and a button would open the menu
+                elif a and t > 60 and not s.field() and int(t*4) % 5 == 0: s.hold(['B'], 4); s.advance(.18)      # a lost fight asks whether to fight it again, for ever: no
                 elif a: s.hold(['A'], 4); s.advance(.18)
                 else: s.advance(.25)
                 t += .25

@@ -111,9 +111,20 @@ class Kit:
     def pri(s, r, x, z): return s.raw(r, 0, x, z) >> 14 & 3
 
 def access(K):
-    """the causeway between two pools, under three carved faces"""
-    m = Room(K, 29, 27); rows = [1, 2, 3, 4, 5, 6, 7]+[8, 9, 10, 11]*4+[17, 18, 19]; m.take(8, 0, HALL, range(2, 15), rows); m.open(13, 6, 15, 23)
+    """the way in: a landing, two walks round a middle pool, a cross-walk with gratings over the water, and one causeway up to the three carved faces"""
+    m = Room(K, 29, 27); rows = [1, 2, 3, 4, 5, 6, 7]+[8, 9, 10, 11]*4+[17, 18, 19]; m.take(8, 0, HALL, range(2, 15), rows); m.open(13, 6, 15, 12)
     for x in (10, 11, 12, 16, 17, 18): m.put(x, 23, HALL, x-6, 15)
+    def across(z0, z1):
+        """floor from wall to wall, with the pool's rim along its far side"""
+        for z in range(z0, z1+1): m.put(9, z, HALL, 5, 56, (0, 1)); m.put(19, z, HALL, 23, 56, (0, 1))
+        m.L[0, z0:z1+1, 10:19] = 0; m.floor(10, z0, 18, z1)
+        for x in (10, 11, 12, 16, 17, 18) if z0 < 20 else range(13, 16): m.put(x, z0, HALL, 36+x % 4, 41, (0,))
+    across(13, 17); across(21, 23)
+    for z in range(18, 21):                                               # the two walks, and the pool between them
+        m.put(9, z, HALL, 5, 56, (0, 1)); m.put(19, z, HALL, 23, 56, (0, 1)); m.L[0, z, [10, 11, 17, 18]] = 0; m.floor(10, z, 11, z); m.floor(17, z, 18, z); m.put(12, z, HALL, 9, 8+z % 4); m.put(16, z, HALL, 7, 8+z % 4); m.open(12, z, 12, z); m.open(16, z, 16, z)
+        for x in (13, 14, 15): m.put(x, z, *((HALL, 36, 38) if z == 18 else (HALL, 4+x % 3, 10+z % 2))); m.solid(x, z, x, z)
+    m.put(14, 19, HALL, 5, 8); m.put(14, 20, HALL, 5, 9)
+    m.grate(11, 15, 12, 16); m.grate(16, 15, 17, 16); m.light(10, 13, 18, 13); m.light(12, 18, 16, 20); m.light(13, 21, 15, 21)
     m.B[24, 14] = 1; m.B[5, 14] = 2; m.done(); m.trim(9, 19, 1, (2, 3, 4), 5); m.nearside(); return m
 def reflection(K):
     """pipe gallery: the way winds between the pipes, past the stone's socket, to a sealed arch"""

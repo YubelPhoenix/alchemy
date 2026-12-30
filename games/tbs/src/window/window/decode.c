@@ -617,6 +617,20 @@ s32 Message_Decode(s32 script, s32 clear) {
               Message_DecodeRaw(MsgAjaTechniqueName +
                                     (argument - ABILITY_AJA_WIND_BREAK),
                                 name, MESSAGE_NAME_HALFWORDS);
+            else if (argument >= ABILITY_UNDERTOW_THREE_JAWS &&
+                     argument <= ABILITY_LAST)
+              Message_DecodeRaw(argument >= ABILITY_KAELEN_ON_GUARD ? MsgAbilityKaelenOnGuard + (argument - ABILITY_KAELEN_ON_GUARD) :
+                                argument >= ABILITY_SALTPAW_SHOWER ? MsgAbilitySaltpawShower + (argument - ABILITY_SALTPAW_SHOWER) :
+                                argument >= ABILITY_LONGLEGS_BOLT ? MsgAbilityLonglegsBolt + (argument - ABILITY_LONGLEGS_BOLT) :
+                                argument >= ABILITY_IMP_SNATCH ? MsgAbilityImpSnatch + (argument - ABILITY_IMP_SNATCH) :
+                                argument >= ABILITY_ORB_DIM ? MsgAbilityOrbDim + (argument - ABILITY_ORB_DIM) :
+                                argument >= ABILITY_JACKAL_HAMSTRING ? MsgAbilityJackalHamstring + (argument - ABILITY_JACKAL_HAMSTRING) :
+                                argument >= ABILITY_APE_ROCKFALL ? MsgAbilityApeRockfall + (argument - ABILITY_APE_ROCKFALL) :
+                                argument >= ABILITY_CART_SLAM ? MsgAbilityCartSlam + (argument - ABILITY_CART_SLAM) :
+                                argument >= ABILITY_HERON_SKIM ? MsgAbilityHeronSkim + (argument - ABILITY_HERON_SKIM) :
+                                MsgUnderThreeJaws +
+                                    (argument - ABILITY_UNDERTOW_THREE_JAWS),
+                                name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_MAKARIA_STILL_HEART &&
                      argument <= ABILITY_LAST)
               Message_DecodeRaw(MsgFourStillHeart +
@@ -1148,6 +1162,20 @@ s32 Message_Decode(s32 script, s32 clear) {
                      argument <= ABILITY_AJA_FLARE_COMBO)
               Message_DecodeRaw(MsgAjaTechniqueName +
                                     (argument - ABILITY_AJA_WIND_BREAK),
+                                name, MESSAGE_NAME_HALFWORDS);
+            else if (argument >= ABILITY_UNDERTOW_THREE_JAWS &&
+                     argument <= ABILITY_LAST)
+              Message_DecodeRaw(argument >= ABILITY_KAELEN_ON_GUARD ? MsgAbilityKaelenOnGuard + (argument - ABILITY_KAELEN_ON_GUARD) :
+                                argument >= ABILITY_SALTPAW_SHOWER ? MsgAbilitySaltpawShower + (argument - ABILITY_SALTPAW_SHOWER) :
+                                argument >= ABILITY_LONGLEGS_BOLT ? MsgAbilityLonglegsBolt + (argument - ABILITY_LONGLEGS_BOLT) :
+                                argument >= ABILITY_IMP_SNATCH ? MsgAbilityImpSnatch + (argument - ABILITY_IMP_SNATCH) :
+                                argument >= ABILITY_ORB_DIM ? MsgAbilityOrbDim + (argument - ABILITY_ORB_DIM) :
+                                argument >= ABILITY_JACKAL_HAMSTRING ? MsgAbilityJackalHamstring + (argument - ABILITY_JACKAL_HAMSTRING) :
+                                argument >= ABILITY_APE_ROCKFALL ? MsgAbilityApeRockfall + (argument - ABILITY_APE_ROCKFALL) :
+                                argument >= ABILITY_CART_SLAM ? MsgAbilityCartSlam + (argument - ABILITY_CART_SLAM) :
+                                argument >= ABILITY_HERON_SKIM ? MsgAbilityHeronSkim + (argument - ABILITY_HERON_SKIM) :
+                                MsgUnderThreeJaws +
+                                    (argument - ABILITY_UNDERTOW_THREE_JAWS),
                                 name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_MAKARIA_STILL_HEART &&
                      argument <= ABILITY_LAST)

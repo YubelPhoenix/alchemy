@@ -86,6 +86,26 @@ QUAY_FOLK = [('CASSIAN', s(164), s(166), (262, .5, .62), PITCH, 'OLD_MAN_1'), ('
              # the Lower Quays: Cassian's daughter, Mrs. Hale and the boy who can touch the ceiling
              ('TAMSIN', a(217), s(115), (262, .5, .8), TAR, 'WOMAN_1'), ('MRS_HALE', a(125), s(148), (12, .6, .8), KELP, 'WOMAN_1'), ('LOWER_BOY', a(106), s(107), KELP, ROPE, 'BOY_1')]
 
+# High-Roost: those who bought a dry place, and one who sold his.
+NINTH = 692
+ROOST_FOLK = [('ROOST_MAN', s(114), s(124), KELP, PITCH, 'MAN_1'), ('ROOST_GIRL', a(127), s(107), (28, .5, .8), KELP, 'GIRL_1'), ('ROOST_BUYER', a(128), s(162), (262, .5, .8), ROPE, 'WOMAN_1'), ('ROOST_BIRD_MAN', a(112), s(156), ROPE, SAIL, 'OLD_MAN_1'), ('ROOST_RING_WOMAN', a(116), s(148), PITCH, (8, .6, .8), 'WOMAN_1'), ('ROOST_WATCHER', s(156), s(144), TAR, TIDE, 'YOUNG_MAN_1'), ('ROOST_BOY', a(126), s(168), SAIL, KELP, 'BOY_1')]
+
+# Reedhaven: those who would not put their names in the bowl, in what they carried down the hill; the boatbuilder is tarred to the elbows.
+TENTH = 710
+HAVEN_FOLK = [('BRAM', a(115), s(113), TAR, (28, .5, .7), 'MAN_1'), ('HAVEN_MAN', a(118), s(156), (356, .7, .7), KELP, 'MAN_1'), ('HAVEN_CHILD', a(126), s(107), ROPE, TIDE, 'BOY_1'),
+              ('HAVEN_COOK', s(162), s(118), KELP, DRIFT, 'WOMAN_1'), ('HAVEN_HELPER', s(156), s(119), DRIFT, PITCH, 'YOUNG_MAN_1'), ('HAVEN_OLD_WOMAN', a(125), a(123), (262, .5, .8), TAR, 'WOMAN_1')]
+# The bridge in the Cascade Grotto: a family on its way to Namaris, in everything they own.
+ELEVENTH = 717
+BRIDGE_FOLK = [('BRIDGE_MOTHER', a(117), s(162), (28, .5, .8), (262, .5, .8), 'WOMAN_1'), ('BRIDGE_GIRL', a(127), s(168), TIDE, ROPE, 'GIRL_1'), ('BRIDGE_MAN', s(133), s(119), (28, .55, .72), TIDE, 'YOUNG_MAN_1')]
+
+# The hunts: Odda, who pays for them, in her husband's coat; and the carter of the Eldermere road.
+TWELFTH = 725
+HUNT_FOLK = [('ODDA', a(120), s(156), MOSS, TAR, 'WOMAN_1'), ('CARTER', a(118), s(133), RUST, DRIFT, 'MAN_1')]
+
+# Duskwatch: marble people, in ivory, wine and gold that has been mended.
+THIRTEENTH, IVORY, GOLD, WINE_D = 727, (40, .35, 1.12), (42, .75, .95), (345, .75, .78)
+DUSK_FOLK = [('DUSK_WOMAN', a(116), s(125), WINE_D, IVORY, 'WOMAN_1'), ('DUSK_MAN', s(133), s(156), GOLD, WINE_D, 'MAN_1'), ('DUSK_GUARD', s(152), s(113), IVORY, WINE_D, 'YOUNG_MAN_1'), ('DUSK_INNKEEPER', a(122), s(148), IVORY, GOLD, 'WOMAN_1')]
+
 def frames(k): return np.asarray(picture(k))[:32*FRAMES].reshape(FRAMES, 32, 32)
 def top(f): return np.nonzero(f.any(1))[0][0]
 
@@ -104,6 +124,7 @@ def dye(px, pal, warm, cool):
 def person(head, body, warm, cool, pal):
     H, B = frames(head), dye(frames(body), pal, warm, cool)
     if head == body: return B.reshape(-1, 32)
+    for f in (3, 4, 5, 12, 13, 14): B[f] = B[f % 3]                  # a blink and a look aside are the head's: the body stands still
     tall, drop = CHIN.get(head, 17)-top(H[0]), CHIN.get(body, 17)-top(B[0]); out = B.copy()
     for f in range(FRAMES):
         neck = top(B[f])+drop; o = out[f]; o[:neck] = 0
@@ -116,7 +137,7 @@ def person(head, body, warm, cool, pal):
 
 def made():
     im = picture(a(120)); flat = im.getpalette(); pal = np.array(flat[:672]).reshape(-1, 3)
-    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD), *enumerate(SHOAL_FOLK, FOURTH), *enumerate(LOCK_FOLK, FIFTH), *enumerate(TRENCH_FOLK, SIXTH), *enumerate(HIDDEN, SEVENTH), *enumerate(QUAY_FOLK, EIGHTH)]:
+    for n, (name, head, body, warm, cool, voice) in [*enumerate(PEOPLE, FIRST), *enumerate(SALT_FOLK + WEIGHED + MIRE_FOLK, SECOND), *enumerate(BERTH_FOLK, THIRD), *enumerate(SHOAL_FOLK, FOURTH), *enumerate(LOCK_FOLK, FIFTH), *enumerate(TRENCH_FOLK, SIXTH), *enumerate(HIDDEN, SEVENTH), *enumerate(QUAY_FOLK, EIGHTH), *enumerate(ROOST_FOLK, NINTH), *enumerate(HAVEN_FOLK, TENTH), *enumerate(BRIDGE_FOLK, ELEVENTH), *enumerate(HUNT_FOLK, TWELFTH), *enumerate(DUSK_FOLK, THIRTEENTH)]:
         px = person(head, body, warm, cool, pal)
         if name == 'ELIN':                                            # fair hair: Cale said so
             for dark, fair in ((219, 11), (36, 11), (59, 94), (51, 59), (58, 66)): px = np.where(px == dark, fair, px).astype(np.uint8)

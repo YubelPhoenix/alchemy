@@ -59,6 +59,52 @@ def shoal(p):
     p.lamps((9, 9), (10, 9), (22, 12), (13, 19), (23, 20), (24, 20))
 def sign(p): pass
 def lockworks(p): p.lamps((8, 9), (23, 9), (11, 20), (20, 20))
+def last_quays(p):
+    for y, x in np.argwhere(p.on):                                                                # driftwood roofs where they were blue, and the falls behind them
+        r, g, b = p.src[y, x]; l = .3*r+.59*g+.11*b
+        if b > r+30 and x < 20: p.out[y, x] = ramp(l, (0, (20, 20, 32)), (120, (74, 84, 100)), (255, (150, 160, 170)))
+    p.lamps((8, 22), (14, 22), (4, 27))
+def undertow_drain(p):
+    for y, x in np.argwhere(p.on):                                                                # its foot stands in what it cannot let out
+        if y >= 26: p.out[y, x] = ramp(.3*p.src[y, x][0]+.59*p.src[y, x][1]+40*((x+2*y) % 5 == 0), *WATER)
+    p.put([(x, y) for y in range(19, 28) for x in range(11, 21) if (x-15.5)**2+(y-23.5)**2*(.9 if y < 24 else .3) < 19], (10, 8, 20))                    # the mouth of the drain, and the bars across it
+    p.put([(x, y) for y in range(20, 27) for x in (13, 16, 18)], (70, 110, 96)); p.lamps((9, 20), (22, 20))
+def high_roost(p):
+    im = Image.open(T/'spr_481.png').crop((0, 0, 32, 32)); a = np.array(im.convert('RGB')).astype(float); on = np.array(im) > 0      # two huts of the Lost Age's own village, in old straw, on a bare rock
+    for (x0, y0, x1, y1), X, Y in (((12, 1, 22, 13), 11, 0), ((2, 10, 12, 23), 3, 12), ((21, 7, 31, 19), 19, 15)):
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                r, g, b = a[y, x]; l = .3*r+.59*g+.11*b
+                if on[y, x] and not (g > r*1.05 or b > r): p.put([(X+x-x0, Y+y-y0)], ramp(l, (20, (20, 16, 24)), (110, (92, 74, 48)), (190, (172, 146, 92))))
+    p.lamps((13, 9), (24, 25))
+def reedhaven(p):
+    for y, x in np.argwhere(p.on):                                                                # its yellow domes are tents of pale canvas, its fields sand
+        r, g, b = p.src[y, x]; l = .3*r+.59*g+.11*b
+        if y < 18 and r > b+40 and r > g-10: p.out[y, x] = ramp(l, (60, (56, 52, 60)), (150, (120, 114, 118)), (240, (196, 188, 184)))
+        elif y >= 18: p.out[y, x] = ramp(l, (40, (48, 44, 44)), (150, (104, 94, 78)), (240, (146, 134, 110))) if y < 27 else ramp(l, *WATER)
+    p.lamps((8, 14), (21, 14), (15, 21))
+def grotto(p):
+    for y in range(5, 29):                                                                        # a cave, and the water that comes down across it
+        for x in range(12 - (y > 24), 19 + (y > 24)):
+            if p.on[y, x] or y > 24: p.put([(x, y)], ((74, 60, 140), (112, 96, 190), (164, 152, 226), (214, 210, 244))[(x*7+y//3*5+(x*y) % 3) % 4 if y < 25 else 3-(x+y) % 2])
+    p.put([(x, y) for y in range(28, 31) for x in range(6, 26) if (x-15.5)**2/100+(y-28)**2/9 < 1], (44, 34, 104))
+def duskwatch(p):
+    for y, x in np.argwhere(p.on):                                                                # marble round a light, and snow where the light stops
+        r, g, b = p.src[y, x]; l = .3*r+.59*g+.11*b; d = np.hypot(x-15.5, (y-17)*1.2)
+        p.out[y, x] = ramp(l, (30, (60, 32, 44)), (140, (168, 132, 96)), (240, (248, 224, 168))) if d < 11 else ramp(l, (30, (40, 44, 88)), (140, (112, 124, 184)), (240, (208, 220, 248)))
+    p.lamps((15, 20), (12, 17), (19, 17), (15, 13), (16, 20))
+def solace(p):
+    for y, x in np.argwhere(p.on):                                                                # round huts in the snow; the fir is a violet one, and no window is lit
+        r, g, b = p.src[y, x]; l = .3*r+.59*g+.11*b
+        if g > b+8 and g > r: p.out[y, x] = ramp(l, *VIOLET)
+        elif r > b+30: p.out[y, x] = ramp(l, *STONE)
+def canyon(p):
+    p.put([(x, y) for y in range(12, 30) for x in range(13, 19) if abs(x-15.6-np.sin(y*.7)) < 1.6+(y-12)*.05], (14, 10, 32))                     # split down the middle, with a rope over it
+    p.put([(x, 17+(x in (13, 14, 15, 16, 17))) for x in range(10, 21)], (208, 176, 120))
+def cathedral(p): p.lamps((15, 14), (16, 14), (15, 15), (16, 15), (15, 16), (16, 16), (8, 17), (23, 17))                                 # the light in its middle
+def foundry(p): p.lamps((15, 18), (16, 18), (15, 19), (16, 19), (10, 20), (21, 20))                                          # the works, through the door
+def infirmary(p):
+    p.put([(x, y) for y in range(17, 23) for x in (14, 15, 16)], (22, 18, 34)); p.put([(x, 19) for x in range(12, 19)], (150, 96, 60)); p.put([(x, 20) for x in range(12, 19)], (92, 54, 44)); p.lamps((9, 11))   # its door, and the bar across it
 def threshold(p):
     for y, x in np.argwhere(p.on):                                                                # two stumps on a green: stones in the sea
         r, g, b = p.src[y, x]; l = .3*r+.59*g+.11*b
@@ -70,7 +116,13 @@ ICONS = {'PORT_VEYLAN': (0x11a, 453, dict(keep=.45), port_veylan), 'ELDERMERE': 
          'SEPULCHER': (0x134, 444, dict(all_=STONE), sepulcher), 'HARBOUR_MERCY': (0x135, 458, dict(keep=.55), harbour_mercy), 'WAY_UP': (0x136, 444, dict(all_=VIOLET), way_up), 'HOLLOW_CROWN': (0x63, 456, dict(all_=STONE), hollow_crown), 'BLEAKWATCH': (0x137, 486, dict(keep=.1, dim=.86), bleakwatch),
          'MIREHAVEN': (0x138, 474, dict(keep=.5, dim=.86), mirehaven),
          'THRESHOLD': (0x139, 440, dict(), threshold), 'DEEP_BERTH': (0x13a, 468, dict(keep=.45), deep_berth),
-         'SHOAL_MARKET': (0x13b, 482, dict(keep=.5), shoal), 'LOCKWORKS': (0x13f, 454, dict(keep=.35, dim=.78), lockworks), 'ALDERWATCH_SIGN': (0x13c, 450, dict(keep=.75, dim=.72), sign)}
+         'SHOAL_MARKET': (0x13b, 482, dict(keep=.5), shoal), 'LOCKWORKS': (0x13f, 454, dict(keep=.35, dim=.78), lockworks), 'LAST_QUAYS': (0x2aa, 443, dict(keep=.35), last_quays), 'UNDERTOW_DRAIN': (0x2ab, 448, dict(all_=STONE), undertow_drain), 'INFIRMARY': (0x2b1, 439, dict(keep=.3, dim=.72), infirmary), 'HIGH_ROOST': (0x2bb, 476, dict(keep=.12, dim=.62), high_roost), 'REEDHAVEN': (0x2cc, 484, dict(keep=.35, dim=.8), reedhaven), 'CASCADE_GROTTO': (0x2d0, 444, dict(all_=STONE), grotto),
+         'DUSKWATCH': (0x2dc, 481, dict(keep=.5), duskwatch),
+         'SOLACE': (0x2dd, 459, dict(keep=.7, dim=.9, blue=None), solace),
+         'CANYON': (0x2e0, 447, dict(all_=VIOLET), canyon),
+         'CATHEDRAL': (0x2e2, 456, dict(keep=.3, dim=.8), cathedral),
+         'FOUNDRY': (0x2e3, 454, dict(keep=.25, dim=.62), foundry),
+         'ALDERWATCH_SIGN': (0x13c, 450, dict(keep=.75, dim=.72), sign)}
 class Icon:
     def __init__(s, n, light):
         im = Image.open(T/f'spr_{n:03d}.png').crop((0, 0, 32, 32)); a = np.array(im); s.on = a > 0; s.src = np.array(im.convert('RGB')).astype(int); s.out = np.zeros((32, 32, 3))

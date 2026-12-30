@@ -33,6 +33,23 @@ void Orrin_Speaks(void);
 void Orrin_Talk(void);
 enum { ACTOR_CAER_SELLER = 19, ACTOR_CAER_NELL, ACTOR_CAER_VEYRA, ACTOR_CAER_GUARD, ACTOR_CAER_CART, CAER_FROM_VEYRA = 11 };
 void Veyra_Enter(void);
+/* The hunts: the notice, Odda and the carter in Caer Vareth, and the cart by the road at Eldermere (story_hunts.inc). */
+enum { ACTOR_CAER_NOTICE = ACTOR_CAER_CART + 1, ACTOR_CAER_ODDA, ACTOR_CAER_CARTER, ACTOR_ELDERMERE_CART = 14, ELDERMERE_FROM_HUNT = 8, HUNT_CART_X = 212, HUNT_CART_Z = 504 };
+void Hunt_Notice(void);
+void Hunt_Odda(void);
+void Hunt_Carter(void);
+void Hunt_CartOnTheRoad(void);
+void Hunt_EnterEldermere(void);
+/* The later four: what is said to whoever asks (1 when it was about the hunt), the creature that lies in its place, and the fight. */
+enum { HUNT_SALTPAW, HUNT_FALSE_LAMP, HUNT_OLD_THATCH, HUNT_BAKER };
+s32 Hunt_Talk(s32 hunt, s32 who);
+void Hunt_Arrive(s32 hunt, s32 creature);
+void Hunt_Find(s32 hunt, s32 creature);
+#define HUNT_CREATURE(sprite) {sprite, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(-64), 0, PIXELS(-64), FACING_SOUTH, TALK_FACING_KEEP, 0}
+#define HUNT_SCENE(name, hunt, creature) \
+  static void name##Find(void) { STORY_CALL(Hunt_Find, (s32, s32))(hunt, creature) STORY_CALL_END; } \
+  static void name##Arrive(void) { STORY_CALL(Hunt_Arrive, (s32, s32))(hunt, creature) STORY_CALL_END; } \
+  static s32 name##Talk(s32 who) { static s32 (*const talk)(s32, s32) = Hunt_Talk; return talk(hunt, who); }
 /* Leaves FLAG_VEYRA_PENDING set when her fight comes next; the room asks for it. */
 void Veyra_Talk(void);
 /* The steward's office behind the hearing house. */
@@ -144,4 +161,87 @@ void Reach_TalkToCassian(void);
 #define ACTOR_LOWER_BOY ACTOR_FIRST_PLACED /* in the houses */
 void Reach_TalkToTamsin(void);
 void Reach_TalkToBoy(void);
+/* The Undertow Cisterns, at the great wheel: the room draws the water between the parts. */
+#define ACTOR_UNDER_HEART (ACTOR_FIRST_PLACED + 18) /* after the still spots */
+#define ACTOR_UNDER_LINNA (ACTOR_UNDER_HEART + 2) /* after the creature */
+#define ACTOR_UNDER_ACHLYS (ACTOR_UNDER_HEART + 3)
+#define ACTOR_UNDER_FALLEN (ACTOR_UNDER_HEART + 4)
+/* High-Roost: Aja and the man who sold his hut; he has a second row in it, with his daughter. The place lends the companions. */
+enum { ACTOR_ROOST_AJA = ACTOR_FIRST_PLACED, ACTOR_ROOST_MAN };
+void Roost_AjaAndTheMan(void);
+void Roost_TalkToAja(void);
+/* Reedhaven; the companions come after the five of the camp. */
+enum { ACTOR_HAVEN_BRAM = ACTOR_FIRST_PLACED, ACTOR_HAVEN_CHILD, ACTOR_HAVEN_STEWARD = ACTOR_FIRST_PLACED + 5, ACTOR_HAVEN_SOLDIER };
+void Haven_TalkToBram(void);
+void Haven_StewardAtTheBoat(void);
+void Haven_StewardGoes(void);
+void Haven_TalkToChild(void);
+void Haven_ReadLetter(void);
+void Reach_LinnaAtTheDoor(void);
+/* The Cascade Grotto: a Djinni stands before the two across the water. At the bridge, Keres and the family. */
+enum { ACTOR_GROTTO_EMPYROR = ACTOR_FIRST_PLACED + 1, ACTOR_GROTTO_HEART };
+enum { ACTOR_BRIDGE_KERES = ACTOR_FIRST_PLACED, ACTOR_BRIDGE_MOTHER, ACTOR_BRIDGE_GIRL, ACTOR_BRIDGE_MAN };
+void Grotto_AcrossTheWater(void);
+void Grotto_IvanTooHeavy(void);
+void Grotto_AtTheBridge(void);
+void Grotto_LeaveItUp(void);
+#define ACTOR_QUAY_MELINOE (ACTOR_FIRST_PLACED + 3) /* after the three of the town */
+void Reach_Melinoe(void);
+void Reach_LinnaDies(void);
+void Reach_DrainFound(void);
+void Reach_DrainShuts(void);
+void Reach_DrainChoice(void);
+void Reach_DrainAgain(void);
+#define ACTOR_DRY_CASSIAN (ACTOR_FIRST_PLACED + 1) /* on the dry street, beside Tamsin */
+void Reach_TownDries(void);
+void Reach_TalkToDryBoy(void);
+/* The Sealed Infirmary. The room lends the companions; the Wraith has two rows, hooded for those who never beat her in the Rift. */
+enum { ACTOR_INFIRM_KEGARE = ACTOR_FIRST_PLACED, ACTOR_INFIRM_OLD_WOMAN, ACTOR_INFIRM_OLD_MAN, ACTOR_INFIRM_WOMAN, ACTOR_INFIRM_MAN, ACTOR_INFIRM_CHILD, ACTOR_INFIRM_WRAITH, ACTOR_INFIRM_HOODED };
+void Infirm_Enter(void);
+void Infirm_DoorOpened(void);
+void Infirm_TalkToKegare(void);
+void Infirm_TalkToWraith(void);
+/* Duskwatch, in Namaris: the city, and its two houses in one room. */
+enum { ACTOR_DUSK_GUARD = ACTOR_FIRST_PLACED, ACTOR_DUSK_MAN, ACTOR_DUSK_PIM, ACTOR_DUSK_MELINOE, ACTOR_DUSK_WOMAN, ACTOR_DUSK_MAKARIA, ACTOR_DUSK_ALECTO, ACTOR_DUSK_HEART };
+enum { ACTOR_WARM_WOMAN = ACTOR_FIRST_PLACED, ACTOR_WARM_COATS, ACTOR_WARM_PIM, ACTOR_DUSK_INNKEEPER };
+void Dusk_TheGate(void);
+void Dusk_NotTonight(void);
+void Dusk_TheCoat(void);
+void Dusk_TalkToMan(void);
+void Dusk_AtTheGauge(void);
+void Dusk_FourDays(void);
+void Dusk_TalkToPim(void);
+/* The violet forest. */
+enum { ACTOR_VIOLET_LETHE = ACTOR_FIRST_PLACED };
+void Violet_ItsMe(void);
+void Violet_Found(void);
+void Violet_NotRunning(void);
+void Violet_Won(void);
+/* Solace-Terrace. */
+enum { ACTOR_SOLACE_NEMESIS = ACTOR_FIRST_PLACED };
+void Solace_NobodyHere(void);
+void Solace_Blankets(void);
+void Solace_HerQuestion(void);
+void Solace_Won(void);
+/* Ropewalk Canyon. */
+enum { ACTOR_CANYON_KERES = ACTOR_FIRST_PLACED, ACTOR_CANYON_MELINOE, ACTOR_CANYON_WICK };
+void Canyon_BridgeClosed(void);
+void Canyon_Counted(void);
+void Dusk_TalkToWoman(void);
+/* The Cathedral of the Unsetting Flame, under the false sun. */
+enum { ACTOR_SUN_ASH = ACTOR_FIRST_PLACED, ACTOR_SUN_LETHE, ACTOR_SUN_NEMESIS, ACTOR_SUN_SITTING, ACTOR_SUN_JEZERA };
+void Sun_OnceMore(void);
+void Sun_HisName(void);
+/* The Mirror-Foundry, by the works. */
+enum { ACTOR_FOUNDRY_MAKARIA = ACTOR_FIRST_PLACED, ACTOR_FOUNDRY_ALECTO, ACTOR_FOUNDRY_HEART };
+void Foundry_NotEnough(void);
+void Foundry_TheBeds(void);
+/* The fire comes back. */
+void Sun_StandBack(void);
+void Sun_GoodFire(void);
+void Dusk_TalkToGuard(void);
+void Dusk_TheNames(void);
+void Dusk_TalkToAlecto(void);
+void Dusk_TalkToPimInside(void);
+enum { COATS_BOTH_WET = 0, COATS_DRY = 3, COATS_ONE = 4 };
 #endif

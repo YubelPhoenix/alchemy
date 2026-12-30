@@ -23,7 +23,7 @@ def test_nobody_bobs_while_standing():
         if max(abs(int(r[0])-int(rows[0][0])) for r in rows) > 1 or len({int(r[-1]) for r in rows}) > 1 or any((a[k][22:] != a[ks[0]][22:]).sum() > 40 for k in ks): bad.append((n, [int(r[0]) for r in rows]))
         body = [a[k][18:22] for k in ks]
         if n in (558, 560, 562, 590, 591, 596, 666, 667, 668, 673, 674, 675, 676, 690) and any((b != body[0]).any() for b in body): bad.append((n, 'body'))
-    assert seen > 100 and not bad, bad
+    assert seen > 120 and not bad, bad
 
 def test_no_shadow_is_left_behind():
     for f in ('playback', 'staging', 'auto_battle'): assert 'flags &= ~SPRITE_FLAG_SHADOW' in (G/f'battle/battle/{f}.c').read_text(), f

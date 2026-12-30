@@ -83,7 +83,8 @@ void AshfallWorlds_Enter(void) {
 #define SCENES(first, last) \
   (scene >= (s32)&SceneId_##first && scene <= (s32)&SceneId_##last)
 static int IsBelowScene(s32 scene) {
-  if (scene == (s32)&SceneId_LowerWorld || scene == (s32)&SceneId_HarbourMercy || SCENES(Bleakwatch, LowerRooms)) return 1;
+  if (scene == (s32)&SceneId_MournhollowEastHome) return 0; /* it stands in Weyard, though its number lies among Port Veylan's houses */
+  if (scene == (s32)&SceneId_LowerWorld || scene == (s32)&SceneId_HarbourMercy || SCENES(Bleakwatch, FoundryHeart)) return 1;
   /* Older saves may stand in these towns by way of the surface, from before
    * the ship was kept below: the flag says so, and they leave to Lalivero. */
   return (SCENES(NorthroadPortVeylan, NorthroadVeylanPilotHome) ||
@@ -98,6 +99,11 @@ int AshfallWorlds_VillainMusic(int formation, int music) {
   case FORMATION_KEGARE_TOLBI: case FORMATION_KEGARE_CAMPAIGN: case FORMATION_KEGARE_MOGALL: case FORMATION_KEGARE_ALTIN: return MUS_KEGARE_BATTLE;
   case FORMATION_JEZERA: return MUS_JEZERA_BATTLE;
   case FORMATION_VENGEFUL_WRAITH: return MUS_WRAITH_BATTLE;
+  case 391: return MUS_ATROPOS_BATTLE; /* Menardi Atropos (approved by the author, 29 December 2026, with the next three) */
+  case FORMATION_LETHE: case FORMATION_LETHE_NEMESIS: return MUS_LETHE_BATTLE;
+  case FORMATION_NEMESIS_ACHLYS: return MUS_ACHLYS_BATTLE;
+  case FORMATION_MAELIS_SOLDIERS: return MUS_NERETH_MAELIS_BATTLE;
+  case 465: case 466: case 467: case 468: case 469: case 470: return MUS_NAMARIS_FOUR_BATTLE; /* Makaria, Keres, Melinoe, Alecto */
   /* Alone. With Heart beside her (389) the fight keeps its own music. */
   case FORMATION_MYSTERY_RIFT: case FORMATION_MYSTERY_ROAD: case FORMATION_MYSTERY_CAMPAIGN: return MUS_ASHFALL_MYSTERY;
   }
@@ -110,11 +116,11 @@ int AshfallWorlds_Music(int scene) {
   if (scene == (s32)&SceneId_MournhollowEastHome) return 0; /* its number lies among Port Veylan's houses */
   if (SCENES(NorthroadNytheraAccess, NorthroadNytheraReceiver)) return MUS_DUNGEON; /* the author, 25 December 2026: what Babi Lighthouse has */
   if (SCENES(NorthroadPortVeylan, NorthroadVeylanPilotHome) || scene == (s32)&SceneId_HarbourMercy ||
-      SCENES(Mirehaven, MirehavenRooms) || SCENES(DeepBerth, ShoalMarketRooms) || SCENES(LastQuays, LowerRooms)) return MUS_NERETH_LAMP;
+      SCENES(Mirehaven, MirehavenRooms) || SCENES(DeepBerth, ShoalMarketRooms) || SCENES(LastQuays, LowerRooms) || SCENES(SealedInfirmary, ReedhavenHut) || SCENES(Duskwatch, DuskwatchRooms)) return MUS_NERETH_LAMP;
   if (SCENES(NorthroadEldermere, NorthroadEldermereIn06)) return GameFlag_GetFar(FLAG_ELDERMERE_LEVY_RESOLVED) ? MUS_NERETH_BREAD : MUS_NERETH_LEVY;
   if (SCENES(Bleakwatch, BleakwatchRooms) && GameFlag_GetFar(FLAG_BLEAK_TOLD)) return MUS_NERETH_BREAD;
   if (SCENES(SilentThreshold, ThresholdStones)) return MUS_NERETH_SEALS;
-  if (scene == (s32)&SceneId_SaltVein || SCENES(NorthroadDunrathCitadelF1, NorthroadSepulcherF2) || SCENES(Lockworks, RiftScarTrench)) return MUS_NERETH_SEALS; /* its dungeons */
+  if (scene == (s32)&SceneId_SaltVein || scene == (s32)&SceneId_UndertowCisterns || SCENES(NorthroadDunrathCitadelF1, NorthroadSepulcherF2) || SCENES(Lockworks, RiftScarTrench) || SCENES(CascadeGrotto, RopeBridge) || SCENES(VioletForest, FoundryHeart)) return MUS_NERETH_SEALS; /* its dungeons */
   if (scene == (s32)&SceneId_LaidTable) return MUS_NERETH_VAELEN;
   if (SCENES(Bleakwatch, Weighhouse)) return GameFlag_GetFar(FLAG_BLEAK_SAME_HAND) ? MUS_NERETH_LEVY : MUS_NERETH_LAMP;
   if (SCENES(NorthroadCaerVareth, NorthroadCaerVarethIn09) || scene == (s32)&SceneId_NorthroadCaerVarethIn10) return MUS_NERETH_SEALS;

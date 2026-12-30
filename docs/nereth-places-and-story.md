@@ -39,7 +39,7 @@ question without changing a line; reveal it later, in Namaris or at the Broken P
 | Zealandia | Undecided (Talia turns to the party's side) | A town, sunk by the drills |
 | Drowned Reach | Cassian: there was not room for everyone, so he drew lots; his daughter's name came up, and he keeps to it | The lower terraces |
 | Namaris | Solon, who already regrets it and helps the party | His people's heat |
-| Obsidian Expanse | Kaelen, trapped below with his own miners: Vaelen left him behind too | The miners |
+| Obsidian Expanse | Kaelen, Vaelen's most trusted knight (the author's own sheets, 30 December 2026; "i think she needs a bigger role instead of being one off"; the part below: "whatever works best"), trapped below with the miners and her little sister: Vaelen left her behind too | The miners |
 
 Atropos supplies the lives the drills run on. The Wraith has watched one world end and knows what breaking the seal does; she may warn, never explain.
 
@@ -211,6 +211,7 @@ author, Vale to Venus; 2) plain voice for Tolbi to Venus; 3) places that still l
 - Somebody who appears in two places keeps one look (Orrin, Nell, the pilot, the lamp's mother and son).
 - Heart on the map (approved 23 December): straight pink hair, one curled horn on her right side, hair over the damaged left side of her face, blue jacket, black skirt and gloves, no mouth. Facing left she shows her left side: no horn.
 - ??? (approved): cap, long silver hair, black cape lined red, no halberd, no mouth. A black shape until she turns at the crack to Nereth.
+- In battle ??? holds her gun-blade and never strikes with it: she is holding back (the author, 30 December 2026: "with ??? she is holding back"). Her rifle attack and her dash are gone for good. Don't take the weapon out of her hands, and don't have her say why.
 - The Vengeful Wraith (approved): black torn cloak, red jewel, purple eyes shining in an empty hood; Karis's short white dress, dark stockings and white boots under it. Still a black shape where she is only glimpsed.
 - Menardi Atropos (approved): Menardi's own sprite in her battle colours, nothing redrawn.
 - All four: `tools/ashfall_devkit/sprites/story_people/build.py`.
@@ -494,8 +495,11 @@ Order: Lockworks, Rift-Scar Trench, Drowned Reach, Namaris, Obsidian Expanse. Li
 - *The Last Quays' look (the author, 24 December 2026): one ring of houses round a drowned middle, no stone buildings.* Tarred roofs on timber (the Lost Age's map 8), which no other town of ours uses. The first drawing, marble terraces in three stripes, was thrown out.
 - 1, the Last Quays. Cassian: "There's room for three hundred up here. There are five hundred of us." / Isaac: "How did you choose?" / Cassian: "I put every name in a bowl. My daughter's came up the second day." / Mia: "You could have put it back." / Cassian: "Then everyone else would have asked me to."
 - 2, High-Roost (optional). Aja: "He gave up his place for six sacks of grain. I didn't force him." / Garet: "He was hungry!" / Aja: "Yes. That's why he sold it."
+  Built 29 December 2026: three ledges of a bare rock, seven straw huts sold by the month, Hush at the top. Isaac asks what it costs to buy the man's hut back; Aja says a thousand coins. If he pays, the man goes home to his girl. If not, "Where will he go?" / "Back down." Once the drains are open nobody wants a hut and he has it again. The man's brother went with the kind woman and has not been heard from.
+- The Cascade Grotto (optional until Namaris; built 29 December 2026: `scene/cascade_grotto.c`, `map_factory/grotto.py`, `grotto_plan.py`, `rope_bridge.py`, FLAG_GROTTO_*). A cave of ledges with water falling across them. Whirlwind blows a fall aside, for five seconds or eleven, and it comes back; whoever is under it is set down beside it. Ways lead on behind the falls. The great fall is too heavy at its foot and goes only while both of the falls above it are away. Lines in `namaris-story.md`. The man at High-Roost says his brother went there.
 - 3, the Sealed Infirmary, no monsters; Kegare still wears Mia's face. Mia: "You stayed with them." / Kegare: "Nobody else did." / Mia: "Show me who's worst. I'll start there." / Old woman: "There are two of you. Which one's been looking after me?" / Kegare: "Me." / Old woman: "What's your name, dear?" / Kegare: "...Kegare." / Old woman: "Thank you, Kegare."
   The Wraith at the back, hood down, no mugshot. Wraith: "If you saw something terrible coming, would you tell anyone?" / Ivan: "Of course I would." / Wraith: "You didn't." She is gone before he can answer.
+  Built 29 December 2026, with the stove's lines (`namaris-story.md`), small lines for the other sick, and Kegare in her own dark colours, not Mia's.
 - 4, the Undertow Cisterns: currents to ride, Frost for footholds. Ivan: "These drains aren't broken. Somebody locked them." / Isaac: "Then nobody had to be left down there." He opens them; Heart shuts them. Heart: "You will be slower now." / Mia: "There are people down there!" / Heart: "I know. Go to them, or follow me. You cannot do both." / Isaac: "We're going to them." Boss: Undertow, a creature living in the flooded drain.
 - 5, after. Tamsin: "Dad? The water's going down." / Cassian: "I put your name in the bowl." / Tamsin: "I know. I was there." / Cassian: "They told me the drains were broken. I never went and looked." / Tamsin: "You can carry Mrs. Hale's bed. She can't manage the hill."
 - Why go: the people below, Hush and Hoar, new gear, the boat to Namaris. `???` is seen once at the falls and says nothing.
@@ -518,10 +522,13 @@ Order: Lockworks, Rift-Scar Trench, Drowned Reach, Namaris, Obsidian Expanse. Li
 *Reedhaven, lines (the same day, yes).* Bram, a boatbuilder, leads the families who left.
 - Bram: "Cassian asked for our names. We gave him the bowl back and left." / Isaac: "Where will you go?" / Bram: "Namaris. They say it's warm there." / Ivan: "Who says that?" / Bram: "The woman who came about the drains. She was very kind." / Garet, quietly: "I bet she was." (Vaelen; nobody names her.)
 - He needs iron nails and fittings from a flooded storehouse in the Lower Quays, reached only once the water is gone. Bram: "That's all of it! She'll be ready by morning." / Isaac: "Will you still leave?" / Bram: "The water's down. Half of them want to go home now. You take the boat."
+  Built 29 December 2026 (`map_factory/reedhaven.py`, `reedhaven_room.py`, `scene/reedhaven.inc`), with lines the author approved the same day for the man whose front door is in the boat, the old woman who has packed, the child who asks about the sun, the cook, the helper, and the letter on the hut's door, signed M. (Makaria). After the nails the tar is wet until Namaris is built.
 
 *Zealandia's small stop (the same day, yes).* A fishing hut past the bridge, by the lake. Fisher: "You came over the bridge? Nobody does that." / Garet: "What do you catch here?" / Fisher: "Nothing, since the drill started. I keep trying." After the drill is flooded: "I got one! Look at the size of it! Here, take this. I found it in the mud." He gives the item the chest was to hold.
 
 **Namaris.** *A people is freezing because somebody is taking their false sun.* Ash Jenna drains it, to call to her own world once more. Solon helps the party. The cathedral, then the Mirror-Foundry. Jezera breaks what Ash Jenna built, for herself. Then Vaelen, calm and kind: Veyra asks her about the king and hears the truth; Vaelen offers Isaac a place among the saved. Sarah is not here.
+
+**The four of Namaris** (the author, 29 December 2026, gave GPT's sheets and "full authority to change story for Namaris"): `docs/namaris-story.md`. It takes in what was approved above; Solon's part goes to Makaria.
 
 **Obsidian Expanse.** *The last climb, where Vaelen means to break the seal.* The Warning Galleries show what Nereth is. At the Broken Pillar: the trapped miners first, or Vaelen first; `???` watches which, and leaves with Heart. The Wraith returns. Maelis, then Vaelen. Then the side of the planet that has the sun.
 
@@ -557,6 +564,16 @@ It is not under Weyard. The crystal at the end of the Endless Stair, which the p
 This replaces "Where Nereth lies" and the hollow inside the slab. **The scope does not grow:** no new lands. Nereth keeps its 36 places; the side with the sun is one scene near the end, seen and not explored.
 Two lines changed, with his yes: 14126 ("Another world.") and 14059 ("like the sky here"). 14050 and 14051 stay: they are what Nereth's people believe. The author authorized more of the planet for later (24 December), after Nereth is done.
 
+### How the two worlds move, and where the water goes: shown to the author, 29 December 2026; his answer: "Ok continue with 10/10"
+Picture: `docs/nereth-reference/weyard-and-nereth.jpg`. He asked for it: "someone is bound to ask me eventually", "alchemy is sealed away so we need a better way for the water to return", "if we want to expand the world later we don't have room".
+- The planet keeps one side to the sun. Nereth is part of the other. The rest of the dark side and the whole sunlit side are unexplored: room for later, none of it promised.
+- Weyard circles above Nereth. In the planet's shadow it is night there; outside it, it tips its face to the sun and it is day. What Nereth takes for a crystal roof is Weyard's underside, which is why it brightens and dims.
+- The moon hangs on the side away from the sun, so from Nereth it never moves and is always full.
+- The water: Gaia Falls comes down on the Drowned Reach; the seas carry it round to the sun; it boils off into a wall of cloud; Weyard sails through that cloud every time round, and it rains. No Alchemy in it. Weyard's water is the planet's sea.
+- Why Weyard still shrinks (The Lost Age): Alchemy never made the rain; it held the edge together. Sealed, the edge crumbles, and more goes over than comes back.
+- Where Weyard's water came from (the author, 29 December 2026: "No amount of rain can replace that water lost. Weyard probably has another source somewhere"; this answer sent to him the same morning): Mercury. The springs under its lighthouse made new water, the Water of Hermes, as fast as the falls took it. Sealed, they are a trickle ("Hermes' Water" has not been seen "in years" in Bilibin; it runs in Imil once the lighthouse is lit). So it is not a balance: Weyard is running out, slowly, and rain only slows it. What it loses is what drowns the Drowned Reach, a little worse every year.
+This replaces "It is not under Weyard" above. The people below, the Endless Stair and every line already in the game stand as they are.
+
 ## Maelis and Veyra: more scenes and battles (shown to the author and approved, 25 December 2026: "every thing else we came up with i approve"; not built yet)
 1. Zealandia, Deep Berth: Veyra has left the door to find Maelis; the false king's soldiers want the steward dead. BATTLE: three soldiers.
 2. Drowned Reach: Maelis asks the party to go home. BATTLE: Maelis; she breaks it off.
@@ -575,6 +592,7 @@ All of the above, and the four guards, approved by the author the same night. St
 **3. Namaris.** Vaelen, Maelis, Veyra. Veyra: The man you sent us. Did he know my name? / Vaelen: No. He was never your king. / Veyra: I bowed to him every day. / Vaelen, to Isaac: I have six places. I can make room for you. / *She takes Maelis's card off the table.* / Maelis: That's mine. / Vaelen: Stop them, and you can have it back. / *Vaelen leaves.* / Isaac: You don't have to do this. / Maelis: I have nothing else left. / *Veyra stands beside her.* / Garet: You too? / Veyra: I don't want to fight you. But I won't leave her alone. / *Battle: Maelis and Veyra together.* / Maelis: I knew it wasn't him. I knew when he spoke. / Veyra: Why didn't you tell me? / Maelis: You buried him. Then he came home. I didn't know how to tell you. / Veyra: Come home. Tell the court what you did. / Maelis: Will you come with me? / Veyra: Yes.
 (Maelis's answer changed and approved the same night: the seller already says Veyra has not smiled since the king came home.)
 **The guards' looks** (the author, 25 December 2026): all human, all with swords, no two in the same battle stance, made only of the games' own battle sprites, nothing drawn; Menardi's and Karst's may be used. First look: `battleforge/creatures/guards.py` (Orla from the sword girl with Saturos's blade; Halda the white knight behind her shield; Seren the crouching swordsman with two short blades; Nerys Menardi's upright figure without the scythe). Shown to him, not answered yet; only the standing frame exists.
+**A rule for dungeons** (the author, 29 December 2026: "if your going to use assets from TLA for dungeons make sure they aren't centered around TLA psynergy"): no piece that only means something to Lost Age Psynergy (Pound, Lash, Scoop, Cyclone, Burst, Grind, Hover, Reveal, Sand, Magnet, Parch, Tremor, Blaze, Teleport). Puzzles use what this party can cast.
 **A rule he set in the same talk:** a building's roof must not be the colour of the ground it stands on.
 **The guards by name** (the author, 25 December 2026): Achlys and Lethe, from sprites he made himself; and a last one who is Menardi slightly altered (`creatures/nemesis.py`: her own frames dot for dot, red hair, clothes and gloves all black and a red cape (his choices, "the dark knight look"), her own real legs, shoulder plates and the cape spread behind her ("it seems nemesis lacks width"; then "ok perfect"), no marks about the eyes, none of the flying curls, a black two-handed greatsword for the scythe, along the line her two hands already hold; "you just need to slighly alter menardi"); her name is Nemesis (mine, 25 December; he asked what it was, and may change it). So the guard is three. Mira was tried and scrapped by him the same night ("lets scrap her"). Lethe (`creatures/lethe.py`, `battleforge/art/lethe`): a twin blade; "lethe doesnt have a back pose nor a leap", so both are put together from his pieces, and her legs are six rows longer so she stands near Achlys's height. Achlys: `battleforge/art/achlys` (his pictures), `creatures/achlys.py` (onto the battle palette, folds and strands inside his shapes, her standing pose from behind made of his own pieces with the sword up). His block pose is her casting pose (his word, the same night), from behind too. Shown to him; not in the game yet.
 Corrected by him the same night: "the wavy idle is bad": an idle moves in whole pieces, upper, middle, lower, the sword and its hand as one; nothing is slid row by row (`achlys.rise`).
@@ -592,7 +610,7 @@ Achlys believes in Vaelen, and that is why she kills. These two believe in nothi
 Lethe: the party meets her early, in a Nereth town, as a frightened girl on the run. They help her and a family hides her. When they come back the family is gone: she gave them up, and had stayed for supper first. She does it
 town after town, because she likes being trusted. She tells people she can get their children out, and takes what they pay. The traitors' names she gives Achlys are people who were kind to her.
 Nemesis: sent to empty towns that can't pay. She leaves one person alive in each, to walk to the next town and tell them, and it is always a child, because people believe a child. She began with her own town, her family in it, unasked.
-In the fight: when Lethe falls and asks for help, Nemesis finishes her, because she is in the way. Achlys, who had killed innocents on Lethe's word, is told so, and decides they must have been guilty of something.
+In the fight: when Lethe falls and asks for help, Nemesis says no and leaves her there. (First: Nemesis finishes her. Changed by the author, 29 December 2026, 23:40: "ok keep her alive"; Achlys had already killed her own in front of the party. Lethe can be the one who has to tell Achlys that the names were made up.) Achlys, who had killed innocents on Lethe's word, is told so, and decides they must have been guilty of something.
 Lines shown him with it, and approved. Lethe: "Run if you want. I'll count to twenty." "They gave me the good blanket. I felt a little bad." "No, I didn't." Nemesis: "My mother was in there. I heard her." "The girl from the last town. Did she make it here?" "Good. Then you know."
 Achlys: "You knew?" Nemesis: "You didn't ask."
 
@@ -605,7 +623,7 @@ Achlys: "You knew?" Nemesis: "You didn't ask."
 - **Their battles (the author: "make sure these new guards have battles too").** Three guards, not four; each fights twice at least. Groups 456 to 460, in this order, each harder than the last:
   1. Namaris, the violet forest: **Lethe alone**, who hunts the party for sport. She gets away.
   2. Namaris, the town she has emptied: **Nemesis alone**. She leaves when she has had enough of it.
-  3. Namaris, the cathedral: **Lethe and Nemesis**. Lethe falls, asks for help, and Nemesis finishes her and walks away.
+  3. Namaris, the cathedral: **Lethe and Nemesis**. Lethe falls, asks for help, and Nemesis says no and walks away. Lethe lives.
   4. The last dungeon: **Nemesis and Achlys**. Achlys learns that the names were made up. Nemesis falls here.
   5. The last battle: **Vaelen and Achlys**.
 
@@ -647,3 +665,26 @@ To check before it is built: the last scene against The Lost Age's real opening 
 
 ## No demo and no wide release until it holds up (the author, 25 December 2026)
 "not yet. i dont want release a broken product. remember all the issues i found in less than an hr". A straight playthrough of what is built, looking for what he would find, comes before more new lands than the one in hand.
+
+## Kaelen (the author's sheets, 30 December 2026)
+
+Vaelen's most trusted knight: fair hair, dark armor, a long pale coat, a longsword. Lines are shown to the author before each scene is built.
+
+1. Namaris, Duskwatch: beside Vaelen. Polite; no fight. She believes that everybody will be taken up. Vaelen sends her ahead to the mine.
+2. Cinderpost: she runs the mine and works people too hard, for Vaelen has given her a date. Her little sister is one of the miners.
+3. The Broken Pillar: she stops the party at the gate. Her own fight.
+4. Vaelen shuts the way behind her, with Kaelen, the sister and the miners inside.
+5. The lava creature: if the party goes back, she stands in front of whoever is about to be hit; she is no fifth member.
+6. Before Vaelen, if she was saved: she asks why.
+7. The ending: saved, she takes the miners home. Not saved, she got them out by herself, is hurt, and won't speak to the party.
+
+Battle (built 30 December 2026, row 266, formation 576; no scene calls it yet): On Guard turns most of a weapon aside and answers it, and a spell breaks it; Long Thrust, Coat Sweep, Falling Blade on whoever is weakest, Pommel, and Last Order at half her HP.
+
+## Persephone (the author's sheets, 30 December 2026: "i'll let you find something for her. this took a very long time to make")
+
+"you can have [her] show up in the story at times. we need to make her evil to fit the name"; the part below and the first meeting: "sure". She breeds the monsters of Nereth and lets them loose on people because she enjoys it. There is no sad reason. She is older than Vaelen and nobody's servant; Vaelen pays her to keep the monsters off her towns, in people. Some of those sent "somewhere warm" went to her.
+
+1. Zealandia, after the Trench (built 30 December, `scene/berth_persephone.inc`, FLAG_PERSEPHONE_MET): she rises out of the hole at Deep Berth beside the path. **Persephone:** "You killed one of mine." / **Garet:** "It was eating people!" / **Persephone:** "I know. That's what I feed them." / **Mia:** "Where do you get them?" / **Persephone:** "A woman sends them to me. She's very polite." / **Isaac:** "Who is she?" / **Persephone:** "Ask her when you meet her. How many of mine have you killed?" / **Ivan:** "I don't know." / **Persephone:** "Keep count. I will."
+2. Namaris, the emptied town: on a roof, looking for whoever was left behind. 3. Obsidian: the lava creature is hers, and she watches the fight. 4. The ending: she is still out there. 5. The Monsterpedia full: one of everything she made is dead, she isn't smiling, and she comes for them. The secret boss.
+
+Battle (row 267, formation 577): no trick and no weak moment ("she should be hard but gimmicks like that will hurt her too much"); three moves a round; Dead Drop on the weakest, Tear, Wingbeat, Red Stare, Swallow (she holds on), Feeding Time, Call the Pack, Nightfall ("she doesnt have a hard hitting move like rangarok": the hardest single blow there is, once a round at most, never more than four fifths of somebody's HP), and Let Them Out at half her HP, which nothing stops.

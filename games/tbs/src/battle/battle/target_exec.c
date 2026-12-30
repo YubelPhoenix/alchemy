@@ -144,12 +144,12 @@ static s32 Arena_Share(struct Unit *actor, struct Unit *target) {
 static const char sWardenNames[4][14] = {
     "Salt-Breaker", "Salt-Drowner", "Salt-Mender", "Salt-Shield"};
 
-/// Corvus fills the empty places beside him, the way the Star Magician does:
+/// A boss with helpers (namaris_four.c, sBossHelp) fills the empty places beside it, the way the Star Magician does:
 /// it takes his turn, and each newcomer is laid out, drawn and announced.
 static void Corvus_CallWardens(struct Unit *corvus) {
   struct BattleWork *battle = gBattleWork;
-  s32 places = BossAI_CorvusPlaces(corvus);
-  s32 classId = ENEMY_ID_FIRST + ENEMY_ROW_SALT_WARDEN;
+  s32 places = BossHelp_Places(corvus);
+  s32 classId = ENEMY_ID_FIRST + BossHelp_Row(corvus);
   s32 came = 0;
 
   while (places-- > 0) {
@@ -164,10 +164,12 @@ static void Corvus_CallWardens(struct Unit *corvus) {
       break;
     BattleUnit_SetFar(unitId, classId, 0x7fff);
     warden = Unit_GetFar(unitId);
-    for (i = 0; i < 14; i++)
-      warden->name[i] = sWardenNames[kind][i];
-    warden->hp = warden->hpMax * 6 / 10;
-    BOSS_WIND(warden) = (kind + 1) << BOSS_WARDENS_SHIFT;
+    if (corvus->id == ENEMY_ID_FIRST + ENEMY_ROW_CORVUS)
+      for (i = 0; i < 14; i++)
+        warden->name[i] = sWardenNames[kind][i];
+    warden->hp = warden->hpMax * BossHelp_Share(corvus) / 100;
+    if (corvus->id == ENEMY_ID_FIRST + ENEMY_ROW_CORVUS)
+      BOSS_WIND(warden) = (kind + 1) << BOSS_WARDENS_SHIFT;
     BOSS_WIND(corvus) += 1 << BOSS_WARDENS_SHIFT;
     Unit_RecalculateGaugesFar(unitId);
     for (i = 0; i < BATTLE_ENEMY_CAPACITY; i++) {
@@ -381,7 +383,7 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
   // of its formation, into an empty enemy slot. Speed Surge is an enemy
   // splitting itself in two. It needs the roll, room among the enemy
   // sprite slots (Enemy_HasSpriteRoom) and a free unit id.
-  if (actor->id == ENEMY_ID_FIRST + ENEMY_ROW_CORVUS &&
+  if (BossHelp_Row(actor) >= 0 &&
       ability->effect == ABILITY_EFFECT_CALL_ALLY) {
     Corvus_CallWardens(actor);
   } else if (ability->effect == ABILITY_EFFECT_CALL_ALLY ||
@@ -389,7 +391,7 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
     s32 classId;
     s32 newUnitId;
 
-    classId = actor->id;
+    classId = UNIT_KIND(actor);
     newUnitId = Enemy_GetFreeUnitId();
     if (ability->effect == ABILITY_EFFECT_CALL_HELP)
       classId = BattleFormation_GetRandomMember(battle->formation);
@@ -572,7 +574,7 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
       if (multiplier > 0)
         amount = amount * Arena_Share(actor, target) / 100;
       if (multiplier > 0)
-        amount = Added_Damage(targetId, Four_Damage(actor, target, plan, targetId, Blow_Lucky(actor, targetId, amount, multiplier), 0), 0);
+        amount = Added_Damage(targetId, Four_Damage(actor, target, plan, targetId, Blow_Lucky(actor, targetId, Added_HowlShare(plan->unitId, amount), multiplier), 0), 0);
       // Ashfall: the "???" battle may hold the blow back (party_join.c).
       amount = PartyJoin_ClampDamage(targetId, hp, amount);
       amount = BossLearn_HoldOn(target, hp, amount);
@@ -683,7 +685,7 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
            (actor->id == ENEMY_ID_FIRST + ENEMY_ROW_MAELIS && abilityId == ARENA_PLY_WELL)))
         amount = target->hpMax * 12 / 100;
       amount += Battle_RandomFar() & 3;
-      amount = Added_Heal(targetId, amount);
+      amount = Added_Heal(targetId, Added_HealAgain(targetId, amount));
       newHp += amount;
       if (newHp > target->hpMax) {
         newHp = target->hpMax;
@@ -744,7 +746,7 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
           elementBonus = elementPower - target->element[element].resistance;
         if (pass == 0)
           elementBonus = 0;
-        power = ability->power;
+        power = Duo_Power(actor, abilityId, Boss_YoungPower(actor, ability->power));
         // Arena Kaiserdammerung is a guaranteed phase action. Keep its
         // splash and elemental modifiers, with a survivable neutral base.
         if (abilityId == ABILITY_P_STORM_SUMMON && IS_PARTY_UNIT(targetId) &&
@@ -1312,12 +1314,16 @@ s32 BattleAbility_ApplyToTarget(struct BattleTurn *plan, s32 slot) {
       break;
 
     case ABILITY_EFFECT_STUN:
+      if (Added_IsOwedTurn(targetId)) // Ashfall (added_effects.c)
+        break;
       PUSH_MESSAGE(MsgStunned);
       target->stun = STATUS_TURNS;
       LEARN_HOLD(target);
       break;
 
     case ABILITY_EFFECT_SLEEP:
+      if (Added_IsOwedTurn(targetId))
+        break;
       PUSH_MESSAGE(MsgAsleep);
       target->sleep = STATUS_TURNS;
       LEARN_HOLD(target);

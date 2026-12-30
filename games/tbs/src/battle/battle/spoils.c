@@ -119,11 +119,11 @@ s32 BattleEnemy_RecordDefeat(s32 unitId, s32 djinnBonus) {
     return -2;
   classSlot = 0;
   itemOrClassIndex = 0;
-  if (battle->enemyKinds[0] != unit->id) {
+  if (battle->enemyKinds[0] != UNIT_KIND(unit)) {
     do {
       if (++itemOrClassIndex > BATTLE_ENEMY_CAPACITY - 1)
         break;
-    } while (battle->enemyKinds[itemOrClassIndex] != unit->id);
+    } while (battle->enemyKinds[itemOrClassIndex] != UNIT_KIND(unit));
   }
   if (itemOrClassIndex != BATTLE_ENEMY_CAPACITY)
     classSlot = itemOrClassIndex;
@@ -142,8 +142,8 @@ s32 BattleEnemy_RecordDefeat(s32 unitId, s32 djinnBonus) {
   spoils->defeated++;
   if (GameFlag_GetFar(FLAG_MONSTER_BATTLE))
     return 0;
-  GameFlag_SetFar(ENEMY_DEFEATED_FLAG(unit->id));
-  enemy = (struct EnemyDefinition *)Enemy_GetDefinitionFar(unit->id);
+  GameFlag_SetFar(ENEMY_DEFEATED_FLAG(UNIT_KIND(unit)));
+  enemy = (struct EnemyDefinition *)Enemy_GetDefinitionFar(UNIT_KIND(unit));
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SARAH) {
     // Sarah's pay grows with her fights (gSarahStages); she leaves no item.
     const struct SarahStage *stage =

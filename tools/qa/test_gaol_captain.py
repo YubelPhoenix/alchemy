@@ -47,5 +47,5 @@ static int f[9],here,scene;static struct{int entrance,sequenceResult;}gSaveBlock
 #define FieldMessage_Show N
 '''+enter+'''
 int main(void){for(int p=0;p<2;p++)for(int b=0;b<2;b++)for(int a=0;a<2;a++)for(int r=0;r<3;r++)for(int e=1;e<5;e++){memset(f,0,sizeof f);f[0]=p;f[1]=b;f[2]=a;here=!b;scene=0;gSaveBlock.entrance=e;gSaveBlock.sequenceResult=r;GaolCaptain_Arrive();
- int won=p&&e==4&&r==2;assert(!f[0]&&f[1]==(b||a||won)&&here==!f[1]&&scene==(won&&!b));}return 0;}''')
+ int won=p&&e==4&&r>0;assert(!f[0]&&f[1]==(b||a||won)&&here==!f[1]&&scene==(won&&!b));}return 0;}''')
     assert GAOL.count('GaolCaptain_Arrive();') == 1 and '{TRIGGER_STEP,GAOL_CAPTAIN_STEP,FLAG_GAOL_CAPTAIN_BEATEN,EVENT(GaolCaptain_Meet)}' in GAOL

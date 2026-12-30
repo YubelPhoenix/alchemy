@@ -853,13 +853,13 @@ static void ReadMournhollowHome(void) {
  }
  Event_End();
 }
-static const struct SceneEntrance MournhollowHomeEntrances[]={{1,CONDITION_ALWAYS,152,0,216,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const struct SceneEntrance MournhollowHomeEntrances[]={{1,CONDITION_ALWAYS,208,0,232,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 MournhollowHomeExits[]={SCENE_EXITS(MournhollowHome),SCENE_EXIT(1,Mournhollow,4),SCENE_EXITS_END};
 static const struct Trigger MournhollowHomeTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ReadMournhollowHome)},{TRIGGERS_END}};
 static void ReadMournhollowProvisioner(void) { Read(FLAG_MOURNHOLLOW_PROVISIONER_READ,MsgWeyardMournhollowProvisioner); }
 /* Environmental inspection only; the manifest still supplies the sole provisioner clue. */
 static void MournhollowStockPile(void) { Event_Start(); FieldMessage_Show(MsgWeyardMournhollowStockPile,1); Event_End(); }
-static const struct SceneEntrance MournhollowProvisionerEntrances[]={{1,CONDITION_ALWAYS,152,0,248,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const struct SceneEntrance MournhollowProvisionerEntrances[]={{1,CONDITION_ALWAYS,176,0,248,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 MournhollowProvisionerExits[]={SCENE_EXITS(MournhollowProvisioner),SCENE_EXIT(1,Mournhollow,5),SCENE_EXITS_END};
 static const struct Trigger MournhollowProvisionerTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(ReadMournhollowProvisioner)},{EXAMINE_TRIGGER(EXAMINE_SILENT),51,CONDITION_ALWAYS,EVENT(MournhollowStockPile)},{TRIGGERS_END}};
 /* A furnished abandoned residence, not a fifth investigation clue. */
@@ -878,7 +878,7 @@ static void MournhollowEastHomeTable(void) {
    FieldMessage_Show(MsgWeyardMournhollowEastHomeTable,1);
  Event_End();
 }
-static const struct SceneEntrance MournhollowEastHomeEntrances[]={{1,CONDITION_ALWAYS,152,0,216,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
+static const struct SceneEntrance MournhollowEastHomeEntrances[]={{1,CONDITION_ALWAYS,128,0,200,FACING_NORTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
 static const u32 MournhollowEastHomeExits[]={SCENE_EXITS(MournhollowEastHome),SCENE_EXIT(1,Mournhollow,6),SCENE_EXITS_END};
 static const struct Trigger MournhollowEastHomeTriggers[]={{TRIGGER_EXIT,1,CONDITION_ALWAYS,1},{EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,EVENT(MournhollowEastHomeTable)},{TRIGGERS_END}};
 static const struct SceneEntrance MournhollowEntrances[]={{1,CONDITION_ALWAYS,360,0,648,FACING_NORTH,0,-1,-1,-1,-1,0},{2,CONDITION_ALWAYS,168,0,376,FACING_SOUTH,0,-1,-1,-1,-1,0},{3,CONDITION_ALWAYS,328,0,152,FACING_SOUTH,0,-1,-1,-1,-1,0},{4,CONDITION_ALWAYS,504,0,504,FACING_SOUTH,0,-1,-1,-1,-1,0},{5,CONDITION_ALWAYS,552,0,168,FACING_SOUTH,0,-1,-1,-1,-1,0},{6,CONDITION_ALWAYS,664,0,376,FACING_SOUTH,0,-1,-1,-1,-1,0},{SCENE_TABLE_END}};
@@ -1308,7 +1308,9 @@ s32 Gaol_Initialize(void){
  if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_INFIRMARY_ESCORTED))GaolService_OpenSupplyWing();
  if(GAOL_IS(GaolServiceLower)&&GameFlag_Get(FLAG_GAOL_EAST_SHORTCUT))GaolService_OpenEastShortcut();
  if(GAOL_IS(AqueductGallery)||GAOL_IS(AqueductRegulator))Aqueduct_Arrive();
- GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+ /* The towns and the first room of the Gaol are quiet; the rest is encounter_rules.s's (watch/encounters.py). */
+ if(!(GAOL_IS(GaolWard)||GAOL_IS(GaolArchive)||GAOL_IS(GaolServiceLower)||GAOL_IS(GaolDetention)||GAOL_IS(AqueductGallery)||GAOL_IS(AqueductRegulator)||GAOL_IS(OssuaryGallery)||GAOL_IS(OssuaryVault)))
+  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
  if(GAOL_IS(Mournhollow)) { Gaol_SettleKeptPosition(PIXELS(360),PIXELS(648)); STORY_CALL(Mourn_Enter,(void))() STORY_CALL_END; }
  if(GAOL_IS(ForsakenParish)) Gaol_SettleKeptPosition(PIXELS(216),PIXELS(584));
  if(GAOL_IS(ForsakenParish)&&gSaveBlock.entrance==2) STORY_CALL(Parish_OnArrival,(void))() STORY_CALL_END;

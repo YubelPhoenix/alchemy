@@ -15,6 +15,7 @@
 /// BattlePlayback_Run plays (playback.c). README.md in this folder gives the
 /// words, prefixes and spellings the parts use.
 
+#define BATTLE_BANK 1
 #include "battle_internal.h"
 
 // The parts, in ROM order (src/README.md, "Objects and parts").
@@ -30,7 +31,6 @@
 #include "battle/round.c"
 #include "battle/staging.c"
 #include "battle/targeting.c"
-#include "battle/boss_ai.c"
 #include "battle/playback_queue.c"
 #include "battle/target_exec.c"
 #include "battle/enemy_ai.c"

@@ -25,7 +25,7 @@ def test_everybody_stands_on_open_floor():
     for table, name in (('sQuayActors', 'fab_last_quays'), ('sHouseActors', 'fab_quays_rooms')):
         grid = cells(name)
         spots = re.findall(r'\(SPRITE_\w+, (\d+), (\d+),', C.split(table+'[] = {')[1].split('};')[0])
-        assert len(spots) == (3 if name == 'fab_last_quays' else 6)
+        assert len(spots) == (4 if name == 'fab_last_quays' else 6)
         for x, z in spots:
             assert grid[int(z)//16][int(x)//16] & 0xff == 0, (name, x, z)
 

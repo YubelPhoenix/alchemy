@@ -4093,8 +4093,136 @@
 #define FLAG_BERTH_VEYRA_MET 0xd09
 /// The Wraith at the stone in Mournhollow, after the Rift: Ivan has spoken to her.
 #define FLAG_MOURN_WRAITH_MET 0xd0a
-/// The Drowned Reach: Cassian has said how he chose; the drains are open and the water is gone (nothing sets it yet).
+/// The Drowned Reach: Cassian has said how he chose; the drains are open and the water is gone (scene/undertow.inc).
 #define FLAG_REACH_CASSIAN_TOLD 0xd0b
 #define FLAG_REACH_DRAINED 0xd0c
 #define FLAG_REACH_TAMSIN_MET 0xd0d
 #define FLAG_REACH_BOY_LEFT 0xd0e ///< he ran out of Mrs. Hale's
+/// The Undertow Cisterns: Heart has shut what Isaac opened; in the fight in the drain; the two chests. Then the town below, seen dry.
+#define FLAG_UNDER_SHUT 0xd0f
+#define FLAG_UNDER_PENDING 0xd10
+#define FLAG_UNDER_JACKET 0xd11
+#define FLAG_UNDER_CRYSTAL 0xd12
+#define FLAG_REACH_TOWN_DRY_SEEN 0xd13
+/// The Sealed Infirmary: the door has been opened; Kegare has told her name; the Wraith has asked Ivan her question; the old man has given his ring.
+#define FLAG_INFIRM_OPENED 0xd14
+#define FLAG_INFIRM_KEGARE 0xd15
+#define FLAG_INFIRM_WRAITH 0xd16
+#define FLAG_INFIRM_RING 0xd17
+/// Linna, the guard at the Undertow's door, has let the party in; Achlys has killed her for it; the boy has asked where she is.
+#define FLAG_LINNA_MET 0xd18
+#define FLAG_LINNA_DEAD 0xd19
+#define FLAG_LINNA_ASKED_FOR 0xd1a
+/// Two of the four of Namaris, met before it: Melinoe at the Last Quays, Alecto at the Shoal-Market.
+#define FLAG_MELINOE_MET 0xd1b
+#define FLAG_ALECTO_MET 0xd1c
+/// High-Roost: Aja and the man who sold his hut have been met; Isaac has bought it back; what was in the jar has been taken.
+#define FLAG_ROOST_MET 0xd1d
+#define FLAG_ROOST_PAID 0xd1e
+#define FLAG_ROOST_JAR 0xd1f
+#define FLAG_ASHFALL_HARD 0xd20 ///< the difficulty in the settings menu: Hard
+/// Party talks whose title has been up for the player to see: this and the 47
+/// after it, by the talk's `id` (field/party_talk.c). To 0xdb3.
+#define FLAG_TALK_TOLD 0xd84
+/// The Monsterpedia's four prizes have been given (field/enemy_book.c). To 0xdb7.
+#define FLAG_BOOK_PRIZE 0xdb4
+/// Party talks that have been seen (field/party_talk.c).
+#define FLAG_TALK_BOOTS 0xd21
+#define FLAG_TALK_LINNA 0xd22
+#define FLAG_TALK_SUN 0xd23
+#define FLAG_TALK_MAP 0xd24
+#define FLAG_TALK_HUTS 0xd25
+#define FLAG_TALK_ROAD 0xd26
+#define FLAG_TALK_READ 0xd27
+#define FLAG_TALK_TREES 0xd28
+#define FLAG_TALK_IMIL 0xd29
+#define FLAG_TALK_HEAT 0xd2a
+#define FLAG_TALK_COLOSSO 0xd2b
+/// Reedhaven: Bram has told where they are going; the box of nails from the Lower Quays has been taken; he has it.
+#define FLAG_HAVEN_MET 0xd2c
+#define FLAG_HAVEN_NAILS 0xd2d
+#define FLAG_HAVEN_DONE 0xd2e
+#define FLAG_TALK_HEART 0xd2f
+/// The Cascade Grotto: ??? and Heart have been seen across the water; the fight at the bridge is on; Keres has let the last man over; the two chests;
+/// Ivan has said the great fall is too heavy.
+#define FLAG_GROTTO_SEEN 0xd30
+#define FLAG_GROTTO_PENDING 0xd31
+#define FLAG_GROTTO_DONE 0xd32
+#define FLAG_GROTTO_BLADE 0xd33
+#define FLAG_GROTTO_CRYSTAL 0xd34
+#define FLAG_GROTTO_HEAVY 0xd35
+/// The man at High-Roost has said where the woman took his brother.
+#define FLAG_GROTTO_HEARD 0xd36
+/// Maelis at Bram's boat: the fight is on; she has let them have it. Then the talk about the shoe.
+#define FLAG_HAVEN_STEWARD_PENDING 0xd37
+#define FLAG_HAVEN_STEWARD_GONE 0xd38
+#define FLAG_TALK_SHOE 0xd39
+/// The hunts: Odda has said what she does. Then for Wheelback: the notice has been read; the carter has said what it has on; the fight is on; it is dead; Odda has paid.
+#define FLAG_HUNT_ODDA_MET 0xd3a
+#define FLAG_HUNT_WHEELBACK_TAKEN 0xd3b
+#define FLAG_HUNT_WHEELBACK_CARTER 0xd3c
+#define FLAG_HUNT_WHEELBACK_PENDING 0xd3d
+#define FLAG_HUNT_WHEELBACK_WON 0xd3e
+#define FLAG_HUNT_WHEELBACK_PAID 0xd3f
+/// The four later hunts, four flags each (Saltpaw, the False Lamp, Old Thatch, the Baker): asked for; its fight is on; it is dead; whoever asked has thanked them.
+#define FLAG_HUNT_ASKED(n) (0xdb8 + 4 * (n))
+#define FLAG_HUNT_ON(n) (0xdb9 + 4 * (n))
+#define FLAG_HUNT_WON(n) (0xdba + 4 * (n))
+#define FLAG_HUNT_PAID(n) (0xdbb + 4 * (n))
+/// Persephone has risen out of the hole at Deep Berth and told them to keep count.
+#define FLAG_PERSEPHONE_MET 0xdc8
+/// Duskwatch, in Namaris: the guard has let them in; they know about the coat; Mia has asked the man in the square; the fight with Melinoe is on; it is won and
+/// everybody knows how long there is; Pim has his doll and a bed; Bram has brought the party over.
+#define FLAG_DUSK_GATE 0xd40
+#define FLAG_DUSK_COAT 0xd41
+#define FLAG_DUSK_MAN 0xd42
+#define FLAG_DUSK_PENDING 0xd43
+#define FLAG_DUSK_WON 0xd44
+#define FLAG_DUSK_PIM 0xd45
+#define FLAG_HAVEN_SAILED 0xd46
+/// The lower world's places from the twenty-first on; eight flags, to 0xd4f.
+#define FLAG_LOWER_WORLD_FOUND_TWENTY_FIRST 0xd48
+/// The violet forest: Lethe has said she will count; the fight with her is on; it is won; the two chests.
+#define FLAG_VIOLET_COUNTING 0xd50
+#define FLAG_VIOLET_PENDING 0xd51
+#define FLAG_VIOLET_WON 0xd52
+#define FLAG_VIOLET_CHEST_NEAR 0xd53
+#define FLAG_VIOLET_CHEST_FAR 0xd54
+/// Solace-Terrace: the party has called out at the cold fire and read the name on a door; Mia has seen the blankets; the fight with Nemesis is on; it is won.
+#define FLAG_SOLACE_READ 0xd55
+#define FLAG_SOLACE_BLANKETS 0xd56
+#define FLAG_SOLACE_PENDING 0xd57
+#define FLAG_SOLACE_WON 0xd58
+/// Isaac has told the woman in Duskwatch's warm room about her son.
+#define FLAG_SOLACE_TOLD 0xd59
+/// Ropewalk Canyon. The rope is off its first bridge; then where it is (a flag for each gap, in canyon_plan.inc's order; none while they carry it), and which stones
+/// lie across. The fight with Keres and Melinoe is on; it is won; the three chests.
+#define FLAG_CANYON_ROPE_MOVED 0xd5a
+#define FLAG_CANYON_ROPE 0xd5b
+#define FLAG_CANYON_STONE 0xd60
+#define FLAG_CANYON_PENDING 0xd65
+#define FLAG_CANYON_WON 0xd66
+#define FLAG_CANYON_CHEST 0xd67 ///< and the two after it
+/// The Cathedral of the Unsetting Flame: each mirror that is turned from the way it stood at first, each door whose ice has gone, each lamp that is lit (in
+/// nave_plan.inc's order); the chest; the fight under the false sun is on; it is won.
+#define FLAG_NAVE_MIRROR 0xd6a
+#define FLAG_NAVE_ICE 0xd71
+#define FLAG_NAVE_LAMP 0xd75
+#define FLAG_NAVE_CHEST 0xd78
+#define FLAG_SUN_PENDING 0xd79
+#define FLAG_SUN_WON 0xd7a
+/// The Mirror-Foundry: Isaac's lamp is out; the chest; the fight with Makaria and Alecto is on; it is won.
+#define FLAG_FOUNDRY_DARK 0xd7b
+#define FLAG_FOUNDRY_CHEST 0xd7c
+#define FLAG_FOUNDRY_PENDING 0xd7d
+#define FLAG_FOUNDRY_WON 0xd7e
+/// Ash Jenna's ring is broken and the sun is bright again. Then, in Duskwatch: the man has heard why it is colder; Pim has the coat; they have stayed for the names;
+/// Alecto has said where she is going.
+#define FLAG_FIRE_BACK 0xd7f
+#define FLAG_FIRE_STREET 0xd80
+#define FLAG_FIRE_COAT 0xd81
+#define FLAG_FIRE_NAMES 0xd82
+#define FLAG_FIRE_ALECTO 0xd83
+
+/// The enemies past the 256th (UNIT_KIND, battle_unit.h) that have been beaten, one flag each, to 0xe97.
+#define FLAG_ENEMY_WIDE_BEATEN 0xe58

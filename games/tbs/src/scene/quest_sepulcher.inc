@@ -122,7 +122,7 @@ static void QuestSepulcher_Guardian(s32 actor) {
             oldMusic=gSaveBlock.battleMusic;
             Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SEPULCHER_GUARDIAN,0);
             if (gFieldWork->encounter==FORMATION_ROYAL_SENTINEL) {
-                gSaveBlock.special=(u16)(s32)&ResourceId_SolSanctumBackdrop;
+                gSaveBlock.special=(u16)(s32)&ResourceId_SepulcherBackdrop;
                 gSaveBlock.sequenceResult=0;
                 GameFlag_Set(FLAG_SEPULCHER_GUARD_PENDING);
                 Event_SetAfterBattleDestination((s32)&SceneId_NorthroadSepulcherF2,SEPULCHER_GUARD_RETURN);
@@ -142,7 +142,7 @@ static void QuestSepulcher_RestoreGuardian(void) {
     s32 pending=GameFlag_Get(FLAG_SEPULCHER_GUARD_PENDING);
     GameFlag_Clear(FLAG_SEPULCHER_GUARD_PENDING);
     if (pending && !GameFlag_Get(FLAG_KEEP_PARTY_POSITION) &&
-        gSaveBlock.entrance==SEPULCHER_GUARD_RETURN && gSaveBlock.sequenceResult==1 &&
+        gSaveBlock.entrance==SEPULCHER_GUARD_RETURN && (gSaveBlock.sequenceResult > 0 && gSaveBlock.sequenceResult < 99) &&
         GameFlag_Get(FLAG_SEPULCHER_PROOF) && GameFlag_Get(FLAG_SEPULCHER_WEST_SOCKET) &&
         GameFlag_Get(FLAG_SEPULCHER_EAST_SOCKET)) {
         GameFlag_Set(FLAG_SEPULCHER_GUARD_WON);

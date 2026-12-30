@@ -34,7 +34,7 @@ def test_eleven_moves_line_up():
 
 def test_their_groups_can_be_met():
     """a group past FORMATION_COUNT quietly becomes a Vermin"""
-    last = re.search(r'#define FORMATION_COUNT \((\w+) \+ 1\)', read('games/tbs/src/battle/battle/formation.c'))[1]; h = read('games/tbs/include/heart_campaign.h'); assert int(re.search(rf'#define {last} (\d+)', h)[1]) >= 460
+    last = re.search(r'#define FORMATION_COUNT \((\w+) \+ 1\)', read('games/tbs/src/battle/battle/formation.c'))[1]; h = read('games/tbs/include/heart_campaign.h'); last = re.search(rf'#define {last} (\w+)', h)[1]; assert int(re.search(rf'#define {last} (\d+)', h)[1]) >= 460
 
 def test_they_stand_as_high_as_menardi_and_keep_their_faces():
     """"they need to repsect the sizes in battle", "vaelin looks very tall", then of the engine's own shrinking "their faces are drooped in qulaity": the art itself is the right height, and the engine draws it as it is"""

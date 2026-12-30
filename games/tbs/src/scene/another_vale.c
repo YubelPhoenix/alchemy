@@ -71,7 +71,9 @@ static const s16 sHomes[][2] = {
     {88, 284},
     {117, 284},
     {146, 284},
-    {175, 284}
+    {175, 284},
+    {488, 304}, /* Kaelen */
+    {688, 424}  /* Persephone */
 };
 static const struct ArenaFight sFights[] = {
     {420, 68, MsgArenaAja0, ARENA_CAST + 0, -1},
@@ -111,8 +113,10 @@ static const struct ArenaFight sFights[] = {
     {468, 34, MsgArenaAlecto, ARENA_CAST + 21, -1},
     {469, 34, MsgArenaKeresPair, ARENA_CAST + 19, ARENA_CAST + 20},
     {470, 34, MsgArenaMakariaPair, ARENA_CAST + 18, ARENA_CAST + 21},
+    {576, 48, MsgArenaKaelen, ARENA_CAST + 22, -1},
+    {577, 78, MsgArenaPersephone, ARENA_CAST + 23, -1},
 };
-enum { ARENA_FIGHTS = 37, ARENA_ROWS = 8, ARENA_RETURN = 10 };
+enum { ARENA_FIGHTS = 39, ARENA_ROWS = 8, ARENA_RETURN = 10 };
 #define ARENA_BEATEN (gSaveBlock.unusedAfterPrizes)          /* one a fight */
 #define ARENA_PENDING (gSaveBlock.unusedAfterPrizes[60])     /* 1 + the fight */
 #define ARENA_LEVEL (gSaveBlock.unusedAfterPrizes[61])
@@ -557,6 +561,34 @@ static const struct ArenaSaid { s16 formation, when, who; s32 message; } sSaid[]
     {470, 1, ARENA_SECOND, ACT_DOTS},
     {470, 1, ARENA_SECOND, MsgFourSaid48},
     {470, 1, ACTOR_MIA, MsgFourSaid49},
+    {576, 0, ARENA_FIRST, MsgKaelenSaid00},
+    {576, 0, ACTOR_PARTY_LEADER, MsgKaelenSaid01},
+    {576, 0, ARENA_FIRST, ACT_SHAKE},
+    {576, 0, ARENA_FIRST, MsgKaelenSaid02},
+    {576, 0, ACTOR_GARET, ACT_ANGER},
+    {576, 0, ACTOR_GARET, MsgKaelenSaid03},
+    {576, 0, ARENA_FIRST, ACT_DOTS},
+    {576, 0, ARENA_FIRST, MsgKaelenSaid04},
+    {576, 1, ARENA_FIRST, ACT_WINCE},
+    {576, 1, ARENA_FIRST, MsgKaelenSaid05},
+    {576, 1, ACTOR_MIA, ACT_NEAR},
+    {576, 1, ACTOR_MIA, MsgKaelenSaid06},
+    {576, 1, ARENA_FIRST, ACT_DOTS},
+    {576, 1, ARENA_FIRST, MsgKaelenSaid07},
+    {576, 1, ACTOR_IVAN, ACT_ASK},
+    {576, 1, ACTOR_IVAN, MsgKaelenSaid08},
+    {576, 1, ARENA_FIRST, MsgKaelenSaid09},
+    {577, 0, ARENA_FIRST, MsgPerseSaid00},
+    {577, 0, ACTOR_PARTY_LEADER, MsgPerseSaid01},
+    {577, 0, ARENA_FIRST, MsgPerseSaid02},
+    {577, 0, ACTOR_IVAN, MsgPerseSaid03},
+    {577, 0, ARENA_FIRST, ACT_SHAKE},
+    {577, 0, ARENA_FIRST, MsgPerseSaid04},
+    {577, 1, ARENA_FIRST, MsgPerseSaid05},
+    {577, 1, ACTOR_GARET, ACT_ANGER},
+    {577, 1, ACTOR_GARET, MsgPerseSaid06},
+    {577, 1, ACTOR_MIA, MsgPerseSaid07},
+    {577, 1, ARENA_FIRST, MsgPerseSaid08},
 };
 extern const struct ActorTemplate sActors[];
 enum { ARENA_PAIR = 9 }; /* sFights: ??? and Heart */
@@ -635,7 +667,9 @@ static void Arena_Talk(s32 fight, s32 when) {
     if (who >= ARENA_FIRST) {
       s32 actor = who == ARENA_FIRST ? sFights[fight].first : sFights[fight].second, sprite = sActors[actor - ACTOR_FIRST_PLACED].sprite;
       s32 face = sprite == SPRITE_ALDERWATCH_AJA || sprite == SPRITE_ASH_JENNA || sprite == SPRITE_KEGARE || sprite == SPRITE_SARAH || sprite == SPRITE_JEZERA_UNVEILED ||
-                 sprite == SPRITE_HEART || sprite == SPRITE_MYSTERY_SEEN || sprite == SPRITE_MENARDI_ATROPOS;
+                 sprite == SPRITE_HEART || sprite == SPRITE_MYSTERY_SEEN || sprite == SPRITE_MENARDI_ATROPOS || sprite == SPRITE_WRAITH_UNHOODED || sprite == SPRITE_VEYRA ||
+                 sprite == SPRITE_MAELIS || sprite == SPRITE_VAELEN || sprite == SPRITE_ACHLYS || sprite == SPRITE_LETHE || sprite == SPRITE_NEMESIS ||
+                 sprite == SPRITE_MAKARIA || sprite == SPRITE_KERES || sprite == SPRITE_MELINOE || sprite == SPRITE_ALECTO || sprite == SPRITE_PERSEPHONE;
       s32 flag = sprite == SPRITE_ASH_JENNA ? FLAG_DARK_ASH_JENNA_SPEAKING : sprite == SPRITE_SARAH ? FLAG_DARK_SARAH_SPEAKING : 0;
       if (flag) GameFlag_Set(flag); /* their faces are asked for by a flag */
       Event_ShowMessageThenWait(actor | SPEAKER_WINDOW_ABOVE | (!face ? 0 : who == ARENA_SECOND ? SPEAKER_PORTRAIT_RIGHT : SPEAKER_PORTRAIT_LEFT), 0, 10); /* never over whoever is beside her */
@@ -664,8 +698,8 @@ static void Arena_FindPlace(s32 fight, s32 home) {
 }
 static const s16 sLine[4][2] = {{-12, 28}, {12, 28}, {-14, 48}, {14, 48}}; /* the four of them, two and two: clear of walls and of her portrait */
 /* The four of Namaris stand where the floor is shallow: before them the party stands in one row. */
-#define ARENA_LINE_X(i) (sZ == 284 ? (i) * 17 - 16 : sLine[i][0])
-#define ARENA_LINE_Z(i) (sZ == 284 ? 27 : sLine[i][1])
+#define ARENA_LINE_X(i) (sZ == 284 ? (i) * 17 - 16 : sZ == 304 ? (i) * 14 - 14 : sLine[i][0])
+#define ARENA_LINE_Z(i) (sZ == 284 || sZ == 304 ? 27 : sLine[i][1])
 static void Arena_Places(s32 fight) {
   s32 two = sFights[fight].second >= 0, i;
   for (i = ACTOR_PARTY_LEADER; i <= ACTOR_MIA; i++) Arena_Stand(i, sX + ARENA_LINE_X(i), sZ + ARENA_LINE_Z(i), FACING_NORTH);
@@ -848,6 +882,8 @@ const struct ActorTemplate sActors[] = {
     {SPRITE_KERES, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(117), 0, PIXELS(284), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_MELINOE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(146), 0, PIXELS(284), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {SPRITE_ALECTO, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(175), 0, PIXELS(284), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_KAELEN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(488), 0, PIXELS(304), FACING_SOUTH, TALK_FACING_KEEP, 0},
+    {SPRITE_PERSEPHONE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(688), 0, PIXELS(424), FACING_SOUTH, TALK_FACING_KEEP, 0},
     {ACTOR_GARET, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0},
     {ACTOR_IVAN, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0},
     {ACTOR_MIA, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0},
@@ -878,6 +914,8 @@ static const struct Trigger sTriggers[] = {
     {TRIGGER_TALK, ARENA_CAST + 19, CONDITION_ALWAYS, EVENT(Arena_Meet)},
     {TRIGGER_TALK, ARENA_CAST + 20, CONDITION_ALWAYS, EVENT(Arena_Meet)},
     {TRIGGER_TALK, ARENA_CAST + 21, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 22, CONDITION_ALWAYS, EVENT(Arena_Meet)},
+    {TRIGGER_TALK, ARENA_CAST + 23, CONDITION_ALWAYS, EVENT(Arena_Meet)},
     {TRIGGERS_END},
 };
 // The keeper and direct challenges share one completion list. It says so

@@ -28,20 +28,21 @@
 #include "text/msg_ids.h"
 #include "ashfall_lower_world.h"
 #include "sarah_fight.h"
+#include "story_scenes.h"
 #include "heart_campaign.h"
 #include "io_reg.h"
 #include "resource_ids.h"
 #include "actor_script.h"
 
 #define SCENE_IS(name) ((s16)gSaveBlock.sceneId == (s16)(s32)&SceneId_##name)
-enum { BERTH_BERIT = ACTOR_FIRST_PLACED, BERTH_GIRL, BERTH_BOATMAN, BERTH_YOUNG, BERTH_BROTHER, BERTH_COUSIN, BERTH_ELIN, BERTH_LADDER, BERTH_VEYRA, BERTH_SOLDIER };
-enum { BERTH_GOES_DOWN = 92, BERTH_VEYRA_MEETS = 96, BERTH_VEYRA_AFTER };
+enum { BERTH_BERIT = ACTOR_FIRST_PLACED, BERTH_GIRL, BERTH_BOATMAN, BERTH_YOUNG, BERTH_BROTHER, BERTH_COUSIN, BERTH_ELIN, BERTH_LADDER, BERTH_VEYRA, BERTH_SOLDIER, BERTH_PERSEPHONE = BERTH_SOLDIER + 3 };
+enum { BERTH_GOES_DOWN = 92, BERTH_VEYRA_MEETS = 96, BERTH_VEYRA_AFTER, BERTH_PERSEPHONE_COMES };
 #define BERTH_INTO_HOLE 70
 enum { ROOM_INNKEEPER = ACTOR_FIRST_PLACED, ROOM_SELLER, ROOM_SMITH, ROOM_MOTHER, ROOM_KEGARE, ROOM_OLD, ROOM_WORKER };
 enum { SHIP_TALIA = ACTOR_FIRST_PLACED, SHIP_PUMP_MAN };
-enum { SHOAL_SELLER = ACTOR_FIRST_PLACED, SHOAL_CART_MAN, SHOAL_WOMAN, SHOAL_BOY, SHOAL_OLD_MAN, SHOAL_SARAH, SHOAL_SIGN, SHOAL_ELIN, SHOAL_TESS };
+enum { SHOAL_SELLER = ACTOR_FIRST_PLACED, SHOAL_CART_MAN, SHOAL_WOMAN, SHOAL_BOY, SHOAL_OLD_MAN, SHOAL_SARAH, SHOAL_SIGN, SHOAL_ELIN, SHOAL_TESS, SHOAL_ALECTO };
 enum { HUT_TESS = ACTOR_FIRST_PLACED };
-enum { SHOAL_ELIN_COMES = 91, SHOAL_TESS_HIDES = 93, SHOAL_NOTICE = 94, HUT_TABLE_LAID = 95 };
+enum { SHOAL_ELIN_COMES = 91, SHOAL_TESS_HIDES = 93, SHOAL_NOTICE = 94, HUT_TABLE_LAID = 95, SHOAL_ALECTO_BUYS = 96 };
 enum { STOCK_DEEP_BERTH = 42, STOCK_DEEP_BERTH_SMITH, STOCK_SHOAL_MARKET };
 
 static void Say(s32 actor, s32 message) {
@@ -64,9 +65,15 @@ static s32 KnowKegare(void) {
          GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) || GameFlag_Get(FLAG_WEYARD_KEGARE_LALIVERO_TRUST);
 }
 
+enum { SHOAL_LAMP = ACTOR_FIRST_PLACED + 10 };
+HUNT_SCENE(FalseLamp_, HUNT_FALSE_LAMP, SHOAL_LAMP)
 static void Berth_TalkBerit(void) {
   Event_Start();
   Actor_FaceActor(BERTH_BERIT, ACTOR_PARTY_LEADER, 4);
+  if (GameFlag_Get(FLAG_BERTH_BERIT_MET) && FalseLamp_Talk(BERTH_BERIT)) {
+    Event_End();
+    return;
+  }
   if (GameFlag_Get(FLAG_BERTH_BERIT_TOLD)) Say(BERTH_BERIT, MsgBerthBeritAfter);
   else {
     Say(BERTH_BERIT, MsgBerthBerit);
@@ -259,6 +266,36 @@ static void Shoal_Task(void) {
   if (leader->x.fixed < PIXELS(330) && leader->z.fixed > PIXELS(470)) gFieldWork->raisedTrigger = SHOAL_ELIN_COMES;
 }
 #include "shoal_tess.inc"
+/* Alecto of Namaris, buying the seller's oil for people she froze herself. She is not named (docs/namaris-story.md). */
+static void Shoal_Alecto(void) {
+  Event_Start();
+  Actor_SetSpeed(SHOAL_ALECTO, PIXELS(1), PIXELS(1) / 2);
+  Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 452, 344);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, SHOAL_ALECTO, 0);
+  Actor_FaceActor(SHOAL_SELLER, SHOAL_ALECTO, 20);
+  Say(SHOAL_SELLER, MsgAlectoOil);
+  Say(SHOAL_ALECTO, MsgAlectoSick);
+  PartySay(ACTOR_GARET, MsgAlectoGaret);
+  Actor_FaceActor(SHOAL_ALECTO, ACTOR_PARTY_LEADER, 40);
+  Say(SHOAL_ALECTO, MsgAlectoFault);
+  Event_WaitFrames(20);
+  PartySay(ACTOR_PARTY_LEADER, MsgAlectoWhere);
+  Say(SHOAL_ALECTO, MsgAlectoNo);
+  Actor_WalkToAndWait(SHOAL_ALECTO, 488, 372);
+  Actor_WalkToAndWait(SHOAL_ALECTO, 488, 396);
+  PutAway(SHOAL_ALECTO);
+  Event_WaitFrames(30);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, SHOAL_SELLER, 0);
+  Actor_FaceActor(SHOAL_SELLER, ACTOR_PARTY_LEADER, 20);
+  Say(SHOAL_SELLER, MsgAlectoSeller);
+  GameFlag_Set(FLAG_ALECTO_MET);
+  Event_End();
+}
+static void Shoal_AlectoTask(void) {
+  struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
+  if (leader == NULL || GameFlag_Get(FLAG_ALECTO_MET) || GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) || GameFlag_Get(FLAG_MENU_OPEN) || gFieldWork->raisedTrigger) return;
+  if (leader->x.fixed > PIXELS(384) && leader->x.fixed < PIXELS(530) && leader->z.fixed > PIXELS(300) && leader->z.fixed < PIXELS(376)) gFieldWork->raisedTrigger = SHOAL_ALECTO_BUYS;
+}
 
 static void Shoal_TalkOldMan(void) {
   Event_Start();
@@ -326,6 +363,7 @@ static const struct ActorTemplate sBerthActors[] = {
     {SPRITE_TRENCH_LADDER, IF_FLAG_SET(FLAG_LOCK_DROWNED), MOVEMENT_TYPE_STAND, PIXELS(840), 0, PIXELS(272), FACING_SOUTH, TALK_FACING_KEEP, 0},
     PERSON(SPRITE_VEYRA, -64, -64, FACING_EAST),
     KEEPS_FACING(SPRITE_NERETH_GUARD, -64, -64, FACING_WEST), KEEPS_FACING(SPRITE_NERETH_GUARD, -64, -64, FACING_WEST), KEEPS_FACING(SPRITE_NERETH_GUARD, -64, -64, FACING_WEST),
+    KEEPS_FACING(SPRITE_PERSEPHONE, -64, -64, FACING_WEST),
     {SCENE_TABLE_END},
 };
 static const struct ActorTemplate sRoomActors[] = {
@@ -349,6 +387,7 @@ static const struct ActorTemplate sShipActors[] = {
 #define LOOK(n, message) {EXAMINE_TRIGGER(EXAMINE_SILENT), n, CONDITION_ALWAYS, FIND_MESSAGE(message)}
 static void Berth_GoDown(void);
 #include "berth_veyra.inc"
+#include "berth_persephone.inc"
 static const struct Trigger sBerthTriggers[] = {
     OUT(1), OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), OUT(7), OUT(8), OUT(9),
     TALK(BERTH_BERIT, CONDITION_ALWAYS, EVENT(Berth_TalkBerit)), MIND(BERTH_BERIT, CONDITION_ALWAYS, MSGNO(MsgBerthBeritMind)),
@@ -360,7 +399,7 @@ static const struct Trigger sBerthTriggers[] = {
     TALK(BERTH_BROTHER, CONDITION_ALWAYS, MSGNO(MsgBerthBrother)), MIND(BERTH_BROTHER, CONDITION_ALWAYS, MSGNO(MsgBerthBrotherMind)),
     TALK(BERTH_COUSIN, CONDITION_ALWAYS, MSGNO(MsgBerthCousin)), MIND(BERTH_COUSIN, CONDITION_ALWAYS, MSGNO(MsgBerthCousinMind)),
     TALK(BERTH_ELIN, CONDITION_ALWAYS, MSGNO(MsgBerthElin)),
-    {TRIGGER_RAISED, BERTH_VEYRA_MEETS, CONDITION_ALWAYS, EVENT(Berth_VeyraMeets)}, {TRIGGER_RAISED, BERTH_VEYRA_AFTER, CONDITION_ALWAYS, EVENT(Berth_VeyraAfter)}, TALK(BERTH_VEYRA, CONDITION_ALWAYS, EVENT(Berth_TalkVeyra)),
+    {TRIGGER_RAISED, BERTH_PERSEPHONE_COMES, CONDITION_ALWAYS, EVENT(Berth_PersephoneComes)}, {TRIGGER_RAISED, BERTH_VEYRA_MEETS, CONDITION_ALWAYS, EVENT(Berth_VeyraMeets)}, {TRIGGER_RAISED, BERTH_VEYRA_AFTER, CONDITION_ALWAYS, EVENT(Berth_VeyraAfter)}, TALK(BERTH_VEYRA, CONDITION_ALWAYS, EVENT(Berth_TalkVeyra)),
     {TRIGGER_RAISED, BERTH_GOES_DOWN, CONDITION_ALWAYS, EVENT(Berth_GoDown)}, {TRIGGER_EXIT, BERTH_INTO_HOLE, CONDITION_ALWAYS, 10},
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 40, FLAG_BERTH_CRATE, FIND_ITEM(ITEM_WATER_OF_LIFE)},
     {TRIGGERS_END},
@@ -388,7 +427,7 @@ static const struct Trigger sShipTriggers[] = {
 
 /* The Shoal-Market. 1 is the road; 2 the double hut, 3 the hut by the north pool, 4 the west hut, 5 the hut by the plank. */
 static const struct SceneEntrance sShoalEntrances[] = {
-    IN(1, 440, 40, FACING_SOUTH), IN(2, 120, 184, FACING_SOUTH), IN(3, 712, 152, FACING_SOUTH), IN(4, 232, 520, FACING_SOUTH), IN(5, 616, 504, FACING_SOUTH), {SCENE_TABLE_END},
+    IN(1, 440, 40, FACING_SOUTH), IN(2, 120, 184, FACING_SOUTH), IN(3, 712, 152, FACING_SOUTH), IN(4, 232, 520, FACING_SOUTH), IN(5, 616, 504, FACING_SOUTH), IN(6, 144, 604, FACING_EAST), {SCENE_TABLE_END},
 };
 static const u32 sShoalExits[] = {
     SCENE_EXITS(ShoalMarket), SCENE_EXIT(1, LowerWorld, LOWER_WORLD_FROM(LOWER_SHOAL_MARKET)), SCENE_EXIT(2, ShoalMarketRooms, 2), SCENE_EXIT(3, ShoalMarketRooms, 3),
@@ -410,6 +449,8 @@ static const struct ActorTemplate sShoalActors[] = {
     {SPRITE_ALDERWATCH_SIGN, FLAG_SHOAL_SIGN_GIVEN, MOVEMENT_TYPE_STAND, PIXELS(392), 0, PIXELS(488), FACING_SOUTH, TALK_FACING_KEEP, 0},
     BACK_HOME(SPRITE_NERETH_ELIN, 168, 552, FACING_EAST),
     PERSON(SPRITE_NERETH_TESS, -64, -64, FACING_WEST),
+    PERSON(SPRITE_ALECTO, 488, 336, FACING_NORTH),
+    HUNT_CREATURE(SPRITE_HUNT_LAMP),
     {SCENE_TABLE_END},
 };
 static const struct ActorTemplate sHutActors[] = {
@@ -418,12 +459,13 @@ static const struct ActorTemplate sHutActors[] = {
 };
 static const struct Trigger sShoalTriggers[] = {
     OUT(1), OUT(2), OUT(3), OUT(4), OUT(5),
+    TALK(SHOAL_LAMP, CONDITION_ALWAYS, EVENT(FalseLamp_Find)),
     TALK(SHOAL_SELLER, CONDITION_ALWAYS, EVENT(Shoal_TalkSeller)), MIND(SHOAL_SELLER, CONDITION_ALWAYS, MSGNO(MsgShoalSellerMind)),
     TALK(SHOAL_CART_MAN, FLAG_SHOAL_TAKEN_SEEN, MSGNO(MsgShoalCart)), MIND(SHOAL_CART_MAN, FLAG_SHOAL_TAKEN_SEEN, MSGNO(MsgShoalCartMind)),
     TALK(SHOAL_CART_MAN, IF_FLAG_SET(FLAG_SHOAL_TAKEN_SEEN), MSGNO(MsgTakenCartLamps)), MIND(SHOAL_CART_MAN, IF_FLAG_SET(FLAG_SHOAL_TAKEN_SEEN), MSGNO(MsgTakenCartMind)),
     TALK(SHOAL_WOMAN, FLAG_SHOAL_TESS_MET, MSGNO(MsgShoalWoman)), TALK(SHOAL_WOMAN, IF_FLAG_SET(FLAG_SHOAL_TESS_MET), MSGNO(MsgTessWomanLamps)), MIND(SHOAL_WOMAN, CONDITION_ALWAYS, MSGNO(MsgShoalWomanMind)),
     TALK(SHOAL_BOY, FLAG_SHOAL_TESS_MET, MSGNO(MsgShoalBoy)), TALK(SHOAL_BOY, IF_FLAG_SET(FLAG_SHOAL_TESS_MET), MSGNO(MsgTessPimDoll)), MIND(SHOAL_BOY, CONDITION_ALWAYS, MSGNO(MsgShoalBoyMind)),
-    {TRIGGER_RAISED, SHOAL_TESS_HIDES, CONDITION_ALWAYS, EVENT(Shoal_TessHides)}, {TRIGGER_RAISED, SHOAL_NOTICE, CONDITION_ALWAYS, EVENT(Shoal_Notice)},
+    {TRIGGER_RAISED, SHOAL_TESS_HIDES, CONDITION_ALWAYS, EVENT(Shoal_TessHides)}, {TRIGGER_RAISED, SHOAL_NOTICE, CONDITION_ALWAYS, EVENT(Shoal_Notice)}, {TRIGGER_RAISED, SHOAL_ALECTO_BUYS, CONDITION_ALWAYS, EVENT(Shoal_Alecto)},
     TALK(SHOAL_OLD_MAN, CONDITION_ALWAYS, EVENT(Shoal_TalkOldMan)),
     MIND(SHOAL_OLD_MAN, FLAG_SHOAL_SIGN_GIVEN, MSGNO(MsgShoalOldMind)), MIND(SHOAL_OLD_MAN, IF_FLAG_SET(FLAG_SHOAL_SIGN_GIVEN), MSGNO(MsgShoalOldMindAfter)),
     TALK(SHOAL_SARAH, CONDITION_ALWAYS, EVENT(Shoal_TalkSarah)), {TRIGGER_RAISED, SHOAL_ELIN_COMES, CONDITION_ALWAYS, EVENT(Shoal_ElinAndSarah)}, TALK(SHOAL_SIGN, CONDITION_ALWAYS, MSGNO(MsgShoalSign)),
@@ -480,16 +522,19 @@ static void Berth_GoDown(void) {
 
 s32 Zealandia_Initialize(void) {
   s32 sarah;
-  GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
+  if (!SCENE_IS(Lockworks)) GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
   if (SCENE_IS(Lockworks)) Lockworks_Initialize();
   if (SCENE_IS(RiftScarTrench)) Trench_Initialize();
   /* Sarah comes down for the girl Cale told her of, and only then. Without her Elin stays with the lamp girl's mother. */
   sarah = GameFlag_Get(FLAG_CALE_FOUND) && GameFlag_Get(FLAG_TOWER_SARAH_MET);
   if (SCENE_IS(ShoalMarket)) {
+    FalseLamp_Arrive();
     if (!sarah || GameFlag_Get(FLAG_SHOAL_ELIN_HOME)) {
       Actor_SetPosition(SHOAL_SARAH, PIXELS(-64), PIXELS(-64));
       if (Actor_GetById(SHOAL_ELIN) != NULL) Actor_SetPosition(SHOAL_ELIN, PIXELS(-64), PIXELS(-64));
     } else if (GameFlag_Get(FLAG_LOCK_DROWNED)) Task_Add(Shoal_Task, TASK_PASS_FRAME - 10);
+    if (GameFlag_Get(FLAG_ALECTO_MET)) Actor_SetPosition(SHOAL_ALECTO, PIXELS(-64), PIXELS(-64));
+    else Task_Add(Shoal_AlectoTask, TASK_PASS_FRAME - 12);
     Shoal_TessInitialize(sarah && !GameFlag_Get(FLAG_SHOAL_ELIN_HOME));
   }
   if (SCENE_IS(ShoalMarketRooms)) Hut_TessInitialize();
@@ -502,6 +547,7 @@ s32 Zealandia_Initialize(void) {
     Task_Add(Berth_LadderTask, TASK_PASS_FRAME - 10);
   }
   if (SCENE_IS(DeepBerth)) Berth_VeyraInitialize();
+  if (SCENE_IS(DeepBerth) && Berth_PersephoneWaits()) Task_Add(Berth_PersephoneTask, TASK_PASS_FRAME - 12);
   if (SCENE_IS(DeepBerth) && sarah && Actor_GetById(BERTH_ELIN) != NULL) Actor_SetPosition(BERTH_ELIN, PIXELS(-64), PIXELS(-64));
   return 0;
 }

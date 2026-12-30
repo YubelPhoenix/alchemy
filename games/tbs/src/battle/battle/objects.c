@@ -248,10 +248,10 @@ void BattleObject_UpdateSpritePriorities(void) {
 
 #define ICON_MAX 19 ///< the kinds of icon
 /// Ashfall: the last four are Added_Icons' (added_effects.c), for which
-/// activeStatuses has no room; their pictures are sprites 677 to 684.
+/// activeStatuses has no room; their pictures are sprites 700 to 707.
 #define ICON_OWN 15
 #define ICONS(object) \
-  (((object)->activeStatuses & 0x7fff) | (u32)gBattleWork->addedIcons[(object) - gBattleWork->objects] << ICON_OWN)
+  (((object)->activeStatuses & 0x7fff) | (u32)(gBattleWork->addedIcons[(object) - gBattleWork->objects] & 15) << ICON_OWN)
 
 /// Builds the status icon bits of unit id's statuses into its battle
 /// object's activeStatuses, which BattleStatusIcon_Cycle shows. Called
@@ -278,7 +278,7 @@ s32 BattleUnit_BuildStatusFlags(s32 unitId, struct BattleObject *battleObject) {
   if (unit->stun != 0) {
     s32 classId;
     flags |= ICON_STUN;
-    classId = unit->id;
+    classId = UNIT_KIND(unit);
     // BattlePlacement_LayoutEnemies also tests these two classes.
     if (classId == ENEMY_KRAKEN || classId == ENEMY_FUSION_DRAGON)
       flags &= ~ICON_STUN;
@@ -365,9 +365,9 @@ s32 BattleStatusIcon_Cycle(struct BattleObject *battleObject) {
       // Units 32 pixels wide take their own set of icon animations.
       if (iconAnimation >= 0) {
         if (record->width == 32)
-          iconAnimation += iconAnimation < ICON_OWN ? ICON_ANIMATION_NARROW : 677 - ICON_OWN;
+          iconAnimation += iconAnimation < ICON_OWN ? ICON_ANIMATION_NARROW : 700 - ICON_OWN;
         else
-          iconAnimation += iconAnimation < ICON_OWN ? ICON_ANIMATION_WIDE : 681 - ICON_OWN;
+          iconAnimation += iconAnimation < ICON_OWN ? ICON_ANIMATION_WIDE : 704 - ICON_OWN;
       }
 
       if (battleObject->animationEntry != 0 && changed != 0) {
@@ -576,7 +576,7 @@ void BattleObject_SpawnObjectsForList(s16 *unitIds, s32 refreshPoses) {
         records++;
       }
       record->flags = 0;
-      record = Sprite_CreateFar(spriteId + SPRITE_SECOND_PART);
+      record = Sprite_CreateFar(SPRITE_SECOND_PART(spriteId));
       if (record != 0) {
         record->scale = Iwram_MulQ16(record->scale, battleObject->scale);
         *records = record;

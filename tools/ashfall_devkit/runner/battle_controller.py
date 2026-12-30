@@ -37,12 +37,14 @@ def symbols(elf):
 
 
 def ids(raw, low, high):
+    """The units of a side, in order; a place whose unit has left (0xfe) is passed over."""
     out = []
-    for v in struct.unpack('<7h', raw):
-        if v == 0xff: return out
-        if not low <= v <= high or v in out: return None
-        out.append(v)
-    return None
+    for value in struct.unpack('<%dH' % (len(raw) // 2), raw):
+        if value & 0xff == 0xfe and value != 0xff: continue
+        if value == 0xff: return out
+        if not low <= value <= high: return None
+        out.append(value)
+    return out
 
 
 class BattleReader:

@@ -790,7 +790,7 @@ static void UmbralRift_WraithApproach(void) {
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_EAST, 0);
   Actor_FaceDirection(ACTOR_MAZE_WRAITH, FACING_WEST, 0);
   Event_WaitFrames(20);
-  FieldMessage_Show(MsgRiftWraithApproach, 1);
+  UmbralRift_Say(MsgRiftWraithApproach, ACTOR_MAZE_WRAITH);
   UmbralRift_Say(RIFT_GATE_TOLD ? MsgRiftGateIvanKnows : MsgRiftWraithIvanQuestion, ACTOR_IVAN);
   Actor_FaceDirection(ACTOR_MAZE_WRAITH, FACING_NORTH, 0);
   Event_WaitFrames(36);

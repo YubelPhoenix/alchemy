@@ -135,8 +135,25 @@ extern char ResourceId_HeartBackdrop; ///< Heart's fight: dusk clouds over a dar
 extern char ResourceId_UmbralRiftBackdrop;
 extern char ResourceId_NerethShoreBackdrop; ///< the sand at the Silent Threshold.
 extern char ResourceId_NerethSaltBackdrop; ///< the salt mine under Mirehaven.
+extern char ResourceId_NerethSeaCaveBackdrop; ///< the caves of the Silent Threshold and the Cascade Grotto.
 extern char ResourceId_NerethDrillBackdrop; ///< the bottom of the Sunken Lockworks.
 extern char ResourceId_NerethTrenchBackdrop; ///< the river at the bottom of the Rift-Scar Trench.
+extern char ResourceId_NerethCathedralBackdrop; ///< nereth cathedral (more_backdrops.py)
+extern char ResourceId_NerethFoundryBackdrop; ///< nereth foundry (more_backdrops.py)
+extern char ResourceId_NerethCanyonBackdrop; ///< nereth canyon (more_backdrops.py)
+extern char ResourceId_NerethForestBackdrop; ///< nereth forest (more_backdrops.py)
+extern char ResourceId_NerethGrottoBackdrop; ///< nereth grotto (more_backdrops.py)
+extern char ResourceId_NerethHouseBackdrop; ///< nereth house (more_backdrops.py)
+extern char ResourceId_NerethNamarisBackdrop; ///< nereth namaris (more_backdrops.py)
+extern char ResourceId_NerethZealandiaBackdrop; ///< nereth zealandia (more_backdrops.py)
+extern char ResourceId_OssuaryBackdrop; ///< ossuary (more_backdrops.py)
+extern char ResourceId_NytheraBackdrop; ///< nythera (more_backdrops.py)
+extern char ResourceId_ObservatoryBackdrop; ///< observatory (more_backdrops.py)
+extern char ResourceId_HollowCrownBackdrop; ///< hollow crown (more_backdrops.py)
+extern char ResourceId_SepulcherBackdrop; ///< sepulcher (more_backdrops.py)
+extern char ResourceId_AqueductBackdrop; ///< aqueduct (more_backdrops.py)
+extern char ResourceId_SurveyCavernBackdrop; ///< survey cavern (more_backdrops.py)
+extern char ResourceId_ObservatoryCliffsBackdrop; ///< observatory cliffs (more_backdrops.py)
 extern char ResourceId_NerethDeckBackdrop; ///< the ship's deck on Nereth's sea.
 extern char ResourceId_NerethGroundBackdrop; ///< Nereth's open ground: a meadow under violet cloud.
 extern char ResourceId_MysteryBackdrop; ///< the Mystery Leader's fight: a violet void over a steel deck.

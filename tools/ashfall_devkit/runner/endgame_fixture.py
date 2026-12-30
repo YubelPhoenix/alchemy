@@ -31,7 +31,17 @@ def growth(curve, old, target, rng):
     """Native integer growth rule with explicitly synthetic deterministic RNG."""
     return sum((rng.randrange(65536) * 20 // 65536 +
                 curve[min(level // 20, 4) + 1] - curve[min(level // 20, 4)]) // 20
-               for level in range(old + 1, target + 1))
+               for level in range(old + 1, target + 1)) - (growth(curve, target, old, rng) if target < old else 0)
+
+
+def shop_gear(record, unit, level):
+    """An early party's: the dearest plain thing of each kind it can wear and would have the coins for."""
+    best = {}; purse = 1000 * (level / 10) ** 2.5
+    for item in range(1, 0xb0):
+        rec = record('gItem_DefinitionTable', item, 0x2c); price, kind = struct.unpack_from('<H', rec)[0], rec[2]
+        if kind in (1, 2, 3, 4) and not rec[3] & 0xb and struct.unpack_from('<H', rec, 4)[0] & (1 << unit) and 0 < price <= purse and price > best.get(kind, (0, 0))[0]:
+            best[kind] = (price, item)
+    return tuple(i for _, i in best.values())
 
 
 def derived_stats(base, elemental, equipment, djinn_records, class_record, lit):
@@ -76,8 +86,8 @@ def generate(rom, symbols, raw, level=40, djinn=6, seed=457, *, vault=False):
     gear = ((0x10, 0x59, 0x7f),) * 2 if vault else GEAR
     supplies = ((0xb4, 4),) if vault else SUPPLIES
     if not ((5 <= level <= 7 and djinn == 1) if vault else
-            (30 <= level <= 55 and 1 <= djinn <= 9)):
-        raise ValueError('diagnostic range: Vault level 5–7, one Venus Djinni; otherwise level 30–55, 1–9 per hero')
+            (5 <= level <= 55 and 1 <= djinn <= 9)):
+        raise ValueError('diagnostic range: Vault level 5–7, one Venus Djinni; otherwise level 5–55 (under 30 in shop gear), 1–9 per hero')
     if len(raw) != 65536:
         raise ValueError('expected isolated 64 KiB cartridge')
     def record(name, row, size):
@@ -107,7 +117,7 @@ def generate(rom, symbols, raw, level=40, djinn=6, seed=457, *, vault=False):
         if b[off+0x128] != unit or b[off:off+15].split(b'\0')[0].decode() != HEROES[unit]:
             raise ValueError('base cartridge has unexpected unit identity')
         old = b[off+15]
-        if old > level:
+        if old > level and level >= 30:
             raise ValueError('fixture never de-levels')
         char = record('gCharacter_DefinitionTable', unit, 0xb4)
         offsets = (0x10,0x12,0x18,0x1a,0x1c,0x1e)
@@ -145,7 +155,7 @@ def generate(rom, symbols, raw, level=40, djinn=6, seed=457, *, vault=False):
                 if rec[2] == 6 or rec[3]&8:
                     retained.append(item)
         inv=[]; types=set()
-        for item in gear[unit]:
+        for item in gear[unit] if vault or level >= 30 else shop_gear(record, unit, level):
             rec=record('gItem_DefinitionTable',item,0x2c)
             typ,flags,mask=rec[2],rec[3],struct.unpack_from('<H',rec,4)[0]
             if typ not in (1,2,3,4) or typ in types or flags&3 or not (mask&(1<<unit)):

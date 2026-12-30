@@ -89,6 +89,17 @@ static const s32 sLowerWorldMarkers[] = {
     LOWER_ROW(LOWER_DEEP_BERTH, MsgBerthName),
     LOWER_ROW(LOWER_SHOAL_MARKET, MsgShoalName),
     LOWER_ROW(LOWER_LOCKWORKS, MsgLockName),
+    LOWER_ROW(LOWER_LAST_QUAYS, MsgQuaysName),
+    LOWER_ROW(LOWER_UNDERTOW, MsgUnderTitle),
+    LOWER_ROW(LOWER_INFIRMARY, MsgInfirmName),
+    LOWER_ROW(LOWER_HIGH_ROOST, MsgRoostName),
+    LOWER_ROW(LOWER_REEDHAVEN, MsgHavenName),
+    LOWER_ROW(LOWER_GROTTO, MsgGrottoName),
+    LOWER_ROW(LOWER_DUSKWATCH, MsgDuskName),
+    LOWER_ROW(LOWER_SOLACE, MsgSolaceName),
+    LOWER_ROW(LOWER_CANYON, MsgCanyonName),
+    LOWER_ROW(LOWER_CATHEDRAL, MsgSunName),
+    LOWER_ROW(LOWER_FOUNDRY, MsgFoundryName),
     -1, -1,
 };
 #undef LOWER_ROW

@@ -5,6 +5,8 @@
 #include "../overworld_internal.h"
 #include "ashfall_lower_world.h"
 
+s32 Battle_RunUntilDone(s32 formation);
+
 // The scene overlay's exit table: a header word holding a scene id, then that
 // scene's exits, one packed word each (and a flag word after it when
 // EXIT_HAS_FLAG is set). Scene id EXIT_TABLE_END ends the exits of a scene and
@@ -333,7 +335,7 @@ void SequenceManager_Run(s32 mode) {
     if (gSaveBlock.sceneId >= SEQUENCE_NONE) {
       switch (gSaveBlock.sceneId) {
       case SEQUENCE_BATTLE:
-        entrance = Battle_RunFar(entrance);
+        entrance = Battle_RunUntilDone(entrance); // Ashfall: battle_retry.c
         break;
       case SEQUENCE_LUCKY_DICE:
         entrance = SequenceManager_RunLuckyDice(entrance);

@@ -199,6 +199,8 @@ gScene_MusicRules:
 	.global gArea_NameRules
 gArea_NameRules:
 	.ifdef TBS_EDITION_EN
+	@ The Crucible. Area names are offsets from MsgDebugEntryName.
+	scene_name AnotherVale, -1, (16848 - 2459)
 	scene_name Mournhollow, -1, 9921
 	scene_name MournhollowRecords, -1, 9921
 	scene_name MournhollowCottage, -1, 9921
@@ -348,6 +350,30 @@ gArea_NameRules:
 	scene_name BilibinCaveEntrance, -1, 28
 	area_name 15, -1, 29
 	scene_name IceRooms, 7, 30
+	@ Before their area's own row: the first rule that fits is the one that counts.
+	scene_name LastQuays, -1, 13178
+	scene_name LastQuaysRooms, -1, 13178
+	scene_name LowerQuays, -1, 13198
+	scene_name LowerQuaysDry, -1, 13198
+	scene_name LowerRooms, -1, 13198
+	scene_name UndertowCisterns, -1, 13241
+	scene_name SealedInfirmary, -1, 13273
+	scene_name HighRoost, -1, 13343
+	scene_name HighRoostHuts, -1, 13343
+	scene_name Reedhaven, -1, 13690
+	scene_name ReedhavenHut, -1, 13690
+	scene_name CascadeGrotto, -1, 13736
+	scene_name RopeBridge, -1, 13736
+	scene_name Duskwatch, -1, 13827
+	scene_name DuskwatchRooms, -1, 13827
+	scene_name VioletForest, -1, 13882
+	scene_name Solace, -1, 13896
+	scene_name SolaceHut, -1, 13896
+	scene_name Canyon, -1, 13917
+	scene_name Cathedral, -1, 13945
+	scene_name SunRoom, -1, 13945
+	scene_name Foundry, -1, 13968
+	scene_name FoundryHeart, -1, 13968
 	area_name 17, -1, 31
 	area_name 18, -1, 32
 	scene_name MercuryLighthouseAerie, -1, 33
@@ -427,13 +453,6 @@ gArea_NameRules:
 	area_name 58, -1, 95
 	area_name 59, -1, 96
 	scene_name BattleArena, 1, 97
-	@ The Crucible. Area names are offsets from MsgDebugEntryName.
-	scene_name AnotherVale, -1, (15829 - 2459)
-	scene_name LastQuays, -1, 15637
-	scene_name LastQuaysRooms, -1, 15637
-	scene_name LowerQuays, -1, 15657
-	scene_name LowerQuaysDry, -1, 15657
-	scene_name LowerRooms, -1, 15657
 	area_name 61, -1, 98
 	area_name 62, -1, 99
 	area_name 63, -1, 100
@@ -521,13 +540,26 @@ gScene_BattleBackgroundRules:
 	@ Golden Sun: Ashfall: the Umbral Rift's own backdrops (graphics/battle_bg/umbral_rift.s).
 	backdrop UmbralRiftBackdrop, UmbralFountain, UmbralMaze, UmbralBeacon, UmbralCrossbone, UmbralNexus, UmbralFractured, UmbralArchive, ForbiddenSanctum
 	backdrop UmbralThroneBackdrop, UmbralThrone
-	backdrop NerethSeaCaveBackdrop, SilentThreshold
+	backdrop NerethSeaCaveBackdrop, SilentThreshold, EndlessStair
+	backdrop NerethGrottoBackdrop, CascadeGrotto, RopeBridge
 	backdrop NerethSaltBackdrop, SaltVein
-	backdrop NerethDrillBackdrop, Lockworks
+	backdrop NerethGroundBackdrop, Solace
+	backdrop NerethForestBackdrop, VioletForest
+	backdrop NerethCanyonBackdrop, Canyon
+	backdrop NerethCathedralBackdrop, Cathedral
+	backdrop NerethFoundryBackdrop, Foundry
+	backdrop NerethDrillBackdrop, Lockworks, UndertowCisterns
 	backdrop NerethTrenchBackdrop, RiftScarTrench
-	backdrop SolSanctumBackdrop, OssuaryGallery
-	backdrop SolSanctumBackdrop, OssuaryVault
-	backdrop SolSanctumBackdrop, NorthroadHollowCrownF2, NorthroadSepulcherF1, NorthroadSepulcherF2
+	backdrop OssuaryBackdrop, OssuaryGallery, OssuaryVault
+	backdrop SolSanctumBackdrop, GaolWard, GaolArchive, GaolServiceLower, GaolDetention
+	backdrop ObservatoryBackdrop, ObservatoryAscent, ObservatoryHall
+	backdrop ObservatoryCliffsBackdrop, ObservatoryExterior
+	backdrop NytheraBackdrop, NorthroadNytheraAccess, NorthroadNytheraReflection, NorthroadNytheraSpillway, NorthroadNytheraReceiver
+	backdrop AqueductBackdrop, AqueductGallery, AqueductRegulator
+	backdrop SurveyCavernBackdrop, KalaySurveyCavern, SurveyCavernEntrance, SurveyCavernFlooded, SurveyCavernExcavation, SurveyCavernAncient
+	backdrop UmbralRiftBackdrop, UmbralMemory
+	backdrop HollowCrownBackdrop, NorthroadHollowCrownF2
+	backdrop SepulcherBackdrop, NorthroadSepulcherF1, NorthroadSepulcherF2
 	@ Keep the original fallback last: unlisted scenes use the final backdrop.
 	backdrop GomaCaveBackdrop
 	.4byte 0	@ end

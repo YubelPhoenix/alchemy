@@ -539,7 +539,7 @@ s32 BattleStaging_RunAttack(struct BattleTurn *plan, s32 mode) {
           ? ASHFALL_SWORD_LEAP_FRAMES
           : SpriteAnim_SumCommandLengthsFar(animation->entries[0]->animationId, 2, 1);
   BattleMotion_ApproachTarget(work.effect.user, work.effect.targets[0], frames,
-                              BattleSprite_GetAttackHop(unit->id) << 16);
+                              BattleSprite_GetAttackHop(UNIT_KIND(unit)) << 16);
   Actor_SetAnimationSpeedFar(BattleObject_Get(work.effect.user)->actor, 16);
   BattleObject_Get(work.effect.targets[0]);
 

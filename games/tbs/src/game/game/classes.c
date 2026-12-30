@@ -72,7 +72,7 @@ s32 Unit_GetElementLevel(s32 unitId, s32 element) {
   s32 result = 0;
 
   if (element < ELEMENT_COUNT) {
-    Unit_GetElementLevels(unit->id, (u8 *)unit->djinnHeld, summonBoost);
+    Unit_GetElementLevels(UNIT_KIND(unit), (u8 *)unit->djinnHeld, summonBoost);
     result = summonBoost[element] / 10;
   }
   return result;
@@ -82,7 +82,7 @@ s32 Unit_GetElementLevel(s32 unitId, s32 element) {
 /// by Item_GetEquippedElement for an enemy, which has no weapon.
 s32 Enemy_GetAttackElement(struct Unit *unit) {
   const struct EnemyDefinition *enemy =
-      (const struct EnemyDefinition *)Enemy_GetDefinition(unit->id);
+      (const struct EnemyDefinition *)Enemy_GetDefinition(UNIT_KIND(unit));
   u8 presetIndex = enemy->elementPreset;
 
   if (presetIndex > 43 &&
@@ -113,7 +113,7 @@ u32 Unit_CalculateBaseElements(s32 unitId, s16 destination[4][2]) {
   s32 i;
 
   if (state->classId == CLASS_NONE) {
-    index = ((const struct EnemyDefinition *)Enemy_GetDefinition(state->id))
+    index = ((const struct EnemyDefinition *)Enemy_GetDefinition(UNIT_KIND(state)))
                 ->elementPreset;
     if (index > 43 &&
         !(index == 44 && state->id == ENEMY_ID_FIRST + ENEMY_ROW_VENGEFUL_WRAITH) &&
@@ -137,7 +137,7 @@ u32 Unit_CalculateBaseElements(s32 unitId, s16 destination[4][2]) {
 #endif
   }
 
-  Unit_GetElementLevels(state->id, (u8 *)state->djinnHeld, values);
+  Unit_GetElementLevels(UNIT_KIND(state), (u8 *)state->djinnHeld, values);
   for (i = 0; i < ELEMENT_COUNT; i++) {
     s32 value;
     s32 ones;

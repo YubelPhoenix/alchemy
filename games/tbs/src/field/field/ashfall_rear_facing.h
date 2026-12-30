@@ -65,6 +65,16 @@ static s32 AshfallAjaRearFrame(u32 id, s32 frame, u32 nativeFacing, u32 pose) {
   return frame;
 }
 
+/* "???" from behind (the author's sheet, 30 December 2026): she stands (0 to 7),
+ * casts (16) and is hurt (17); her backs are 18, 19 and 20. -1 when a pose has
+ * none. They look to the right, as Aja's do, the scythe in the same hand in all
+ * three (creatures/mystery_backs.py). */
+static s32 AshfallMysteryBack(u32 id, s32 frame, u32 nativeFacing) {
+  if ((id & 0xfff) != 489 || !(nativeFacing & 1))
+    return -1;
+  return frame >= 0 && frame < 8 ? 18 : frame == 16 || frame == 17 ? frame + 3 : -1;
+}
+
 /* Align the rear slash's feet with the original pose without shortening
  * the weapon. Apply only to the projected image, before native mirroring. */
 static s32 AshfallRearOffsetX(u32 animationId, s32 frame) {
@@ -125,6 +135,8 @@ static s32 AshfallSwordPoseOffsetX(u32 animationId, s32 frame) {
 }
 /* Achlys, Lethe and the four of Namaris (battle/battle/feet.c). */
 s32 Battle_FeetOffsetX(u32 animationId, s32 frame);
+/* Wheelback, once its cart is broken (battle/hunts.c). */
+s32 Hunt_Frame(u32 animationId, s32 frame);
 #define AshfallStandsOverShadow(id) ((u32)(id) - 649 < 2 || (u32)(id) - 669 < 4)
 /* Poses shown an eighth smaller, from the feet up, so that nobody grows as she
  * attacks: Ash Jenna's leap (cells 14 and 15), drawn at full stretch, and Aja's

@@ -212,6 +212,9 @@ s32 Sprite_ComposeFrame(struct Sprite *animation, u16 dir) {
             frame = AshfallAjaRearFrame(layer->animationId, frame, nativeFacing,
                                         animation->lastNo);
             facing = AshfallAjaRearMirror(nativeFacing);
+          } else if (AshfallMysteryBack(layer->animationId, frame, nativeFacing) >= 0) {
+            frame = AshfallMysteryBack(layer->animationId, frame, nativeFacing);
+            facing = AshfallAjaRearMirror(nativeFacing);
           } else {
             facing = AshfallRearFacing(layer->animationId, frame, nativeFacing,
                                        facing);
@@ -230,6 +233,8 @@ s32 Sprite_ComposeFrame(struct Sprite *animation, u16 dir) {
         facing &= 7;
     }
     frame += facing & 7;
+    if (gBattleCamera != 0 && frame < 16)
+      frame = Hunt_Frame(layer->animationId, frame);
     if (i == 0 && (facing >> 7) != 0) {
       mirrored = 1;
     }

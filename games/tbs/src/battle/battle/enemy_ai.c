@@ -122,7 +122,7 @@ s32 BattleAI_ChooseAction(struct BattleAction *request, s32 retry) {
   if (retry != 0 && request->command != COMMAND_ENEMY_ABILITY)
     return;
 
-  enemy = (struct EnemyDefinition *)Enemy_GetDefinitionFar(unit->id);
+  enemy = (struct EnemyDefinition *)Enemy_GetDefinitionFar(UNIT_KIND(unit));
   selectionMemory = (struct BattleAIState *)&unit->aiActionIndex;
   actionStrategy = &enemy->actionStrategy;
   itemActionMask = &enemy->itemActions;
@@ -149,7 +149,7 @@ s32 BattleAI_ChooseAction(struct BattleAction *request, s32 retry) {
   // A place in the action list, by the enemy's strategy.
 select_again:
   // Only the introductory spar teaches an ordered, announced rhythm.
-  corvusCalls = retry != 0 && failedChoices == 0 && BossAI_CorvusPlaces(unit) != 0;
+  corvusCalls = retry != 0 && failedChoices == 0 && BossHelp_Places(unit) != 0;
   strategyKind = sarahVault ? ACTION_STRATEGY_IN_ORDER : *actionStrategy;
   switch (strategyKind) {
   // The three weight tables are in battle_data.s.
@@ -234,7 +234,7 @@ select_again:
   // Both retain their usual attacks in the other slots.
   if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_SALT_WARDEN &&
       BOSS_WARDENS(unit) != 0 && (selection & 1)) {
-    static const u16 sWardenMoves[] = {109, 34, ARENA_PLY_WELL, 107};
+    static const u16 sWardenMoves[] = {109, 34, 94, 107};
 
     abilityId = sWardenMoves[(BOSS_WARDENS(unit) - 1) & 3];
   }
@@ -259,7 +259,7 @@ select_again:
     abilityId = ABILITY_ATTACK;
     useItem = 0;
   }
-  // An empty place beside Corvus: he spends his turn filling it.
+  // An empty place beside a boss who has helpers: it spends its turn filling it.
   if (corvusCalls) {
     abilityId = ABILITY_ALLY_SEARCH;
     useItem = 0;
@@ -269,6 +269,18 @@ select_again:
     abilityId = Four_Release(unit);
     useItem = 0;
   }
+  // What it has been getting ready for since it fell to half (boss_halfway.c).
+  if (retry != 0 && failedChoices == 0) {
+    s32 half = Half_Release(unit, request->unitId);
+
+    if (half != 0) {
+      abilityId = half;
+      useItem = 0;
+    }
+  }
+  // Ashfall: a grab, a theft or a warned blow (pressure.c).
+  if (retry != 0 && useItem == 0)
+    abilityId = Pressure_Choose(unit, request->unitId, abilityId);
   if (punish != 0) {
     abilityId = ABILITY_ANNIHILATION;
     useItem = 0;
@@ -369,7 +381,9 @@ select_again:
       switch (request->command) {
       case COMMAND_DEFEND:
       case COMMAND_TOTAL_DEFENSE:
-        // Dispatch skips a committed guard. Advance here exactly once.
+        // A guard kept here is already committed and is not re-picked on
+        // dispatch. Consume that slot once, or the Survey Golem never
+        // progresses beyond the guard in its authored cycle.
         if (strategyKind == ACTION_STRATEGY_IN_ORDER ||
             strategyKind == ACTION_STRATEGY_RANDOM_START)
           selectionMemory->selection = selection + 1;
@@ -400,6 +414,7 @@ select_again:
       if (formula != ABILITY_FORMULA_ATTACK && formula != ABILITY_FORMULA_ATTACK_MULTIPLIED)
         goto next_candidate;
     }
+
     // A challenged enemy won't flee, and at its turn it no longer chooses a
     // guard (guards are settled as the round is built): both pick again.
     command = request->command;
@@ -460,7 +475,11 @@ select_again:
       }
       break;
     case ABILITY_TARGET_FOES:
-      opponentTarget = BattleAI_ChooseTarget(request->unitId, ability);
+      // Ashfall: a warning does nothing yet, so nobody seems worth it; anybody is.
+      if (abilityId == ABILITY_HAWK_CIRCLE || abilityId == ABILITY_HEADSMAN_RAISE_AXE || abilityId == ABILITY_BRAND_PAW)
+        opponentTarget = BattleAI_ChooseRandomTarget(1);
+      else
+        opponentTarget = BattleAI_ChooseTarget(request->unitId, ability);
       if (opponentTarget == TARGET_PICK_SIDE_EMPTY) {
         opponentIsParty = 0;
         if (request->unitId <= (u32)ALLY_MAX)
@@ -468,7 +487,7 @@ select_again:
         opponentTarget = BattleAI_ChooseRandomTarget(opponentIsParty);
       }
       if (opponentTarget != TARGET_PICK_NONE) {
-        request->target = opponentTarget;
+        request->target = Hunt_Aim(abilityId, Pressure_Aim(request->unitId, abilityId, opponentTarget));
         needsChoice = 0;
       }
       break;

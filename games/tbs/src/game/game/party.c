@@ -138,11 +138,11 @@ static const u16 sNerethShare[][4] = {
     {170, 106, 116, 94}, // Drill-Keeper
     {200, 108, 118, 98}, // a soldier of the king's
     {1650, 164, 143, 132}, // Achlys
-    {950, 133, 124, 142}, // Lethe
-    {950, 143, 138, 120}, // Nemesis
-    {1100, 106, 133, 126}, // Lamp Moth
-    {90, 104, 84, 134}, // Soot Moth
-    {1300, 124, 128, 108}, // the Sepulcher's Royal Sentinel
+    {660, 118, 124, 142}, // Lethe
+    {680, 128, 126, 120}, // Nemesis
+    {590, 88, 128, 122}, // Lamp Moth
+    {90, 92, 84, 134}, // Soot Moth
+    {600, 94, 124, 104}, // the Sepulcher's Royal Sentinel
 };
 
 /// Makaria, Keres, Melinoe and Alecto, the same way.
@@ -152,6 +152,52 @@ static const u16 sNamarisShare[][4] = {
     {1120, 134, 128, 126}, // Melinoe
     {1150, 146, 124, 132}, // Alecto
 };
+
+/// What lives in the Undertow Cisterns, the same way.
+static const u16 sDrainShare[][4] = {
+    {560, 70, 108, 106}, // Undertow
+    {80, 74, 104, 100}, // Drain Urchin
+    {160, 110, 124, 86}, // Sluice Crab
+    {138, 98, 118, 72}, // Pipe Snail
+};
+
+/// Ropewalk Canyon's, the same way.
+static const u16 sCanyonShare[][4] = {
+    {150, 116, 98, 96}, // Cliff Ape
+    {190, 100, 128, 66}, // Frost Trunk
+};
+/// What lives in Namaris, the same way.
+static const u16 sBeastShare[][4] = {
+    {112, 108, 90, 132}, // Snow Jackal
+    {165, 112, 98, 118}, // Rime Vulture
+    {118, 106, 100, 112}, // Thicket Imp
+    {185, 114, 142, 88}, // Choir Knight
+    {158, 112, 136, 84}, // Slag Scorpion
+    {225, 122, 112, 74}, // Stoker
+};
+/// The Cascade Grotto's, the same way.
+static const u16 sFallsShare[][4] = {
+    {78, 84, 96, 130}, // Falls Heron
+    {205, 112, 112, 78}, // Grotto Maw
+};
+
+/// The hunts, the same way.
+static const u16 sHuntShare[][4] = {
+    {820, 118, 150, 96}, // Wheelback
+    {820, 112, 140, 80}, // Saltpaw
+    {840, 112, 140, 88}, // False Lamp
+    {780, 112, 130, 118}, // Old Thatch
+    {880, 114, 140, 100}, // the Baker
+    {1150, 112, 145, 112}, // Kaelen
+    {1900, 108, 150, 122}, // Persephone
+};
+
+/// Jezera's duel at Nythera is open from early on and stays open: "she is too
+/// strong for an early game party" (the author, 29 December 2026). It is
+/// beside Vault, met at level 8 at most and often by Isaac and Garet alone,
+/// and one kick took more than a hero had. She is as hard whenever they come,
+/// and has less HP for fewer of them.
+static const u16 sJezeraShare[4] = {690, 96, 106, 112};
 
 static void Nereth_MatchParty(struct Unit *unit, const u16 *share) {
   s32 count = Party_CountMembers();
@@ -187,6 +233,17 @@ static void Nereth_MatchParty(struct Unit *unit, const u16 *share) {
     unit->baseHp = value;
     unit->hp = value;
     unit->hpMax = value;
+  }
+}
+
+static void Jezera_MatchParty(struct Unit *unit) {
+  s32 count = Party_CountMembers();
+
+  Nereth_MatchParty(unit, sJezeraShare);
+  if (count > 0 && count < 4) {
+    unit->baseHp = unit->baseHp * count / 5;
+    unit->hp = unit->baseHp;
+    unit->hpMax = unit->baseHp;
   }
 }
 
@@ -290,7 +347,7 @@ static void Enemy_KeepPace(struct Unit *unit, s32 index) {
 /// and the figures of scripted fights.
 static s32 Enemy_HasOwnMatch(s32 index) {
   return index == ENEMY_ROW_SARAH || index == ENEMY_ROW_GAOL_CAPTAIN || index == ENEMY_ROW_ROYAL_SENTINEL ||
-         (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_DRILL_KEEPER) || index == ENEMY_ROW_LAMP_MOTH || index == ENEMY_ROW_SOOT_MOTH || (index >= ENEMY_ROW_ACHLYS && index <= ENEMY_ROW_ALECTO) || index == 0 || index == 114 || index == 117 || index == 190;
+         (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_DRILL_KEEPER) || index == ENEMY_ROW_LAMP_MOTH || index == ENEMY_ROW_SOOT_MOTH || (index >= ENEMY_ROW_ACHLYS && index <= ENEMY_ROW_STOKER) || (index >= ENEMY_ROW_SALTPAW && index <= ENEMY_ROW_PERSEPHONE) || index == 0 || index == 114 || index == 117 || index == 190;
 }
 
 s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
@@ -306,8 +363,6 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
   if (unitId <= 127)
     return 0;
   if (unitId > 134)
-    return 0;
-  if (index > 242)
     return 0;
   unit = Unit_Get(unitId);
   Iwram_ClearWords(unit, BATTLE_UNIT_SIZE);
@@ -346,8 +401,16 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     if (stage != &gSarahStages[0])
       Sarah_MatchParty(unit, stage);
   }
-  if (index == ENEMY_ROW_GAOL_CAPTAIN)
+  if (index == ENEMY_ROW_GAOL_CAPTAIN || index == ENEMY_ROW_GAOL_GUARD)
     Captain_MatchParty(unit);
+  if (index == ENEMY_ROW_GAOL_CAPTAIN || index == ENEMY_ROW_GAOL_GUARD) { /* three of them share out what was his alone */
+    unit->baseHp = unit->baseHp * (index == ENEMY_ROW_GAOL_GUARD ? 14 : 55) / 100;
+    unit->hp = unit->hpMax = unit->baseHp;
+    if (index == ENEMY_ROW_GAOL_GUARD) {
+      unit->baseAttack = unit->baseAttack * 62 / 100;
+      unit->level--;
+    }
+  }
   if (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_DRILL_KEEPER)
     Nereth_MatchParty(unit, sNerethShare[index - ENEMY_ROW_NERETH_WOLF]);
   if (index == ENEMY_ROW_LAMP_MOTH || index == ENEMY_ROW_SOOT_MOTH)
@@ -356,10 +419,45 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 6 + index - ENEMY_ROW_ACHLYS]);
   if (index >= ENEMY_ROW_MAKARIA && index <= ENEMY_ROW_ALECTO)
     Nereth_MatchParty(unit, sNamarisShare[index - ENEMY_ROW_MAKARIA]);
+  if (index >= ENEMY_ROW_UNDERTOW && index <= ENEMY_ROW_PIPE_SNAIL)
+    Nereth_MatchParty(unit, sDrainShare[index - ENEMY_ROW_UNDERTOW]);
+  if (index >= ENEMY_ROW_FALLS_HERON && index <= ENEMY_ROW_GROTTO_MAW)
+    Nereth_MatchParty(unit, sFallsShare[index - ENEMY_ROW_FALLS_HERON]);
+  if (index >= ENEMY_ROW_CLIFF_APE && index <= ENEMY_ROW_FROST_TRUNK)
+    Nereth_MatchParty(unit, sCanyonShare[index - ENEMY_ROW_CLIFF_APE]);
+  if (index >= ENEMY_ROW_SNOW_JACKAL && index <= ENEMY_ROW_STOKER)
+    Nereth_MatchParty(unit, sBeastShare[index - ENEMY_ROW_SNOW_JACKAL]);
+  if (index == ENEMY_ROW_WHEELBACK)
+    Nereth_MatchParty(unit, sHuntShare[0]);
+  if (index >= ENEMY_ROW_SALTPAW && index <= ENEMY_ROW_PERSEPHONE)
+    Nereth_MatchParty(unit, sHuntShare[1 + index - ENEMY_ROW_SALTPAW]);
   if (index == ENEMY_ROW_KINGS_SOLDIER)
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 7]);
   if (index == ENEMY_ROW_ROYAL_SENTINEL)
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 1]);
+  /* By the works of the Mirror-Foundry they are two. */
+  if (GameFlag_Get(FLAG_FOUNDRY_PENDING) && (index == ENEMY_ROW_MAKARIA || index == ENEMY_ROW_ALECTO)) {
+    unit->baseHp = unit->baseHp * 38 / 100;
+    unit->baseAttack = unit->baseAttack * 76 / 100;
+    unit->hp = unit->hpMax = unit->baseHp;
+  }
+  /* Under the false sun too. */
+  if (GameFlag_Get(FLAG_SUN_PENDING) && (index == ENEMY_ROW_LETHE || index == ENEMY_ROW_NEMESIS)) {
+    unit->baseHp = unit->baseHp * (index == ENEMY_ROW_LETHE ? 43 : 39) / 100;
+    unit->baseAttack = unit->baseAttack * 62 / 100;
+    unit->hp = unit->hpMax = unit->baseHp;
+  }
+  /* At Ropewalk Canyon they are two. */
+  if (GameFlag_Get(FLAG_CANYON_PENDING) && (index == ENEMY_ROW_KERES || index == ENEMY_ROW_MELINOE)) {
+    unit->baseHp = unit->baseHp * 40 / 100;
+    unit->baseAttack = unit->baseAttack * 70 / 100;
+    unit->hp = unit->hpMax = unit->baseHp;
+  }
+  /* By the boat at Reedhaven there are three of them. */
+  if (GameFlag_Get(FLAG_HAVEN_STEWARD_PENDING) && (index == ENEMY_ROW_MAELIS || index == ENEMY_ROW_KINGS_SOLDIER)) {
+    unit->baseHp = unit->baseHp * (index == ENEMY_ROW_MAELIS ? 56 : 44) / 100;
+    unit->baseAttack = unit->baseAttack * (index == ENEMY_ROW_MAELIS ? 76 : 70) / 100;
+  }
   if (!Enemy_HasOwnMatch(index))
     Enemy_KeepPace(unit, index);
   unit->baseHpRegen = enemy->hpRegen;
@@ -383,11 +481,21 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index == ENEMY_ROW_NYTHERA_SENTINEL ? 122 + MsgEnemyName
                            : index == ENEMY_ROW_JEZERA ? MsgEnemyJezera
                            : index == ENEMY_ROW_GAOL_CAPTAIN ? MsgEnemyGaolCaptain
+                           : index == ENEMY_ROW_GAOL_GUARD ? MsgEnemyGaolGuard
                            : index == ENEMY_ROW_STRAY_WOLF ? MsgEnemyNerethWolf
                            : index == ENEMY_ROW_LAMP_MOTH ? MsgEnemyLampMoth
                            : index == ENEMY_ROW_SOOT_MOTH ? MsgEnemySootMoth
                            : index == ENEMY_ROW_KINGS_SOLDIER ? MsgEnemyKingsSoldier
                            : index >= ENEMY_ROW_MAKARIA && index <= ENEMY_ROW_ALECTO ? MsgEnemyMakaria + index - ENEMY_ROW_MAKARIA
+                           : index >= ENEMY_ROW_FALLS_HERON && index <= ENEMY_ROW_GROTTO_MAW ? MsgEnemyFallsHeron + index - ENEMY_ROW_FALLS_HERON
+                           : index == ENEMY_ROW_WHEELBACK ? MsgEnemyWheelback
+                           : index >= ENEMY_ROW_KAELEN && index <= ENEMY_ROW_PERSEPHONE ? MsgEnemyKaelen + index - ENEMY_ROW_KAELEN
+                           : index >= ENEMY_ROW_SALTPAW && index <= ENEMY_ROW_BAKER ? MsgEnemySaltpaw + index - ENEMY_ROW_SALTPAW
+                           : index >= ENEMY_ROW_LONGLEGS && index <= ENEMY_ROW_OLD_GOLD ? MsgEnemyLonglegs + index - ENEMY_ROW_LONGLEGS
+                           : index >= ENEMY_ROW_NIGHT_ORB && index <= ENEMY_ROW_SANCTUM_FIEND ? MsgEnemyNightOrb + index - ENEMY_ROW_NIGHT_ORB
+                           : index >= ENEMY_ROW_SNOW_JACKAL && index <= ENEMY_ROW_STOKER ? MsgEnemySnowJackal + index - ENEMY_ROW_SNOW_JACKAL
+                           : index >= ENEMY_ROW_CLIFF_APE && index <= ENEMY_ROW_FROST_TRUNK ? MsgEnemyCliffApe + index - ENEMY_ROW_CLIFF_APE
+                           : index >= ENEMY_ROW_UNDERTOW && index <= ENEMY_ROW_PIPE_SNAIL ? MsgEnemyUndertow + index - ENEMY_ROW_UNDERTOW
                            : index >= ENEMY_ROW_ACHLYS && index <= ENEMY_ROW_NEMESIS ? MsgEnemyAchlys + index - ENEMY_ROW_ACHLYS
                            : index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_NERETH_RAPTOR ? MsgEnemyNerethWolf + index - ENEMY_ROW_NERETH_WOLF
                            : index >= ENEMY_ROW_NERETH_WRECKER && index <= ENEMY_ROW_NERETH_LAMP_JELLY ? MsgEnemyBelowWrecker + index - ENEMY_ROW_NERETH_WRECKER
@@ -444,7 +552,8 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
   }
   unit->aiActionIndex = enemy->aiActionIndex;
   unit->classId = 0;
-  unit->id = enemyId;
+  unit->id = enemyId < ENEMY_ID_WIDE ? enemyId : ENEMY_ID_WIDE;
+  unit->enemyId = enemyId;
 #ifdef UBFIX
   Unit_CalculateBaseElements(unitId, unit->baseElement);
 #else

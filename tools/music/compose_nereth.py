@@ -335,8 +335,8 @@ def aja_battle(slot=68):
     return s.reopen(4, 'Em Em Am Em', [(FLUTE, sol), (PLUCK, line('r:8 | r:4 E4:1 B4:1 F5:2 | r:8 | r:4 B4:1 C5:1 E5:2', 0, 96)), (DRUMS, beat(['L...............', 'L.......L.......', 'L...............', 'L...L...L.L.LLLL']))],
         [(4, 12), (28, 32), (12, 20), (20, 28), (8, 12)])
 PIECES = {'port_veylan': port_veylan, 'eldermere': eldermere, 'eldermere_helped': eldermere_helped, 'caer_vareth': caer_vareth,
-          'battle': battle, 'boss': boss, 'vaelen': vaelen, 'veyra': veyra, 'veyra_battle': veyra_battle, 'kegare_battle': kegare_battle, 'jezera_battle': jezera_battle, 'aja_battle': aja_battle}
-DRAFTS = {f.__name__: f for f in (vaelen_battle, maelis, maelis_battle)}      # approved; they go in with their first scenes
+          'battle': battle, 'boss': boss, 'vaelen': vaelen, 'maelis': maelis, 'maelis_battle': maelis_battle, 'veyra': veyra, 'veyra_battle': veyra_battle, 'kegare_battle': kegare_battle, 'jezera_battle': jezera_battle, 'aja_battle': aja_battle}
+DRAFTS = {f.__name__: f for f in (vaelen_battle,)}      # approved; it goes in with her first fight
 def install():
     from compose_umbral_rift import ROOT
     for n in PIECES:                         # only what the author has approved; each has its slot in song_table.s and songs.h

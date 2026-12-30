@@ -137,10 +137,20 @@
 #define DEFEAT_SEVERAL 1
 #define DEFEAT_BY_PARTY_MEMBER 3
 
+/// Rows of enemies.c that more than one part names (a unit's id is ENEMY_ID_FIRST more); the bits of Unit.aiActionIndex for Ash Jenna having given her
+/// answer, and for a rush seen this round; and the first of the six places of the enemy side.
+#define ENEMY_UNITS_SIZE 0x7c8
+#define ENEMY_ASH_JENNA_VALE 92
+#define ENEMY_ROW_KEGARE 104
+#define ENEMY_ROW_HEART 101
+#define AI_PUNISHED 0x80000000u
+#define AI_RUSH 0x40000000u
+#define ENEMY_UNIT_FIRST 0x80
+
 /// The game flag of an enemy the party has defeated, set by
 /// BattleEnemy_RecordDefeat outside the monster battles; the monster battles
 /// choose only formations of defeated enemies (BattleFormation_AverageLevel).
-#define ENEMY_DEFEATED_FLAG(classId) ((classId) + 0x600)
+#define ENEMY_DEFEATED_FLAG(classId) ((classId) < 256 ? (classId) + 0x600 : (classId) - 256 + FLAG_ENEMY_WIDE_BEATEN)
 
 /// The length of a unit's name, its terminator excluded.
 #define UNIT_NAME_LENGTH 14
@@ -217,6 +227,11 @@ s32 PartyJoin_ClampDamage(s32 targetId, s32 hp, s32 amount);
 s32 BossLearn_SummonDamage(struct Unit *boss, s32 amount);
 s32 BossLearn_HoldOn(struct Unit *boss, s32 hp, s32 amount);
 s32 BossLearn_Relief(struct Unit *unit);
+s32 BossHelp_Row(struct Unit *unit);
+struct Unit *BossAI_HeartPatient(struct Unit *heart);
+s32 BossHelp_Places(struct Unit *unit);
+s32 BossHelp_Share(struct Unit *unit);
+s32 Boss_YoungPower(struct Unit *unit, s32 power);
 // namaris_four.c
 void Four_BeginRound(void);
 void Four_NoteTurn(struct BattleAction *request);
@@ -225,22 +240,63 @@ s32 Four_ChooseSlot(struct Unit *unit, s32 firstPick);
 s32 Four_ChooseTarget(struct Unit *user, struct AbilityDefinition *action, const s32 *unitIds, s32 count);
 s32 Four_Damage(struct Unit *actor, struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 amount, s32 spell);
 void Four_After(struct Unit *actor, struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 damageDealt, s32 spell);
-s32 BossAI_CorvusPlaces(struct Unit *unit);
 s32 BossLearn_GuardDivisor(void);
 void FallingWind_KeepFallen(struct BattleTurn *plan);
 s32 PartyJoin_StepGloom(s32 *repaint);
 /// Ashfall's finished Regenerate (regenerate.c).
 void Regenerate_RunRoundEnd(s32 unitId);
 void Added_Clear(s32 unitId);
-void Retarget_FallenFoe(struct BattleAction *request, s32 targetMode); // retarget.c
 s32 Added_Heal(s32 unitId, s32 amount);
+s32 Added_HealAgain(s32 unitId, s32 amount);
+void Retarget_FallenFoe(struct BattleAction *request, s32 targetMode); // retarget.c
+void Added_Howl(s32 unitId);
+s32 Added_HowlShare(s32 unitId, s32 amount);
 s32 Added_Damage(s32 targetId, s32 amount, s32 spell);
 void Added_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 abilityId, s32 damageDealt, s32 spell);
 void Added_RunRoundEnd(s32 unitId);
 s32 Added_Icons(s32 unitId);
 s32 Blow_Lucky(struct Unit *actor, s32 targetId, s32 amount, s32 multiplier);
 s32 Added_Frozen(s32 unitId);
+void Four_Broken(struct Unit *unit);
+s32 Battle_RunUntilDone(s32 formation);
+void Retry_Ask(void); // battle_retry.c
+// duo.c
+s32 Duo_IsSecond(s32 abilityId);
+void Duo_PairUp(struct BattleAction *entries, s32 count);
+s32 Duo_Power(struct Unit *unit, s32 abilityId, s32 power);
+// boss_halfway.c
+s32 Half_TakesTurn(s32 unitId);
+void Half_BeginRound(void);
+s32 Half_GoesLast(s32 unitId);
+s32 Half_Release(struct Unit *unit, s32 unitId);
+s32 Half_Damage(struct BattleTurn *plan, s32 targetId, s32 amount);
+void Half_Stop(s32 unitId);
+void Half_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 element, s32 damageDealt, s32 spell);
+/* The hunts (hunts.c). */
+s32 Hunt_ChooseSlot(struct Unit *unit);
+s32 Hunt_Aim(s32 abilityId, s32 target);
+void Hunt_RoundStart(void);
+s32 Hunt_Damage(struct Unit *target, s32 targetId, s32 amount, s32 spell);
+void Hunt_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 damageDealt, s32 spell);
+s32 Hunt_Icons(struct Unit *unit);
+#define SHOWN_BARE 0x40 ///< in addedIcons: Wheelback's cart is gone
+#define SHOWN_HELD 0x20    ///< in addedIcons: a monster has hold of them
+#define SHOWN_FURIOUS 0x10 ///< in addedIcons: the last of its group
+s32 Pressure_LosesTurn(s32 unitId); // pressure.c
+s32 Pressure_IsHeld(s32 unitId);
+void Pressure_Clear(s32 unitId);
+void Pressure_End(void);
+void Pressure_StepInFront(struct BattleAction *request, s32 targetMode);
+s32 Pressure_Choose(struct Unit *unit, s32 unitId, s32 abilityId);
+s32 Pressure_Aim(s32 unitId, s32 abilityId, s32 target);
+s32 Pressure_Damage(s32 actorId, s32 targetId, s32 amount);
+void Pressure_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 abilityId, s32 damageDealt);
+void Pressure_RunRoundEnd(s32 unitId);
+s32 Pressure_Icons(s32 unitId);
+void Pressure_Show(struct BattleObject *object, s32 shown);
 s32 Added_LosesTurn(s32 unitId);
+void Added_BossHeld(s32 unitId);
+s32 Added_IsOwedTurn(s32 unitId);
 s32 Added_ShownFrozen(struct BattleObject *object);
 s32 Added_Colour(struct BattleObject *object, s32 own);
 void Added_Show(struct BattleObject *object);

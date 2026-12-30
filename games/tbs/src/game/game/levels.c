@@ -63,23 +63,24 @@ enum { PSYNERGY_FROM_CLASS = 0x8000, PSYNERGY_FROM_ITEM = 0x4000 };
 /// out of their class lines. next (in the struct's padding) names the
 /// stronger tier of the same line; once that is learned the weaker one drops
 /// off the list (Unit_RefreshPsynergy), as a hero has only 32 slots.
-static const struct ClassAbility sSignatureMoves[4][10] = {
+static const struct ClassAbility sSignatureMoves[4][13] = {
     // Isaac: earth and steel
     {{179, 5, {180}}, {164, 10, {165}}, {180, 22, {181}}, {165, 26, {166}},
      {181, 40}, {166, 50},
-     {133, 15}, {153, 13}}, // Rune Strike, Bond
+     {133, 15}, {153, 13}, // Rune Strike, Bond
+     {154, 14}, {155, 20}}, // with another (battle/duo.c)
     // Garet: fire and bombs
     {{182, 6, {183}}, {167, 12, {168}}, {160, 16}, {183, 20, {184}},
      {168, 28, {169}}, {184, 44}, {169, 50},
-     {131, 12}, {132, 24}}, // Ember Burst, Sky Breaker
+     {131, 12}, {132, 24}, {156, 18}}, // Ember Burst, Sky Breaker
     // Ivan: wind and lightning
     {{185, 4, {186}}, {191, 8}, {188, 10, {189}}, {177, 14}, {186, 22, {187}},
      {189, 30, {190}}, {187, 46}, {190, 52},
-     {134, 24}, {135, 18}}, // Starfall, Vertigo
+     {134, 24}, {135, 18}, {159, 17}}, // Starfall, Vertigo
     // Mia: water, frost and ward
     {{36, 6, {37}}, {128, 8}, {30, 10, {31}}, {37, 22, {38}}, {129, 26},
      {31, 28, {32}}, {38, 42}, {32, 48},
-     {130, 27}, {137, 25}}, // Djinn's Grace, Falling Wind (hers in time for ???, whom the author met at about 29)
+     {130, 27}, {137, 25}, {157, 22}, {158, 24}}, // Djinn's Grace, Falling Wind (hers in time for ???, whom the author met at about 29)
 };
 
 /// The field Psynergy every story gate needs, split by hero so each keeps it
@@ -131,7 +132,7 @@ s32 Unit_RefreshPsynergy(s32 unitId) {
   if (unitId >= 0 && unitId < 4) {
     s32 tier;
     for (sourceIndex = 0; sourceIndex < 32; sourceIndex++) {
-      for (tier = 0; tier < 10; tier++) {
+      for (tier = 0; tier < 13; tier++) {
         if (sSignatureMoves[unitId][tier].ability != 0 &&
             (PSYNERGY_ACTION_AT(abilities, sourceIndex) &
              PSYNERGY_ABILITY_MASK) == sSignatureMoves[unitId][tier].ability) {
@@ -184,20 +185,20 @@ s32 Unit_RefreshPsynergy(s32 unitId) {
   if (unitId >= 0 && unitId < 4) {
     s32 pass;
     for (pass = 0; pass < 2; pass++)
-    for (sourceIndex = 0; sourceIndex < (pass ? 8 : 10); sourceIndex++) {
+    for (sourceIndex = 0; sourceIndex < (pass ? 8 : 13); sourceIndex++) {
       classAbility = (struct ClassAbility *)(pass ? &sFieldMoves[unitId][sourceIndex] : &sSignatureMoves[unitId][sourceIndex]);
       if (classAbility->ability == 0 || unit->level < classAbility->level)
         continue;
       // A weaker tier drops off once its row's stronger tier is learned.
       if (classAbility->padding[0] != 0) {
         s32 tier;
-        for (tier = 0; tier < 10; tier++) {
+        for (tier = 0; tier < 13; tier++) {
           if (sSignatureMoves[unitId][tier].ability ==
                   classAbility->padding[0] &&
               unit->level >= sSignatureMoves[unitId][tier].level)
             break;
         }
-        if (tier < 10)
+        if (tier < 13)
           continue;
       }
       slot = 0;

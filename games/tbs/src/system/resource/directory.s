@@ -908,10 +908,6 @@ Resource_DirectoryTable:
 	resource LetheSprites, Monster_LetheSprites
 	resource NemesisSprites, Monster_NemesisSprites
 	resource KingsSoldierSprites, Monster_KingsSoldierSprites
-	resource MakariaSprites, Monster_MakariaSprites
-	resource KeresSprites, Monster_KeresSprites
-	resource MelinoeSprites, Monster_MelinoeSprites
-	resource AlectoSprites, Monster_AlectoSprites
 	resource Tileset_EditorVeilrestExteriorTilesA, Tileset_EditorVeilrestExteriorTilesA
 	resource Tileset_EditorVeilrestExteriorTilesB, Tileset_EditorVeilrestExteriorTilesB
 	resource Tileset_EditorVeilrestExteriorTilesC, Tileset_EditorVeilrestExteriorTilesC
@@ -942,7 +938,187 @@ Resource_DirectoryTable:
 	resource Field_FabLowerRooms_TilesB, Field_FabLowerRooms_TilesB
 	resource Field_FabLowerRooms_TilesC, Field_FabLowerRooms_TilesC
 	resource Field_FabLowerRooms_TilesD, Field_FabLowerRooms_TilesD
+	resource Field_FabUndertow, Field_FabUndertow
+	resource Field_FabUndertow_Palette, Field_FabUndertow_Palette
+	resource Field_FabUndertow_TilesA, Field_FabUndertow_TilesA
+	resource Field_FabUndertow_TilesB, Field_FabUndertow_TilesB
+	resource Field_FabUndertow_TilesC, Field_FabUndertow_TilesC
+	resource Field_FabUndertow_TilesD, Field_FabUndertow_TilesD
+	resource MakariaSprites, Monster_MakariaSprites
+	resource KeresSprites, Monster_KeresSprites
+	resource MelinoeSprites, Monster_MelinoeSprites
+	resource AlectoSprites, Monster_AlectoSprites
+	resource UndertowSprites, Monster_UndertowSprites
+	resource DrainUrchinSprites, Monster_DrainUrchinSprites
+	resource SluiceCrabSprites, Monster_SluiceCrabSprites
+	resource PipeSnailSprites, Monster_PipeSnailSprites
+	resource Field_FabInfirmary, Field_FabInfirmary
+	resource Field_FabInfirmary_Palette, Field_FabInfirmary_Palette
+	resource Field_FabInfirmary_TilesA, Field_FabInfirmary_TilesA
+	resource Field_FabInfirmary_TilesB, Field_FabInfirmary_TilesB
+	resource Field_FabInfirmary_TilesC, Field_FabInfirmary_TilesC
+	resource Field_FabInfirmary_TilesD, Field_FabInfirmary_TilesD
+	resource Field_FabHighRoost, Field_FabHighRoost
+	resource Field_FabHighRoost_Palette, Field_FabHighRoost_Palette
+	resource Field_FabHighRoost_TilesA, Field_FabHighRoost_TilesA
+	resource Field_FabHighRoost_TilesB, Field_FabHighRoost_TilesB
+	resource Field_FabHighRoost_TilesC, Field_FabHighRoost_TilesC
+	resource Field_FabHighRoost_TilesD, Field_FabHighRoost_TilesD
+	resource Field_FabHighRoostHuts, Field_FabHighRoostHuts
+	resource Field_FabHighRoostHuts_Palette, Field_FabHighRoostHuts_Palette
+	resource Field_FabHighRoostHuts_TilesA, Field_FabHighRoostHuts_TilesA
+	resource Field_FabHighRoostHuts_TilesB, Field_FabHighRoostHuts_TilesB
+	resource Field_FabHighRoostHuts_TilesC, Field_FabHighRoostHuts_TilesC
+	resource Field_FabHighRoostHuts_TilesD, Field_FabHighRoostHuts_TilesD
+	resource KrakenRightSprites, Monster_KrakenRightSprites
+	resource FusionDragonRightSprites, Monster_FusionDragonRightSprites
+	resource Field_FabReedhaven, Field_FabReedhaven
+	resource Field_FabReedhaven_Palette, Field_FabReedhaven_Palette
+	resource Field_FabReedhaven_TilesA, Field_FabReedhaven_TilesA
+	resource Field_FabReedhaven_TilesB, Field_FabReedhaven_TilesB
+	resource Field_FabReedhaven_TilesC, Field_FabReedhaven_TilesC
+	resource Field_FabReedhaven_TilesD, Field_FabReedhaven_TilesD
+	resource Field_FabReedhavenHut, Field_FabReedhavenHut
+	resource Field_FabReedhavenHut_Palette, Field_FabReedhavenHut_Palette
+	resource Field_FabReedhavenHut_TilesA, Field_FabReedhavenHut_TilesA
+	resource Field_FabReedhavenHut_TilesB, Field_FabReedhavenHut_TilesB
+	resource Field_FabReedhavenHut_TilesC, Field_FabReedhavenHut_TilesC
+	resource Field_FabReedhavenHut_TilesD, Field_FabReedhavenHut_TilesD
+	resource Field_FabCascadeGrotto, Field_FabCascadeGrotto
+	resource Field_FabCascadeGrotto_Palette, Field_FabCascadeGrotto_Palette
+	resource Field_FabCascadeGrotto_TilesA, Field_FabCascadeGrotto_TilesA
+	resource Field_FabCascadeGrotto_TilesB, Field_FabCascadeGrotto_TilesB
+	resource Field_FabCascadeGrotto_TilesC, Field_FabCascadeGrotto_TilesC
+	resource Field_FabCascadeGrotto_TilesD, Field_FabCascadeGrotto_TilesD
+	resource Field_FabRopeBridge, Field_FabRopeBridge
+	resource Field_FabRopeBridge_Palette, Field_FabRopeBridge_Palette
+	resource Field_FabRopeBridge_TilesA, Field_FabRopeBridge_TilesA
+	resource Field_FabRopeBridge_TilesB, Field_FabRopeBridge_TilesB
+	resource Field_FabRopeBridge_TilesC, Field_FabRopeBridge_TilesC
+	resource Field_FabRopeBridge_TilesD, Field_FabRopeBridge_TilesD
+	resource Overlay678, Resource_Overlay678 @ the Cascade Grotto (scene/cascade_grotto.c)
+	resource FallsHeronSprites, Monster_FallsHeronSprites
+	resource GrottoMawSprites, Monster_GrottoMawSprites
+	resource WheelbackSprites, Monster_WheelbackSprites
+	resource Field_FabDuskwatch, Field_FabDuskwatch
+	resource Field_FabDuskwatch_Palette, Field_FabDuskwatch_Palette
+	resource Field_FabDuskwatch_TilesA, Field_FabDuskwatch_TilesA
+	resource Field_FabDuskwatch_TilesB, Field_FabDuskwatch_TilesB
+	resource Field_FabDuskwatch_TilesC, Field_FabDuskwatch_TilesC
+	resource Field_FabDuskwatch_TilesD, Field_FabDuskwatch_TilesD
+	resource Field_FabDuskwatchRooms, Field_FabDuskwatchRooms
+	resource Field_FabDuskwatchRooms_Palette, Field_FabDuskwatchRooms_Palette
+	resource Field_FabDuskwatchRooms_TilesA, Field_FabDuskwatchRooms_TilesA
+	resource Field_FabDuskwatchRooms_TilesB, Field_FabDuskwatchRooms_TilesB
+	resource Field_FabDuskwatchRooms_TilesC, Field_FabDuskwatchRooms_TilesC
+	resource Field_FabDuskwatchRooms_TilesD, Field_FabDuskwatchRooms_TilesD
+	resource Overlay688, Resource_Overlay688 @ Namaris (scene/namaris.c)
+	resource Field_FabVioletForest, Field_FabVioletForest
+	resource Field_FabVioletForest_Palette, Field_FabVioletForest_Palette
+	resource Field_FabVioletForest_TilesA, Field_FabVioletForest_TilesA
+	resource Field_FabVioletForest_TilesB, Field_FabVioletForest_TilesB
+	resource Field_FabVioletForest_TilesC, Field_FabVioletForest_TilesC
+	resource Field_FabVioletForest_TilesD, Field_FabVioletForest_TilesD
+	resource Overlay68F, Resource_Overlay68F @ the violet forest (scene/violet_forest.c)
+	resource Field_FabSolace, Field_FabSolace
+	resource Field_FabSolace_Palette, Field_FabSolace_Palette
+	resource Field_FabSolace_TilesA, Field_FabSolace_TilesA
+	resource Field_FabSolace_TilesB, Field_FabSolace_TilesB
+	resource Field_FabSolace_TilesC, Field_FabSolace_TilesC
+	resource Field_FabSolace_TilesD, Field_FabSolace_TilesD
+	resource Field_FabSolaceHut, Field_FabSolaceHut
+	resource Field_FabSolaceHut_Palette, Field_FabSolaceHut_Palette
+	resource Field_FabSolaceHut_TilesA, Field_FabSolaceHut_TilesA
+	resource Field_FabSolaceHut_TilesB, Field_FabSolaceHut_TilesB
+	resource Field_FabSolaceHut_TilesC, Field_FabSolaceHut_TilesC
+	resource Field_FabSolaceHut_TilesD, Field_FabSolaceHut_TilesD
+	resource Overlay69C, Resource_Overlay69C @ Solace-Terrace (scene/solace.c)
+	resource Field_FabCanyon, Field_FabCanyon
+	resource Field_FabCanyon_Palette, Field_FabCanyon_Palette
+	resource Field_FabCanyon_TilesA, Field_FabCanyon_TilesA
+	resource Field_FabCanyon_TilesB, Field_FabCanyon_TilesB
+	resource Field_FabCanyon_TilesC, Field_FabCanyon_TilesC
+	resource Field_FabCanyon_TilesD, Field_FabCanyon_TilesD
+	resource Overlay6A3, Resource_Overlay6A3 @ Ropewalk Canyon (scene/canyon.c)
+	resource CliffApeSprites, Monster_CliffApeSprites
+	resource FrostTrunkSprites, Monster_FrostTrunkSprites
+	resource Field_FabCathedral, Field_FabCathedral
+	resource Field_FabCathedral_Palette, Field_FabCathedral_Palette
+	resource Field_FabCathedral_TilesA, Field_FabCathedral_TilesA
+	resource Field_FabCathedral_TilesB, Field_FabCathedral_TilesB
+	resource Field_FabCathedral_TilesC, Field_FabCathedral_TilesC
+	resource Field_FabCathedral_TilesD, Field_FabCathedral_TilesD
+	resource Field_FabSunRoom, Field_FabSunRoom
+	resource Field_FabSunRoom_Palette, Field_FabSunRoom_Palette
+	resource Field_FabSunRoom_TilesA, Field_FabSunRoom_TilesA
+	resource Field_FabSunRoom_TilesB, Field_FabSunRoom_TilesB
+	resource Field_FabSunRoom_TilesC, Field_FabSunRoom_TilesC
+	resource Field_FabSunRoom_TilesD, Field_FabSunRoom_TilesD
+	resource Overlay6B2, Resource_Overlay6B2 @ the Cathedral of the Unsetting Flame (scene/cathedral.c)
+	resource Field_FabFoundry, Field_FabFoundry
+	resource Field_FabFoundry_Palette, Field_FabFoundry_Palette
+	resource Field_FabFoundry_TilesA, Field_FabFoundry_TilesA
+	resource Field_FabFoundry_TilesB, Field_FabFoundry_TilesB
+	resource Field_FabFoundry_TilesC, Field_FabFoundry_TilesC
+	resource Field_FabFoundry_TilesD, Field_FabFoundry_TilesD
+	resource Field_FabFoundryHeart, Field_FabFoundryHeart
+	resource Field_FabFoundryHeart_Palette, Field_FabFoundryHeart_Palette
+	resource Field_FabFoundryHeart_TilesA, Field_FabFoundryHeart_TilesA
+	resource Field_FabFoundryHeart_TilesB, Field_FabFoundryHeart_TilesB
+	resource Field_FabFoundryHeart_TilesC, Field_FabFoundryHeart_TilesC
+	resource Field_FabFoundryHeart_TilesD, Field_FabFoundryHeart_TilesD
+	resource Overlay6BF, Resource_Overlay6BF @ the Mirror-Foundry (scene/foundry.c)
+	resource SnowJackalSprites, Monster_SnowJackalSprites
+	resource RimeVultureSprites, Monster_RimeVultureSprites
+	resource ThicketImpSprites, Monster_ThicketImpSprites
+	resource ChoirKnightSprites, Monster_ChoirKnightSprites
+	resource SlagScorpionSprites, Monster_SlagScorpionSprites
+	resource StokerSprites, Monster_StokerSprites
+	resource NightOrbSprites, Monster_NightOrbSprites
+	resource GraveSpriteSprites, Monster_GraveSpriteSprites
+	resource RustBeetleSprites, Monster_RustBeetleSprites
+	resource CisternDrakeSprites, Monster_CisternDrakeSprites
+	resource LanternMoleSprites, Monster_LanternMoleSprites
+	resource DustScorpionSprites, Monster_DustScorpionSprites
+	resource SundialHawkSprites, Monster_SundialHawkSprites
+	resource RiteKeeperSprites, Monster_RiteKeeperSprites
+	resource SanctumFiendSprites, Monster_SanctumFiendSprites
+	resource NerethCathedralBackdrop, Battle_NerethCathedralBackdrop
+	resource NerethFoundryBackdrop, Battle_NerethFoundryBackdrop
+	resource NerethCanyonBackdrop, Battle_NerethCanyonBackdrop
+	resource NerethForestBackdrop, Battle_NerethForestBackdrop
+	resource NerethGrottoBackdrop, Battle_NerethGrottoBackdrop
+	resource NerethNamarisBackdrop, Battle_NerethNamarisBackdrop
+	resource NerethZealandiaBackdrop, Battle_NerethZealandiaBackdrop
+	resource OssuaryBackdrop, Battle_OssuaryBackdrop
+	resource NytheraBackdrop, Battle_NytheraBackdrop
+	resource ObservatoryBackdrop, Battle_ObservatoryBackdrop
+	resource HollowCrownBackdrop, Battle_HollowCrownBackdrop
+	resource SepulcherBackdrop, Battle_SepulcherBackdrop
+	resource AqueductBackdrop, Battle_AqueductBackdrop
+	resource SurveyCavernBackdrop, Battle_SurveyCavernBackdrop
+	resource ObservatoryCliffsBackdrop, Battle_ObservatoryCliffsBackdrop
+	resource RareLonglegsSprites, Monster_RareLonglegsSprites
+	resource RareOldBriarSprites, Monster_RareOldBriarSprites
+	resource RareGrummSprites, Monster_RareGrummSprites
+	resource RareLinenJackSprites, Monster_RareLinenJackSprites
+	resource RareMarrowSprites, Monster_RareMarrowSprites
+	resource RareBrandSprites, Monster_RareBrandSprites
+	resource RareVerdigrisSprites, Monster_RareVerdigrisSprites
+	resource RareKingsmaneSprites, Monster_RareKingsmaneSprites
+	resource RareHobnailSprites, Monster_RareHobnailSprites
+	resource RareDeepwingSprites, Monster_RareDeepwingSprites
+	resource RareBurrtailSprites, Monster_RareBurrtailSprites
+	resource RareOldGoldSprites, Monster_RareOldGoldSprites
+	resource SaltpawSprites, Monster_SaltpawSprites
+	resource FalseLampSprites, Monster_FalseLampSprites
+	resource OldThatchSprites, Monster_OldThatchSprites
+	resource BakerSprites, Monster_BakerSprites
+	resource NerethHouseBackdrop, Battle_NerethHouseBackdrop
+	resource KaelenSprites, Monster_KaelenSprites
+	resource PersephoneSprites, Monster_PersephoneSprites
 	resource IrisArenaBackdrop, Battle_IrisArenaBackdrop
+@ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
 Resource_BuildStamp:

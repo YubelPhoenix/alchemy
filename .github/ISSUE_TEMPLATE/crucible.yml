@@ -1,0 +1,37 @@
+name: The Crucible, bug or balance
+description: Report a problem or tell us how a fight felt.
+title: "[crucible] "
+body:
+  - type: markdown
+    attributes:
+      value: Keep spoilers out of the title. Do not attach ROMs, save states or personal information.
+  - type: input
+    id: version
+    attributes:
+      label: Release version or download date
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Emulator and version, or hardware
+      placeholder: mGBA 0.10.5
+    validations:
+      required: true
+  - type: input
+    id: fight
+    attributes:
+      label: Which fight, and at what party level?
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: For a bug, tell us the steps and whether it happens every time. For balance, tell us whether you used summons and whether the fight felt easy, fair or cheap.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Optional screenshot or short clip

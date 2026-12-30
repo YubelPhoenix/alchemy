@@ -134,6 +134,7 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
     }
     // Ashfall: the foe the party aimed at may have fallen since (retarget.c).
     Retarget_FallenFoe(request, mode);
+    Pressure_StepInFront(request, mode); // or a guard may be in the way (pressure.c)
     // No target mode, and the user alone: the aimed unit, as one target.
     switch (mode) {
     case ABILITY_TARGET_ONE:
@@ -269,14 +270,17 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
   if (actor->sleep) {
     MessageArgument_PushFar(request->unitId, MESSAGE_ARGUMENT_ACTOR);
     BattleMessage_ShowAndWaitFar(MsgIsAsleep);
+    Added_BossHeld(request->unitId);
     return TURN_REPORTED;
   }
   if (actor->stun) {
     MessageArgument_PushFar(request->unitId, MESSAGE_ARGUMENT_ACTOR);
     BattleMessage_ShowAndWaitFar(MsgIsParalyzed);
+    Added_BossHeld(request->unitId);
     return TURN_REPORTED;
   }
-  if (Added_LosesTurn(request->unitId)) // Ashfall: frozen (added_effects.c)
+  if (Added_LosesTurn(request->unitId) || // Ashfall: frozen (added_effects.c)
+      Half_TakesTurn(request->unitId))    // or getting ready (boss_halfway.c)
     return TURN_REPORTED;
   // A bound unit (curse bit 0) loses one action in four,
   // except Defend.
@@ -319,6 +323,9 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
   case COMMAND_ATTACK:
     // A weapon unleash replaces the action with its ability.
     abilityId = RollWeaponUnleashFar(actor);
+    gBattleWork->howlsAgain = 0;
+    if (abilityId != ABILITY_ATTACK)
+      Added_Howl(request->unitId);
     if (BattleTurn_SetTargets(abilityId) == TURN_REPORTED)
       return TURN_REPORTED;
     if (abilityId != ABILITY_ATTACK) {
@@ -347,6 +354,7 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
     BattleMessage_ShowAndWaitFar(
         request->unitId > ALLY_MAX && gBattleWork->formation == FORMATION_ANOTHER_VALE
             ? MsgAnotherValeEnemyCasts
+        : Duo_IsSecond(abilityId) ? MsgDuoJoins
         : abilityId == ABILITY_FALLING_WIND ? MsgFallingWindRemembered
         : abilityId == ABILITY_FALLING_WIND_REVIVE ? MsgFallingWindSettles
                                                    : MsgActorCasts);
@@ -655,7 +663,7 @@ s32 BattleTurn_Build(struct BattleAction *request, struct BattleTurn *plan) {
     // none. Each is played by id range (ANIM_BY_ID_RANGE).
     if (actor->classId == CLASS_NONE) {
       plan->animation =
-          BattleSprite_GetAttackAnim(actor->id) | ANIM_BY_ID_RANGE;
+          BattleSprite_GetAttackAnim(UNIT_KIND(actor)) | ANIM_BY_ID_RANGE;
     } else {
       plan->animation = 0;
       switch (actor->id) {

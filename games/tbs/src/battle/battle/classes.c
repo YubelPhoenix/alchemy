@@ -5,6 +5,11 @@
 #include "heart_campaign.h"
 #include "../battle_internal.h"
 
+/// Which enemy (or character) a unit is; see UNIT_KIND.
+s32 BattleUnit_Kind(const struct Unit *unit) {
+  return unit->id == ENEMY_ID_WIDE ? unit->enemyId : unit->id;
+}
+
 /// Returns the class's defeat-sound kind, 0 to 4, or -1 for none; a fallen
 /// enemy's sound is SE_ENEMY_CRY plus it.
 /// Called by BattlePlayback_Run as an enemy falls. Reads any index

@@ -163,12 +163,12 @@ const u8 gAbilityStaging[] = {
     0, // Outer Space (Heart, Ashfall)
     0, // Healing Gust
     0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
+    0, // Twin Blades
+    0, // Frozen Earth
+    0, // Firestorm
+    0, // Ice Storm
+    0, // Steam Burst
+    0, // Dust Storm
     0, // Dragon Cloud
     0, // Demon Night
     0, // Helm Splitter
@@ -206,12 +206,12 @@ const u8 gAbilityStaging[] = {
     0, // Heat Wave
     0, // Astral Blast
     0, // Planet Diver
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
+    0, // Twin Blades Garet's part
+    0, // Frozen Earth Mia's part
+    0, // Firestorm Ivan's part
+    0, // Ice Storm Ivan's part
+    0, // Steam Burst Garet's part
+    STAGING_FULL_SCREEN, // Dust Storm Isaac's part
     0, // ?
     0, // ?
     0, // ?
@@ -685,12 +685,12 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_OUTER_SPACE | ANIM_VIEW_REVERSED, // Outer Space (Heart, Ashfall)
     BATTLE_ANIM_GUST | (ANIM_VARIANT_HEALING_GUST << ANIM_VARIANT_SHIFT), // Healing Gust
     BATTLE_ANIM_GUARD, // Bond
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
+    BATTLE_ANIM_RAGNAROK, // Twin Blades
+    BATTLE_ANIM_SPIRE | (2 << ANIM_VARIANT_SHIFT), // Frozen Earth
+    BATTLE_ANIM_NOVA | (1 << ANIM_VARIANT_SHIFT), // Firestorm
+    BATTLE_ANIM_PRISM | (1 << ANIM_VARIANT_SHIFT), // Ice Storm
+    BATTLE_ANIM_FROTH | (1 << ANIM_VARIANT_SHIFT), // Steam Burst
+    BATTLE_ANIM_WHIRLWIND | (1 << ANIM_VARIANT_SHIFT), // Dust Storm
     BATTLE_ANIM_DRAGON_CLOUD, // Dragon Cloud
     BATTLE_ANIM_DEMON_NIGHT, // Demon Night
     BATTLE_ANIM_HELM_SPLITTER, // Helm Splitter
@@ -728,12 +728,12 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_HEAT_WAVE, // Heat Wave
     BATTLE_ANIM_ASTRAL_BLAST | (1 << ANIM_VARIANT_SHIFT) | ANIM_VIEW_REVERSED, // Astral Blast
     BATTLE_ANIM_PLANET_DIVER, // Planet Diver
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
-    0, // ?
+    BATTLE_ANIM_HEAT_WAVE, // Twin Blades Garet's part
+    BATTLE_ANIM_ICE | (2 << ANIM_VARIANT_SHIFT), // Frozen Earth Mia's part
+    BATTLE_ANIM_WHIRLWIND | (1 << ANIM_VARIANT_SHIFT), // Firestorm Ivan's part
+    BATTLE_ANIM_PLASMA | (1 << ANIM_VARIANT_SHIFT), // Ice Storm Ivan's part
+    BATTLE_ANIM_BLAST | (2 << ANIM_VARIANT_SHIFT), // Steam Burst Garet's part
+    BATTLE_ANIM_GAIA | (1 << ANIM_VARIANT_SHIFT), // Dust Storm Isaac's part
     0, // ?
     0, // ?
     0, // ?
@@ -1151,5 +1151,122 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_DEMON_FIRE, // Blood Spark
     BATTLE_ANIM_IMPACT, // Raise Blade
     BATTLE_ANIM_RAGNAROK, // Crimson Judgment
+    BATTLE_ANIM_RAPID_SMASH, // Three Jaws
+    BATTLE_ANIM_IMPACT, // Drag Under
+    BATTLE_ANIM_DEMON_NIGHT, // Black Spray
+    BATTLE_ANIM_GUARD | (1 << ANIM_VARIANT_SHIFT), // Coil
+    BATTLE_ANIM_WISH, // Grow Back
+    BATTLE_ANIM_IMPACT | (1 << ANIM_VARIANT_SHIFT), // Rising Water
+    BATTLE_ANIM_DEMON_NIGHT, // Undertow
+    BATTLE_ANIM_CUTTING_EDGE, // Spine Burst
+    BATTLE_ANIM_IMPACT, // Sluice Grip
+    BATTLE_ANIM_DEMON_NIGHT, // Pipe Water
+    BATTLE_ANIM_WHIRLWIND, // Skim
+    BATTLE_ANIM_IMPACT, // Gulp
+    BATTLE_ANIM_IMPACT | (1 << ANIM_VARIANT_SHIFT), // Cart Slam
+    BATTLE_ANIM_SMOKE_BOMB, // Spilt Grain
+    BATTLE_ANIM_CUTTING_EDGE, // Claw Snap
+    BATTLE_ANIM_MAD_DASH, // Sidelong
+    BATTLE_ANIM_QUAKE, // Trample
+    BATTLE_ANIM_IMPACT | (1 << ANIM_VARIANT_SHIFT), // Rockfall
+    BATTLE_ANIM_THORN, // Root Grip
+    BATTLE_ANIM_BEAR_CLAW, // Hamstring
+    BATTLE_ANIM_WING_FLUTTER, // Cold Feathers
+    BATTLE_ANIM_THORN, // Barbed Snare
+    BATTLE_ANIM_SONIC_WAVE, // Hush
+    BATTLE_ANIM_POISONOUS_BITE, // Slag Sting
+    BATTLE_ANIM_HEAT_WAVE, // Open Furnace
+    BATTLE_ANIM_WICKED_HOWL, // Howl
+    BATTLE_ANIM_CANNIBAL_FANG, // Pick Clean
+    BATTLE_ANIM_SMOKE_BOMB, // Thorn Dust
+    BATTLE_ANIM_GUARD, // Shield Wall
+    BATTLE_ANIM_CUTTING_EDGE, // Claw Lock
+    BATTLE_ANIM_IMPACT, // Stoke
+    BATTLE_ANIM_DELUDE, // Dim
+    BATTLE_ANIM_FROST, // Cold Spark
+    BATTLE_ANIM_SLEEP, // Lullaby
+    BATTLE_ANIM_CUTTING_EDGE, // Pinprick
+    BATTLE_ANIM_STICKY_GOO, // Rust
+    BATTLE_ANIM_MAD_DASH, // Scuttle
+    BATTLE_ANIM_DOUSE, // Foul Spray
+    BATTLE_ANIM_FLYING_ATTACK, // Dive
+    BATTLE_ANIM_IMPACT, // Lamp Swing
+    BATTLE_ANIM_QUAKE, // Cave-In
+    BATTLE_ANIM_NUMBING_STING, // Dry Sting
+    BATTLE_ANIM_GUARD, // Dig In
+    BATTLE_ANIM_FLARE, // Noon
+    BATTLE_ANIM_FLYING_ATTACK, // Stoop
+    BATTLE_ANIM_BIND, // Kneel
+    BATTLE_ANIM_CUTTING_EDGE, // Four Knives
+    BATTLE_ANIM_DEMON_FIRE, // Old Fire
+    BATTLE_ANIM_CURSE, // Broken Oath
+    BATTLE_ANIM_MAD_DASH, // Snatch
+    BATTLE_ANIM_WING_FLUTTER, // Circle
+    BATTLE_ANIM_WARD, // Raise Axe
+    BATTLE_ANIM_GUARD, // On Guard
+    BATTLE_ANIM_MAD_DASH, // Bolt
+    BATTLE_ANIM_DELUDE, // Kick Dust
+    BATTLE_ANIM_QUAKE, // Stamp
+    BATTLE_ANIM_IMPACT, // Swallow
+    BATTLE_ANIM_SLEEP, // Pollen
+    BATTLE_ANIM_STICKY_GOO, // Bramble Lash
+    BATTLE_ANIM_IMPACT, // Bone Club
+    BATTLE_ANIM_BIND, // Bellow
+    BATTLE_ANIM_QUAKE, // Rockfall
+    BATTLE_ANIM_BIND, // Wrap Up
+    BATTLE_ANIM_DELUDE, // Tomb Dust
+    BATTLE_ANIM_FROST, // Cold Hand
+    BATTLE_ANIM_CURSE, // Rattle
+    BATTLE_ANIM_FLARE, // Grave Fire
+    BATTLE_ANIM_NUMBING_STING, // Skull Bolt
+    BATTLE_ANIM_WARD, // Paw the Ground
+    BATTLE_ANIM_MAD_DASH, // Gore
+    BATTLE_ANIM_FLARE, // Hot Iron
+    BATTLE_ANIM_GUARD, // Cloak
+    BATTLE_ANIM_STICKY_GOO, // Tarnish
+    BATTLE_ANIM_NUMBING_STING, // Green Lance
+    BATTLE_ANIM_BIND, // Roar
+    BATTLE_ANIM_IMPACT, // Maul
+    BATTLE_ANIM_NUMBING_STING, // Snake Tail
+    BATTLE_ANIM_CUTTING_EDGE, // Hook
+    BATTLE_ANIM_CUTTING_EDGE, // Reap
+    BATTLE_ANIM_DEMON_FIRE, // Forge Breath
+    BATTLE_ANIM_FLYING_ATTACK, // Carry Off
+    BATTLE_ANIM_DOUSE, // Black Brine
+    BATTLE_ANIM_BIND, // Deep Scream
+    BATTLE_ANIM_IMPACT, // Tail Swing
+    BATTLE_ANIM_NUMBING_STING, // Loose Spines
+    BATTLE_ANIM_IMPACT, // Crush Bite
+    BATTLE_ANIM_DEMON_FIRE, // Gilded Breath
+    BATTLE_ANIM_CUTTING_EDGE, // Tithe
+    BATTLE_ANIM_QUAKE, // Dead Weight
+    BATTLE_ANIM_DELUDE, // Salt Shower
+    BATTLE_ANIM_CUTTING_EDGE, // Rake
+    BATTLE_ANIM_QUAKE, // Dig Under
+    BATTLE_ANIM_QUAKE, // Come Up
+    BATTLE_ANIM_SLEEP, // Beckon
+    BATTLE_ANIM_FLARE, // Harbor Light
+    BATTLE_ANIM_IMPACT, // Deep Bite
+    BATTLE_ANIM_FLYING_ATTACK, // Swoop
+    BATTLE_ANIM_QUAKE, // Roof Drop
+    BATTLE_ANIM_WING_FLUTTER, // Loose Straw
+    BATTLE_ANIM_DELUDE, // Flour Cloud
+    BATTLE_ANIM_FLARE, // Oven Spit
+    BATTLE_ANIM_IMPACT, // Knead
+    BATTLE_ANIM_GUARD, // On Guard
+    BATTLE_ANIM_SWIFT_STRIKE, // Long Thrust
+    BATTLE_ANIM_CUTTING_EDGE, // Coat Sweep
+    BATTLE_ANIM_FLYING_ATTACK, // Falling Blade
+    BATTLE_ANIM_IMPACT, // Pommel
+    BATTLE_ANIM_RAGNAROK, // Last Order
+    BATTLE_ANIM_DRAIN, // Feeding Time
+    BATTLE_ANIM_CUTTING_EDGE, // Tear
+    BATTLE_ANIM_WING_FLUTTER, // Wingbeat
+    BATTLE_ANIM_FLYING_ATTACK, // Dead Drop
+    BATTLE_ANIM_SLEEP, // Red Stare
+    BATTLE_ANIM_QUAKE, // Call the Pack
+    BATTLE_ANIM_IMPACT, // Swallow
+    BATTLE_ANIM_PLANET_DIVER, // Nightfall
+    BATTLE_ANIM_DEMON_FIRE, // Let Them Out
 };
 // clang-format on

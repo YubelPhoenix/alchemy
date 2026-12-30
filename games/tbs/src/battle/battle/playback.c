@@ -354,7 +354,7 @@ void BattlePlayback_Run(void) {
 
         if (events->timer == 0 && events->flags != 0) {
           s32 kind =
-              BattleSprite_GetDefeatSound(Unit_GetFar(events->unitId)->id);
+              BattleSprite_GetDefeatSound(UNIT_KIND(Unit_GetFar(events->unitId)));
 
           if (kind >= 0) {
             kind--;
@@ -370,7 +370,7 @@ void BattlePlayback_Run(void) {
           events->timer = 0;
         if (events->timer == 0) {
           s32 kind =
-              BattleSprite_GetDefeatSound(Unit_GetFar(events->unitId)->id);
+              BattleSprite_GetDefeatSound(UNIT_KIND(Unit_GetFar(events->unitId)));
 
           if (kind >= 0)
             Sound_PlaySongFar(SE_ENEMY_CRY + kind);

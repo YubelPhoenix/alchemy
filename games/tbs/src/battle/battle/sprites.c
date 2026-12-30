@@ -78,7 +78,7 @@ s32 EnemySprite_LoadIntoSlots(s32 unitId) {
   s32 spritePart;
   struct BattleWork *battle = gBattleWork;
   struct Unit *unit = Unit_GetFar(unitId);
-  s32 needsSingleSlot = BattleSprite_IsSmall(unit->id);
+  s32 needsSingleSlot = BattleSprite_IsSmall(UNIT_KIND(unit));
   /* FAKEMATCH(temporary): result cleared a halfword at a time, which keeps
    * spritePart a copy of its register (mov r4, r10); as an s32 set to 0, 1 of
    * 114 instructions differ in tbs-en. */
@@ -92,7 +92,7 @@ s32 EnemySprite_LoadIntoSlots(s32 unitId) {
 
   result.halves[0] = 0;
   result.halves[1] = 0;
-  sprite = BattleSprite_GetSprite(unit->id);
+  sprite = BattleSprite_GetSprite(UNIT_KIND(unit));
 #if ASHFALL_AJA_HD
   // Aja HD: four parts, each in its own single slot, in consecutive slots.
   if (sprite == AJA_HD_SPRITE) {
@@ -131,12 +131,12 @@ s32 EnemySprite_LoadIntoSlots(s32 unitId) {
       break;
 
     {
-      s32 palette = BattleSprite_GetPalette(unit->id);
+      s32 palette = BattleSprite_GetPalette(UNIT_KIND(unit));
       // Each slot owns 16 KB of sprite buffer.
       s32 spriteBuffer = (slot << 14) + (s32)Ram_EnemySpriteSlots;
 
       if (SpriteFrameCache_LoadFar(slot, (u32 *)spriteBuffer,
-                                   sprite + spritePart, palette) == 0)
+                                   spritePart ? SPRITE_RIGHT_HALF(sprite) : sprite, palette) == 0)
         return 0;
     }
 

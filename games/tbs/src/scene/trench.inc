@@ -384,7 +384,7 @@ static void Trench_Initialize(void) {
   struct Actor *leader = Actor_GetById(gSaveBlock.leaderActorId);
   s32 ledge = leader == NULL ? -1 : Trench_Ledge(leader->x.fixed >> 20, leader->z.fixed >> 20);
   sMoth.lit = 0;
-  if (gSaveBlock.entrance != TRENCH_FROM_FIGHT || gSaveBlock.sequenceResult != 1) GameFlag_Clear(FLAG_TRENCH_MOTH_PENDING); /* the result counts the beaten */
+  if (gSaveBlock.entrance != TRENCH_FROM_FIGHT || (gSaveBlock.sequenceResult <= 0 || gSaveBlock.sequenceResult >= 99)) GameFlag_Clear(FLAG_TRENCH_MOTH_PENDING); /* the result counts the beaten, called helpers too */
   if (GameFlag_Get(FLAG_TRENCH_SHELF_OPEN)) Trench_BreakBoards(0);
   if (GameFlag_Get(FLAG_TRENCH_CAGE_LIT)) Trench_DrawLamp(TRENCH_LAMP_CAGED, 1);
   Moth_Sit(ledge < 0 ? 0 : ledge);

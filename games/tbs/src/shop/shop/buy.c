@@ -11,6 +11,12 @@
 
 #define SHOP_STACK_LIMIT 30 ///< maximum quantity accepted by Inventory_AddItem
 
+/// What an item costs here. The Lower Quays' things have been under water, and
+/// their keeper takes a quarter off (Ashfall, scene/drowned_reach.c).
+static s32 Shop_Price(s32 price) {
+  return gSaveBlock.sceneId == (s32)&SceneId_LowerRooms ? price - price / 4 : price;
+}
+
 /// Runs the Buy and Artifacts counters: the player browses the stock seven
 /// items a page, picks one, chooses who gets it and how many, and pays. Checks
 /// room in the bag and coins first, and warns when the party member cannot
@@ -68,7 +74,7 @@ next_page:
       Shop_DrawStock(stockWindow, selectionIndex);
       Shop_DrawMessage(messageWindow, itemId + MsgItemPlainName);
       WindowSprite_RedrawSavedRectFar(priceWindow);
-      Shop_DrawItemPrice(priceWindow, itemId, stockDefinition->price,
+      Shop_DrawItemPrice(priceWindow, itemId, Shop_Price(stockDefinition->price),
                          SHOP_PRICE_KIND_BUY);
     }
     if ((gKeysPressed & KEY_A) != 0) {
@@ -172,7 +178,7 @@ next_page:
         continue;
       }
       Inventory_RemoveFar(unitId, capacitySlot);
-      if ((u32)selectedDefinition->price > gSaveBlock.coins) {
+      if ((u32)Shop_Price(selectedDefinition->price) > gSaveBlock.coins) {
         Sound_PlaySongFar(SE_MENU_CANCEL);
         Shop_ShowKeeperMessageHidingCursor(MsgBuyNotEnoughMoney);
         selectionResult = -1;
@@ -297,7 +303,7 @@ void Shop_DrawStock(struct Window *window, s32 selected) {
           icon->animationStep = highlightFrame;
           icon->sentinel = 253;
         }
-        icon = Shop_CreatePriceSprite(item->price, window, priceX, 0);
+        icon = Shop_CreatePriceSprite(Shop_Price(item->price), window, priceX, 0);
         icon->sentinel = 251;
       }
     }
@@ -568,8 +574,8 @@ s32 Shop_SelectBuyCount(s32 unitId, s32 itemId) {
     }
 
     quantityLimit = SHOP_STACK_LIMIT;
-    if (item->price != 0)
-      quantityLimit = (u32)gSaveBlock.coins / item->price;
+    if (Shop_Price(item->price) != 0)
+      quantityLimit = (u32)gSaveBlock.coins / Shop_Price(item->price);
 
     if (shop->action == SHOP_ACTION_ARTIFACTS) {
       artifactLimit = Item_AdjustCounterFar(itemId, 0);
@@ -587,7 +593,7 @@ s32 Shop_SelectBuyCount(s32 unitId, s32 itemId) {
     shop->mode = 12;
     MenuCursor_Place(0, SHOP_QUANTITY_CURSOR_X, 0x30);
     selectedQuantity =
-        Shop_SelectQuantity(carriedQuantity, quantityLimit, item->price);
+        Shop_SelectQuantity(carriedQuantity, quantityLimit, Shop_Price(item->price));
   }
   return selectedQuantity;
 }
@@ -719,9 +725,9 @@ void Shop_BuyDone(s32 unitId, s32 itemId, s32 quantity) {
   if (lastAddedSlot < remainingQuantity) {
     do {
       lastAddedSlot = Inventory_AddItemFar(unitId, itemId);
-      Party_AdjustCoinsFar(0 - item->price);
+      Party_AdjustCoinsFar(0 - Shop_Price(item->price));
       remainingQuantity -= 1;
-      Party_AdjustShopCreditFar(item->price);
+      Party_AdjustShopCreditFar(Shop_Price(item->price));
       Shop_DrawMoney();
     } while (remainingQuantity != 0);
   }

@@ -3,6 +3,8 @@
 // enemy_ai.c and target_exec.c call it.
 #include "battle_internal.h"
 
+// Undertow, of the Drowned Reach's drains, is the fifth: it fights the same way.
+
 #define FOUR_AIM_STOCK (-1)
 #define IS_PARTY_UNIT(unitId) ((unitId) >= 0 && (unitId) <= ALLY_MAX)
 
@@ -17,7 +19,7 @@ static struct Unit *Four_FindRow(s32 row) {
 
 /// Where a move is in her list, or -1.
 static s32 Four_RequestSlot(struct Unit *unit, struct BattleAction *request) {
-  struct EnemyDefinition *enemy = (struct EnemyDefinition *)Enemy_GetDefinitionFar(unit->id);
+  struct EnemyDefinition *enemy = (struct EnemyDefinition *)Enemy_GetDefinitionFar(UNIT_KIND(unit));
   s32 slot;
 
   if (request->command != COMMAND_ENEMY_ABILITY && request->command != COMMAND_PSYNERGY)
@@ -28,15 +30,16 @@ static s32 Four_RequestSlot(struct Unit *unit, struct BattleAction *request) {
   return -1;
 }
 
-#define IS_FOUR_ID(id) ((id) >= ENEMY_ID_FIRST + ENEMY_ROW_MAKARIA && (id) <= ENEMY_ID_FIRST + ENEMY_ROW_ALECTO)
+#define IS_FOUR_ID(id) ((id) >= ENEMY_ID_FIRST + ENEMY_ROW_MAKARIA && (id) <= ENEMY_ID_FIRST + ENEMY_ROW_UNDERTOW)
 #define FOUR_ROW(unit) ((unit)->id - ENEMY_ID_FIRST - ENEMY_ROW_MAKARIA)
-enum { FOUR_MAKARIA, FOUR_KERES, FOUR_MELINOE, FOUR_ALECTO };
+enum { FOUR_MAKARIA, FOUR_KERES, FOUR_MELINOE, FOUR_ALECTO, FOUR_UNDERTOW };
 /// Slots as in enemies.c, rows 221 to 224. The last of each is what she
 /// prepares; what comes of it is not in her list.
 enum { MAKARIA_LEECH, MAKARIA_ASURA, MAKARIA_OMEN, MAKARIA_BLESSING, MAKARIA_GAIA, MAKARIA_STILL, MAKARIA_MEASURE, FOUR_PREPARE,
        KERES_SONIC = 0, KERES_CYCLONE, KERES_QUICK, KERES_DASH, KERES_TEMPEST, KERES_LIGHT, KERES_CROSSWIND,
        MELINOE_LEECH = 0, MELINOE_STAR, MELINOE_SEAL, MELINOE_FROTH, MELINOE_HOWL, MELINOE_BORROW, MELINOE_DAWN,
-       ALECTO_DIVER = 0, ALECTO_VORPAL, ALECTO_BERSERK, ALECTO_PYROCLASM, ALECTO_SUPERNOVA, ALECTO_REPRISAL, ALECTO_SPARK };
+       ALECTO_DIVER = 0, ALECTO_VORPAL, ALECTO_BERSERK, ALECTO_PYROCLASM, ALECTO_SUPERNOVA, ALECTO_REPRISAL, ALECTO_SPARK,
+       UNDERTOW_JAWS = 0, UNDERTOW_DRAG, UNDERTOW_FROTH, UNDERTOW_PRISM, UNDERTOW_SPRAY, UNDERTOW_COIL, UNDERTOW_GROW };
 /// aiActionIndex: rounds before a move comes again, two bits a slot, from bit
 /// 4; then who last cast (Melinoe), three bits, the party place plus one.
 #define FOUR_WAIT(slot) (4 + (slot) * 2)
@@ -51,18 +54,21 @@ enum { MAKARIA_LEECH, MAKARIA_ASURA, MAKARIA_OMEN, MAKARIA_BLESSING, MAKARIA_GAI
 /// prepares waits until the party has had a whole round to answer, and a stance
 /// lasts to the end of the next.
 #define FOUR_FRESH 16u
-static const u8 sFourWait[4][8] = {
+static const u8 sFourWait[5][8] = {
     {2, 1, 3, 2, 2, 3, 2, 3},
     {1, 2, 1, 1, 2, 2, 2, 3},
     {2, 2, 3, 1, 3, 2, 3, 3},
-    {1, 1, 3, 2, 2, 3, 2, 3}};
-static const u8 sFourWeight[4][8] = {
+    {1, 1, 3, 2, 2, 3, 2, 3},
+    {1, 1, 1, 1, 3, 3, 3, 3}};
+static const u8 sFourWeight[5][8] = {
     {4, 3, 2, 2, 3, 3, 4, 7},
     {4, 3, 3, 3, 2, 3, 3, 6},
     {3, 3, 2, 4, 2, 5, 3, 6},
-    {3, 3, 2, 3, 3, 4, 4, 6}};
-static const u16 sFourRelease[4] = {ABILITY_MAKARIA_FINAL_MERCY, ABILITY_KERES_FATAL_PURSUIT,
-                                    ABILITY_MELINOE_PHANTOM_REQUIEM, ABILITY_ALECTO_CRIMSON_JUDGMENT};
+    {3, 3, 2, 3, 3, 4, 4, 6},
+    {4, 4, 3, 3, 3, 2, 3, 7}};
+static const u16 sFourRelease[5] = {ABILITY_MAKARIA_FINAL_MERCY, ABILITY_KERES_FATAL_PURSUIT,
+                                    ABILITY_MELINOE_PHANTOM_REQUIEM, ABILITY_ALECTO_CRIMSON_JUDGMENT,
+                                    ABILITY_UNDERTOW_FLOOD};
 
 static s32 Four_Raised(struct Unit *member) {
   return (member->attackStage > 0 ? member->attackStage : 0) + (member->defenseStage > 0 ? member->defenseStage : 0) +
@@ -73,7 +79,8 @@ static s32 Four_Raised(struct Unit *member) {
 void Four_BeginRound(void) {
   s32 row, slot;
 
-  for (row = ENEMY_ROW_MAKARIA; row <= ENEMY_ROW_ALECTO; row++) {
+  Half_BeginRound();
+  for (row = ENEMY_ROW_MAKARIA; row <= ENEMY_ROW_UNDERTOW; row++) {
     struct Unit *unit = Four_FindRow(row);
 
     if (unit == 0 || unit->hp <= 0)
@@ -200,6 +207,14 @@ static u32 Four_Useful(struct Unit *unit) {
     if ((unit->aiActionIndex & FOUR_CASTER_BITS) == 0)
       FOUR_NOT(FOUR_PREPARE);
     break;
+  case FOUR_UNDERTOW:
+    if (unit->defenseStage > 0)
+      FOUR_NOT(UNDERTOW_COIL);
+    if (mine > 60)
+      FOUR_NOT(UNDERTOW_GROW);
+    if (!sighted)
+      FOUR_NOT(UNDERTOW_SPRAY);
+    break;
   default:
     if (unit->attackStage > 0)
       FOUR_NOT(ALECTO_BERSERK);
@@ -220,7 +235,7 @@ s32 Four_ChooseSlot(struct Unit *unit, s32 firstPick) {
   s32 slot, total = 0, weight[8], roll, row = FOUR_ROW(unit);
 
   if (!firstPick)
-    return row == FOUR_MAKARIA ? MAKARIA_ASURA : row == FOUR_KERES ? KERES_DASH : row == FOUR_MELINOE ? MELINOE_STAR : ALECTO_VORPAL;
+    return row == FOUR_MAKARIA ? MAKARIA_ASURA : row == FOUR_KERES ? KERES_DASH : row == FOUR_MELINOE ? MELINOE_STAR : row == FOUR_UNDERTOW ? UNDERTOW_DRAG : ALECTO_VORPAL;
   useful = Four_Useful(unit);
   for (slot = 0; slot < 8; slot++) {
     weight[slot] = 0;
@@ -230,7 +245,7 @@ s32 Four_ChooseSlot(struct Unit *unit, s32 firstPick) {
     total += weight[slot];
   }
   if (total == 0)
-    return row == FOUR_MAKARIA ? MAKARIA_ASURA : row == FOUR_KERES ? KERES_DASH : row == FOUR_MELINOE ? MELINOE_FROTH : ALECTO_VORPAL;
+    return row == FOUR_MAKARIA ? MAKARIA_ASURA : row == FOUR_KERES ? KERES_DASH : row == FOUR_MELINOE ? MELINOE_FROTH : row == FOUR_UNDERTOW ? UNDERTOW_JAWS : ALECTO_VORPAL;
   roll = (Battle_RandomFar() & 0xffff) % total;
   for (slot = 0; slot < 7 && roll >= weight[slot]; slot++)
     roll -= weight[slot];
@@ -365,9 +380,30 @@ void Four_After(struct Unit *actor, struct Unit *target, struct BattleTurn *plan
       BattlePlayback_Push(PLAYBACK_REFRESH_UNIT, plan->unitId);
     }
   }
+  /* The water Undertow has drawn up is water: the party's Mercury freezes it, and it does not come. */
+  if (target->id == ENEMY_ID_FIRST + ENEMY_ROW_UNDERTOW && IS_PARTY_UNIT(plan->unitId) && spell && damageDealt > 0 && target->hp > 0 &&
+      (FOUR_STATE(target) & FOUR_CHARGE) != 0 && Ability_Get(plan->abilityId)->element == ELEMENT_MERCURY) {
+    FOUR_STATE(target) &= ~(FOUR_CHARGE | FOUR_FRESH);
+    BattlePlayback_Push(PLAYBACK_MESSAGE, MsgUnderFroze);
+  }
   if (!IS_FOUR_ID(actor->id))
     return;
   switch (plan->abilityId) {
+  case ABILITY_UNDERTOW_RISING_WATER:
+    FOUR_STATE(actor) |= FOUR_CHARGE | FOUR_FRESH;
+    BattlePlayback_Push(PLAYBACK_MESSAGE, MsgUnderTellRising);
+    break;
+  case ABILITY_UNDERTOW_GROW_BACK:
+    amount = actor->hpMax / 14;
+    if (amount > actor->hpMax - actor->hp)
+      amount = actor->hpMax - actor->hp;
+    actor->hp += amount;
+    Unit_RecalculateGaugesFar(plan->unitId);
+    BattlePlayback_Push(PLAYBACK_MESSAGE, MsgUnderGrew);
+    BattlePlayback_Push(PLAYBACK_UNIT_NAME, plan->unitId);
+    BattlePlayback_Push(PLAYBACK_NUMBER, amount);
+    BattlePlayback_Push(PLAYBACK_MESSAGE, MsgHpRecover);
+    break;
   case ABILITY_MAKARIA_STILL_HEART:
     FOUR_STATE(actor) |= FOUR_STANCE | FOUR_FRESH;
     Four_Tell(plan->unitId, MsgFourTellStill);
@@ -450,6 +486,76 @@ void Four_After(struct Unit *actor, struct Unit *target, struct BattleTurn *plan
     }
     break;
   }
+}
+
+/// Its guard is broken: whatever it was getting ready for does not come.
+void Four_Broken(struct Unit *unit) {
+  if (IS_FOUR_ID(unit->id))
+    FOUR_STATE(unit) &= ~(FOUR_CHARGE | FOUR_FRESH | FOUR_STANCE);
+}
+
+/// Jezera's wings and her Demon Night have a power that fits a party of level
+/// 19 and up; she is met beside Vault, at level 8 at most (the author,
+/// 29 December 2026). Until then she strikes with as much as fits.
+s32 Boss_YoungPower(struct Unit *unit, s32 power) {
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_JEZERA && unit->level < 19)
+    return power * unit->level / 22;
+  return power;
+}
+
+/// Bosses who don't fight alone (the author, 29 December 2026: "All our fights
+/// are generally 4vs1"). When a place beside one is empty, and it did not call
+/// last round, it spends a turn filling it, until `most` have come.
+struct BossHelp {
+  s16 boss, helper;
+  u8 places, most; ///< most: 7 at the very most, the bits BOSS_WARDENS has
+  u8 share;        ///< the percent of its HP a newcomer comes with
+};
+static const struct BossHelp sBossHelp[] = {
+    {ENEMY_ROW_CORVUS, ENEMY_ROW_SALT_WARDEN, 2, CORVUS_WARDENS_MAX, 60},
+    {ENEMY_ROW_UNDERTOW, ENEMY_ROW_DRAIN_URCHIN, 2, 3, 80},
+    {ENEMY_ROW_CISTERN_BEAST, 56, 2, 2, 100}, /* Man o' War */
+    {ENEMY_ROW_GAOL_CAPTAIN, ENEMY_ROW_GAOL_GUARD, 2, 2, 80},
+    {ENEMY_ROW_ROYAL_SENTINEL, ENEMY_ROW_NERETH_CROWN_ARMOR, 2, 2, 80},
+    {ENEMY_ROW_SALTMAW, ENEMY_ROW_SALT_LOUSE, 2, 3, 80},
+    {ENEMY_ROW_LAMP_MOTH, ENEMY_ROW_SOOT_MOTH, 2, 4, 80},
+};
+
+static const struct BossHelp *BossHelp_Of(struct Unit *unit) {
+  s32 i;
+
+  for (i = 0; i < (s32)(sizeof(sBossHelp) / sizeof(sBossHelp[0])); i++)
+    if (unit->id == ENEMY_ID_FIRST + sBossHelp[i].boss)
+      return &sBossHelp[i];
+  return 0;
+}
+
+/// The enemies.c row of what comes when it calls, or -1.
+s32 BossHelp_Row(struct Unit *unit) {
+  const struct BossHelp *help = BossHelp_Of(unit);
+
+  return help == 0 ? -1 : help->helper;
+}
+s32 BossHelp_Share(struct Unit *unit) { return BossHelp_Of(unit)->share; }
+
+/// How many places beside it can be filled now.
+s32 BossHelp_Places(struct Unit *unit) {
+  const struct BossHelp *help = BossHelp_Of(unit);
+  s32 index, places;
+
+  if (help == 0 || (BOSS_WIND(unit) & BOSS_CALLED))
+    return 0;
+  places = help->places;
+  for (index = 0; gBattleWork->enemyIds[index] != BATTLE_UNIT_LIST_END; index++) {
+    if (gBattleWork->enemyIds[index] == BATTLE_UNIT_REMOVED)
+      continue;
+    if (Unit_GetFar(gBattleWork->enemyIds[index])->id == ENEMY_ID_FIRST + help->helper &&
+        Unit_GetFar(gBattleWork->enemyIds[index])->hp > 0)
+      places--;
+  }
+  if (places > help->most - BOSS_WARDENS(unit))
+    places = help->most - BOSS_WARDENS(unit);
+  return places > 0 ? places : 0;
 }
 
 /* Where the feet are in each cell of Achlys, Lethe and the four of Namaris,
