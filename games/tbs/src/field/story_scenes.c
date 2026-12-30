@@ -21,6 +21,7 @@
 #include "field/fx_work.h"
 #include "io_reg.h"
 #include "palbuf.h"
+#include "enemy_ids.h"
 #include "heart_campaign.h"
 #include "battle.h"
 #include "farcall/game.h"

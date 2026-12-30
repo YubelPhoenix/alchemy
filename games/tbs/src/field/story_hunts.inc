@@ -188,4 +188,54 @@ void Hunt_Find(s32 hunt, s32 creature) {
   }
   Event_EndFar();
 }
+/* ASKS stays for Runa, below */
+
+/* Runa, who used to hunt: she counts what they have killed, the five hunts and the twelve rare monsters (lines approved 30 December 2026). */
+#define RUNA ACTOR_CAER_RUNA
+static s32 Runa_Count(void) {
+  s32 i, count = GameFlag_GetFar(FLAG_HUNT_WHEELBACK_WON) != 0;
+  for (i = 0; i < 4; i++) count += GameFlag_GetFar(FLAG_HUNT_WON(i)) != 0;
+  for (i = ENEMY_ROW_LONGLEGS; i <= ENEMY_ROW_OLD_GOLD; i++) count += GameFlag_GetFar(i + ENEMY_ID_FIRST - 256 + FLAG_ENEMY_WIDE_BEATEN) != 0;
+  return count;
+}
+static void Runa_Say(s32 message) {
+  Story_Speak(RUNA, message, 0);
+}
+void Runa_Talk(void) {
+  static const u8 needs[] = {2, 6, 11, 17};
+  static const struct HuntLine lines[4][4] = {
+      {{ASKS, (s16)(s32)MSGNO(MsgRunaTwo)}, {V, (s16)(s32)MSGNO(MsgRunaIvan)}, {ASKS, (s16)(s32)MSGNO(MsgRunaFixIt)}, {0, 0}},
+      {{ASKS, (s16)(s32)MSGNO(MsgRunaSix)}, {M, (s16)(s32)MSGNO(MsgRunaMia)}, {ASKS, (s16)(s32)MSGNO(MsgRunaLeg)}, {0, 0}},
+      {{ASKS, (s16)(s32)MSGNO(MsgRunaPassed)}, {G, (s16)(s32)MSGNO(MsgRunaGaret)}, {ASKS, (s16)(s32)MSGNO(MsgRunaNo)}, {0, 0}},
+      {{ASKS, (s16)(s32)MSGNO(MsgRunaAll)}, {I, (s16)(s32)MSGNO(MsgRunaIsaac)}, {ASKS, (s16)(s32)MSGNO(MsgRunaRing)}, {0, 0}}};
+  s32 rank, count = Runa_Count();
+
+  Event_StartFar();
+  Actor_SetAngleTowardFar(RUNA, I, 0);
+  if (!GameFlag_GetFar(FLAG_RUNA_MET)) {
+    Runa_Say(MsgRunaNames);
+    Story_Speak(G, MsgRunaOnThere, 0);
+    Runa_Say(MsgRunaKilled);
+    GameFlag_SetFar(FLAG_RUNA_MET);
+  }
+  for (rank = 0; rank < 4 && GameFlag_GetFar(FLAG_RUNA_GAVE(rank)); rank++) {}
+  if (rank == 4) Runa_Say(MsgRunaSits);
+  else if (count < needs[rank]) Runa_Say(count == 0 ? MsgRunaComeBack : MsgRunaMore);
+  else {
+    Hunt_Lines(lines[rank], RUNA);
+    if (rank >= 2 && PartyInventory_GiveItemFar(rank == 2 ? ITEM_RUNAS_COAT : ITEM_RUNAS_RING, 0) == -1) Runa_Say(MsgVeyraFull);
+    else {
+      if (rank == 0) {
+        Party_AdjustCoinsFar(2000);
+        FieldMessage_ShowFar(MsgRunaCoins, 1);
+      } else if (rank == 1) {
+        Sound_PlaySongFar(MUS_TREASURE_FOUND);
+        FieldMessage_ShowFar(MsgRunaWhistle, 1);
+      }
+      GameFlag_SetFar(FLAG_RUNA_GAVE(rank));
+    }
+  }
+  Event_EndFar();
+}
+#undef RUNA
 #undef ASKS

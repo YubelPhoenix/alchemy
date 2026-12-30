@@ -2,7 +2,7 @@
 light and ribs in the skin of her wings, a shine on her hair, and wings, hair and tail that move while she hangs there. She casts from behind with the arm her own sheet stretches out toward the party.
 Works on persephone.png's own colour numbers; called by kaelen_persephone.py write."""
 import numpy as np
-S,D,L,W,R,B=138,10,38,15,41,40                                            # skin, its shade, lash, white, the red of her eyes, and its darker foot
+S,D,L,W,R,B=138,10,38,138,41,40                                           # skin, its shade, lash, beside the iris (no white: it stood out as a dot, the author, 30 December 2026), the red of her eyes, and its darker foot
 _=None
 EYE=[(S,S,L,L,S,L),(S,S,W,R,S,R),(D,S,W,B,S,S)]                             # the near eye two by two, the far one a lash and a glint, as Golden Sun draws a face turned aside
 FACES={0:(28,13,[(81,S,82,81,S,82,81),(81,S,L,L,S,L,81),(S,S,W,R,S,R,38),(D,S,W,B,S,S,38),(38,D,S,S,S,D,38)]),

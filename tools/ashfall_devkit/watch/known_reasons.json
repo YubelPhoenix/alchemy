@@ -365,9 +365,20 @@
      "Field_FabCathedral: wall 5,8",
      "Field_FabFoundryHeart: gap 10,8"
     ]
+   },
+   {
+    "date": "2026-12-30",
+    "why": "looked at on the overlay: the foot of a barrel in the foundry and the stone under Brenna's anvil, drawn small on their squares",
+    "items": [
+     "Field_FabFoundryHeart: gap 2,12",
+     "Field_FabFoundryHeart: gap 1,4",
+     "Field_FabFoundryHeart: gap 18,4",
+     "Field_FabFoundryHeart: gap 19,4",
+     "Field_FabBrennaForge: gap 6,7"
+    ]
    }
   ],
-  "sha": "f5402003ecc97b6d0cce8dcda285c5c50de9caec"
+  "sha": "295feb37f4a008aee5621e46345a8a7d6029a89e"
  },
  "cutpictures_known.json": {
   "accepted": [
@@ -414,9 +425,17 @@
      "Field_FabFoundry: 161 found",
      "Field_FabFoundryHeart: 13 found"
     ]
+   },
+   {
+    "date": "2026-12-30",
+    "why": "the statues, candles and flower pots of the cathedral and the crates of the foundry stand on their own square; looked at on the overlay",
+    "items": [
+     "Field_FabCathedral: 149 found",
+     "Field_FabFoundryHeart: 19 found"
+    ]
    }
   ],
-  "sha": "f21db3831972be470bb45f52ad678d24e086d79f"
+  "sha": "5c85e2a32821d251d6ed6f053be2c9859b867ed0"
  },
  "sweep_known.json": {
   "accepted": [],

@@ -4175,6 +4175,9 @@
 #define FLAG_BRENNA_MET 0xdc9
 #define FLAG_FORGE_COOLED 0xdca
 #define FLAG_FORGE_HAS(n) (0xdcb + (n))
+/// Runa, the old hunter by the notice board: they have met; and what she has given, 0 to 3 (coins, her whistle, her coat, her ring).
+#define FLAG_RUNA_MET 0xdd7
+#define FLAG_RUNA_GAVE(n) (0xdd8 + (n))
 /// Duskwatch, in Namaris: the guard has let them in; they know about the coat; Mia has asked the man in the square; the fight with Melinoe is on; it is won and
 /// everybody knows how long there is; Pim has his doll and a bed; Bram has brought the party over.
 #define FLAG_DUSK_GATE 0xd40

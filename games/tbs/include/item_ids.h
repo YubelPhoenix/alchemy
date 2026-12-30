@@ -143,6 +143,8 @@ enum ItemId {
   ITEM_DEEP_ROD = 0x47, ///< Ashfall: Brenna's
   ITEM_THORN_AXE = 0x29, ///< Ashfall: Brenna's
   ITEM_GOLDSCALE_SWORD = 0x48, ///< Ashfall: Brenna's
+  ITEM_RUNAS_COAT = 0x65, ///< Ashfall: eleven of the big ones
+  ITEM_RUNAS_RING = 0x66, ///< Ashfall: all seventeen
   ITEM_LONG_PLUME = 0xd0,
   ITEM_BRIAR_HEART = 0xd1,
   ITEM_GRUMMS_TUSK = 0xd2,

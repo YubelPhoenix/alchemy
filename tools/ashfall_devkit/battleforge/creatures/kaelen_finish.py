@@ -2,7 +2,7 @@
 Her back cast only her upper body moves"). The sheet's skin and plum went grey in the battle colours: her faces are set again in skin with green eyes, her hair, sash and coat move as she breathes,
 and as she casts the sword is up in her hand, from the front and from behind alike. Works on kaelen.png's own colour numbers; called by kaelen_persephone.py write."""
 import numpy as np
-SKIN,SHADE,LASH,WHITE,GREEN,LINE=138,10,217,15,85,218
+SKIN,SHADE,LASH,WHITE,GREEN,LINE=138,10,217,138,85,218          # no white beside the iris: it stood out as a dot (the author, 30 December 2026)
 HAIR=(11,60,102,211,10,180)
 #   what each row of a face holds, from this square on; None leaves what is there
 _=None

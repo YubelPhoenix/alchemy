@@ -157,13 +157,14 @@ s32 Encounter_ResolveWorldMapZoneAndBackdrop(void *pos) {
 #include "enemy_ids.h"
 #include "rares.inc"
 /// One encounter in forty is the zone's rare monster instead, one in a hundred
-/// and twenty once it has been beaten; with the music of a boss.
+/// and twenty once it has been beaten, twice that with Runa's whistle; with the
+/// music of a boss.
 static s32 Encounter_Rare(s32 zone) {
   u32 i;
 
   for (i = 0; i < sizeof(sRares) / sizeof(sRares[0]); i++)
     if (zone >= sRares[i].from && zone <= sRares[i].to) {
-      if (Random16() >= (GameFlag_GetFar(sRares[i].row + ENEMY_ID_FIRST - 256 + FLAG_ENEMY_WIDE_BEATEN) ? 65536 / 120 : 65536 / 40))
+      if (Random16() >= (GameFlag_GetFar(sRares[i].row + ENEMY_ID_FIRST - 256 + FLAG_ENEMY_WIDE_BEATEN) ? 65536 / 120 : 65536 / 40) << (GameFlag_GetFar(FLAG_RUNA_GAVE(1)) != 0))
         return 0;
       gSaveBlock.battleMusic = zone >= 132 && zone < 148 ? MUS_NERETH_BOSS : MUS_BOSS_BATTLE;
       return sRares[i].formation;

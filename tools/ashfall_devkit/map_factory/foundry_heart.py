@@ -12,6 +12,15 @@ W, H = 21, 19; art, recolour = D.art, D.recolour; MID = (168, 104)          # th
 RUNS = [((168, 48), MID), ((40, 104), MID), (MID, (296, 104)), ((72, 48), (72, 104)), ((264, 48), (264, 104)), ((104, 104), (104, 168)), ((232, 104), (232, 168)), ((40, 168), (104, 168)), ((232, 168), (296, 168))]
 
 
+def furniture():
+    """(picture, square x, the lowest square it stands on)"""
+    from bleakwatch_rooms import CRATE, KEG
+    from tla_import import Place
+    from weighhouse import alone, piece
+    f = Place(252, 0, 0, 64, 64); s = lambda h, l, s_: (.07, l * .52, .40); crate, keg = recolour(alone(piece(f, *CRATE)), s), recolour(alone(piece(f, *KEG)), s)
+    return [(crate, 1, 14), (keg, 3, 15), (keg, 1, 15), (keg, 2, 12), (crate, 17, 15), (crate, 18, 13), (keg, 16, 15), (keg, 1, 4), (keg, 19, 4), (keg, 18, 4)]
+
+
 def compose():
     low = np.zeros((H * 16, W * 16, 4), np.uint8); low[..., 3] = 255; low[..., :3] = (8, 8, 16); b = F.brick()
     f = recolour(np.tile(art(196, (16, 16, 18, 18)), (8, 10, 1)), F.iron); low[48:256, 16:320] = f[:208, :304]; low[256:H * 16, 144:192] = f[:H * 16 - 256, :48]; low[48:54, 16:320, :3] = (low[48:54, 16:320, :3] * .55).astype(np.uint8)
@@ -31,6 +40,8 @@ def compose():
     bars = pit & ((X - MID[0]) % 9 < 2); low[bars, :3] = (48, 32, 32); bars = pit & ((Z - MID[1]) % 9 < 2); low[bars, :3] = (64, 40, 40)
     for x in (16, 317): low[48:256, x:x + 3, :3] = (16, 16, 24)
     low[253:256, 16:144, :3] = low[253:256, 192:320, :3] = (16, 16, 24); ev = np.full((H, W), 255); ev[3:16, 1:20] = 0; ev[16:, 9:12] = 0; ev[H - 1, 9:12] = 1
+    for what, x, z in furniture():                                       # what was left along the walls when the fires were lit
+        a = what; h, w = a.shape[:2]; dim = a.copy(); m = a[..., 3] > 0; Zc = z * 16 + 16 - h; Xc = x * 16; q = low[Zc:Zc + h, Xc:Xc + w]; q[m] = dim[m]; ev[z - (h > 24):z + 1, x:x + -(-w // 16)] = 255
     for z in range(H):
         for x in range(W):
             if (r[z * 16:z * 16 + 16, x * 16:x * 16 + 16] < 38).mean() > .35: ev[z, x] = 255

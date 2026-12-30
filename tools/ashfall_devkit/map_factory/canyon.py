@@ -9,10 +9,13 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter
 import deepberth as D
 import violet_forest as V
 import canyon_plan as P
+from duskwatch import lifted
 
 W, H = P.W, P.H
 art, recolour, over = D.art, D.recolour, D.over
 FACE = 8                                                              # rows of rock before the dark
+
+FIRS = ((11, 48), (25, 50), (31, 47), (39, 50), (20, 47), (12, 32), (25, 33), (35, 34), (21, 20), (8, 20), (41, 20), (15, 6), (31, 5), (20, 4))
 
 
 def rock(h, l, s):
@@ -59,6 +62,7 @@ def ground(X, Z):
 
 
 def compose():
+    D.W, D.H = W, H
     keep, walls = solid(); keep |= walls; m = keep.reshape(H, 16, W, 16).mean((1, 3)) > .82; m &= walls.reshape(H, 16, W, 16).mean((1, 3)) < .1; Z, X = np.mgrid[:H * 16, :W * 16] / 16 + 1 / 32; low = np.zeros((H * 16, W * 16, 4), np.uint8); low[..., 3] = 255; low[..., :3] = (8, 8, 24)
     wall = face(W * 16, H * 16); depth = np.zeros(keep.shape, int)                      # how far below the rim of the ledge above
     for y in range(1, H * 16): depth[y] = np.where(keep[y], 0, np.where((depth[y - 1] > 0) | keep[y - 1], depth[y - 1] + 1, 0))
@@ -89,6 +93,12 @@ def compose():
         if ev[z, x] == 0:
             for q in (low, done, pristine): over(q, bo, x * 16, z * 16)
             ev[z, x] = dev[z, x] = 255
+    fir = recolour(lifted(art(127, (20, 11, 23, 16))), lambda h, l, s: (.62, l * .86, .3) if l > .6 else (.60, l * .55, .34) if h > .3 else (.07, l * .55, .3)); special = np.argwhere((ev >= 60) & (ev < 200) | (dev >= 60) & (dev < 200))
+    fir = fir[:np.nonzero(fir[..., 3].any(1))[0].max() + 1]                    # its foot, and nothing empty under it
+    for x, z in sorted(FIRS, key=lambda q: q[1]):                            # firs, stunted, where there is ground enough for a root
+        if ev[z, x] or dev[z, x] or (np.abs(special - (z, x)).max(1) < 2).any(): print('no room for a fir at', x, z); continue
+        for q in (low, done, pristine): over(q, fir, x * 16 - 16, z * 16 + 12 - fir.shape[0])
+        ev[z, x] = dev[z, x] = 255
     crowns, tr = (V.crown(), V.crown(True)), V.trunk();
     n = np.random.default_rng(2)
     for z in range(2, H + 3, 2):                                             # trees along the canyon's rim

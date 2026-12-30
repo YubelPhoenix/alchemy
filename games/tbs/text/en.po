@@ -907,11 +907,11 @@ msgstr "Keeps out the wet, and the cold"
 
 msgctxt "message"
 msgid "00218"
-msgstr "?"
+msgstr "Agility +20, HP +40"
 
 msgctxt "message"
 msgid "00219"
-msgstr "?"
+msgstr "Weapons Unleash more often"
 
 msgctxt "message"
 msgid "00220"
@@ -1984,11 +1984,11 @@ msgstr "{article_class:2}Saltweave Coat"
 
 msgctxt "message"
 msgid "00487"
-msgstr "?"
+msgstr "{article_class:7}Runa's Coat"
 
 msgctxt "message"
 msgid "00488"
-msgstr "?"
+msgstr "{article_class:7}Runa's Ring"
 
 msgctxt "message"
 msgid "00489"
@@ -6067,31 +6067,31 @@ msgstr "Restore HP to all allies."
 
 msgctxt "message"
 msgid "01491"
-msgstr "Share damage with one ally."
+msgstr "Isaac takes half of an ally's hits."
 
 msgctxt "message"
 msgid "01492"
-msgstr "With Garet. Takes both turns."
+msgstr "Strike together with Garet."
 
 msgctxt "message"
 msgid "01493"
-msgstr "With Mia. Takes both turns."
+msgstr "Strike together with Mia."
 
 msgctxt "message"
 msgid "01494"
-msgstr "With Ivan. Takes both turns."
+msgstr "Strike together with Ivan."
 
 msgctxt "message"
 msgid "01495"
-msgstr "With Ivan. Takes both turns."
+msgstr "Strike together with Ivan."
 
 msgctxt "message"
 msgid "01496"
-msgstr "With Garet. Takes both turns."
+msgstr "Strike together with Garet."
 
 msgctxt "message"
 msgid "01497"
-msgstr "With Isaac. Takes both turns."
+msgstr "Strike together with Isaac."
 
 msgctxt "message"
 msgid "01498"
@@ -81161,15 +81161,15 @@ msgstr "{argument_actor_name:1} burns for {argument_signed_number} damage!"
 
 msgctxt "MsgAddedBond"
 msgid "15852"
-msgstr "{argument_actor_name:1} will share the pain!"
+msgstr "{argument_actor_name:1} now splits damage with the caster!"
 
 msgctxt "MsgAddedBondEnd"
 msgid "15853"
-msgstr "{argument_actor_name:1} stands alone again."
+msgstr "{argument_actor_name:1} no longer splits damage."
 
 msgctxt "MsgAddedShare"
 msgid "15854"
-msgstr "{argument_actor_name:1} takes {argument_signed_number} of it!"
+msgstr "{argument_actor_name:1} takes the other half: {argument_signed_number}!"
 
 msgctxt "MsgAddedFrozen"
 msgid "15855"
@@ -84630,3 +84630,83 @@ msgstr "You can't carry it. Make\nsome room first.{end_wait}"
 msgctxt "MsgBrennaNothing"
 msgid "16719"
 msgstr "Bring me something good\nand I'll make you a weapon.{end_wait}"
+
+msgctxt "MsgRunaNames"
+msgid "16720"
+msgstr "I used to hunt. Now I sit\nhere and write names down.{end_wait}"
+
+msgctxt "MsgRunaOnThere"
+msgid "16721"
+msgstr "Are we on there?{end_wait}"
+
+msgctxt "MsgRunaKilled"
+msgid "16722"
+msgstr "Did you kill anything?{end_wait}"
+
+msgctxt "MsgRunaComeBack"
+msgid "16723"
+msgstr "Come back when you have.{end_wait}"
+
+msgctxt "MsgRunaMore"
+msgid "16724"
+msgstr "That's not enough yet.\nCome back later.{end_wait}"
+
+msgctxt "MsgRunaTwo"
+msgid "16725"
+msgstr "Two big ones. I'll write\nyou down.{end_wait}"
+
+msgctxt "MsgRunaIvan"
+msgid "16726"
+msgstr "You spelled Garet wrong.{end_wait}"
+
+msgctxt "MsgRunaFixIt"
+msgid "16727"
+msgstr "Kill some more and I'll\nfix it.{end_wait}"
+
+msgctxt "MsgRunaSix"
+msgid "16728"
+msgstr "Six. I stopped at nine.{end_wait}"
+
+msgctxt "MsgRunaMia"
+msgid "16729"
+msgstr "Why did you stop?{end_wait}"
+
+msgctxt "MsgRunaLeg"
+msgid "16730"
+msgstr "It bit my leg. Take my\nwhistle. I don't use it.{end_wait}"
+
+msgctxt "MsgRunaPassed"
+msgid "16731"
+msgstr "You passed me. I don't\nlike that. Take my coat.{end_wait}"
+
+msgctxt "MsgRunaGaret"
+msgid "16732"
+msgstr "Did you fix my name?{end_wait}"
+
+msgctxt "MsgRunaNo"
+msgid "16733"
+msgstr "No.{end_wait}"
+
+msgctxt "MsgRunaAll"
+msgid "16734"
+msgstr "That's all of them. There's\nnothing left to write.{end_wait}"
+
+msgctxt "MsgRunaIsaac"
+msgid "16735"
+msgstr "What will you do now?{end_wait}"
+
+msgctxt "MsgRunaRing"
+msgid "16736"
+msgstr "Sit here. I like it. Take\nthe ring.{end_wait}"
+
+msgctxt "MsgRunaSits"
+msgid "16737"
+msgstr "You got all of them. I'm\nstill going to sit here.{end_wait}"
+
+msgctxt "MsgRunaCoins"
+msgid "16738"
+msgstr "You got 2000 coins.{end_wait}"
+
+msgctxt "MsgRunaWhistle"
+msgid "16739"
+msgstr "You got Runa's whistle.\nRare monsters will show up\nmore often.{end_wait}"

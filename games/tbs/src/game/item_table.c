@@ -1105,10 +1105,27 @@ const struct ItemDefinition gItem_DefinitionTable[] = {
         .element = ELEMENT_NONE,
         .effects = {{.kind = EQUIP_EFFECT_ADD_MERCURY_RESIST, .amount = 40}, {.kind = EQUIP_EFFECT_ADD_HP_REGEN, .amount = 8}},
     },
-    // ?
-    {0},
-    // ?
-    {0},
+    // Runa's Coat (Ashfall), for eleven of the big ones (Runa_Talk)
+    {
+        .price = 22000,
+        .type = ITEM_TYPE_ARMOR,
+        .flags = ITEM_RARE,
+        .equipMask = 0xff,
+        .icon = 60,
+        .secondaryBonus = 50,
+        .element = ELEMENT_NONE,
+        .effects = {{.kind = EQUIP_EFFECT_ADD_AGILITY, .amount = 20}, {.kind = EQUIP_EFFECT_ADD_HP, .amount = 40}},
+    },
+    // Runa's Ring (Ashfall), for all seventeen
+    {
+        .price = 24000,
+        .type = ITEM_TYPE_RING,
+        .flags = ITEM_RARE,
+        .equipMask = 0xff,
+        .icon = 163,
+        .element = ELEMENT_NONE,
+        .effects = {{.kind = EQUIP_EFFECT_ADD_UNLEASH_CHANCE, .amount = 20}},
+    },
     // One-Piece Dress
     {
         .price = 25,

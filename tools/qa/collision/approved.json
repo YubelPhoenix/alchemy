@@ -113,12 +113,17 @@
   ]
  },
  "Canyon": {
-  "map_sha256": "ab2706c763b5894c18d78b07ab8004791343cab732ffbaf17e859ca57365528f",
-  "reason": "the two squares at the head of the cut bridge, which the bridge opens",
+  "map_sha256": "70da47a08b459ef15ad8bf10c2a6ae0e1386ce4d93b141205fa6c4f52c747eda",
+  "reason": "firs, stones and posts block where they stand; overlay looked at 30 December, block now under the trunk",
   "reviewed": [
    "phantom 23,9",
    "phantom 24,9"
   ]
+ },
+ "Cathedral": {
+  "map_sha256": "580a78ff1b3c52220adc8590d5334590f93318423560b55264fc4dce65178640",
+  "reason": "kings, candles, flowers and buckets block; looked at on the overlay and walked in the game",
+  "reviewed": []
  },
  "Duskwatch": {
   "map_sha256": "febe28a2b6f0d72bc868c97029c6e2379559684fdd934d2a41c71cc02aa8315f",
@@ -311,6 +316,16 @@
    "same_level_wall 29,29,30,29",
    "same_level_wall 29,30,30,30",
    "same_level_wall 29,31,30,31"
+  ]
+ },
+ "FoundryHeart": {
+  "map_sha256": "5128c433f250e69e1596da652647d497b66336543f14a163a6736b2e1a4b70e1",
+  "reason": "crates and kegs block; looked at on the overlay and walked in the game",
+  "reviewed": [
+   "phantom 18,13",
+   "phantom 19,12",
+   "phantom 2,13",
+   "phantom 2,14"
   ]
  },
  "GaolArchive": {

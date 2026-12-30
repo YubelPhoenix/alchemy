@@ -182,7 +182,7 @@ void BattleUnit_ResetGuardLevels(void);
 s32 BattleFlee_CheckSuccess(void);
 s32 Battle_BuildUnitActions(struct BattleAction *entries);
 s32 Battle_BuildOpponentActions(struct BattleAction *entries);
-void BattleTurnOrder_Sort(struct BattleAction *entries, s32 count);
+s32 BattleTurnOrder_Sort(struct BattleAction *entries, s32 count);
 s32 Battle_AppendLinkedActions(struct BattleAction *actions, s32 count);
 void Palette_CopyBanksWithBrightnessOffset(s32 offset);
 s32 Battle_GatherActions(struct BattleAction *actions);

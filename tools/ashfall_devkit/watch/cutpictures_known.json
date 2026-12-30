@@ -98,7 +98,7 @@
  "Field_EditorBlackmereFamilyHome": 8,
  "Field_FabMirehaven": 42,
  "Field_FabSaltVein": 80,
- "Field_FabVeylanStorehouse": 4,
+ "Field_FabVeylanStorehouse": 3,
  "Field_EditorKalaySurveyFloodedOriginal": 21,
  "Field_VeilrestKitchen": 6,
  "Field_FabMoonlightWestHome": 6,
@@ -135,9 +135,9 @@
  "Field_FabDuskwatch": 167,
  "Field_FabVioletForest": 132,
  "Field_FabSolace": 34,
- "Field_FabCathedral": 130,
+ "Field_FabCathedral": 149,
  "Field_FabSunRoom": 9,
  "Field_FabFoundry": 161,
- "Field_FabFoundryHeart": 13,
+ "Field_FabFoundryHeart": 19,
  "Field_FabBrennaForge": 5
 }
