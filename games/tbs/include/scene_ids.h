@@ -706,6 +706,7 @@ extern char SceneId_DuskwatchRooms;
 extern char SceneId_VioletForest;
 extern char SceneId_Solace;
 extern char SceneId_SolaceHut;
+extern char SceneId_Canyon;
 extern char SceneId_SilentThreshold;
 extern char SceneId_ThresholdStones;
 extern char SceneId_LaidTable;

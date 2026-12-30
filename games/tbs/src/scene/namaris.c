@@ -40,6 +40,7 @@ static void Dusk_Gate(void) { STORY_CALL(Dusk_TheGate, (void))() STORY_CALL_END;
 static void Dusk_TurnedAway(void) { STORY_CALL(Dusk_NotTonight, (void))() STORY_CALL_END; }
 static void Dusk_WarmRoom(void) { STORY_CALL(Dusk_TheCoat, (void))() STORY_CALL_END; }
 static void Dusk_Man(void) { STORY_CALL(Dusk_TalkToMan, (void))() STORY_CALL_END; }
+static void Dusk_Woman(void) { STORY_CALL(Dusk_TalkToWoman, (void))() STORY_CALL_END; }
 static void Dusk_Pim(void) { STORY_CALL(Dusk_TalkToPim, (void))() STORY_CALL_END; }
 static void Dusk_Won(void) { STORY_CALL(Dusk_FourDays, (void))() STORY_CALL_END; }
 static void Dusk_Gauge(void) {
@@ -125,7 +126,7 @@ static const struct Trigger sTownTriggers[] = {
 };
 static const struct Trigger sRoomTriggers[] = {
     {TRIGGER_RAISED, DUSK_WARM_ROOM, CONDITION_ALWAYS, EVENT(Dusk_WarmRoom)}, OUT(2), OUT(3),
-    TALK(ACTOR_WARM_WOMAN, FLAG_DUSK_WON, MSGNO(MsgDuskWomanIdle)), TALK(ACTOR_WARM_WOMAN, IF_FLAG_SET(FLAG_DUSK_WON), MSGNO(MsgDuskWomanAfter)),
+    TALK(ACTOR_WARM_WOMAN, FLAG_DUSK_WON, MSGNO(MsgDuskWomanIdle)), TALK(ACTOR_WARM_WOMAN, IF_FLAG_SET(FLAG_DUSK_WON), EVENT(Dusk_Woman)),
     TALK(ACTOR_WARM_PIM, CONDITION_ALWAYS, MSGNO(MsgDuskPimAfter)), TALK(ACTOR_DUSK_INNKEEPER, CONDITION_ALWAYS, EVENT(Dusk_Innkeeper)), {TRIGGERS_END},
 };
 const struct SceneEntrance *Scene_GetEntrances(void) { return IN_ROOMS ? sRoomEntrances : sTownEntrances; }

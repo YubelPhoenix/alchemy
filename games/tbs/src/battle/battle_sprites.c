@@ -1454,5 +1454,19 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .heavyImpact = 1,
         .defeatSound = 1,
     },
+    // Enemy id 241: Cliff Ape (creatures/canyon.py).
+    {
+        .animation = 734,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 242: Frost Trunk, the same way.
+    {
+        .animation = 735,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
 };
 // clang-format on

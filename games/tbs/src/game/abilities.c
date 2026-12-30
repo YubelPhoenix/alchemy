@@ -5284,6 +5284,24 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 7,
         .power = 10,
     },
+    // Rockfall. Cliff Ape: a piece of the ledge, and whoever it lands beside.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_STUN,
+        .range = 3,
+        .power = 9,
+    },
+    // Root Grip. Frost Trunk: it holds on, and lives on what it holds.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_VENUS,
+        .effect = ABILITY_EFFECT_DRAIN_HALF_HP,
+        .range = 1,
+        .power = 12,
+    },
 };
 // clang-format on
 

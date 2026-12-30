@@ -161,6 +161,11 @@ static const u16 sDrainShare[][4] = {
     {138, 98, 118, 72}, // Pipe Snail
 };
 
+/// Ropewalk Canyon's, the same way.
+static const u16 sCanyonShare[][4] = {
+    {150, 116, 98, 96}, // Cliff Ape
+    {190, 100, 128, 66}, // Frost Trunk
+};
 /// The Cascade Grotto's, the same way.
 static const u16 sFallsShare[][4] = {
     {78, 84, 96, 130}, // Falls Heron
@@ -379,7 +384,9 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     Nereth_MatchParty(unit, sDrainShare[index - ENEMY_ROW_UNDERTOW]);
   if (index >= ENEMY_ROW_FALLS_HERON && index <= ENEMY_ROW_GROTTO_MAW)
     Nereth_MatchParty(unit, sFallsShare[index - ENEMY_ROW_FALLS_HERON]);
-  if (index >= ENEMY_ROW_WHEELBACK && index <= ENEMY_ROW_LAST)
+  if (index >= ENEMY_ROW_CLIFF_APE && index <= ENEMY_ROW_FROST_TRUNK)
+    Nereth_MatchParty(unit, sCanyonShare[index - ENEMY_ROW_CLIFF_APE]);
+  if (index == ENEMY_ROW_WHEELBACK)
     Nereth_MatchParty(unit, sHuntShare[index - ENEMY_ROW_WHEELBACK]);
   if (index == ENEMY_ROW_JEZERA)
     Jezera_MatchParty(unit);
@@ -387,6 +394,12 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 7]);
   if (index == ENEMY_ROW_ROYAL_SENTINEL)
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 1]);
+  /* At Ropewalk Canyon they are two. */
+  if (GameFlag_Get(FLAG_CANYON_PENDING) && (index == ENEMY_ROW_KERES || index == ENEMY_ROW_MELINOE)) {
+    unit->baseHp = unit->baseHp * 40 / 100;
+    unit->baseAttack = unit->baseAttack * 70 / 100;
+    unit->hp = unit->hpMax = unit->baseHp;
+  }
   /* By the boat at Reedhaven there are three of them. */
   if (GameFlag_Get(FLAG_HAVEN_STEWARD_PENDING) && (index == ENEMY_ROW_MAELIS || index == ENEMY_ROW_KINGS_SOLDIER)) {
     unit->baseHp = unit->baseHp * (index == ENEMY_ROW_MAELIS ? 56 : 44) / 100;
@@ -422,7 +435,8 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index == ENEMY_ROW_KINGS_SOLDIER ? MsgEnemyKingsSoldier
                            : index >= ENEMY_ROW_MAKARIA && index <= ENEMY_ROW_ALECTO ? MsgEnemyMakaria + index - ENEMY_ROW_MAKARIA
                            : index >= ENEMY_ROW_FALLS_HERON && index <= ENEMY_ROW_GROTTO_MAW ? MsgEnemyFallsHeron + index - ENEMY_ROW_FALLS_HERON
-                           : index >= ENEMY_ROW_WHEELBACK && index <= ENEMY_ROW_LAST ? MsgEnemyWheelback + index - ENEMY_ROW_WHEELBACK
+                           : index == ENEMY_ROW_WHEELBACK ? MsgEnemyWheelback
+                           : index >= ENEMY_ROW_CLIFF_APE && index <= ENEMY_ROW_FROST_TRUNK ? MsgEnemyCliffApe + index - ENEMY_ROW_CLIFF_APE
                            : index >= ENEMY_ROW_UNDERTOW && index <= ENEMY_ROW_PIPE_SNAIL ? MsgEnemyUndertow + index - ENEMY_ROW_UNDERTOW
                            : index >= ENEMY_ROW_ACHLYS && index <= ENEMY_ROW_NEMESIS ? MsgEnemyAchlys + index - ENEMY_ROW_ACHLYS
                            : index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_NERETH_RAPTOR ? MsgEnemyNerethWolf + index - ENEMY_ROW_NERETH_WOLF

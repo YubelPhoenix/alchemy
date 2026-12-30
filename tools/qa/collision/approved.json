@@ -112,6 +112,14 @@
    "phantom 36,27"
   ]
  },
+ "Canyon": {
+  "map_sha256": "ab2706c763b5894c18d78b07ab8004791343cab732ffbaf17e859ca57365528f",
+  "reason": "the two squares at the head of the cut bridge, which the bridge opens",
+  "reviewed": [
+   "phantom 23,9",
+   "phantom 24,9"
+  ]
+ },
  "Duskwatch": {
   "map_sha256": "b7ba7467ea84e58dc448c123b0b1a4905724ea03fdee08c8363a96cd967ff8fb",
   "reason": "the map's own edge all round, the row between the columns, and the skirts of two firs",

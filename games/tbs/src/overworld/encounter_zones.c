@@ -932,5 +932,12 @@ const struct EncounterZone gEncounterZones[] = {
         .enemies = {FORMATION_FALLS_HERONS, FORMATION_GROTTO_MAW_HERONS, FORMATION_GROTTO_LAMPS, FORMATION_GROTTO_MAWS},
         .weights = {4, 4, 3, 2},
     },
+    // 143: Ropewalk Canyon.
+    {
+        .rate = 40,
+        .level = 36,
+        .enemies = {FORMATION_CLIFF_APES, FORMATION_TRUNK_APE, FORMATION_APE_HERONS, FORMATION_FROST_TRUNKS},
+        .weights = {4, 4, 3, 2},
+    },
 };
 // clang-format on

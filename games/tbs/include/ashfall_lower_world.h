@@ -46,7 +46,7 @@ enum LowerWorldPlace {
   LOWER_BLEAKWATCH, LOWER_MIREHAVEN, LOWER_THRESHOLD,
   LOWER_DEEP_BERTH, LOWER_SHOAL_MARKET, LOWER_LOCKWORKS,
   LOWER_LAST_QUAYS, LOWER_UNDERTOW, LOWER_INFIRMARY, LOWER_HIGH_ROOST, LOWER_REEDHAVEN, LOWER_GROTTO,
-  LOWER_DUSKWATCH, LOWER_SOLACE, LOWER_PLACE_COUNT
+  LOWER_DUSKWATCH, LOWER_SOLACE, LOWER_CANYON, LOWER_PLACE_COUNT
 };
 /* Eight flags stand together; the four places after them have a second row, eight a third, the rest a fourth. */
 #define LOWER_WORLD_FOUND_FLAG(place) ((place) < 8 ? FLAG_LOWER_WORLD_FOUND_FIRST + (place) : \
@@ -85,6 +85,9 @@ enum LowerWorldPlace {
 /* Solace-Terrace, on the open ground past the forest. */
 #define SOLACE_X 12740
 #define SOLACE_Z 1616
+/* Ropewalk Canyon, east along the same shore. */
+#define CANYON_X 12880
+#define CANYON_Z 1628
 /* Where Bram puts the party ashore, and their ship beside them (worldforge/nereth_landings.py: ashore is six cells north of the water). */
 #define NAMARIS_BERTH_X 13016
 #define NAMARIS_BERTH_Z 2028

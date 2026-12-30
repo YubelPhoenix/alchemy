@@ -83254,3 +83254,115 @@ msgstr "The bed's made.{end_wait}"
 msgctxt "MsgSolaceSoup"
 msgid "16375"
 msgstr "The soup is frozen.{end_wait}"
+
+msgctxt "MsgCanyonName"
+msgid "16376"
+msgstr "Ropewalk Canyon"
+
+msgctxt "MsgTellFound"
+msgid "16377"
+msgstr "We found where they sent\nhim.{end_wait}"
+
+msgctxt "MsgTellEating"
+msgid "16378"
+msgstr "Is he eating?{end_wait}"
+
+msgctxt "MsgTellNobody"
+msgid "16379"
+msgstr "There's nobody there. I'm\nsorry.{end_wait}"
+
+msgctxt "MsgTellColor"
+msgid "16380"
+msgstr "What color was his blanket?{end_wait}"
+
+msgctxt "MsgTellRed"
+msgid "16381"
+msgstr "Red.{end_wait}"
+
+msgctxt "MsgTellGave"
+msgid "16382"
+msgstr "I gave him that one.{end_wait}"
+
+msgctxt "MsgCanyonClosed"
+msgid "16383"
+msgstr "You again. The bridge is\nclosed.{end_wait}"
+
+msgctxt "MsgCanyonWhen"
+msgid "16384"
+msgstr "The people you brought over.\nWhen did you last hear from\nthem?{end_wait}"
+
+msgctxt "MsgCanyonBusy"
+msgid "16385"
+msgstr "They're busy. They're\nbuilding.{end_wait}"
+
+msgctxt "MsgCanyonEleven"
+msgid "16386"
+msgstr "I wrote to them eleven\ntimes.{end_wait}"
+
+msgctxt "MsgCanyonNotTold"
+msgid "16387"
+msgstr "You didn't tell me that.{end_wait}"
+
+msgctxt "MsgCanyonEmpty"
+msgid "16388"
+msgstr "We were there. It's empty.{end_wait}"
+
+msgctxt "MsgCanyonFriend"
+msgid "16389"
+msgstr "No. A friend looks after\nthem.{end_wait}"
+
+msgctxt "MsgCanyonRedHair"
+msgid "16390"
+msgstr "Red hair? Black armor?{end_wait}"
+
+msgctxt "MsgCanyonHow"
+msgid "16391"
+msgstr "...How do you know that?{end_wait}"
+
+msgctxt "MsgCanyonKilled"
+msgid "16392"
+msgstr "She killed them.{end_wait}"
+
+msgctxt "MsgCanyonShutUp"
+msgid "16393"
+msgstr "Shut up!{end_wait}"
+
+msgctxt "MsgCanyonCounted"
+msgid "16394"
+msgstr "I counted them across. Every\none.{end_wait}"
+
+msgctxt "MsgCanyonMakaria"
+msgid "16395"
+msgstr "Makaria doesn't know.{end_wait}"
+
+msgctxt "MsgCanyonTell"
+msgid "16396"
+msgstr "We'll tell her.{end_wait}"
+
+msgctxt "MsgCanyonGoOn"
+msgid "16397"
+msgstr "Go on. I'll leave the bridge\nup.{end_wait}"
+
+msgctxt "MsgCanyonRopeDown"
+msgid "16398"
+msgstr "Isaac took the rope down.{end_wait}"
+
+msgctxt "MsgCanyonNoRope"
+msgid "16399"
+msgstr "There's no rope on this\npost.{end_wait}"
+
+msgctxt "MsgEnemyCliffApe"
+msgid "16400"
+msgstr "Cliff Ape"
+
+msgctxt "MsgEnemyFrostTrunk"
+msgid "16401"
+msgstr "Frost Trunk"
+
+msgctxt "MsgAbilityApeRockfall"
+msgid "16402"
+msgstr "Rockfall"
+
+msgctxt "MsgAbilityTrunkRootGrip"
+msgid "16403"
+msgstr "Root Grip"

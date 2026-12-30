@@ -1168,5 +1168,7 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_CUTTING_EDGE, // Claw Snap
     BATTLE_ANIM_MAD_DASH, // Sidelong
     BATTLE_ANIM_QUAKE, // Trample
+    BATTLE_ANIM_IMPACT | (1 << ANIM_VARIANT_SHIFT), // Rockfall
+    BATTLE_ANIM_THORN, // Root Grip
 };
 // clang-format on

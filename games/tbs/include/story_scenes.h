@@ -213,4 +213,9 @@ void Solace_NobodyHere(void);
 void Solace_Blankets(void);
 void Solace_HerQuestion(void);
 void Solace_Won(void);
+/* Ropewalk Canyon. */
+enum { ACTOR_CANYON_KERES = ACTOR_FIRST_PLACED, ACTOR_CANYON_MELINOE, ACTOR_CANYON_WICK };
+void Canyon_BridgeClosed(void);
+void Canyon_Counted(void);
+void Dusk_TalkToWoman(void);
 #endif

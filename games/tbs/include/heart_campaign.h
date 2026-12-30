@@ -197,5 +197,12 @@
 /* The hunts (creatures/hunts.py, battle/hunts.c). */
 #define ENEMY_ROW_WHEELBACK 232
 #define FORMATION_WHEELBACK 481
-#define ENEMY_ROW_LAST ENEMY_ROW_WHEELBACK
+/* Ropewalk Canyon's own (creatures/canyon.py). */
+#define ENEMY_ROW_CLIFF_APE 233
+#define ENEMY_ROW_FROST_TRUNK 234
+#define FORMATION_CLIFF_APES 482
+#define FORMATION_TRUNK_APE 483
+#define FORMATION_FROST_TRUNKS 484
+#define FORMATION_APE_HERONS 485
+#define ENEMY_ROW_LAST ENEMY_ROW_FROST_TRUNK
 #endif

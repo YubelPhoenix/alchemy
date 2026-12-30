@@ -208,3 +208,13 @@ Monster_GrottoMawSprites:
 	.global Monster_WheelbackSprites
 Monster_WheelbackSprites:
 	.incbin "games/tbs/src/graphics/monster/wheelback.frames.lz"
+
+	.balign 4, 0
+	.global Monster_CliffApeSprites
+Monster_CliffApeSprites:
+	.incbin "games/tbs/src/graphics/monster/cliff_ape.frames.lz"
+
+	.balign 4, 0
+	.global Monster_FrostTrunkSprites
+Monster_FrostTrunkSprites:
+	.incbin "games/tbs/src/graphics/monster/frost_trunk.frames.lz"

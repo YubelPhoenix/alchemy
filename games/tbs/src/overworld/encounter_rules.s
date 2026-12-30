@@ -226,4 +226,5 @@ gScene_EncounterRules:
 	encounter_rule RiftScarTrench, -1, -1, 1, 139
 	encounter_rule UndertowCisterns, -1, -1, 1, 141
 	encounter_rule CascadeGrotto, -1, -1, 1, 142
+	encounter_rule Canyon, -1, -1, 1, 143
 	.2byte -1, -1, 0, 0	@ end

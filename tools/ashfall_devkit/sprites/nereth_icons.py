@@ -98,6 +98,9 @@ def solace(p):
         r, g, b = p.src[y, x]; l = .3*r+.59*g+.11*b
         if g > b+8 and g > r: p.out[y, x] = ramp(l, *VIOLET)
         elif r > b+30: p.out[y, x] = ramp(l, *STONE)
+def canyon(p):
+    p.put([(x, y) for y in range(12, 30) for x in range(13, 19) if abs(x-15.6-np.sin(y*.7)) < 1.6+(y-12)*.05], (14, 10, 32))                     # split down the middle, with a rope over it
+    p.put([(x, 17+(x in (13, 14, 15, 16, 17))) for x in range(10, 21)], (208, 176, 120))
 def infirmary(p):
     p.put([(x, y) for y in range(17, 23) for x in (14, 15, 16)], (22, 18, 34)); p.put([(x, 19) for x in range(12, 19)], (150, 96, 60)); p.put([(x, 20) for x in range(12, 19)], (92, 54, 44)); p.lamps((9, 11))   # its door, and the bar across it
 def threshold(p):
@@ -114,6 +117,7 @@ ICONS = {'PORT_VEYLAN': (0x11a, 453, dict(keep=.45), port_veylan), 'ELDERMERE': 
          'SHOAL_MARKET': (0x13b, 482, dict(keep=.5), shoal), 'LOCKWORKS': (0x13f, 454, dict(keep=.35, dim=.78), lockworks), 'LAST_QUAYS': (0x2aa, 443, dict(keep=.35), last_quays), 'UNDERTOW_DRAIN': (0x2ab, 448, dict(all_=STONE), undertow_drain), 'INFIRMARY': (0x2b1, 439, dict(keep=.3, dim=.72), infirmary), 'HIGH_ROOST': (0x2bb, 476, dict(keep=.12, dim=.62), high_roost), 'REEDHAVEN': (0x2cc, 484, dict(keep=.35, dim=.8), reedhaven), 'CASCADE_GROTTO': (0x2d0, 444, dict(all_=STONE), grotto),
          'DUSKWATCH': (0x2dc, 481, dict(keep=.5), duskwatch),
          'SOLACE': (0x2dd, 459, dict(keep=.7, dim=.9, blue=None), solace),
+         'CANYON': (0x2e0, 447, dict(all_=VIOLET), canyon),
          'ALDERWATCH_SIGN': (0x13c, 450, dict(keep=.75, dim=.72), sign)}
 class Icon:
     def __init__(s, n, light):

@@ -180,5 +180,14 @@ A camp of round huts inside a fence of stakes, the fires out. At the fire. **Gar
 
 On the way out, Nemesis. "The boy from the market. Did he make it to Duskwatch?" / **Garet:** "Pim? That was you?" / **Nemesis:** "Did he tell them?" / **Ivan:** "He couldn't talk for two days." / **Nemesis:** "Good. Then you know." / **Mia:** "These people didn't do anything to you." / **Nemesis:** "I did my own town first. My mother was in there. I heard her." / **Isaac:** "You're not going to the next one." *Battle: Nemesis alone.* **Nemesis:** "That's enough." She walks off. **Garet:** "Who's going to tell that woman about her son?" / **Isaac:** "I will."
 
-Owed: Isaac telling the woman in the warm room, and telling Makaria. The town is on the world map once Nemesis has gone; before that the forest is the only way there.
+Owed: telling Makaria. The town is on the world map once Nemesis has gone; before that the forest is the only way there.
 
+## Part four, built: the woman is told, and Ropewalk Canyon (lines approved by the author, 29 December 2026, 22:50)
+
+The warm room, on talking to her. **Isaac:** "We found where they sent him." / **Woman:** "Is he eating?" / **Isaac:** "There's nobody there. I'm sorry." / **Woman:** "What color was his blanket?" / **Mia:** "Red." / **Woman:** "I gave him that one."
+
+Ropewalk Canyon stands on the world map once Nemesis has gone. Keres has cut the bridges and left one. The party takes its rope down and hangs it over any gap with posts, but it only comes off again at the end where it is knotted; a stone pushed over lies there for good. `map_factory/canyon_plan.py` tries every order: ten steps to the far side, and nobody can be shut in. Cliff Apes and Frost Trunks live there, and Wick, the Mars Djinni, waits where only somebody who takes the long way round comes.
+
+On the far ledge. **Keres:** "You again. The bridge is closed." / **Isaac:** "The people you brought over. When did you last hear from them?" / **Keres:** "They're busy. They're building." / **Melinoe:** "I wrote to them eleven times." / **Keres:** "You didn't tell me that." / **Ivan:** "We were there. It's empty." / **Keres:** "No. A friend looks after them." / **Garet:** "Red hair? Black armor?" / **Keres:** "...How do you know that?" / **Mia:** "She killed them." / **Keres:** "Shut up!" *Battle: Keres and Melinoe.* **Keres:** "I counted them across. Every one." / **Melinoe:** "Makaria doesn't know." / **Isaac:** "We'll tell her." / **Keres:** "Go on. I'll leave the bridge up."
+
+Until the cathedral is built, both ends of the canyon come out at its place on the map.

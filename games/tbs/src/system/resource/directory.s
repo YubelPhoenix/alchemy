@@ -1033,6 +1033,15 @@ Resource_DirectoryTable:
 	resource Field_FabSolaceHut_TilesC, Field_FabSolaceHut_TilesC
 	resource Field_FabSolaceHut_TilesD, Field_FabSolaceHut_TilesD
 	resource Overlay69C, Resource_Overlay69C @ Solace-Terrace (scene/solace.c)
+	resource Field_FabCanyon, Field_FabCanyon
+	resource Field_FabCanyon_Palette, Field_FabCanyon_Palette
+	resource Field_FabCanyon_TilesA, Field_FabCanyon_TilesA
+	resource Field_FabCanyon_TilesB, Field_FabCanyon_TilesB
+	resource Field_FabCanyon_TilesC, Field_FabCanyon_TilesC
+	resource Field_FabCanyon_TilesD, Field_FabCanyon_TilesD
+	resource Overlay6A3, Resource_Overlay6A3 @ Ropewalk Canyon (scene/canyon.c)
+	resource CliffApeSprites, Monster_CliffApeSprites
+	resource FrostTrunkSprites, Monster_FrostTrunkSprites
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

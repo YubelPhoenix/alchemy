@@ -4181,3 +4181,13 @@
 #define FLAG_SOLACE_BLANKETS 0xd56
 #define FLAG_SOLACE_PENDING 0xd57
 #define FLAG_SOLACE_WON 0xd58
+/// Isaac has told the woman in Duskwatch's warm room about her son.
+#define FLAG_SOLACE_TOLD 0xd59
+/// Ropewalk Canyon. The rope is off its first bridge; then where it is (a flag for each gap, in canyon_plan.inc's order; none while they carry it), and which stones
+/// lie across. The fight with Keres and Melinoe is on; it is won; the three chests.
+#define FLAG_CANYON_ROPE_MOVED 0xd5a
+#define FLAG_CANYON_ROPE 0xd5b
+#define FLAG_CANYON_STONE 0xd60
+#define FLAG_CANYON_PENDING 0xd65
+#define FLAG_CANYON_WON 0xd66
+#define FLAG_CANYON_CHEST 0xd67 ///< and the two after it
