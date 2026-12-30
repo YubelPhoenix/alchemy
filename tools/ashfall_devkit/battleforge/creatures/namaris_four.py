@@ -4,6 +4,7 @@ the backs for casting, hurt and the wind-up are made from those. Order as Vaelen
 namaris_four.py write | SHEET.png"""
 import sys; from pathlib import Path
 import numpy as np; from PIL import Image
+sys.path.insert(0,str(Path(__file__).resolve().parent)); import eyes
 ROOT=Path(__file__).resolve().parents[4]; ART=ROOT/'tools/ashfall_devkit/battleforge/art/namaris'; MON=ROOT/'games/tbs/src/graphics/monster'
 NAMES=('makaria','keres','melinoe','alecto')
 def strip(name,part,size):
@@ -25,24 +26,17 @@ def turned(f,deg,cx,cy):
     """turned about a point, each pixel taken whole from the nearest of a drawing three times the size"""
     big=np.asarray(Image.fromarray(f).resize((192,192),0)); t=np.radians(deg); Y,X=np.mgrid[0:64,0:64]; x,y=X-cx,Y-cy
     u=np.rint((cx+x*np.cos(t)+y*np.sin(t)+.5)*3-.5).astype(int); v=np.rint((cy-x*np.sin(t)+y*np.cos(t)+.5)*3-.5).astype(int); ok=(u>=0)&(u<192)&(v>=0)&(v<192); o=np.zeros_like(f); o[ok]=big[v[ok],u[ok]]; return o
-FRONT_BLADE={'makaria':((33,43),(55,62),2.6),'keres':None,'melinoe':((44,42),(63,56),2.6),'alecto':((33,41),(55,62),2.6)}   # Keres's spear lies across her: it bends with nothing, it turns with her
-def struck(f,cut,away):
-    """someone who has just been hit, made from the way she stands, so that nothing of her is missing (the author, 29 December 2026: "they are missing details on their hurt sprites"):
-    knees give, she is thrown `away` degrees from the blow, her head goes with it, and the weapon drops with her hand"""
-    Y,X=np.mgrid[0:64,0:64]; blade=np.zeros((64,64),bool)
-    if cut:
-        (hx,hy),(tx,ty),r=cut; dx,dy=tx-hx,ty-hy; n=dx*dx+dy*dy; k=((X-hx)*dx+(Y-hy)*dy)/n; far=np.hypot(X-hx-k*dx,Y-hy-k*dy)
-        blade=(f[...,3]>0)&(k>.12)&(far<np.where(k>.55,r,2.6))&(Y>hy-2)
-    arm=f.copy(); arm[~blade]=0; body=f.copy(); body[blade]=0
-    ys=np.where(body[...,3].any(1))[0]; top,feet=ys.min(),ys.max(); hip=top+int((feet-top)*.56); sink=5; low=np.zeros_like(body)
-    for y in range(hip+sink,feet+1): low[y]=body[hip+round((y-hip-sink)*(feet-hip)/(feet-hip-sink))]             # shorter legs: bent
-    up=body.copy(); up[hip+3:]=0; up=np.roll(up,sink,0); up[:sink]=0; row=np.where(body[hip,:,3])[0]; cx=row.mean(); up=turned(up,away,cx,hip+sink)
-    if not cut and (body[hip+3:hip+sink+3,:,3]>0).any(): pass
-    o=low.copy(); o[up[...,3]>0]=up[up[...,3]>0]
-    if cut:
-        t=np.radians(away); x,y=hx-cx,hy-hip; nx,ny=cx+x*np.cos(t)-y*np.sin(t),hip+sink+x*np.sin(t)+y*np.cos(t); drop_=8 if away<0 else -8
-        arm=turned(arm,drop_,hx,hy); arm=np.roll(arm,(int(round(ny-hy)),int(round(nx-hx))),(0,1)); arm[:max(0,int(ny)-3)]=0; put=(arm[...,3]>0)&(o[...,3]==0); o[put]=arm[put]
-    ys=np.where(o[...,3].any(1))[0]; return np.roll(o,62-ys.max(),0) if ys.max()>62 else o
+def recoil(f,cut,away):
+    """the back, just hit: every row of her as it was drawn, slid over so that she bends `away` pixels at the head and most of it above the waist; the weapon stays straight and goes with her hand.
+    (The author, 29 December 2026: the earlier ones, squashed and turned, "lack the detail and look cheap". From the front the sheets have the pose, and it is used as drawn.)"""
+    Y,X=np.mgrid[0:64,0:64]; (hx,hy),(tx,ty),r=cut; dx,dy=tx-hx,ty-hy; n=dx*dx+dy*dy; k=((X-hx)*dx+(Y-hy)*dy)/n; far=np.hypot(X-hx-k*dx,Y-hy-k*dy)
+    blade=(f[...,3]>0)&(k>.10)&(far<np.where(k>.5,r,2.4))&(Y>hy-2); arm=f.copy(); arm[~blade]=0; body=f.copy(); body[blade]=0
+    ys=np.where(body[...,3].any(1))[0]; top,feet=ys.min(),ys.max(); waist=top+int((feet-top)*.58); o=np.zeros_like(f)
+    def slide(y): return round(away*(.18*(feet-y)/(feet-waist) if y>waist else .18+.82*((waist-y)/(waist-top))**1.25))
+    head=top+int((feet-top)*.24)
+    for y in range(top,feet+1): o[y]=np.roll(body[y],slide(max(y,head)) if y<head else slide(y),0)
+    h=o[top:head].copy(); o[top:head]=0; h=np.roll(h,1 if away>0 else -1,1); q=o[top+2:head+2]; q[h[...,3]>0]=h[h[...,3]>0]       # the head sinks between the shoulders, whole
+    arm=np.roll(arm,slide(hy),1); put=(arm[...,3]>0)&(o[...,3]==0); o[put]=arm[put]; return o
 def alike(f,like):
     """the same colours as she stands in: some of the sheet's poses came out duller. Each colour family is given the light and the hue it has in `like`."""
     from PIL import Image as I
@@ -70,15 +64,27 @@ def frames(name):
     s=strip(name,'battle',64); m=lambda f:f[:,::-1]
     idle=[drop(m(s[k])) for k in range(4)]; back=drop(s[4]); strike=drop(m(s[7])); rear=drop(m(s[8])); dash=np.roll(m(s[9]),1,0); cast=drop(m(s[5]))
     if name=='keres': back,rear,cast,strike,dash=[alike(q,idle[0]) for q in (back,rear,cast,strike,dash)]
-    arm=reach(back,name); hurt=struck(idle[0],FRONT_BLADE[name],-15)
-    return np.stack([idle[0],back,idle[1],breath(back,1),idle[2],breath(back,1),dash,lean(back,-7,2),strike,rear,cast,arm,breath(cast,1),breath(arm,1),cast,arm,hurt,struck(back,BLADE[name],14),idle[3],back])
+    arm=reach(back,name); hurt=drop(m(s[6])); hurt=alike(hurt,idle[0]) if name=='keres' else hurt
+    return np.stack([idle[0],back,idle[1],breath(back,1),idle[2],breath(back,1),dash,lean(back,-7,2),strike,rear,cast,arm,breath(cast,1),breath(arm,1),cast,arm,hurt,recoil(back,BLADE[name],6),idle[3],back])
+def lab(c):
+    c=np.asarray(c,float)/255; c=np.where(c>.04045,((c+.055)/1.055)**2.4,c/12.92); x=c@np.array([[.4124,.2126,.0193],[.3576,.7152,.1192],[.1805,.0722,.9505]])/[.9505,1,1.089]
+    f=np.where(x>.008856,np.cbrt(x),7.787*x+16/116); return np.stack([116*f[...,1]-16,500*(f[...,0]-f[...,1]),200*(f[...,1]-f[...,2])],-1)
 def paletted(rgba,pal):
-    p=np.array(pal[:672],float).reshape(-1,3)[1:]; flat=rgba.reshape(-1,4); u,i=np.unique(flat[:,:3],axis=0,return_inverse=True); w=np.array([.3,.59,.11])**.5
-    q=np.array([1+(((p-c)*w)**2).sum(1).argmin() for c in u.astype(float)]); o=q[i.reshape(-1)]; o[flat[:,3]==0]=0; return o.reshape(rgba.shape[:-1]).astype('uint8')
+    """the nearest of the battle colours as the eye sees them; a hue may not turn into another, and where a drawing has two shades it keeps two"""
+    p=lab(np.array(pal[:672]).reshape(-1,3)[1:]); flat=rgba.reshape(-1,4); on=flat[:,3]>0; u,i,n=np.unique(flat[on][:,:3],axis=0,return_inverse=True,return_counts=True); c=lab(u); q=np.zeros(len(u),int); C=np.hypot(p[:,1],p[:,2])
+    for k,v in enumerate(c):
+        ch=np.hypot(v[1],v[2]); d=(p-v)*[1.15,1,1]; e=(d**2).sum(1); turn=1-(p[:,1]*v[1]+p[:,2]*v[2])/(C*ch+1e-6); e+=np.where((ch>7)&(C>5),turn*ch*70,0)+np.where((ch>7)&(C<=5),ch*5,0)
+        if v[2]>36 and v[1]<22: e+=np.where(p[:,2]<p[:,1]*1.9+18,900,0)                                # gold stays gold
+        q[k]=1+e.argmin()
+    o=np.zeros(len(flat),int); o[on]=q[i.reshape(-1)]; return o.reshape(rgba.shape[:-1]).astype('uint8')
 def write():
     base=Image.open(MON/'nemesis.png'); pal=base.getpalette()
     for n in NAMES:
-        o=Image.fromarray(paletted(frames(n).reshape(-1,64,4),pal),'P'); o.putpalette(pal); o.save(MON/f'{n}.png')
+        a=paletted(frames(n).reshape(-1,64,4),pal)
+        if n!='melinoe':                                                            # hers are drawn so already
+            for k in (0,2,4,6,8,10,12,14,16,18): a[k*64:k*64+64],_=eyes.four(a[k*64:k*64+64],pal,n,k==16)
+        else: a[16*64:17*64],_=eyes.melinoe(a[16*64:17*64],pal); print('melinoe',_)
+        o=Image.fromarray(a,'P'); o.putpalette(pal); o.save(MON/f'{n}.png')
 if __name__=='__main__' and sys.argv[1:] in (['write'],['battle']): write()
 SPR=ROOT/'games/tbs/src/graphics/sprite'; FIRST_MAP=673; FIRST_BATTLE=669
 def write_map():
