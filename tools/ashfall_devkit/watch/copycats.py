@@ -13,7 +13,17 @@ def tables():
     for p in sorted([*(S/'scene').glob('*.c'), *(S/'scene').glob('*.inc'), *(S/'scene').glob('*.h')]):
         for name, body in re.findall(r'struct ActorTemplate (\w+)\[\w*\] *= *\{(.*?)\n\};', p.read_text(), re.S):
             rows = re.findall(r'\{\s*(SPRITE_\w+)\s*(?:\|[^,]*)?,\s*([^,]+),\s*([^,]+),\s*([^,]+),[^,]+,\s*([^,]+),\s*(FACING_\w+)', body); yield p.name, name, [r for r in rows if not NOT_PEOPLE.search(r[0])]
+def furniture(P, name):
+    """the drawn squares of a map's second and third layers, as pictures and not as numbers"""
+    d = dict(MAPS)[name]; W, H = SIZE(d); f = []
+    for l in d['layers'][1:]:
+        for z in range(H):
+            for x in range(W):
+                c = d['cells'][((l[1]//2+z) % 128)*128+(l[0]//2+x) % 128]; t = tuple(e & 1023 for e in d['mt'][c[0] & 4095]); f.append(t if any(t) else None)
+    return f
+MAPS, SIZE = [], None
 def check():
+    global SIZE
     out = []
     for f, t, rows in tables():
         if re.match(r'g[A-Z]', t) and 'Weyard' not in t: continue                 # the original's own people, who come in ranks and choirs
@@ -23,15 +33,19 @@ def check():
         for cond, n in collections.Counter(r[1].strip() for r in rows if 'WANDER' not in r[2]).items():
             face = {r[5] for r in rows if r[1].strip() == cond and 'WANDER' not in r[2]}
             if n >= 4 and len(face) == 1: out.append(f'one way {f} {t}: {n} people all look {face.pop()[7:].lower()}')
-    sys.path.insert(0, str(ROOT/'tools/qa')); from eyecheck import viewer, maps, size
+    sys.path.insert(0, str(ROOT/'tools/qa')); from eyecheck import viewer, maps, size; SIZE = size
     P = viewer.Project(str(ROOT)); g = {}
-    for n, d in maps(P): W, H = size(d); g[n] = (W, H, [[d['cells'][z*128+x][0] & 4095 for x in range(min(W, 128))] for z in range(min(H, 128))], tuple(d['header'][7:10]))
+    MAPS[:] = list(maps(P))
+    for n, d in MAPS: W, H = size(d); g[n] = (W, H, [[d['cells'][z*128+x][0] & 4095 for x in range(min(W, 128))] for z in range(min(H, 128))], tuple(d['header'][7:10]))
     N = list(g)
     for i, a in enumerate(N):
         for b in N[i+1:]:
             if g[a][:2] != g[b][:2]: continue
             q = [(u, v) for r, s in zip(g[a][2], g[b][2]) for u, v in zip(r, s)]; same = sum(u == v for u, v in q)/len(q); plain = max(collections.Counter(u for u, v in q).values())/len(q)
-            if same > .9 and plain < .8: out.append(f'room    {a} and {b} are {same*100:.0f} in a hundred the same')
+            if same > .9 and plain < .8:
+                u, v = furniture(P, a), furniture(P, b); laid = sum(bool(x or y) for x, y in zip(u, v))      # the same walls are not the same room: what stands in it counts
+                if laid and sum(bool(x or y) and x != y for x, y in zip(u, v)) > laid*.3: continue
+                out.append(f'room    {a} and {b} are {same*100:.0f} in a hundred the same')
     return out
 def main(a):
     known = json.loads(KNOWN.read_text()) if KNOWN.is_file() else []; out = check(); new = [l for l in out if l not in known]
