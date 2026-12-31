@@ -203,7 +203,7 @@ s32 Half_Damage(struct BattleTurn *plan, s32 targetId, s32 amount) {
 void Half_Stop(s32 unitId) {
   if (unitId <= ALLY_MAX || !(HALF(unitId) & HALF_READY))
     return;
-  HALF(unitId) = HALF_DONE;
+  HALF(unitId) = HALF_DONE | (HALF(unitId) & (HALF_AGAIN | HALF_SPOKE));
   BattlePlayback_Push(PLAYBACK_CLEAR_ARGUMENTS, 0);
   BattlePlayback_Push(PLAYBACK_UNIT_NAME, unitId);
   BattlePlayback_Push(PLAYBACK_MESSAGE, MsgHalfStopped);
@@ -216,7 +216,7 @@ void Half_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 
   if (plan->unitId > ALLY_MAX) {
     if ((HALF(plan->unitId) & (HALF_READY | HALF_FRESH)) != HALF_READY || targetId != plan->targetIds[plan->targetCount - 1] || (half = Half_Of(Unit_GetFar(plan->unitId))) == 0 || plan->abilityId != half->ability)
       return;
-    HALF(plan->unitId) = HALF_DONE | HALF_KEEPS;
+    HALF(plan->unitId) = HALF_DONE | HALF_KEEPS | (HALF(plan->unitId) & (HALF_AGAIN | HALF_SPOKE));
     BattlePlayback_Push(PLAYBACK_CLEAR_ARGUMENTS, 0);
     BattlePlayback_Push(PLAYBACK_UNIT_NAME, plan->unitId);
     BattlePlayback_Push(PLAYBACK_MESSAGE, MsgHalfStronger);
