@@ -421,7 +421,7 @@ static const struct Trigger sShipTriggers[] = {
     TALK(SHIP_TALIA, CONDITION_ALWAYS, EVENT(Ship_TalkTalia)),
     MIND(SHIP_TALIA, FLAG_BERTH_TALIA_TOLD, MSGNO(MsgBerthTaliaMind)), MIND(SHIP_TALIA, IF_FLAG_SET(FLAG_BERTH_TALIA_TOLD), MSGNO(MsgBerthTaliaMindAfter)),
     TALK(SHIP_PUMP_MAN, CONDITION_ALWAYS, MSGNO(MsgBerthPump)), MIND(SHIP_PUMP_MAN, CONDITION_ALWAYS, MSGNO(MsgBerthPumpMind)),
-    LOOK(46, MSGNO(MsgBerthList)), LOOK(47, MSGNO(MsgBerthBook)),
+    LOOK(45, MSGNO(MsgLookPipe)), LOOK(46, MSGNO(MsgBerthList)), LOOK(47, MSGNO(MsgBerthBook)),
     {TRIGGERS_END},
 };
 

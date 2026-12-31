@@ -733,6 +733,7 @@ static const struct Trigger familyhomeTriggers[]={
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_OSSUARY_IMPRESSIONS_SHARED),MSGNO(MsgWeyardBlackmereFamilyMarksMind)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,IF_FLAG_SET(FLAG_GAOL_REPORT_SHARED),MSGNO(MsgWeyardBlackmereFamilyReportMind)},
  {PSYNERGY_ON_ACTOR(ABILITY_MIND_READ),ACTOR_FIRST_PLACED,CONDITION_ALWAYS,MSGNO(MsgWeyardBlackmereFamilyHomeMind)},
+ {EXAMINE_TRIGGER(EXAMINE_SILENT),50,CONDITION_ALWAYS,MSGNO(MsgLookTable)},
  {TRIGGERS_END}};
 
 /* BlackmereWorkshop: independent residential scene; exit returns to its own doorstep. */

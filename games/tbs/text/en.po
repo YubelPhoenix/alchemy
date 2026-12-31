@@ -84994,3 +84994,23 @@ msgstr "No. You haven't\ngot enough yet.{end_wait}"
 msgctxt "MsgJournalGoalMine"
 msgid "16810"
 msgstr "Vaelen is opening a way up, at a\nmine in the Obsidian Expanse."
+
+msgctxt "MsgLookTable"
+msgid "16811"
+msgstr "The table's been\nscrubbed clean.{end_wait}"
+
+msgctxt "MsgLookPipe"
+msgid "16812"
+msgstr "A pipe went\nthrough here once.{end_wait}"
+
+msgctxt "MsgLookNailBox"
+msgid "16813"
+msgstr "The box is empty now.{end_wait}"
+
+msgctxt "MsgLookDial"
+msgid "16814"
+msgstr "The needle isn't moving.{end_wait}"
+
+msgctxt "MsgLookCabinet"
+msgid "16815"
+msgstr "It's locked.{end_wait}"
