@@ -20,6 +20,7 @@ following the native Jenna walk cadence (spr_005 animation 2). The approved
 head, hair, outfit and palette remain the source of every frame.
 """
 from pathlib import Path
+from collections import Counter
 import re
 import sys
 
@@ -133,6 +134,40 @@ for step in range(STEPS):
         row = (step * 4 + direction) * FRAME + y
         assert visible[row:row+2, x].all(), (step, direction)
         indices[row:row+2, x] = (2, 48)
+# Standing about she blinks, nods, shakes her head and glances to one side as
+# everybody else does. Her head and figure are Jenna's in other colours, so the
+# four motions are Jenna's own frames (spr_005, five to a step: front 3, side 1,
+# back 4) in Ash Jenna's colours, matched pixel by pixel on the standing frames.
+jenna = np.array(Image.open(SPRITES / "spr_005.png")).reshape(-1, FRAME, FRAME)
+plain = indices.reshape(-1, FRAME, FRAME)
+colour_of = {}
+for direction, view, dx, dy in ((0, 3, 0, 0), (1, 1, 2, 1), (2, 4, 0, 0)):
+    still = np.roll(jenna[view], (dy, dx), (0, 1))
+    both = (still > 0) & (plain[direction] > 0)
+    counts = {}
+    for theirs, hers in zip(still[both], plain[direction][both]):
+        if hers not in (2, 48):                          # the red eye is put in below
+            counts.setdefault(int(theirs), Counter())[int(hers)] += 1
+    colour_of[direction] = {k: v.most_common(1)[0][0] for k, v in counts.items()}
+every = {k: v for d in (2, 1, 0) for k, v in colour_of[d].items()}
+own = np.array(sorted(set(plain[:4][plain[:4] > 0].tolist()) - {2, 48}))
+nearest = lambda k: int(own[((palette_lab[own] - palette_lab[k]) ** 2).sum(axis=1).argmin()])
+# Her left eye when she glances aside: (direction, x, y) of its two pixels. In the
+# blink it is shut, and in the nod and the shake it is turned away or under her hair.
+GLANCE = ((0, 16, 13), (3, 10, 14))
+for step in range(1, 5):
+    for direction, view, dx, dy in ((0, 3, 0, 0), (1, 1, 2, 1), (2, 4, 0, 0)):
+        theirs = np.roll(jenna[step * 5 + view], (dy, dx), (0, 1))
+        hers = np.zeros_like(theirs)
+        for k in np.unique(theirs[theirs > 0]):
+            hers[theirs == k] = colour_of[direction].get(int(k), every.get(int(k), nearest(k)))
+        plain[step * 4 + direction] = hers
+        if direction == 1:
+            plain[step * 4 + 3] = hers[:, ::-1]
+for direction, x, y in GLANCE:
+    plain[4 * 4 + direction][y:y + 2, x] = (2, 48)
+indices = plain.reshape(-1, FRAME)
+visible = indices > 0
 indexed = Image.fromarray(indices, "P")
 indexed.putpalette(palette)
 
