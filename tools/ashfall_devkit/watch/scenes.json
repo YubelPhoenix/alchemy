@@ -2155,7 +2155,13 @@
     0.1
    ]
   ],
-  "result": 1
+  "result": 1,
+  "allow": {
+   "away": [
+    "8"
+   ]
+  },
+  "why_allowed": "she is calling after Vaelen, who has gone east"
  },
  "pillar-lift": {
   "about": "They lift the gate",
