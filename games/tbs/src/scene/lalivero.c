@@ -731,6 +731,7 @@ static void Lalivero_WharfGuardLetsPartyThrough(void) {
   Actor_WalkByAndWait(ACTOR_WHARF_GUARD, -16, 0);
   Actor_ArmCallback(ACTOR_WHARF_GUARD, FACING_EAST, 0);
   Event_WaitFrames(10);
+  STORY_CALL(After_OneMoreLook, (void))() STORY_CALL_END;
 }
 
 /// The leader walks through one of Lalivero's doors. As the leader walks into a

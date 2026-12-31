@@ -677,6 +677,16 @@ extern char SceneId_HarbourMercy;
 extern char SceneId_EndlessStair;
 extern char SceneId_NorthroadCaerVarethIn10;
 extern char SceneId_NorthroadCaerVarethForge;
+extern char SceneId_Cinderpost;
+extern char SceneId_BrokenPillar;
+extern char SceneId_LavaAltar;
+extern char SceneId_WarningGalleries;
+extern char SceneId_TheSeal;
+extern char SceneId_SunSide;
+extern char SceneId_CourtDay; ///< the court of Caer Vareth, seen without the party
+extern char SceneId_GateDay; ///< the Tunnel Ruins, once the way to Nereth has shut
+extern char SceneId_ShoreDay; ///< Lalivero, before they sail: Sarah
+extern char SceneId_KalayDay; ///< Kalay, before they sail: the Wraith
 extern char SceneId_Bleakwatch;
 extern char SceneId_BleakwatchRooms;
 extern char SceneId_Weighhouse;

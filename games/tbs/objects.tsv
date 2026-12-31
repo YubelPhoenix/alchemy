@@ -1162,6 +1162,9 @@ main	rom_tail_03	games/tbs/text/messages	.rodata	en
 6bf	text	games/tbs/src/scene/entry/foundry
 6bf	text	games/tbs/src/scene/foundry
 6bf	text	games/tbs/src/scene/import/foundry
+6fe	text	games/tbs/src/scene/entry/obsidian
+6fe	text	games/tbs/src/scene/obsidian
+6fe	text	games/tbs/src/scene/import/obsidian
 main	rom_tail_02	games/tbs/src/map/map_editor_parishmenderhome/map
 main	rom_tail_02	games/tbs/src/map/map_editor_parishpantry/map
 main	rom_tail_02	games/tbs/src/map/map_editor_veilrestfamilyhome/map
@@ -1261,6 +1264,12 @@ main	rom_tail_02	games/tbs/src/map/fab_rope_bridge/map
 main	rom_tail_02	games/tbs/src/map/fab_duskwatch/map
 main	rom_tail_02	games/tbs/src/map/fab_duskwatch_rooms/map
 main	rom_tail_02	games/tbs/src/map/fab_violet_forest/map
+main	rom_tail_02	games/tbs/src/map/fab_cinderpost/map
+main	rom_tail_02	games/tbs/src/map/fab_broken_pillar/map
+main	rom_tail_02	games/tbs/src/map/fab_lava_altar/map
+main	rom_tail_02	games/tbs/src/map/fab_warning_galleries/map
+main	rom_tail_02	games/tbs/src/map/fab_the_seal/map
+main	rom_tail_02	games/tbs/src/map/fab_sun_side/map
 main	rom_tail_02	games/tbs/src/map/fab_solace/map
 main	rom_tail_02	games/tbs/src/map/fab_solace_hut/map
 main	rom_tail_02	games/tbs/src/map/fab_canyon/map

@@ -195,7 +195,7 @@ SECTIONS
         . = ABSOLUTE(DEFINED(TBS_EDITION_JA)                            ? 0x08317000 :
                      DEFINED(TBS_EDITION_DE)                            ? 0x0831fe00 :
                      DEFINED(TBS_EDITION_ES) || DEFINED(TBS_EDITION_FR) ? 0x08321800 :
-                     DEFINED(TBS_EDITION_EN)                            ? 0x08374000 :
+                     DEFINED(TBS_EDITION_EN)                            ? 0x0837e000 :
                                                                           0x08320000);
         INCLUDE "rom_tail_02.ld"
         /* New sprites' frames that did not fit before 0x08320000 (layout.tsv

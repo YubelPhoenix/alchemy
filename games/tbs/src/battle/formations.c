@@ -2100,6 +2100,12 @@ const struct Formation gFormations[] = {
     [FORMATION_BAKER] = {.memberIds = {ENEMY_ROW_BAKER}, .minimumCounts = {1}, .maximumCounts = {1}},
     [FORMATION_KAELEN] = {.memberIds = {ENEMY_ROW_KAELEN}, .minimumCounts = {1}, .maximumCounts = {1}},
     [FORMATION_PERSEPHONE] = {.memberIds = {ENEMY_ROW_PERSEPHONE}, .minimumCounts = {1}, .maximumCounts = {1}},
+    [FORMATION_CINDERBACK] = {.memberIds = {ENEMY_ROW_CINDERBACK}, .minimumCounts = {1}, .maximumCounts = {1}},
+    [FORMATION_ATROPOS_ALTAR] = {.memberIds = {ENEMY_ROW_MENARDI_ATROPOS}, .minimumCounts = {1}, .maximumCounts = {1}},
+    [FORMATION_GLASSBACKS] = {.memberIds = {ENEMY_ROW_GLASSBACK}, .minimumCounts = {1}, .maximumCounts = {3}},
+    [FORMATION_GLASSBACK_SCORPION] = {.memberIds = {ENEMY_ROW_GLASSBACK, ENEMY_ROW_SLAG_SCORPION}, .minimumCounts = {1, 1}, .maximumCounts = {2, 1}},
+    [FORMATION_GLASSBACK_MOTHS] = {.memberIds = {ENEMY_ROW_GLASSBACK, ENEMY_ROW_SOOT_MOTH}, .minimumCounts = {1, 2}, .maximumCounts = {1, 3}},
+    [FORMATION_GLASSBACK_STOKER] = {.memberIds = {ENEMY_ROW_STOKER, ENEMY_ROW_GLASSBACK}, .minimumCounts = {1, 1}, .maximumCounts = {1, 2}},
     [FORMATION_LANTERN_MOLES] = {.memberIds = {ENEMY_ROW_LANTERN_MOLE}, .minimumCounts = {2}, .maximumCounts = {4}},
     [FORMATION_CISTERN_DRAKES] = {.memberIds = {ENEMY_ROW_CISTERN_DRAKE}, .minimumCounts = {1}, .maximumCounts = {2}},
     [FORMATION_DRAKE_MANOWARS] = {.memberIds = {ENEMY_ROW_CISTERN_DRAKE, 56}, .minimumCounts = {1, 1}, .maximumCounts = {1, 2}},
@@ -2117,6 +2123,7 @@ const struct Formation gFormations[] = {
     [FORMATION_GROTTO_MAW_HERONS] = {.memberIds = {ENEMY_ROW_GROTTO_MAW, ENEMY_ROW_FALLS_HERON}, .minimumCounts = {1, 2}, .maximumCounts = {1, 2}},
     [FORMATION_GROTTO_MAWS] = {.memberIds = {ENEMY_ROW_GROTTO_MAW}, .minimumCounts = {2}, .maximumCounts = {2}},
     [FORMATION_GROTTO_LAMPS] = {.memberIds = {ENEMY_ROW_GROTTO_MAW, ENEMY_ROW_NERETH_LAMP_JELLY}, .minimumCounts = {1, 2}, .maximumCounts = {1, 2}},
+    [FORMATION_MAELIS_VEYRA] = {.layout = 2, .memberIds = {ENEMY_ROW_MAELIS, 200}, .minimumCounts = {1, 1}, .maximumCounts = {1, 1}},
     [FORMATION_MAELIS_SOLDIERS] = {.layout = 2, .memberIds = {ENEMY_ROW_MAELIS, ENEMY_ROW_KINGS_SOLDIER}, .minimumCounts = {1, 2}, .maximumCounts = {1, 2}},
 };
 

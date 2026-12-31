@@ -1037,5 +1037,12 @@ const struct EncounterZone gEncounterZones[] = {
         .enemies = {FORMATION_LOCK_CRAB_MOTHS, FORMATION_LOCK_SNAIL_MOTHS, FORMATION_SLUICE_CRAB_SNAILS, 454, FORMATION_SNAIL_LIGHTS, FORMATION_CRAB_URCHINS},
         .weights = {4, 4, 3, 3, 2, 2},
     },
+    // 158: the mine under Cinderpost.
+    {
+        .rate = 40,
+        .level = 40,
+        .enemies = {FORMATION_GLASSBACKS, FORMATION_GLASSBACK_SCORPION, FORMATION_GLASSBACK_MOTHS, FORMATION_GLASSBACK_STOKER, FORMATION_SCORPION_MOTHS, FORMATION_STOKER_SCORPION_MOTH},
+        .weights = {4, 3, 3, 3, 2, 2},
+    },
 };
 // clang-format on

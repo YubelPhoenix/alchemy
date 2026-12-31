@@ -5,6 +5,11 @@
 
 #include "../overworld_internal.h"
 
+/// Ashfall: some lines change with the story (field/story_later.inc, far away in the cartridge).
+extern s32 Story_WhatTheySay(s32 message);
+static s32 (*const sWhatTheySay)(s32) = Story_WhatTheySay;
+#define TALK_NOW(message) sWhatTheySay(message)
+
 /// Returns the actor template of actor id in the scene's
 /// actor template tables, or NULL: for a party character (0 to 7) the row with
 /// its sprite, and for a placed actor (8 on) the row it was created
@@ -269,7 +274,7 @@ s32 Scene_TalkToActor(s32 id) {
     if (trigger->result < 0x10000) {
       Message_SetDecodeFlagsFar(usePausedDialogue);
       Event_Start();
-      Event_SetMessageId(trigger->result);
+      Event_SetMessageId(TALK_NOW(trigger->result));
       Event_ShowMessageAndWait(id, 0);
       Event_End();
     } else {

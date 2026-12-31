@@ -64,6 +64,7 @@ static const struct Added sAdded[] = {
     {601, 601, WITHER, 60},  // Last Rites, Nemesis's
     {617, 617, KINDLED, 40}, // Blood Spark, Alecto's
     {622, 622, WITHER, 50},  // Black Spray, Undertow's
+    {ABILITY_LAVA_HANDS, ABILITY_LAVA_SPIT, KINDLED, 45}, // Cinderback's
 };
 
 static void Added_Tell(s32 unitId, s32 message) {

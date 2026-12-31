@@ -383,3 +383,13 @@ Monster_KaelenSprites:
 	.global Monster_PersephoneSprites
 Monster_PersephoneSprites:
 	.incbin "games/tbs/src/graphics/monster/persephone.frames.lz"
+
+	.balign 4, 0
+	.global Monster_CinderbackSprites
+Monster_CinderbackSprites:
+	.incbin "games/tbs/src/graphics/monster/cinderback.frames.lz"
+
+	.balign 4, 0
+	.global Monster_GlassbackSprites
+Monster_GlassbackSprites:
+	.incbin "games/tbs/src/graphics/monster/glassback.frames.lz"

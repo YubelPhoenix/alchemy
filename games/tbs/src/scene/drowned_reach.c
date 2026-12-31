@@ -193,7 +193,7 @@ static void Lower_Nails(void) {
   Event_End();
 }
 static const struct Trigger sDryRoomTriggers[] = {
-    {EXAMINE_TRIGGER(EXAMINE_SILENT), 44, FLAG_HAVEN_NAILS, EVENT(Lower_Nails)},
+    {EXAMINE_TRIGGER(EXAMINE_SILENT), 44, FLAG_HAVEN_NAILS, EVENT(Lower_Nails)}, {EXAMINE_TRIGGER(EXAMINE_SILENT), 44, IF_FLAG_SET(FLAG_HAVEN_NAILS), MSGNO(MsgLookNailBox)},
     TALK(DRY_BAKER, CONDITION_ALWAYS, EVENT(Baker_Find)), TALK(ACTOR_LOWER_BOY, CONDITION_ALWAYS, EVENT(Dry_Boy)), TALK(DRY_SELLER, CONDITION_ALWAYS, EVENT(Dry_Shop)), OUT(2), OUT(3), OUT(4), OUT(5), OUT(6), {TRIGGERS_END}};
 
 s32 DrownedReach_Initialize(void) {

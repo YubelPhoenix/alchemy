@@ -139,6 +139,8 @@ extern char ResourceId_NerethSeaCaveBackdrop; ///< the caves of the Silent Thres
 extern char ResourceId_NerethDrillBackdrop; ///< the bottom of the Sunken Lockworks.
 extern char ResourceId_NerethTrenchBackdrop; ///< the river at the bottom of the Rift-Scar Trench.
 extern char ResourceId_NerethCathedralBackdrop; ///< nereth cathedral (more_backdrops.py)
+extern char ResourceId_NerethMineBackdrop; ///< nereth mine (more_backdrops.py)
+extern char ResourceId_NerethSealBackdrop; ///< nereth seal (more_backdrops.py)
 extern char ResourceId_NerethFoundryBackdrop; ///< nereth foundry (more_backdrops.py)
 extern char ResourceId_NerethCanyonBackdrop; ///< nereth canyon (more_backdrops.py)
 extern char ResourceId_NerethForestBackdrop; ///< nereth forest (more_backdrops.py)

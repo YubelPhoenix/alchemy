@@ -700,6 +700,15 @@ void Party_EndChildhood(void) {
   Unit_LearnPsynergy(IVAN, ABILITY_MIND_READ);
 
   gSaveBlock.coins += 300;
+  if (GameFlag_Get(FLAG_NEW_GAME_PLUS)) { /* as strong as they were at the end of the last one */
+    for (unitId = 0; unitId < 4; unitId++) {
+      Unit_LevelUpTo(unitId, GameFlag_GetByte(FLAG_PLUS_LEVEL + unitId * 8));
+      Unit_Get(unitId)->hp = Unit_Get(unitId)->hpMax;
+      Unit_Get(unitId)->pp = Unit_Get(unitId)->ppMax;
+      Unit_UpdateGauges(Unit_Get(unitId));
+    }
+    gSaveBlock.coins += (GameFlag_GetByte(FLAG_PLUS_COINS) | GameFlag_GetByte(FLAG_PLUS_COINS + 8) << 8) * 100;
+  }
 }
 
 /// Restores every party member's HP and PP; with `cureConditions` 1 it also

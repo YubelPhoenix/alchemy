@@ -1123,6 +1123,47 @@ Resource_DirectoryTable:
 	resource Field_FabBrennaForge_TilesB, Field_FabBrennaForge_TilesB
 	resource Field_FabBrennaForge_TilesC, Field_FabBrennaForge_TilesC
 	resource Field_FabBrennaForge_TilesD, Field_FabBrennaForge_TilesD
+	resource CinderbackSprites, Monster_CinderbackSprites
+	resource Field_FabCinderpost, Field_FabCinderpost
+	resource Field_FabCinderpost_Palette, Field_FabCinderpost_Palette
+	resource Field_FabCinderpost_TilesA, Field_FabCinderpost_TilesA
+	resource Field_FabCinderpost_TilesB, Field_FabCinderpost_TilesB
+	resource Field_FabCinderpost_TilesC, Field_FabCinderpost_TilesC
+	resource Field_FabCinderpost_TilesD, Field_FabCinderpost_TilesD
+	resource Overlay6FE, Resource_Overlay6FE @ the Obsidian Expanse (scene/obsidian.c)
+	resource Field_FabBrokenPillar, Field_FabBrokenPillar
+	resource Field_FabBrokenPillar_Palette, Field_FabBrokenPillar_Palette
+	resource Field_FabBrokenPillar_TilesA, Field_FabBrokenPillar_TilesA
+	resource Field_FabBrokenPillar_TilesB, Field_FabBrokenPillar_TilesB
+	resource Field_FabBrokenPillar_TilesC, Field_FabBrokenPillar_TilesC
+	resource Field_FabBrokenPillar_TilesD, Field_FabBrokenPillar_TilesD
+	resource Field_FabLavaAltar, Field_FabLavaAltar
+	resource Field_FabLavaAltar_Palette, Field_FabLavaAltar_Palette
+	resource Field_FabLavaAltar_TilesA, Field_FabLavaAltar_TilesA
+	resource Field_FabLavaAltar_TilesB, Field_FabLavaAltar_TilesB
+	resource Field_FabLavaAltar_TilesC, Field_FabLavaAltar_TilesC
+	resource Field_FabLavaAltar_TilesD, Field_FabLavaAltar_TilesD
+	resource Field_FabWarningGalleries, Field_FabWarningGalleries
+	resource Field_FabWarningGalleries_Palette, Field_FabWarningGalleries_Palette
+	resource Field_FabWarningGalleries_TilesA, Field_FabWarningGalleries_TilesA
+	resource Field_FabWarningGalleries_TilesB, Field_FabWarningGalleries_TilesB
+	resource Field_FabWarningGalleries_TilesC, Field_FabWarningGalleries_TilesC
+	resource Field_FabWarningGalleries_TilesD, Field_FabWarningGalleries_TilesD
+	resource Field_FabTheSeal, Field_FabTheSeal
+	resource Field_FabTheSeal_Palette, Field_FabTheSeal_Palette
+	resource Field_FabTheSeal_TilesA, Field_FabTheSeal_TilesA
+	resource Field_FabTheSeal_TilesB, Field_FabTheSeal_TilesB
+	resource Field_FabTheSeal_TilesC, Field_FabTheSeal_TilesC
+	resource Field_FabTheSeal_TilesD, Field_FabTheSeal_TilesD
+	resource NerethMineBackdrop, Battle_NerethMineBackdrop
+	resource NerethSealBackdrop, Battle_NerethSealBackdrop
+	resource GlassbackSprites, Monster_GlassbackSprites
+	resource Field_FabSunSide, Field_FabSunSide
+	resource Field_FabSunSide_Palette, Field_FabSunSide_Palette
+	resource Field_FabSunSide_TilesA, Field_FabSunSide_TilesA
+	resource Field_FabSunSide_TilesB, Field_FabSunSide_TilesB
+	resource Field_FabSunSide_TilesC, Field_FabSunSide_TilesC
+	resource Field_FabSunSide_TilesD, Field_FabSunSide_TilesD
 	resource IrisArenaBackdrop, Battle_IrisArenaBackdrop
 	resource Field_FabCrucible, Field_FabCrucible
 	resource Field_FabCrucible_Palette, Field_FabCrucible_Palette

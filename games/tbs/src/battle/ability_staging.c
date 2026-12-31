@@ -1280,5 +1280,11 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_LOW_TIDE, // Low Tide
     BATTLE_ANIM_BURR_SWING, // Burr Swing
     BATTLE_ANIM_OLD_GOLD_FIRE, // Old Gold
+    BATTLE_ANIM_QUAKE, // Slam
+    BATTLE_ANIM_DEMON_FIRE, // Burning Hands
+    BATTLE_ANIM_FIRE, // Molten Spit
+    BATTLE_ANIM_GUARD, // Crust Over
+    BATTLE_ANIM_VOLCANO, // Eruption
+    BATTLE_ANIM_BURR_SWING, // Glass Tail
 };
 // clang-format on

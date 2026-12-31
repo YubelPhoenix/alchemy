@@ -1146,6 +1146,8 @@ static s32 BossAI_AtroposChooseSlot(struct Unit *unit, s32 firstPick) {
   u32 memory = unit->aiActionIndex;
   s32 roll;
   s32 late = unit->hp * 2 <= unit->hpMax;
+  /* At the Lava Altar the party is far from the Rift's level: she reaches for a death seldom, and never before she is hurt. */
+  s32 altar = GameFlag_GetFar(FLAG_ALTAR_PENDING);
   // Dragon Driver is the uncosted enemy-ability fallback.
   if (!firstPick)
     return ATROPOS_DRAGON_DRIVER;
@@ -1155,12 +1157,12 @@ static s32 BossAI_AtroposChooseSlot(struct Unit *unit, s32 firstPick) {
   // round. Only staged actions count. Her normal Mars pressure remains active.
   if (view.alive > 1 && !(memory & (ATROPOS_DEATH_USED | ATROPOS_SEVERE_USED |
                                      ATROPOS_EXECUTION_RECOVERY))) {
-    if (roll < (late ? 128 : 96)) {
+    if (roll < (altar ? late ? 56 : 0 : late ? 128 : 96)) {
       if (unit->psySeal || unit->pp < 18 || (memory & ATROPOS_NEXT_DEATH_SIZE))
         return ATROPOS_DEATH_SIZE;
       return ATROPOS_ANNIHILATION;
     }
-    if (roll < 160)
+    if (roll < (altar ? 72 : 160))
       return ATROPOS_SEVERE_BLOW;
   }
   if (unit->psySeal)
@@ -1621,7 +1623,7 @@ s32 BossAI_ChooseSlot(struct Unit *unit, s32 slot, s32 firstPick) {
     return BossAI_GuardChooseSlot(unit, firstPick);
   if ((unit)->id >= ENEMY_ID_FIRST + ENEMY_ROW_MAKARIA && (unit)->id <= ENEMY_ID_FIRST + ENEMY_ROW_UNDERTOW)
     return Four_ChooseSlot(unit, firstPick);
-  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_WHEELBACK || (unit->id == ENEMY_ID_WIDE && unit->enemyId >= ENEMY_ID_FIRST + ENEMY_ROW_SALTPAW && unit->enemyId <= ENEMY_ID_FIRST + ENEMY_ROW_PERSEPHONE))
+  if (unit->id == ENEMY_ID_FIRST + ENEMY_ROW_WHEELBACK || (unit->id == ENEMY_ID_WIDE && unit->enemyId >= ENEMY_ID_FIRST + ENEMY_ROW_SALTPAW && unit->enemyId <= ENEMY_ID_FIRST + ENEMY_ROW_CINDERBACK))
     return Hunt_ChooseSlot(unit);
   if (IS_KINGS_SOLDIER(unit))
     return BossAI_SoldierChooseSlot(unit);

@@ -9,7 +9,7 @@ from scipy.ndimage import distance_transform_edt, gaussian_filter
 import deepberth as D
 import violet_forest as V
 import canyon_plan as P
-from duskwatch import lifted
+from duskwatch import fir_tree, lifted
 
 W, H = P.W, P.H
 art, recolour, over = D.art, D.recolour, D.over
@@ -93,7 +93,7 @@ def compose():
         if ev[z, x] == 0:
             for q in (low, done, pristine): over(q, bo, x * 16, z * 16)
             ev[z, x] = dev[z, x] = 255
-    fir = recolour(lifted(art(127, (20, 11, 23, 16))), lambda h, l, s: (.62, l * .86, .3) if l > .6 else (.60, l * .55, .34) if h > .3 else (.07, l * .55, .3)); special = np.argwhere((ev >= 60) & (ev < 200) | (dev >= 60) & (dev < 200))
+    fir = recolour(fir_tree(), lambda h, l, s: (.62, l * .86, .3) if l > .6 else (.60, l * .55, .34) if h > .3 else (.07, l * .55, .3)); special = np.argwhere((ev >= 60) & (ev < 200) | (dev >= 60) & (dev < 200))
     fir = fir[:np.nonzero(fir[..., 3].any(1))[0].max() + 1]                    # its foot, and nothing empty under it
     for x, z in sorted(FIRS, key=lambda q: q[1]):                            # firs, stunted, where there is ground enough for a root
         if ev[z, x] or dev[z, x] or (np.abs(special - (z, x)).max(1) < 2).any(): print('no room for a fir at', x, z); continue

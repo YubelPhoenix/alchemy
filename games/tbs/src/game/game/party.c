@@ -190,6 +190,17 @@ static const u16 sHuntShare[][4] = {
     {880, 114, 140, 100}, // the Baker
     {1150, 112, 145, 112}, // Kaelen
     {1900, 108, 150, 122}, // Persephone
+    {1080, 110, 140, 84}, // Cinderback
+    {150, 108, 136, 100}, // Glassback
+};
+
+/// Menardi Atropos at the Lava Altar, the same way.
+static const u16 sAltarShare[4] = {1050, 64, 138, 104};
+
+/// New Game Plus: Weyard's own, an ordinary one and a boss, the same way.
+static const u16 sPlusShare[][4] = {
+    {125, 104, 104, 106},
+    {980, 118, 136, 118},
 };
 
 /// Jezera's duel at Nythera is open from early on and stays open: "she is too
@@ -429,7 +440,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     Nereth_MatchParty(unit, sBeastShare[index - ENEMY_ROW_SNOW_JACKAL]);
   if (index == ENEMY_ROW_WHEELBACK)
     Nereth_MatchParty(unit, sHuntShare[0]);
-  if (index >= ENEMY_ROW_SALTPAW && index <= ENEMY_ROW_PERSEPHONE)
+  if (index >= ENEMY_ROW_SALTPAW && index <= ENEMY_ROW_GLASSBACK)
     Nereth_MatchParty(unit, sHuntShare[1 + index - ENEMY_ROW_SALTPAW]);
   if (index == ENEMY_ROW_KINGS_SOLDIER)
     Nereth_MatchParty(unit, sNerethShare[sizeof(sNerethShare) / sizeof(sNerethShare[0]) - 7]);
@@ -458,8 +469,35 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     unit->baseHp = unit->baseHp * (index == ENEMY_ROW_MAELIS ? 56 : 44) / 100;
     unit->baseAttack = unit->baseAttack * (index == ENEMY_ROW_MAELIS ? 76 : 70) / 100;
   }
-  if (!Enemy_HasOwnMatch(index))
-    Enemy_KeepPace(unit, index);
+  /* At Duskwatch Veyra stands beside her. */
+  if (GameFlag_Get(FLAG_MAELIS_PENDING) && (index == ENEMY_ROW_MAELIS || index == 200)) {
+    unit->baseHp = unit->baseHp * (index == 200 ? 50 : 60) / 100;
+    unit->baseAttack = unit->baseAttack * 74 / 100;
+    unit->hp = unit->hpMax = unit->baseHp;
+  }
+  /* Menardi Atropos at the Lava Altar has no more than the party can answer; in the Rift, long after, she is as she was made. */
+  if (GameFlag_Get(FLAG_ALTAR_PENDING) && index == ENEMY_ROW_MENARDI_ATROPOS) {
+    unit->baseHp = unit->baseAttack = unit->baseDefense = unit->baseAgility = 1;
+    Nereth_MatchParty(unit, sAltarShare);
+  }
+  /* On the way up from the mine two of the guard stand together, and before the seal Vaelen has one beside her. */
+  if (GameFlag_Get(FLAG_SEAL_GUARDS_PENDING) && (index == ENEMY_ROW_ACHLYS || index == ENEMY_ROW_NEMESIS)) {
+    unit->baseHp = unit->baseHp * (index == ENEMY_ROW_ACHLYS ? 44 : 62) / 100;
+    unit->baseAttack = unit->baseAttack * 70 / 100;
+    unit->hp = unit->hpMax = unit->baseHp;
+  }
+  if (GameFlag_Get(FLAG_VAELEN_PENDING) && (index == ENEMY_ROW_ACHLYS || index == ENEMY_ROW_VAELEN)) {
+    unit->baseHp = unit->baseHp * (index == ENEMY_ROW_ACHLYS ? 26 : 50) / 100;
+    unit->baseAttack = unit->baseAttack * 54 / 100;
+    unit->hp = unit->hpMax = unit->baseHp;
+  }
+  if (!Enemy_HasOwnMatch(index)) {
+    /* In a game begun from a finished one they are all as strong as the party, from the first wolf on. */
+    if (GameFlag_Get(FLAG_NEW_GAME_PLUS) && !GameFlag_Get(FLAG_CHILDHOOD))
+      Nereth_MatchParty(unit, sPlusShare[enemy->hp >= BOSS_LEARN_HP]);
+    else
+      Enemy_KeepPace(unit, index);
+  }
   unit->baseHpRegen = enemy->hpRegen;
   unit->basePpRegen = enemy->ppRegen;
   // The "???" commander's name is its own message: row 0's is Ash Jenna's.
@@ -489,6 +527,8 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index >= ENEMY_ROW_MAKARIA && index <= ENEMY_ROW_ALECTO ? MsgEnemyMakaria + index - ENEMY_ROW_MAKARIA
                            : index >= ENEMY_ROW_FALLS_HERON && index <= ENEMY_ROW_GROTTO_MAW ? MsgEnemyFallsHeron + index - ENEMY_ROW_FALLS_HERON
                            : index == ENEMY_ROW_WHEELBACK ? MsgEnemyWheelback
+                           : index == ENEMY_ROW_CINDERBACK ? MsgEnemyCinderback
+                           : index == ENEMY_ROW_GLASSBACK ? MsgEnemyGlassback
                            : index >= ENEMY_ROW_KAELEN && index <= ENEMY_ROW_PERSEPHONE ? MsgEnemyKaelen + index - ENEMY_ROW_KAELEN
                            : index >= ENEMY_ROW_SALTPAW && index <= ENEMY_ROW_BAKER ? MsgEnemySaltpaw + index - ENEMY_ROW_SALTPAW
                            : index >= ENEMY_ROW_LONGLEGS && index <= ENEMY_ROW_OLD_GOLD ? MsgEnemyLonglegs + index - ENEMY_ROW_LONGLEGS

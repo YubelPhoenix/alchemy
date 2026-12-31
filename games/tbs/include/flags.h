@@ -4126,6 +4126,60 @@
 #define FLAG_TALK_TOLD 0xd84
 /// The Monsterpedia's four prizes have been given (field/enemy_book.c). To 0xdb7.
 #define FLAG_BOOK_PRIZE 0xdb4
+/// Four more talks (13 to 16), and Vaelen at Duskwatch: she has come; Maelis and Veyra are being fought; they have been beaten; Persephone has been seen on the roof.
+#define FLAG_TALK_SIXTY 0xddc
+#define FLAG_TALK_SNOW 0xddd
+#define FLAG_TALK_LAMP 0xdde
+#define FLAG_TALK_MIA 0xddf
+#define FLAG_VAELEN_CAME 0xde0
+#define FLAG_MAELIS_PENDING 0xde1
+#define FLAG_MAELIS_WON 0xde2
+#define FLAG_PERSEPHONE_ROOF 0xde3
+/// Cinderpost: the cook has fed them; Kaelen has told them to get out, and gone down with Ebba.
+#define FLAG_CINDER_COOK 0xde4
+#define FLAG_CINDER_MINE 0xde5
+/// The Broken Pillar: each of the two streams has set; the chest; the fight with Kaelen is on; it is won, and the gate is down; they have gone after Vaelen; they have lifted the gate.
+#define FLAG_PILLAR_STREAM 0xde6
+#define FLAG_PILLAR_STREAM_SECOND 0xde7
+#define FLAG_PILLAR_CHEST 0xde8
+#define FLAG_KAELEN_PENDING 0xde9
+#define FLAG_KAELEN_WON 0xdea
+#define FLAG_PILLAR_LEFT 0xdeb
+#define FLAG_PILLAR_BACK 0xdec
+/// Cinderback: the fight is on; it is won. Kaelen, her sister and the miners are out. The lava altar: the fight with Menardi Atropos is on; it is won.
+#define FLAG_CINDERBACK_PENDING 0xded
+#define FLAG_CINDERBACK_WON 0xdee
+#define FLAG_KAELEN_SAVED 0xdef
+#define FLAG_ALTAR_PENDING 0xdf0
+#define FLAG_ALTAR_WON 0xdf1
+/// The Warning Galleries: each of the five pictures has been looked at; they have talked of them; the chest. The Wraith comes with them.
+#define FLAG_GALLERY_SEEN 0xdf2
+#define FLAG_GALLERY_SEEN_2 0xdf3
+#define FLAG_GALLERY_SEEN_3 0xdf4
+#define FLAG_GALLERY_SEEN_4 0xdf5
+#define FLAG_GALLERY_SEEN_5 0xdf6
+#define FLAG_GALLERY_TOLD 0xdf7
+#define FLAG_GALLERY_CHEST 0xdf8
+#define FLAG_WRAITH_JOINS 0xdf9
+/// The two of the guard before the way up: the fight is on; it is won. Vaelen, before the seal: the same. The crust has been explained.
+#define FLAG_SEAL_GUARDS_PENDING 0xdfa
+#define FLAG_SEAL_GUARDS_WON 0xdfb
+#define FLAG_VAELEN_PENDING 0xdfc
+#define FLAG_VAELEN_WON 0xdfd
+#define FLAG_PILLAR_CRUST_TOLD 0xdfe
+/// The way through the seal is open, and those who were helped have come through it.
+#define FLAG_SUN_SEEN 0xdff
+/// The court has been seen; and the last of it, up in Weyard (field/story_after.inc): the Tunnel Ruins' gate, Sarah on the coast, Kalay.
+#define FLAG_COURT_SEEN 0xe00
+#define FLAG_AFTER_GATE 0xe01
+#define FLAG_AFTER_SARAH 0xe02
+#define FLAG_AFTER_KALAY 0xe03
+/// New Game Plus: this game was begun from a finished one. The levels Isaac, Garet, Ivan and Mia had, eight flags each, and their coins by the hundred, sixteen.
+#define FLAG_PERSEPHONE_PENDING 0xe05 ///< her fight, at Deep Berth
+#define FLAG_PERSEPHONE_BEATEN 0xe06
+#define FLAG_NEW_GAME_PLUS 0xe04
+#define FLAG_PLUS_LEVEL 0xe08
+#define FLAG_PLUS_COINS 0xe28
 /// Party talks that have been seen (field/party_talk.c).
 #define FLAG_TALK_BOOTS 0xd21
 #define FLAG_TALK_LINNA 0xd22

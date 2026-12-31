@@ -103,6 +103,10 @@ def canyon(p):
     p.put([(x, 17+(x in (13, 14, 15, 16, 17))) for x in range(10, 21)], (208, 176, 120))
 def cathedral(p): p.lamps((15, 14), (16, 14), (15, 15), (16, 15), (15, 16), (16, 16), (8, 17), (23, 17))                                 # the light in its middle
 def foundry(p): p.lamps((15, 18), (16, 18), (15, 19), (16, 19), (10, 20), (21, 20))                                          # the works, through the door
+def cinderpost(p):
+    glass = ((20, (10, 6, 22)), (110, (52, 38, 76)), (190, (112, 88, 148)), (250, (188, 164, 216)))                                  # a burnt-out mountain of black glass, its fire showing over the rim
+    for y, x in np.argwhere(p.on): r, g, b = p.src[y, x]; p.out[y, x] = ramp(.3*r+.59*g+.11*b, *glass) if r > g or y < 24 else ramp(.3*r+.59*g+.11*b, (40, (22, 16, 32)), (200, (84, 70, 100)))
+    rim = min(y for y, x in np.argwhere(p.on)); p.put([(x, y) for y in range(rim+2, rim+6) for x in range(8, 24) if ((x-15.5)/7.6)**2+((y-rim-3.5)/2.2)**2 < 1], (232, 88, 24)); p.put([(x, rim+3) for x in range(11, 21)], (255, 176, 56)); p.put([(12, y) for y in range(rim+6, rim+11)] + [(13, y) for y in range(rim+9, rim+14)], (232, 88, 24)); p.lamps((18, 26), (22, 25))
 def infirmary(p):
     p.put([(x, y) for y in range(17, 23) for x in (14, 15, 16)], (22, 18, 34)); p.put([(x, 19) for x in range(12, 19)], (150, 96, 60)); p.put([(x, 20) for x in range(12, 19)], (92, 54, 44)); p.lamps((9, 11))   # its door, and the bar across it
 def threshold(p):
@@ -122,6 +126,7 @@ ICONS = {'PORT_VEYLAN': (0x11a, 453, dict(keep=.45), port_veylan), 'ELDERMERE': 
          'CANYON': (0x2e0, 447, dict(all_=VIOLET), canyon),
          'CATHEDRAL': (0x2e2, 456, dict(keep=.3, dim=.8), cathedral),
          'FOUNDRY': (0x2e3, 454, dict(keep=.25, dim=.62), foundry),
+         'CINDERPOST': (0x320, 465, dict(keep=.3), cinderpost),
          'ALDERWATCH_SIGN': (0x13c, 450, dict(keep=.75, dim=.72), sign)}
 class Icon:
     def __init__(s, n, light):

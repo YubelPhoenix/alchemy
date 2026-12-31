@@ -2,9 +2,9 @@
 
 Everything the tools found that was let stand, in the order a player would meet it. Written by `tools/ashfall_devkit/watch/waived.py`; do not edit.
 
-## Ground that looks open and is not, or the other way round: 831
+## Ground that looks open and is not, or the other way round: 900
 
-490 of 831 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
+490 of 900 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
 
 - FabVioletForest: 91
 - EditorMournhollow: 46
@@ -13,6 +13,7 @@ Everything the tools found that was let stand, in the order a player would meet 
 - EditorBlackmere: 38
 - FabLowerQuaysDry: 37
 - FabEldermere: 35
+- FabCinderpost: 34
 - FabHighRoost: 32
 - Alderwatch_Exterior: 29
 - FabMirehaven: 26
@@ -22,18 +23,20 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabDeepberth: 22
 - FabCaerVareth: 21
 - FabDeepberthRooms: 19
+- FabBrokenPillar: 19
 - FabCaerVarethIn01: 14
 - FabCaerVarethIn07: 14
 - FabCaerVarethIn08: 14
 - FabCaerVarethIn04: 13
 - FabQuaysRooms: 13
 - FabLowerRooms: 13
+- FabLavaAltar: 13
 - FabSepulcherF2: 11
 - FabOssuary: 11
-- FabDuskwatch: 11
 - EditorOssuaryVault: 10
 - FabLowerQuays: 10
 - FabCanyon: 10
+- FabDuskwatch: 9
 - EditorNorthroadWaystation: 8
 - FabRiftFractured: 7
 - EditorVeilrestExterior: 6
@@ -53,6 +56,7 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabEldermereIn04: wall 8,17, wall 17,9, wall 12,17
 - FabSilentThreshold: gap 53,46, solid 21,13, solid 21,14
 - FabHighRoostHuts: gap 29,6, gap 17,18, gap 5,5
+- FabTheSeal: gap 23,14, gap 13,27, gap 12,27
 - Alderwatch_weapon_shop: wall 14,11, gap 6,7
 - EditorGaolIntake: gap 8,11, wall 6,11
 - EditorBlackmereFamilyHome: wall 10,13, gap 11,11
@@ -70,6 +74,7 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabDuskwatchRooms: gap 5,5, gap 26,5
 - FabSolace: gap 34,18, gap 17,25
 - FabCathedral: wall 5,26, wall 5,8
+- FabSunSide: wall 18,39, wall 22,39
 - Alderwatch_inn: gap 12,7
 - Alderwatch_hall: wall 9,13
 - Alderwatch_east_home: wall 7,10
@@ -100,9 +105,15 @@ Everything the tools found that was let stand, in the order a player would meet 
 
 2026-12-30, 5: looked at on the overlay: the foot of a barrel in the foundry and the stone under Brenna's anvil, drawn small on their squares
 
-## Pieces of scenery that look cut off: 9787
+2026-12-30, 1: Duskwatch 18,27 is where the top of a fir stands, looked at on the overlay
 
-118 of 141 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
+2026-12-30, 89: looked at 30 December: loose shards, crates and barrels that fill part of their square
+
+2026-12-30, 9: looked at 30 December: columns, loose glass and crates that fill part of their square
+
+## Pieces of scenery that look cut off: 10336
+
+120 of 147 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
 
 - FabTrench: 532
 - FabLockworks: 507
@@ -111,12 +122,12 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabMoonlightVillage: 296
 - FabCaerVareth: 266
 - FabSilentThreshold: 255
-- FabCascadeGrotto: 221
 - FabAqueduct: 211
+- FabCascadeGrotto: 211
+- FabDuskwatch: 199
 - FabRiftArchive: 191
 - FabShoal: 171
 - FabDunrathCitadelF1: 169
-- FabDuskwatch: 167
 - FabFoundry: 161
 - FabRiftFractured: 155
 - FabRiftNexus: 154
@@ -128,10 +139,12 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabGaolDetention: 142
 - FabPortVeylan: 140
 - EditorBlackmere: 139
+- FabBrokenPillar: 139
 - FabEldermere: 137
 - FabEndlessStair: 133
 - FabVioletForest: 132
 - FabDunrathCitadelF2: 130
+- FabWarningGalleries: 124
 - EditorKalaySurveyAncientChamber: 120
 - FabDunrathCitadelF3: 118
 - FabLastQuays: 116
@@ -143,6 +156,7 @@ Everything the tools found that was let stand, in the order a player would meet 
 - EditorKalaySurveyExcavationOriginal: 87
 - FabDeepberth: 86
 - FabBleakwatch: 83
+- FabLavaAltar: 81
 - EditorParishHall: 80
 - FabSepulcherF1: 80
 - FabSaltVein: 80
@@ -152,11 +166,13 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabDeepberthRooms: 78
 - AqueductRegulator: 76
 - FabSepulcherF2: 75
+- FabCinderpost: 72
+- FabTheSeal: 68
 - EditorOssuaryVault: 65
 - FabLowerQuaysDry: 64
 - EditorKalaySurveyCavern: 62
-- FabRopeBridge: 62
 - EditorOssuaryGallery: 61
+- FabRopeBridge: 59
 - FabDeepberthShip: 58
 - FabHighRoost: 52
 - FabObservatoryDesertSummit: 51
@@ -164,6 +180,7 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabObservatoryAscent: 49
 - FabLowerQuays: 48
 - FabLowerRooms: 47
+- FabSunSide: 46
 - FabCaerVarethIn08: 45
 - EditorVeilrestInfirmary: 44
 - EditorNorthroadWaystation: 44
@@ -254,6 +271,12 @@ Everything the tools found that was let stand, in the order a player would meet 
 
 2026-12-30, 2: the statues, candles and flower pots of the cathedral and the crates of the foundry stand on their own square; looked at on the overlay
 
+2026-12-30, 1: Duskwatch again with the firs' tips: paving seams, roof edges and the gaps between the pillars, looked at on the overlay; nothing on the trees
+
+2026-12-30, 6: looked at 30 December: the plates of crust, the crates and the edges of paths in the black glass; nothing is cut in half
+
+2026-12-30, 3: looked at 30 December: straight courses of laid stone, columns and the picture frames; nothing is cut in half
+
 ## Places walked through: people and doors: 12
 
 12 of 12 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
@@ -302,15 +325,17 @@ Everything the tools found that was let stand, in the order a player would meet 
 - Ossuary, waked: over too soon
 - Ash Jenna, Vale (superboss): hits too hard
 
-## Enemy pictures: cut off or jumping: 164
+## Enemy pictures: cut off or jumping: 167
 
-107 of 164 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
+107 of 167 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
 
 - jumps   aja: from the front, the feet move 6 across and 21 up or down
 - jumps   aja: from the back, the feet move 7 across and 21 up or down
 - clipped baker: frame 9 is cut off on the right
 - clipped blue_mage: frame 8 is cut off on the top
 - clipped blue_wisp: frame 10 is cut off on the left
+- jumps   cinderback: from the front, the feet move 4 across and 2 up or down
+- jumps   cinderback: from the back, the feet move 6 across and 1 up or down
 - jumps   cistern_drake: from the front, the feet move 2 across and 4 up or down
 - jumps   cistern_drake: from the back, the feet move 8 across and 5 up or down
 - clipped crawler: frame 0 is cut off on the right
@@ -361,6 +386,7 @@ Everything the tools found that was let stand, in the order a player would meet 
 - clipped gargoyle: frame 1 is cut off on the top
 - jumps   gargoyle: from the front, the feet move 9 across and 5 up or down
 - jumps   gargoyle: from the back, the feet move 8 across and 5 up or down
+- jumps   glassback: from the back, the feet move 4 across and 0 up or down
 - jumps   grave_sprite: from the front, the feet move 6 across and 4 up or down
 - jumps   grave_sprite: from the back, the feet move 6 across and 5 up or down
 - jumps   griffin: from the front, the feet move 6 across and 3 up or down
@@ -482,6 +508,8 @@ Everything the tools found that was let stand, in the order a player would meet 
 2026-12-30, 8: looked at frame by frame, 30 December 2026: the drake, the sprite and the hawk fly and never stand; the fiend shifts its weight, all of it the Lost Age's own movement
 
 2026-12-30, 3: a wing or a tail as wide as the sheet, as in the original pose
+
+2026-12-30, 3: it crouches to strike: a few dots
 
 ## People who look alike in one room, and rooms that are copies: 12
 

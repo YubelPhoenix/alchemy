@@ -218,6 +218,59 @@ static const struct TalkLine sShoe[] = {
     {MsgTalkShoe8, ISAAC, DROOP},
     {0, NOBODY, 0},
 };
+static const struct TalkLine sSixty[] = {
+    {0, MIA, 0},
+    {0, NOBODY, 60},
+    {MsgTalkSixty1, MIA, STILL},
+    {MsgTalkSixty2, IVAN, STILL},
+    {MsgTalkSixty3, MIA, STILL},
+    {0, NOBODY, 40},
+    {MsgTalkSixty4, GARET, STILL},
+    {MsgTalkSixty5, IVAN, STILL},
+    {MsgTalkSixty6, GARET, STILL},
+    {0, NOBODY, 40},
+    {MsgTalkSixty7, IVAN, DROOP},
+    {MsgTalkSixty8, MIA, STILL},
+    {0, NOBODY, 60},
+    {MsgTalkSixty9, ISAAC, STILL},
+    {0, NOBODY, 0},
+};
+static const struct TalkLine sSnow[] = {
+    {MsgTalkSnow1, GARET, STILL},
+    {MsgTalkSnow2, IVAN, STILL},
+    {MsgTalkSnow3, GARET, STILL},
+    {MsgTalkSnow4, MIA, STILL},
+    {MsgTalkSnow5, GARET, DROOP},
+    {MsgTalkSnow6, IVAN, LEAN},
+    {MsgTalkSnow7, GARET, BOUNCE},
+    {MsgTalkSnow8, ISAAC, STILL},
+    {0, NOBODY, 50},
+    {MsgTalkSnow9, GARET, SHAKE},
+    {0, NOBODY, 0},
+};
+static const struct TalkLine sLamp[] = {
+    {MsgTalkLamp1, MIA, STILL},
+    {MsgTalkLamp2, IVAN, STILL},
+    {MsgTalkLamp3, GARET, STILL},
+    {MsgTalkLamp4, IVAN, LEAN},
+    {MsgTalkLamp5, GARET, STILL},
+    {0, NOBODY, 40},
+    {MsgTalkLamp6, MIA, STILL},
+    {MsgTalkLamp7, ISAAC, STILL},
+    {MsgTalkLamp8, GARET, BOUNCE},
+    {0, NOBODY, 0},
+};
+static const struct TalkLine sMia[] = {
+    {MsgTalkMia1, MIA, STILL},
+    {MsgTalkMia2, ISAAC, STILL},
+    {0, NOBODY, 40},
+    {MsgTalkMia3, MIA, STILL},
+    {MsgTalkMia4, MIA, STILL},
+    {MsgTalkMia5, ISAAC, STILL},
+    {0, NOBODY, 60},
+    {MsgTalkMia6, MIA, STILL},
+    {0, NOBODY, 0},
+};
 /// The oldest first: of those waiting the last is offered. A new one takes the
 /// next id, wherever it is put.
 static const struct Talk sTalks[] = {
@@ -231,9 +284,13 @@ static const struct Talk sTalks[] = {
     {MsgTalkSun, 7, TALK_ROAD, {IVAN, MIA, GARET, ISAAC}, FLAG_LOWER_WORLD_PARTY_BELOW, FLAG_THRESH_WON, FLAG_TALK_SUN, sSun},
     {MsgTalkMap, 8, TALK_LIGHT, {IVAN, GARET, MIA, ISAAC}, LOWER_WORLD_FOUND_FLAG(LOWER_ELDERMERE), FLAG_LOCK_DROWNED, FLAG_TALK_MAP, sMap},
     {MsgTalkBoots, 9, TALK_LIGHT, {IVAN, GARET, ISAAC, MIA}, FLAG_REACH_TAMSIN_MET, FLAG_REACH_DRAINED, FLAG_TALK_BOOTS, sBoots},
+    {MsgTalkLamp, 15, TALK_ROAD, {MIA, IVAN, GARET, ISAAC}, FLAG_THRESH_WON, FLAG_DUSK_GATE, FLAG_TALK_LAMP, sLamp},
     {MsgTalkHuts, 10, TALK_SERIOUS, {IVAN, GARET, MIA, ISAAC}, FLAG_ROOST_PAID, FLAG_REACH_DRAINED, FLAG_TALK_HUTS, sHuts},
     {MsgTalkLinna, 11, TALK_SERIOUS, {IVAN, MIA, GARET, ISAAC}, FLAG_LINNA_DEAD, 0, FLAG_TALK_LINNA, sLinna},
+    {MsgTalkMia, 16, TALK_SERIOUS, {MIA, ISAAC, NOBODY, NOBODY}, FLAG_INFIRM_KEGARE, FLAG_DUSK_GATE, FLAG_TALK_MIA, sMia},
     {MsgTalkShoe, 12, TALK_LIGHT, {IVAN, GARET, MIA, ISAAC}, FLAG_GROTTO_DONE, FLAG_HAVEN_STEWARD_GONE, FLAG_TALK_SHOE, sShoe},
+    {MsgTalkSnow, 14, TALK_LIGHT, {GARET, IVAN, MIA, ISAAC}, FLAG_DUSK_GATE, FLAG_FOUNDRY_WON, FLAG_TALK_SNOW, sSnow},
+    {MsgTalkSixty, 13, TALK_SERIOUS, {MIA, IVAN, GARET, ISAAC}, FLAG_FIRE_NAMES, FLAG_VAELEN_CAME, FLAG_TALK_SIXTY, sSixty},
 };
 #define TALKS ((s32)(sizeof(sTalks) / sizeof(sTalks[0])))
 

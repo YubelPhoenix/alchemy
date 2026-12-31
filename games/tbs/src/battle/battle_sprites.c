@@ -1701,5 +1701,18 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .heavyImpact = 1,
         .defeatSound = 4, // a woman's fall
     },
+    // Enemy id 276: Cinderback (creatures/lava_creature.py).
+    {
+        .animation = 793,
+        .attackAnim = 8,
+        .heavyImpact = 1,
+        .defeatSound = 1,
+    },
+    // Enemy id 277: Glassback (creatures/glassback.py).
+    {
+        .animation = 802,
+        .attackAnim = 8,
+        .defeatSound = 1,
+    },
 };
 // clang-format on

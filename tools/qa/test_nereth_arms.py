@@ -13,7 +13,7 @@ def test_unleash_ids_line_up():
     a = t('src/game/abilities.c'); assert len(re.findall(r'\n    \{', a.split('[] = {', 1)[1])) == n
     names = re.findall(r'msgctxt "Msg(?:Unleash|Saltmaw|Dresk|Keeper|Moth)(\w+)"\nmsgid "(\d+)"\nmsgstr "(.*)"', t('text/en.po')); names = [x for x in names if 15099 <= int(x[1]) < 16687 and x[0] != 'Relieved']; assert [int(i) for _, i, _ in names] == [*range(15099, 15105), *range(15340, 15344), *range(15445, 15448)] and [x.upper().replace(' ', '_') for _, _, x in names] == [k.replace('SALTMAW_', '').replace('DRESK_', '').replace('MOTH_', '').replace('KEEPER_BORE', 'BORE_THROUGH') for k, _ in mine[:[k for k, _ in mine].index('UNDERTOW_THREE_JAWS')] if not k.startswith(('MAKARIA', 'KERES', 'MELINOE', 'ALECTO', 'ACHLYS_', 'LETHE_', 'NEMESIS_', 'SOLDIER_'))]      # the guard's: test_vaelens_guard.py
 def test_called_spirits_clear_the_field():
-    assert re.search(r'abilityId >= ABILITY_UNDYING_GRUDGE && abilityId <= ABILITY_LAST &&\s+\(abilityId < ABILITY_SALTMAW_BRINE_BREATH \|\| abilityId > ABILITY_KEEPER_BORE\) &&\s+\(abilityId < ABILITY_MOTH_LAMP_DIVE \|\| abilityId >= ABILITY_LONG_KICK\)\)\s+plan->staging = STAGING_SUMMON', t('src/battle/battle/turn.c'))
+    assert re.search(r'abilityId >= ABILITY_UNDYING_GRUDGE && abilityId <= ABILITY_LAST &&\s+\(abilityId < ABILITY_SALTMAW_BRINE_BREATH \|\| abilityId > ABILITY_KEEPER_BORE\) &&\s+\(abilityId < ABILITY_MOTH_LAMP_DIVE \|\| \(abilityId >= ABILITY_LONG_KICK && abilityId < ABILITY_LAVA_SLAM\)\)\)\s+plan->staging = STAGING_SUMMON', t('src/battle/battle/turn.c'))
 def test_megaera_is_whole():
     from PIL import Image
     assert Image.open(G/'src/graphics/sprite/spr_593.png').size == (32, 32*11) and '#define MEGAERA_PIECES 11' in t('src/battle_anim/called_spirits.c')

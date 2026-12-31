@@ -17,6 +17,8 @@
 /// Two more fight by rules of this kind:
 ///   Kaelen     on guard, she turns most of a weapon aside and answers it. A
 ///              spell breaks her guard, and until her next turn all does more.
+///   Cinderback its shell goes hard: a weapon does three tenths, a spell two
+///              thirds. Water cracks it, and for three turns all does more.
 ///   Persephone has no rule and no weak moment (the author, 30 December 2026:
 ///              "gimmicks like that will hurt her too much"). She only chooses
 ///              well: the weakest to dive on, and blood when she needs it.
@@ -122,6 +124,25 @@ void Hunt_RoundStart(void) {
   }
 }
 
+/// Cinderback's STATE: its shell is hard; or how many of its turns it stays cracked, plus one.
+enum { SHELL_HARD = 1, SHELL_CRACKED = 4 };
+
+/// It crusts over when it can, never the same twice running.
+static s32 Hunt_CinderbackSlot(struct Unit *unit) {
+  s32 slot = Battle_RandomFar() & 7;
+
+  if (STATE(unit) > SHELL_HARD && --STATE(unit) == SHELL_HARD)
+    STATE(unit) = 0;
+  if (STATE(unit) == 0 && (Battle_RandomFar() & 1))
+    slot = 0;
+  if (slot == 0 && STATE(unit) != 0)
+    slot = 3;
+  if (slot + 1 == (LAST_SLOT(unit) & 0xf))
+    slot = slot == 1 ? 3 : 1;
+  LAST_SLOT(unit) = (LAST_SLOT(unit) & 0xf0) | (slot + 1);
+  return slot;
+}
+
 static s32 Hunt_Later(struct Unit *unit, s32 row) {
   static const u8 up[] = {0, 1, 2, 3, 4, 4, 4, 1}, lit[] = {0, 1, 2, 3, 0, 1, 2, 1}, dark[] = {4, 5, 4, 6}, air[] = {0, 1, 2, 3, 0, 1, 0, 2}, down[] = {4, 5, 6, 7}, bake[] = {0, 1, 2, 3, 4, 1, 6, 1};
   s32 roll = Battle_RandomFar() & 7, slot;
@@ -156,6 +177,8 @@ s32 Hunt_ChooseSlot(struct Unit *unit) {
     return Hunt_KaelenSlot(unit);
   if (row == ENEMY_ROW_PERSEPHONE)
     return Hunt_PersephoneSlot(unit);
+  if (row == ENEMY_ROW_CINDERBACK)
+    return Hunt_CinderbackSlot(unit);
   if (row >= ENEMY_ROW_SALTPAW)
     return Hunt_Later(unit, row);
   return Hunt_WheelbackSlot(unit);
@@ -174,15 +197,49 @@ static s32 Hunt_PastLimit(struct Unit *target, s32 amount) {
   return over > 0 && target->hpMax >= UNIT_HP_MAX && amount > 1 ? amount * 100 / (100 + over) : amount;
 }
 
+/// Kaelen, while Cinderback is fought before her sister and the miners: a blow
+/// that would fell somebody falls on her sword instead, three times and no more.
+/// The count, and that it is still to be told, are in the creature's last-move
+/// byte, above its move.
+#define KAELEN_TOOK 0x10
+#define KAELEN_TELL 0x80
+static s32 Hunt_KaelenTakes(struct Unit *target, s32 targetId, s32 amount) {
+  struct Unit *beast;
+
+  if (targetId > ALLY_MAX || gBattleWork->turn.unitId <= ALLY_MAX || amount < target->hp || !GameFlag_GetFar(FLAG_PILLAR_BACK) || !GameFlag_GetFar(FLAG_CINDERBACK_PENDING))
+    return 0;
+  beast = Unit_GetFar(gBattleWork->turn.unitId);
+  if (UNIT_KIND(beast) != ENEMY_ID_FIRST + ENEMY_ROW_CINDERBACK || (LAST_SLOT(beast) & 0x70) >= 3 * KAELEN_TOOK || (LAST_SLOT(beast) & KAELEN_TELL))
+    return 0;
+  LAST_SLOT(beast) = (LAST_SLOT(beast) + KAELEN_TOOK) | KAELEN_TELL;
+  return 1;
+}
+
 s32 Hunt_Damage(struct Unit *target, s32 targetId, s32 amount, s32 spell) {
   s32 row = UNIT_KIND(target) - ENEMY_ID_FIRST, share = 100;
 
+  if (Hunt_KaelenTakes(target, targetId, amount))
+    return 1;
   /* Nightfall leaves whoever was unhurt standing, whatever else has been done to them. */
   if (targetId <= ALLY_MAX && gBattleWork->turn.unitId > ALLY_MAX && gBattleWork->turn.abilityId == ABILITY_PERSEPHONE_NIGHTFALL && amount > target->hpMax * 4 / 5)
     return target->hpMax * 4 / 5;
 
+  /* Menardi Atropos at the Lava Altar: her fire was made for the end of the Rift. */
+  if (targetId <= ALLY_MAX && gBattleWork->turn.unitId > ALLY_MAX && amount > 1 && GameFlag_GetFar(FLAG_ALTAR_PENDING) &&
+      UNIT_KIND(Unit_GetFar(gBattleWork->turn.unitId)) == ENEMY_ID_FIRST + ENEMY_ROW_MENARDI_ATROPOS)
+    return amount * 42 / 100;
+  /* Vaelen and Achlys together before the seal: the spells of two, a little weaker than one's alone (their weapons: Nereth_MatchParty). */
+  if (targetId <= ALLY_MAX && gBattleWork->turn.unitId > ALLY_MAX && amount > 1 && spell && GameFlag_GetFar(FLAG_VAELEN_PENDING))
+    return amount * 82 / 100;
   if (targetId > ALLY_MAX)
     amount = Hunt_PastLimit(target, amount);
+  if (targetId > ALLY_MAX && amount > 0 && row == ENEMY_ROW_CINDERBACK) {
+    s32 water = Ability_Get(gBattleWork->turn.abilityId)->element == ELEMENT_MERCURY;
+
+    share = STATE(target) == SHELL_HARD ? !spell ? 30 : water ? 100 : 65 : STATE(target) ? 125 : 100;
+    amount = amount * share / 100;
+    return amount < 1 ? 1 : amount;
+  }
   if (targetId > ALLY_MAX && amount > 0 && row == ENEMY_ROW_KAELEN) {
     share = STATE(target) == KAELEN_OPEN ? 130 : STATE(target) != 0 && !spell ? 30 : 100;
     amount = amount * share / 100;
@@ -288,6 +345,16 @@ static void Hunt_LaterAfter(struct Unit *target, struct BattleTurn *plan, s32 ta
     return;
   boss = Unit_GetFar(bossId);
   row = UNIT_KIND(boss) - ENEMY_ID_FIRST;
+  if (row == ENEMY_ROW_CINDERBACK && boss->hp > 0) {
+    if (bossId == actorId && plan->abilityId == ABILITY_LAVA_CRUST) {
+      STATE(boss) = SHELL_HARD;
+      Hunt_Tell(bossId, MsgLavaCrust);
+    } else if (bossId != actorId && spell && damageDealt > 0 && element == ELEMENT_MERCURY && STATE(boss) == SHELL_HARD) {
+      STATE(boss) = SHELL_CRACKED;
+      Hunt_Tell(bossId, MsgLavaCracked);
+    }
+    return;
+  }
   if (row < ENEMY_ROW_SALTPAW || row > ENEMY_ROW_KAELEN || boss->hp <= 0)
     return;
   if (row == ENEMY_ROW_KAELEN) {
@@ -344,7 +411,32 @@ s32 Hunt_Aim(s32 abilityId, s32 target) {
   return target;
 }
 
+/// The Wraith stands by Ivan before the seal: when he has hurt somebody, she
+/// strikes as well, for a fiftieth of what they have; it fells nobody.
+static void Hunt_WraithToo(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 damageDealt) {
+  s32 damage = target->hpMax / 50;
+
+  if (targetId <= ALLY_MAX || plan->unitId != ACTOR_IVAN || damageDealt <= 0 || targetId != plan->targetIds[0] || !GameFlag_GetFar(FLAG_WRAITH_JOINS) || !GameFlag_GetFar(FLAG_VAELEN_PENDING))
+    return;
+  if (damage >= target->hp)
+    damage = target->hp - 1;
+  if (damage <= 0)
+    return;
+  Unit_AddHpFar(targetId, -damage);
+  BattlePlayback_Push(PLAYBACK_CLEAR_ARGUMENTS, 0);
+  BattlePlayback_Push(PLAYBACK_HIT, targetId);
+  BattlePlayback_Push(PLAYBACK_UNIT_NAME, targetId);
+  BattlePlayback_Push(PLAYBACK_NUMBER, damage);
+  BattlePlayback_Push(PLAYBACK_MESSAGE, MsgWraithStrikes);
+  BattlePlayback_Push(PLAYBACK_REFRESH_UNIT, targetId);
+}
+
 void Hunt_After(struct Unit *target, struct BattleTurn *plan, s32 targetId, s32 damageDealt, s32 spell) {
+  if (plan->unitId > ALLY_MAX && targetId <= ALLY_MAX && UNIT_KIND(Unit_GetFar(plan->unitId)) == ENEMY_ID_FIRST + ENEMY_ROW_CINDERBACK && (LAST_SLOT(Unit_GetFar(plan->unitId)) & KAELEN_TELL)) {
+    LAST_SLOT(Unit_GetFar(plan->unitId)) &= ~KAELEN_TELL;
+    Hunt_Tell(targetId, MsgKaelenStepsIn);
+  }
+  Hunt_WraithToo(target, plan, targetId, damageDealt);
   Hunt_LaterAfter(target, plan, targetId, damageDealt, spell);
   if (targetId <= ALLY_MAX || plan->unitId > ALLY_MAX || spell || damageDealt <= 0 || target->hp <= 0 || !IS_WHEELBACK(target) || CART_BLOWS(target) >= CART_HOLDS)
     return;

@@ -120,6 +120,7 @@ void BattleObject_Make(struct BattleObject *actor, s32 unitId, s32 x, s32 y) {
   case ENEMY_ID_FIRST + ENEMY_ROW_BAKER:
     actor->scale = 0x14ccc;
     break;
+  case ENEMY_ID_FIRST + ENEMY_ROW_CINDERBACK:
   case ENEMY_ID_FIRST + ENEMY_ROW_SALTMAW:
   case ENEMY_ID_FIRST + ENEMY_ROW_LAMP_MOTH:
   case ENEMY_ID_FIRST + ENEMY_ROW_UNDERTOW:

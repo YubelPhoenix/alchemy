@@ -109,7 +109,21 @@ def count_to_twenty(slot=78):
     return s.reopen(4, 'Bm Bm C F#', [(BELL, line('B5:2 D6:1 F#6:1 F6:4 | B5:2 D6:1 F#6:1 B6:4 | C6:2 E6:1 G6:1 F#6:4 | r:8', 0, 112, .96)), (BASS, [(b*BAR, p, BAR-3, 96) for b, p in enumerate((35, 34, 36))]), (CHOIR, [(BAR, 54, BAR-2, 76), (BAR, 59, BAR-2, 76), (2*BAR, 54, BAR-2, 92), (2*BAR, 60, BAR-2, 92)]), (PIZZ, twenty(3)), (DRUMS, beat(['................']*3+['............SSSS']))])
 
 
-PIECES = {'four_battle': one_more, 'atropos_battle': cut_short, 'wraith_battle': you_let_go, 'achlys_battle': on_the_list, 'lethe_battle': count_to_twenty}
+def no_room(slot=47):
+    """No Room for You: Vaelen at the last door, F minor. The tune she had since 23 December ("Chosen", and the first No Room for You, compose_nereth.vaelen_battle), made over the way the author wants a battle theme since 29 December: she is
+    crowned first (choir and horns, a drum roll), the drums never stop, and after the floor goes the drop has her own scene's tune in it, a minor third up."""
+    s = dread('No Room for You', 150, slot, 'Fm Fm Gb C  Fm Db Gb Fm  Fm Bo Gb C  Fm Fm Db Bo  Bbm Fm Gb C  Fm Gb Fm Bo  Bbm Fm Db C  Abm E Abm A  Abm E Db Eb  Fm Db Gb C  Fm Bo Gb C',
+        'C4:1 C4:1 r:1 C4:1 Db4:1 C4:3 | F4:3 G4:1 Ab4:4 | Gb4:1 Gb4:1 r:1 F4:1 Gb4:1 Db4:3 | F4:3 E4:3 C4:2 | C4:1 C4:1 r:1 F4:1 Ab4:1 G4:3 | B4:3 Ab4:3 F4:2 | Bb4:3 Ab4:1 Gb4:1 F4:3 | E4:3 G4:3 C5:2',
+        'C5:1 F5:1 G5:1 Ab5:3 G5:1 Gb5:1 | F5:3 C5:3 Ab4:2 | Db5:1 F5:1 Ab5:1 Db6:3 C6:2 | B5:3 Ab5:3 F5:2 | Bb5:1 Db6:1 C6:1 Bb5:3 Ab5:2 | Ab5:3 G5:1 Gb5:1 F5:3 | Gb5:2 Bb5:1 Db6:3 Bb5:2 | C6:3 G5:3 E5:2',
+        'F4:4 Ab4:4 | Gb4:6 F4:2 | C5:4 Ab4:4 | B4:8 | Db5:4 Bb4:4 | C5:6 Ab4:2 | F4:4 Ab4:4 | G4:4 C5:4',
+        'Eb5:1 Ab5:1 Bb5:1 B5:3 Bb5:1 A5:1 | Ab5:3 E5:3 B5:2 | Eb6:1 D6:1 Eb6:1 B5:3 Ab5:2 | C#6:3 B5:1 A5:1 E5:3 | Ab5:1 B5:1 Eb6:1 Ab6:3 Gb6:1 F6:1 | E6:3 B5:3 Ab5:2 | F5:1 Ab5:1 Db6:1 F6:3 Eb6:2 | G5:3 Bb5:1 Eb6:4',
+        'C6:1 F5:1 G5:1 Ab5:3 C6:2 | Db6:3 C6:1 Ab5:1 F5:3 | Bb5:1 Db6:1 Gb6:1 F6:3 Db6:2 | E6:3 C6:3 G5:2 | F6:1 C6:1 F6:1 Ab6:3 G6:2 | F6:3 D6:1 B5:1 Ab5:3 | Gb6:3 F6:1 Db6:1 Bb5:3 | C6:2 E6:2 G6:2 C6:2',
+        ('rr.rr.nnrr.rr.xn', 'r.ror.nor.ror.xn', 'rr.rnr.rrr.rnrx.', 'r..r..n.r..r.x.n', 'rrorrnorrrorrxon'), ('KhSKKhSKKhSKKhSS', 'KKShKKShKKShKSKS'), 'KKSSLLLLMMMMTTSS', ('K..K..K.L..K....', 'K..K..K.L..K.LK.'), stab=(0, 3, 6, 10, 13))
+    ch = [(b*BAR, pitch(k), BAR-4, v) for b, v in ((0, 96), (1, 112), (2, 120)) for k in (('F4', 'Ab4', 'C5') if b != 1 else ('Gb4', 'Bb4', 'Db5'))]
+    return s.reopen(4, 'Fm Gb Fm C', [(CHOIR, ch), (BRASS, line('C4:4 F4:4 | Gb4:3 Gb4:1 E4:4 | F4:2 G4:2 Ab4:4 | G4:3 G4:1 C5:4', 0, 122)), (TIMPANI, [(b*BAR+x, near(5 if b != 1 else 6, 36), 20, 118) for b in range(4) for x in (0, 48)]), (BASS, [(b*BAR, p, BAR-3, 108) for b, p in enumerate((29, 30, 29, 36))]), (DRUMS, [(0, 49, 48, 124), (2*BAR, 49, 48, 124)]+beat(['L...L...L.L.LLLL', 'M...M...M.M.MMMM', 'L.L.L.L.LLLLLLLL', 'KKKKMMMMTTTTSSSS']))])
+
+
+PIECES = {'four_battle': one_more, 'atropos_battle': cut_short, 'wraith_battle': you_let_go, 'achlys_battle': on_the_list, 'lethe_battle': count_to_twenty, 'vaelen_battle': no_room}
 def install():
     from compose_umbral_rift import ROOT
     for n, f in PIECES.items(): (ROOT/f'games/tbs/sound/songs/mus_nereth_{n}.mid').write_bytes(f().bytes())

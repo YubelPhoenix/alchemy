@@ -230,6 +230,7 @@ gScene_EncounterRules:
 	encounter_rule VioletForest, -1, -1, 1, 145
 	encounter_rule Cathedral, -1, -1, 1, 146
 	encounter_rule Foundry, -1, -1, 1, 147
+	encounter_rule BrokenPillar, -1, -1, 1, 158
 	@ The older dungeons (30 December 2026: "you need to make sure your adding enemies to dungeons").
 	encounter_rule UmbralMemory, -1, -1, 1, 148
 	encounter_rule UmbralFractured, -1, -1, 1, 148

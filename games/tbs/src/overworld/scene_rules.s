@@ -200,7 +200,7 @@ gScene_MusicRules:
 gArea_NameRules:
 	.ifdef TBS_EDITION_EN
 	@ The Crucible. Area names are offsets from MsgDebugEntryName.
-	scene_name AnotherVale, -1, (16901 - 2459)
+	scene_name AnotherVale, -1, (17219 - 2459)
 	scene_name Mournhollow, -1, 9921
 	scene_name MournhollowRecords, -1, 9921
 	scene_name MournhollowCottage, -1, 9921
@@ -375,6 +375,13 @@ gArea_NameRules:
 	scene_name SunRoom, -1, 13945
 	scene_name Foundry, -1, 13968
 	scene_name FoundryHeart, -1, 13968
+	scene_name Cinderpost, -1, 14366
+	scene_name BrokenPillar, -1, 14390
+	scene_name LavaAltar, -1, 14391
+	scene_name WarningGalleries, -1, 14392
+	scene_name TheSeal, -1, 14393
+	scene_name SunSide, -1, 14507
+	scene_name CourtDay, -1, 11389
 	area_name 17, -1, 31
 	area_name 18, -1, 32
 	scene_name MercuryLighthouseAerie, -1, 33
@@ -549,6 +556,8 @@ gScene_BattleBackgroundRules:
 	backdrop NerethCanyonBackdrop, Canyon
 	backdrop NerethCathedralBackdrop, Cathedral
 	backdrop NerethFoundryBackdrop, Foundry
+	backdrop NerethMineBackdrop, BrokenPillar, LavaAltar
+	backdrop NerethSealBackdrop, WarningGalleries, TheSeal
 	backdrop NerethDrillBackdrop, Lockworks, UndertowCisterns
 	backdrop NerethTrenchBackdrop, RiftScarTrench
 	backdrop OssuaryBackdrop, OssuaryGallery, OssuaryVault

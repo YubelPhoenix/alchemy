@@ -150,4 +150,6 @@ gSpriteFrameCache_Sources:
 	.2byte ResourceId_BakerSprites, 770
 	.2byte ResourceId_KaelenSprites, 775
 	.2byte ResourceId_PersephoneSprites, 776
+	.2byte ResourceId_CinderbackSprites, 793
+	.2byte ResourceId_GlassbackSprites, 802
 	.2byte 0, 0

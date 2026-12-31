@@ -204,7 +204,7 @@ void Infirm_DoorOpened(void);
 void Infirm_TalkToKegare(void);
 void Infirm_TalkToWraith(void);
 /* Duskwatch, in Namaris: the city, and its two houses in one room. */
-enum { ACTOR_DUSK_GUARD = ACTOR_FIRST_PLACED, ACTOR_DUSK_MAN, ACTOR_DUSK_PIM, ACTOR_DUSK_MELINOE, ACTOR_DUSK_WOMAN, ACTOR_DUSK_MAKARIA, ACTOR_DUSK_ALECTO, ACTOR_DUSK_HEART };
+enum { ACTOR_DUSK_GUARD = ACTOR_FIRST_PLACED, ACTOR_DUSK_MAN, ACTOR_DUSK_PIM, ACTOR_DUSK_MELINOE, ACTOR_DUSK_WOMAN, ACTOR_DUSK_MAKARIA, ACTOR_DUSK_ALECTO, ACTOR_DUSK_HEART, ACTOR_DUSK_VAELEN, ACTOR_DUSK_KAELEN, ACTOR_DUSK_MAELIS, ACTOR_DUSK_VEYRA };
 enum { ACTOR_WARM_WOMAN = ACTOR_FIRST_PLACED, ACTOR_WARM_COATS, ACTOR_WARM_PIM, ACTOR_DUSK_INNKEEPER };
 void Dusk_TheGate(void);
 void Dusk_NotTonight(void);
@@ -220,11 +220,12 @@ void Violet_Found(void);
 void Violet_NotRunning(void);
 void Violet_Won(void);
 /* Solace-Terrace. */
-enum { ACTOR_SOLACE_NEMESIS = ACTOR_FIRST_PLACED };
+enum { ACTOR_SOLACE_NEMESIS = ACTOR_FIRST_PLACED, ACTOR_SOLACE_PERSEPHONE };
 void Solace_NobodyHere(void);
 void Solace_Blankets(void);
 void Solace_HerQuestion(void);
 void Solace_Won(void);
+void Solace_TheRoof(void);
 /* Ropewalk Canyon. */
 enum { ACTOR_CANYON_KERES = ACTOR_FIRST_PLACED, ACTOR_CANYON_MELINOE, ACTOR_CANYON_WICK };
 void Canyon_BridgeClosed(void);
@@ -244,6 +245,59 @@ void Sun_GoodFire(void);
 void Dusk_TalkToGuard(void);
 void Dusk_TheNames(void);
 void Dusk_TalkToAlecto(void);
+void Dusk_VaelenComes(void);
+void Dusk_TheyGoHome(void);
 void Dusk_TalkToPimInside(void);
+/* The Obsidian Expanse: Cinderpost. */
+enum { ACTOR_CINDER_COOK = ACTOR_FIRST_PLACED, ACTOR_CINDER_FIRE, ACTOR_CINDER_KAELEN, ACTOR_CINDER_EBBA, ACTOR_CINDER_MINER, ACTOR_CINDER_WOMAN_MINER, ACTOR_CINDER_LAD, ACTOR_CINDER_OLD_MINER };
+void Cinder_EatFirst(void);
+void Cinder_TalkToCook(void);
+void Cinder_GetOut(void);
+/* The Broken Pillar. */
+enum { ACTOR_PILLAR_KAELEN = ACTOR_FIRST_PLACED, ACTOR_PILLAR_EBBA, ACTOR_PILLAR_MINER, ACTOR_PILLAR_MINER_TWO, ACTOR_PILLAR_MINER_THREE, ACTOR_PILLAR_VAELEN, ACTOR_PILLAR_PERSEPHONE, ACTOR_PILLAR_BEAST };
+/* Where the gate is, and the gate as it hangs open and shut, in squares of the map (map_factory/broken_pillar.py). */
+enum { PILLAR_GATE_LEFT = 9, PILLAR_GATE_TOP = 6, PILLAR_GATE_KEPT_X = 0, PILLAR_GATE_KEPT_Z = 59, PILLAR_WIDE = 40 };
+void Pillar_CrustTold(void);
+void Pillar_LastWarning(void);
+void Pillar_GateFalls(void);
+s32 Pillar_LiftIt(void);     /* 1: it is up */
+s32 Pillar_LeaveThem(void);  /* 1: they go after Vaelen */
+void Pillar_BeastComes(void);
+void Pillar_AfterBeast(void);
+/* The Lava Altar. */
+enum { ACTOR_ALTAR_KAELEN = ACTOR_FIRST_PLACED, ACTOR_ALTAR_EBBA, ACTOR_ALTAR_MINER, ACTOR_ALTAR_MINER_TWO, ACTOR_ALTAR_MINER_THREE, ACTOR_ALTAR_PERSEPHONE, ACTOR_ALTAR_BEAST, ACTOR_ALTAR_ATROPOS };
+void Altar_BeastComes(void);
+void Altar_InAMinute(void);
+void Altar_TalkToEbba(void);
+void Altar_SheCounts(void);
+void Altar_AFireToKeep(void);
+/* The Warning Galleries. */
+enum { ACTOR_GALLERY_WRAITH = ACTOR_FIRST_PLACED, ACTOR_GALLERY_ACHLYS, ACTOR_GALLERY_NEMESIS };
+void Gallery_Picture(s32 picture);
+void Gallery_AWorldEnd(void);
+void Gallery_TheTwo(void);
+void Gallery_GetUp(void);
+/* The seal. */
+enum { ACTOR_SEAL_VAELEN = ACTOR_FIRST_PLACED, ACTOR_SEAL_ACHLYS, ACTOR_SEAL_KAELEN, ACTOR_SEAL_VEYRA, ACTOR_SEAL_WRAITH, ACTOR_SEAL_MYSTERY, ACTOR_SEAL_HEART };
+void Seal_SixPlaces(void);
+void Seal_TheSunIsThere(void);
+void Seal_Through(void);
+enum { SEAL_DOOR_KEPT_X = 32, SEAL_DOOR_KEPT_Z = 35, SEAL_DOOR_LEFT = 13, SEAL_DOOR_TOP = 4, SEAL_DOOR_WIDE = 9 }; /* map_factory/the_seal.py */
+/* The side with the sun. */
+enum { ACTOR_SUN_SIDE_WREN = ACTOR_FIRST_PLACED, ACTOR_SUN_SIDE_CALE, ACTOR_SUN_SIDE_TILLY, ACTOR_SUN_SIDE_BERIT, ACTOR_SUN_SIDE_ELIN, ACTOR_SUN_SIDE_CASSIAN, ACTOR_SUN_SIDE_BRAM, ACTOR_SUN_SIDE_PIM, ACTOR_SUN_SIDE_COOK, ACTOR_SUN_SIDE_KAELEN, ACTOR_SUN_SIDE_EBBA };
+void SunSide_Stand(void);
+void SunSide_WrenFirst(void);
+/* The court, that same day; the party is not there. */
+enum { ACTOR_COURT_REGISTRAR = ACTOR_FIRST_PLACED, ACTOR_COURT_MAELIS, ACTOR_COURT_VEYRA };
+void Court_SheStays(void);
+/* Before they sail (approved, 25 December 2026): the gate, Sarah, Kalay. */
+enum { ACTOR_SHORE_SARAH = ACTOR_FIRST_PLACED };
+enum { ACTOR_KALAY_WRAITH = ACTOR_FIRST_PLACED };
+void After_OneMoreLook(void);
+void After_TheGateIsShut(void);
+void After_SarahGoesToLook(void);
+void After_ItLooksTheSame(void);
+/* What a townsperson says by now, for the line he always had (field/story_later.inc). */
+s32 Story_WhatTheySay(s32 message);
 enum { COATS_BOTH_WET = 0, COATS_DRY = 3, COATS_ONE = 4 };
 #endif
