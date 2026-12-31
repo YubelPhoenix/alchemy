@@ -293,22 +293,38 @@ void Field_UpdateWalking(s32 layer, s32 x, s32 y, s32 z) {
       work->encounter = Encounter_RollMapStep(0, encounterSpeed);
     }
 
-    // Every 0x10000 of distance walked (counted at half speed on ground whose
-    // encounter zone is 0; fullEncounterRate holds that zone, 1 on the World
-    // Map), the party regains PP, Djinn recover, and poison hurts.
-    stepDistance = Iwram_MulQ16(work->walkingDistanceScale, leader->speedLimit);
-    if (!fullEncounterRate)
-      stepDistance /= 2;
-    accumulatedDistance = work->walkingDistance + stepDistance;
-    work->walkingDistance = accumulatedDistance;
-    if (accumulatedDistance > 0xffff) {
-      amount = accumulatedDistance / Q16_ONE;
-      work->walkingDistance = accumulatedDistance & 0xffff;
-      Party_AddPp(amount, 0);
-      if (DjinnRecovery_TickFar())
-        Sound_PlaySongFar(SE_DJINNI_SET);
-      Event_ClearInvalidPackedValues();
-      partyHurt = Party_ApplyPoisonDamage();
+    // Nythera uses town headers even in the facility. Count six 16-pixel
+    // tiles in fixed-point pixels for PP alone. Scene entry resets the counter.
+    if (gSaveBlock.sceneType == SCENE_TYPE_TOWN &&
+        ((s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadMoonlightVillage ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadNytheraAccess ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadNytheraReflection ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadNytheraSpillway ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadNytheraReceiver)) {
+      accumulatedDistance = work->walkingDistance + leader->speedLimit;
+      if (accumulatedDistance >= 96 * Q16_ONE) {
+        accumulatedDistance -= 96 * Q16_ONE;
+        Party_AddPp(1, 0);
+      }
+      work->walkingDistance = accumulatedDistance;
+    } else {
+      // Every 0x10000 of distance walked (counted at half speed on ground whose
+      // encounter zone is 0; fullEncounterRate holds that zone, 1 on the World
+      // Map), the party regains PP, Djinn recover, and poison hurts.
+      stepDistance = Iwram_MulQ16(work->walkingDistanceScale, leader->speedLimit);
+      if (!fullEncounterRate)
+        stepDistance /= 2;
+      accumulatedDistance = work->walkingDistance + stepDistance;
+      work->walkingDistance = accumulatedDistance;
+      if (accumulatedDistance > 0xffff) {
+        amount = accumulatedDistance / Q16_ONE;
+        work->walkingDistance = accumulatedDistance & 0xffff;
+        Party_AddPp(amount, 0);
+        if (DjinnRecovery_TickFar())
+          Sound_PlaySongFar(SE_DJINNI_SET);
+        Event_ClearInvalidPackedValues();
+        partyHurt = Party_ApplyPoisonDamage();
+      }
     }
 
     // Hazardous ground: entering it starts the count half way; then each

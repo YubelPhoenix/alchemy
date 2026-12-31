@@ -84,12 +84,13 @@ static const struct ClassAbility sSignatureMoves[4][13] = {
 };
 
 /// The field Psynergy every story gate needs, split by hero so each keeps it
-/// whatever their class: Isaac Growth and Move, Ivan Whirlwind, Mind Read and
-/// Reveal, Mia Frost and Douse. Force and Lift come from items. Rows are {ability, level}.
+/// whatever their class: Isaac Growth and Move, Ivan Whirlwind and Mind Read,
+/// Mia Frost and Douse. Hama teaches Reveal permanently at Lama Temple.
+/// Force and Lift come from items. Rows are {ability, level}.
 static const struct ClassAbility sFieldMoves[4][8] = {
     {{12, 1}, {140, 1}},
     {{0, 0}},
-    {{78, 1}, {141, 1}, {144, 1}},
+    {{78, 1}, {141, 1}},
     {{24, 1}, {33, 1}},
 };
 

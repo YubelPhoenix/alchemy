@@ -1207,7 +1207,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .icon = 33,
         .range = 2,
         .ppCost = 8,
-        .power = 50,
+        .power = 90,
         .effect = ABILITY_EFFECT_RESISTANCE_DOWN,
     },
     // ?
@@ -1768,7 +1768,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .icon = 126,
         .range = 2,
         .ppCost = 3,
-        .power = 18,
+        .power = 32,
         .fieldPsynergy = 14,
     },
     // Typhoon
@@ -1799,7 +1799,7 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .icon = 129,
         .range = 2,
         .ppCost = 9,
-        .power = 50,
+        .power = 60,
     },
     // Thunderbolt
     {
