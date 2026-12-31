@@ -200,7 +200,7 @@ gScene_MusicRules:
 gArea_NameRules:
 	.ifdef TBS_EDITION_EN
 	@ The Crucible. Area names are offsets from MsgDebugEntryName.
-	scene_name AnotherVale, -1, (17219 - 2459)
+	scene_name AnotherVale, -1, (17230 - 2459) @ MsgArenaCrucible: moves when the arena messages are renumbered
 	scene_name Mournhollow, -1, 9921
 	scene_name MournhollowRecords, -1, 9921
 	scene_name MournhollowCottage, -1, 9921
