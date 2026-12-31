@@ -17,6 +17,8 @@
 /// Two more fight by rules of this kind:
 ///   Kaelen     on guard, she turns most of a weapon aside and answers it. A
 ///              spell breaks her guard, and until her next turn all does more.
+///   Cinderback its shell goes hard: a weapon does three tenths, a spell two
+///              thirds. Water cracks it, and for three turns all does more.
 ///   Persephone has no rule and no weak moment (the author, 30 December 2026:
 ///              "gimmicks like that will hurt her too much"). She only chooses
 ///              well: the weakest to dive on, and blood when she needs it.
@@ -122,6 +124,25 @@ void Hunt_RoundStart(void) {
   }
 }
 
+/// Cinderback's STATE: its shell is hard; or how many of its turns it stays cracked, plus one.
+enum { SHELL_HARD = 1, SHELL_CRACKED = 4 };
+
+/// It crusts over when it can, never the same twice running.
+static s32 Hunt_CinderbackSlot(struct Unit *unit) {
+  s32 slot = Battle_RandomFar() & 7;
+
+  if (STATE(unit) > SHELL_HARD && --STATE(unit) == SHELL_HARD)
+    STATE(unit) = 0;
+  if (STATE(unit) == 0 && (Battle_RandomFar() & 1))
+    slot = 0;
+  if (slot == 0 && STATE(unit) != 0)
+    slot = 3;
+  if (slot + 1 == LAST_SLOT(unit))
+    slot = slot == 1 ? 3 : 1;
+  LAST_SLOT(unit) = slot + 1;
+  return slot;
+}
+
 static s32 Hunt_Later(struct Unit *unit, s32 row) {
   static const u8 up[] = {0, 1, 2, 3, 4, 4, 4, 1}, lit[] = {0, 1, 2, 3, 0, 1, 2, 1}, dark[] = {4, 5, 4, 6}, air[] = {0, 1, 2, 3, 0, 1, 0, 2}, down[] = {4, 5, 6, 7}, bake[] = {0, 1, 2, 3, 4, 1, 6, 1};
   s32 roll = Battle_RandomFar() & 7, slot;
@@ -156,6 +177,8 @@ s32 Hunt_ChooseSlot(struct Unit *unit) {
     return Hunt_KaelenSlot(unit);
   if (row == ENEMY_ROW_PERSEPHONE)
     return Hunt_PersephoneSlot(unit);
+  if (row == ENEMY_ROW_CINDERBACK)
+    return Hunt_CinderbackSlot(unit);
   if (row >= ENEMY_ROW_SALTPAW)
     return Hunt_Later(unit, row);
   return Hunt_WheelbackSlot(unit);
@@ -183,6 +206,13 @@ s32 Hunt_Damage(struct Unit *target, s32 targetId, s32 amount, s32 spell) {
 
   if (targetId > ALLY_MAX)
     amount = Hunt_PastLimit(target, amount);
+  if (targetId > ALLY_MAX && amount > 0 && row == ENEMY_ROW_CINDERBACK) {
+    s32 water = Ability_Get(gBattleWork->turn.abilityId)->element == ELEMENT_MERCURY;
+
+    share = STATE(target) == SHELL_HARD ? !spell ? 30 : water ? 100 : 65 : STATE(target) ? 125 : 100;
+    amount = amount * share / 100;
+    return amount < 1 ? 1 : amount;
+  }
   if (targetId > ALLY_MAX && amount > 0 && row == ENEMY_ROW_KAELEN) {
     share = STATE(target) == KAELEN_OPEN ? 130 : STATE(target) != 0 && !spell ? 30 : 100;
     amount = amount * share / 100;
@@ -288,6 +318,16 @@ static void Hunt_LaterAfter(struct Unit *target, struct BattleTurn *plan, s32 ta
     return;
   boss = Unit_GetFar(bossId);
   row = UNIT_KIND(boss) - ENEMY_ID_FIRST;
+  if (row == ENEMY_ROW_CINDERBACK && boss->hp > 0) {
+    if (bossId == actorId && plan->abilityId == ABILITY_LAVA_CRUST) {
+      STATE(boss) = SHELL_HARD;
+      Hunt_Tell(bossId, MsgLavaCrust);
+    } else if (bossId != actorId && spell && damageDealt > 0 && element == ELEMENT_MERCURY && STATE(boss) == SHELL_HARD) {
+      STATE(boss) = SHELL_CRACKED;
+      Hunt_Tell(bossId, MsgLavaCracked);
+    }
+    return;
+  }
   if (row < ENEMY_ROW_SALTPAW || row > ENEMY_ROW_KAELEN || boss->hp <= 0)
     return;
   if (row == ENEMY_ROW_KAELEN) {

@@ -1,4 +1,4 @@
-"""The lava creature: a body of cooled crust with fire under it, sculpted as distances, lit from the upper left and made small. Twenty frames in the battle sheets' order (front, back)."""
+"""The lava creature: the author's yes, 30 December 2026: a body of cooled crust with fire under it, sculpted as distances, lit from the upper left and made small. Twenty frames in the battle sheets' order (front, back)."""
 import numpy as np
 from PIL import Image
 N=128
@@ -37,7 +37,7 @@ def body(p,o):
     m=ell(q,hd+[0,-.13,.22],(.20,.03+o.jaw*.34,.30)); d=np.maximum(d,-m)
     return d,q,hd,m
 def draw(o,yaw,glow=1.,flash=0):
-    V,U=np.mgrid[0:N,0:N]; s=3.45; x=(U+.5)/N*s-s/2; y=1.88-(V+.5)/N*s; O=np.stack([x,y,np.full_like(x,3.)],-1); D=np.array([0,-.30,-1.]); D/=np.linalg.norm(D); O=O+np.array([0,.9,0])
+    V,U=np.mgrid[0:N,0:N]; s=3.78; x=(U+.5)/N*s-s/2+.10*(1 if np.cos(yaw)>0 else -1); y=2.12-(V+.5)/N*s; O=np.stack([x,y,np.full_like(x,3.)],-1); D=np.array([0,-.30,-1.]); D/=np.linalg.norm(D); O=O+np.array([0,.9,0])
     R=lambda p:rot(p,'y',-yaw-o.turn); t=np.zeros((N,N)); on=np.ones((N,N),bool)
     for i in range(54): d=body(R(O+D*t[...,None]),o)[0]; t=np.where(on,t+d*.82,t); on&=t<7
     p=O+D*t[...,None]; w=R(p); d,q,hd,m=body(w,o); hit=on&(d<.03); e=.012; g=np.stack([body(R(p+np.eye(3)[i]*e),o)[0]-body(R(p-np.eye(3)[i]*e),o)[0] for i in range(3)],-1); g/=np.linalg.norm(g,axis=-1,keepdims=True)+1e-9
@@ -57,8 +57,18 @@ F,B=np.pi*.20,np.pi*1.18
 def P(**k): return Pose(**k)
 POSES=[(P(),0),(P(swell=.02,sink=.02,la=(0,-.03,0),ra=(0,-.03,0)),0),(P(swell=.035,sink=.035,la=(.03,-.05,0),ra=(.03,-.05,0),jaw=.16),0),
  (P(lean=-.12,sink=.10,ra=(.25,.78,-.1),la=(.1,.1,.2),jaw=.22),0),(P(lean=.34,ra=(-.3,-.05,.75),la=(.2,.1,-.1),jaw=.30),0),(P(lean=-.20,la=(.3,.70,.1),ra=(.3,.70,.1),jaw=.42,sink=.06),.0),(P(lean=.20,la=(-.1,.35,.7),ra=(-.35,.30,.7),jaw=.46),0),(P(lean=-.26,la=(.35,.2,-.3),ra=(.35,.25,-.3),jaw=.30,side=-.10),0)]
+def sheet():
+    out=[]
+    for n,sx,g in ((0,0,1.),(2,0,1.15),(3,0,1.),(4,0,1.2),(6,0,1.3),(5,0,1.45),(7,0,.8)):
+        for yaw in (F,B): out.append(small(*draw(POSES[n][0],yaw,g)))
+    return np.stack(out)
+def write():
+    import sys; from pathlib import Path; sys.path.insert(0,str(Path(__file__).resolve().parent)); import namaris_four as N_
+    pal=Image.open(N_.MON/'nemesis.png').getpalette(); f=sheet(); low=max(int(np.nonzero(q[...,3].any(1))[0].max()) for q in f[:4]); f=np.stack([np.roll(q,61-low,0) for q in f])
+    rgb=f.reshape(-1,64,4).copy(); rgb[...,:3]=rgb[...,:3]//12*12; o=Image.fromarray(N_.paletted(rgb,pal).astype('uint8'),'P'); o.putpalette(pal); o.save(N_.MON/'cinderback.png')
 if __name__=='__main__':
     import sys
+    if sys.argv[1:]==['write']: write(); sys.exit()
     o=Image.new('RGB',(64*4*4,64*4*2),(52,48,76))
     for i,(k,yaw) in enumerate(((0,F),(3,F),(4,F),(6,F),(0,B),(4,B),(5,F),(7,F))):
         im=Image.fromarray(small(*draw(POSES[k][0],yaw,1.25 if k in(5,6) else 1.))).resize((256,256),0); o.paste(im,(i%4*256,i//4*256),im)

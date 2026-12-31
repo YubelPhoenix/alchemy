@@ -85014,3 +85014,39 @@ msgstr "The needle isn't moving.{end_wait}"
 msgctxt "MsgLookCabinet"
 msgid "16815"
 msgstr "It's locked.{end_wait}"
+
+msgctxt "MsgEnemyCinderback"
+msgid "16816"
+msgstr "Cinderback"
+
+msgctxt "MsgAbilityLavaSlam"
+msgid "16817"
+msgstr "Slam"
+
+msgctxt "MsgAbilityLavaHands"
+msgid "16818"
+msgstr "Burning Hands"
+
+msgctxt "MsgAbilityLavaSpit"
+msgid "16819"
+msgstr "Molten Spit"
+
+msgctxt "MsgAbilityLavaCrust"
+msgid "16820"
+msgstr "Crust Over"
+
+msgctxt "MsgAbilityLavaEruption"
+msgid "16821"
+msgstr "Eruption"
+
+msgctxt "MsgHalfLava"
+msgid "16822"
+msgstr "The ground gets hotter and hotter."
+
+msgctxt "MsgLavaCrust"
+msgid "16823"
+msgstr "{argument_actor_name:1}'s shell goes hard."
+
+msgctxt "MsgLavaCracked"
+msgid "16824"
+msgstr "The water cracks its shell!"

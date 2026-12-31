@@ -1,5 +1,5 @@
 """The two of Cinderpost on the map: the woman at the cookhouse (0x3c's figure, her hair dark and going grey, a sooty apron, sleeves of brown wool), and Ebba, Kaelen's little sister,
-who digs (0x220's figure; Kaelen's fair hair in two tails under a miner's cap with a lamp on it, a grey work shirt, leather trousers, soot). Each an original figure, every pixel where it was. `cinderpost.py write` makes 793 and 794."""
+who digs (0x220's figure; Kaelen's fair hair in two tails under a miner's cap with a lamp on it, a grey work shirt, leather trousers, soot). Each an original figure, every pixel where it was. `cinderpost.py write` makes 794 and 795."""
 from rich import *
 from PIL import Image
 HIDE = [(40, 24, 16), (80, 48, 32), (120, 80, 48), (160, 112, 72), (200, 152, 104)]; ASHEN = [(24, 24, 32), (56, 52, 60), (96, 92, 100), (144, 140, 144), (192, 188, 188)]
@@ -35,7 +35,7 @@ if __name__ == '__main__':
     W, E = woman(), ebba()
     if sys.argv[1:] == ['write']:
         from nereth_people import MOVES
-        for n, o in ((793, W), (794, E)):
+        for n, o in ((794, W), (795, E)):
             d, im = ROOT/'games/tbs/src/graphics/sprite', picture(a(120)); p = Image.fromarray(o.reshape(-1, 32).astype('uint8'), 'P'); p.putpalette(im.getpalette()); p.save(d/f'spr_{n}.png')
             (d/f'spr_{n}.tsv').write_text(''.join(f'anim\t{m}\n' for m in [*MOVES, *[MOVES[0]]*6]))
     else: show([OURS(0x3c), W, OURS(0x220), E], sys.argv[1])

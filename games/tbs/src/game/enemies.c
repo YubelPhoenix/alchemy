@@ -5125,6 +5125,23 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 9999,
         .experience = 20000,
     },
+    // Row 268: Cinderback, whom Persephone bred for the mine. Its shell sheds blows until water cracks it (battle/hunts.c).
+    {
+        .name = "              ",
+        .level = 44,
+        .hp = 6800, .pp = 999,
+        .atk = 430,
+        .def = 160,
+        .agi = 104,
+        .luck = 34,
+        .turns = 2,
+        .elementPreset = 26,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .abilities = {ABILITY_LAVA_CRUST, ABILITY_LAVA_SLAM, ABILITY_LAVA_HANDS, ABILITY_LAVA_SPIT, ABILITY_ATTACK, ABILITY_LAVA_SLAM, ABILITY_LAVA_SPIT, ABILITY_LAVA_HANDS},
+        .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN},
+        .coins = 3200,
+        .experience = 9600,
+    },
     {
         .name = "\xff",
     },

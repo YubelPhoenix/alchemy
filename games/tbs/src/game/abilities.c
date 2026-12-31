@@ -6244,6 +6244,46 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 3,
         .power = 100,
     },
+    // Slam, Cinderback.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 1,
+        .power = 17,
+    },
+    // Burning Hands: it holds on (battle/pressure.c) and burns, Cinderback.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .range = 1,
+        .power = 12,
+    },
+    // Molten Spit, Cinderback.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .range = 3,
+        .power = 11,
+    },
+    // Crust Over, Cinderback: its shell goes hard (battle/hunts.c).
+    {
+        .targetMode = ABILITY_TARGET_SELF,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_EFFECT,
+        .element = ELEMENT_NONE,
+        .effect = ABILITY_EFFECT_DEFENSE_UP,
+        .range = 1,
+    },
+    // Eruption, at half its HP (boss_halfway.c), Cinderback.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_MARS,
+        .range = 7,
+        .power = 17,
+    },
 };
 // clang-format on
 

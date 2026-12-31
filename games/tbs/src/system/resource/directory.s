@@ -1123,6 +1123,7 @@ Resource_DirectoryTable:
 	resource Field_FabBrennaForge_TilesB, Field_FabBrennaForge_TilesB
 	resource Field_FabBrennaForge_TilesC, Field_FabBrennaForge_TilesC
 	resource Field_FabBrennaForge_TilesD, Field_FabBrennaForge_TilesD
+	resource CinderbackSprites, Monster_CinderbackSprites
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
