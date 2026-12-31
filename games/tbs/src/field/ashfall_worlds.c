@@ -84,7 +84,7 @@ void AshfallWorlds_Enter(void) {
   (scene >= (s32)&SceneId_##first && scene <= (s32)&SceneId_##last)
 static int IsBelowScene(s32 scene) {
   if (scene == (s32)&SceneId_MournhollowEastHome) return 0; /* it stands in Weyard, though its number lies among Port Veylan's houses */
-  if (scene == (s32)&SceneId_LowerWorld || scene == (s32)&SceneId_HarbourMercy || SCENES(Bleakwatch, FoundryHeart)) return 1;
+  if (scene == (s32)&SceneId_LowerWorld || scene == (s32)&SceneId_HarbourMercy || SCENES(Bleakwatch, FoundryHeart) || SCENES(Cinderpost, Cinderpost)) return 1;
   /* Older saves may stand in these towns by way of the surface, from before
    * the ship was kept below: the flag says so, and they leave to Lalivero. */
   return (SCENES(NorthroadPortVeylan, NorthroadVeylanPilotHome) ||
@@ -121,6 +121,7 @@ int AshfallWorlds_Music(int scene) {
   if (SCENES(Bleakwatch, BleakwatchRooms) && GameFlag_GetFar(FLAG_BLEAK_TOLD)) return MUS_NERETH_BREAD;
   if (SCENES(SilentThreshold, ThresholdStones)) return MUS_NERETH_SEALS;
   if (scene == (s32)&SceneId_SaltVein || scene == (s32)&SceneId_UndertowCisterns || SCENES(NorthroadDunrathCitadelF1, NorthroadSepulcherF2) || SCENES(Lockworks, RiftScarTrench) || SCENES(CascadeGrotto, RopeBridge) || SCENES(VioletForest, FoundryHeart)) return MUS_NERETH_SEALS; /* its dungeons */
+  if (scene == (s32)&SceneId_Cinderpost) return MUS_NERETH_LEVY;
   if (scene == (s32)&SceneId_LaidTable) return MUS_NERETH_VAELEN;
   if (SCENES(Bleakwatch, Weighhouse)) return GameFlag_GetFar(FLAG_BLEAK_SAME_HAND) ? MUS_NERETH_LEVY : MUS_NERETH_LAMP;
   if (SCENES(NorthroadCaerVareth, NorthroadCaerVarethIn09) || scene == (s32)&SceneId_NorthroadCaerVarethIn10 || scene == (s32)&SceneId_NorthroadCaerVarethForge) return MUS_NERETH_SEALS;

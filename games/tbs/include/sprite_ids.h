@@ -1116,6 +1116,11 @@ enum {
   SPRITE_RUNA = 0x318, ///< the old hunter by the notice board (story_people/runa.py)
   SPRITE_CINDER_WOMAN = 0x31a, ///< at the cookhouse of Cinderpost (story_people/cinderpost.py)
   SPRITE_EBBA = 0x31b, ///< Kaelen's little sister
+  SPRITE_NERETH_CINDER_MINER = 0x31c, ///< of Cinderpost (map_factory/nereth_people.py)
+  SPRITE_NERETH_CINDER_WOMAN_MINER = 0x31d,
+  SPRITE_NERETH_CINDER_LAD = 0x31e,
+  SPRITE_NERETH_CINDER_OLD_MINER = 0x31f,
+  SPRITE_NERETH_CINDERPOST = 0x320, ///< Cinderpost on the map
   SPRITE_BRENNA = 0x30b, ///< the smith of Caer Vareth (story_people/brenna.py)
   SPRITE_NERETH_DRILL_KEEPER = 0x27e, ///< on the map (0x27c and 0x27d are his battle sheets, Dresk's first)
 };

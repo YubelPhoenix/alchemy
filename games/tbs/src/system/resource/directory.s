@@ -1124,6 +1124,13 @@ Resource_DirectoryTable:
 	resource Field_FabBrennaForge_TilesC, Field_FabBrennaForge_TilesC
 	resource Field_FabBrennaForge_TilesD, Field_FabBrennaForge_TilesD
 	resource CinderbackSprites, Monster_CinderbackSprites
+	resource Field_FabCinderpost, Field_FabCinderpost
+	resource Field_FabCinderpost_Palette, Field_FabCinderpost_Palette
+	resource Field_FabCinderpost_TilesA, Field_FabCinderpost_TilesA
+	resource Field_FabCinderpost_TilesB, Field_FabCinderpost_TilesB
+	resource Field_FabCinderpost_TilesC, Field_FabCinderpost_TilesC
+	resource Field_FabCinderpost_TilesD, Field_FabCinderpost_TilesD
+	resource Overlay6FE, Resource_Overlay6FE @ the Obsidian Expanse (scene/obsidian.c)
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

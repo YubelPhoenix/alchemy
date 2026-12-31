@@ -2068,3 +2068,4 @@ void Office_Letter(void) { Office_Look(MsgOfficeLetter, FLAG_OFFICE_LETTER, sOff
 #include "story_foundry.inc"
 #include "story_fire.inc"
 #include "story_vaelen.inc"
+#include "story_obsidian.inc"

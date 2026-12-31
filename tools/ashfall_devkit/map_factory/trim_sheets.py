@@ -13,7 +13,7 @@ KEEP = ('Atmosphere', 'RiftFractured', 'VeylanStorehouse')   # read by the weath
 def sheets():
     names = [l.split()[1].strip(',') for l in open(G/'src/system/resource/directory.s') if l.startswith('\tresource ')]
     rows = [list(map(int, m)) for m in re.findall(r'\{\{(\d+), (\d+), (\d+), (\d+), (\d+), (\d+)\}\}', (G/'src/field/maps.c').read_text())]
-    off = max(r[0] for r in rows)-names.index('Field_FabBrennaForge')
+    off = max(r[0] for r in rows)-max(i for i, n in enumerate(names) if re.fullmatch(r'Field_Fab[A-Za-z0-9]+', n))      # the last map there is, in both lists
     name = lambda i: names[i-off] if 0 <= i-off < len(names) else None
     folder, file = {}, {}
     for f in (G/'src/map').rglob('map.s'):

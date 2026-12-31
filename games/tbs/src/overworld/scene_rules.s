@@ -373,6 +373,7 @@ gArea_NameRules:
 	scene_name SunRoom, -1, 13945
 	scene_name Foundry, -1, 13968
 	scene_name FoundryHeart, -1, 13968
+	scene_name Cinderpost, -1, 16825
 	area_name 17, -1, 31
 	area_name 18, -1, 32
 	scene_name MercuryLighthouseAerie, -1, 33

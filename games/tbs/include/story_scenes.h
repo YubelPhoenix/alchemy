@@ -248,5 +248,10 @@ void Dusk_TalkToAlecto(void);
 void Dusk_VaelenComes(void);
 void Dusk_TheyGoHome(void);
 void Dusk_TalkToPimInside(void);
+/* The Obsidian Expanse: Cinderpost. */
+enum { ACTOR_CINDER_COOK = ACTOR_FIRST_PLACED, ACTOR_CINDER_FIRE, ACTOR_CINDER_KAELEN, ACTOR_CINDER_EBBA, ACTOR_CINDER_MINER, ACTOR_CINDER_WOMAN_MINER, ACTOR_CINDER_LAD, ACTOR_CINDER_OLD_MINER };
+void Cinder_EatFirst(void);
+void Cinder_TalkToCook(void);
+void Cinder_GetOut(void);
 enum { COATS_BOTH_WET = 0, COATS_DRY = 3, COATS_ONE = 4 };
 #endif

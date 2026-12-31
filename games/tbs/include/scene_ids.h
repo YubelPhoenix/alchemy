@@ -677,6 +677,7 @@ extern char SceneId_HarbourMercy;
 extern char SceneId_EndlessStair;
 extern char SceneId_NorthroadCaerVarethIn10;
 extern char SceneId_NorthroadCaerVarethForge;
+extern char SceneId_Cinderpost;
 extern char SceneId_Bleakwatch;
 extern char SceneId_BleakwatchRooms;
 extern char SceneId_Weighhouse;

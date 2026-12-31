@@ -4135,6 +4135,9 @@
 #define FLAG_MAELIS_PENDING 0xde1
 #define FLAG_MAELIS_WON 0xde2
 #define FLAG_PERSEPHONE_ROOF 0xde3
+/// Cinderpost: the cook has fed them; Kaelen has told them to get out, and gone down with Ebba.
+#define FLAG_CINDER_COOK 0xde4
+#define FLAG_CINDER_MINE 0xde5
 /// Party talks that have been seen (field/party_talk.c).
 #define FLAG_TALK_BOOTS 0xd21
 #define FLAG_TALK_LINNA 0xd22

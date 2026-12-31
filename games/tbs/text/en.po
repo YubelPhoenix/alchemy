@@ -85050,3 +85050,83 @@ msgstr "{argument_actor_name:1}'s shell goes hard."
 msgctxt "MsgLavaCracked"
 msgid "16824"
 msgstr "The water cracks its shell!"
+
+msgctxt "MsgCinderName"
+msgid "16825"
+msgstr "Cinderpost"
+
+msgctxt "MsgCinderCookEat"
+msgid "16826"
+msgstr "If you're here to\ndig, eat first.{end_wait}"
+
+msgctxt "MsgCinderGaretDig"
+msgid "16827"
+msgstr "We're not here to dig.{end_wait}"
+
+msgctxt "MsgCinderCookAnyway"
+msgid "16828"
+msgstr "Eat anyway.\nSomebody should.{end_wait}"
+
+msgctxt "MsgCinderCookMore"
+msgid "16829"
+msgstr "There's more,\nif you want it.{end_wait}"
+
+msgctxt "MsgCinderCookBelow"
+msgid "16830"
+msgstr "She took Ebba down\nwith her. Do you want\nsomething to eat?{end_wait}"
+
+msgctxt "MsgCinderEbbaDown"
+msgid "16831"
+msgstr "They've been down\nthere since yesterday.{end_wait}"
+
+msgctxt "MsgCinderKaelenFour"
+msgid "16832"
+msgstr "Four more days, and nobody\never has to dig again.{end_wait}"
+
+msgctxt "MsgCinderMiaAsleep"
+msgid "16833"
+msgstr "One of them fell\nasleep standing up.{end_wait}"
+
+msgctxt "MsgCinderKaelenCarried"
+msgid "16834"
+msgstr "I know. I carried him out.{end_wait}"
+
+msgctxt "MsgCinderIsaacSix"
+msgid "16835"
+msgstr "Vaelen only has six places.{end_wait}"
+
+msgctxt "MsgCinderKaelenNotTrue"
+msgid "16836"
+msgstr "That's not true.{end_wait}"
+
+msgctxt "MsgCinderIvanTold"
+msgid "16837"
+msgstr "She told us after you left.{end_wait}"
+
+msgctxt "MsgCinderKaelenOut"
+msgid "16838"
+msgstr "Get out of my mine.{end_wait}"
+
+msgctxt "MsgCinderMinerDug"
+msgid "16839"
+msgstr "The lava came into two\nof the tunnels last\nweek. We dug around it.{end_wait}"
+
+msgctxt "MsgCinderMinerKaelen"
+msgid "16840"
+msgstr "Kaelen digs with us. She\ndoes the night shift too.{end_wait}"
+
+msgctxt "MsgCinderMinerLad"
+msgid "16841"
+msgstr "She said we'd all go\nup together. My\nmother's coming too.{end_wait}"
+
+msgctxt "MsgCinderMinerOld"
+msgid "16842"
+msgstr "I've dug here for thirty\nyears. Nobody was ever\nin a hurry before.{end_wait}"
+
+msgctxt "MsgCinderAsleep"
+msgid "16843"
+msgstr "Somebody is asleep\nin there. He still\nhas his boots on.{end_wait}"
+
+msgctxt "MsgCinderPots"
+msgid "16844"
+msgstr "It's full of empty bowls.{end_wait}"

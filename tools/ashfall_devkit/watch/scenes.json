@@ -1903,5 +1903,129 @@
    ]
   },
   "why_allowed": "she flies off"
+ },
+ "cinder-eat-first": {
+  "about": "The cook of Cinderpost feeds them",
+  "scene": "Cinderpost",
+  "entrance": 1,
+  "at": [
+   352,
+   456
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SIXTY",
+   "FLAG_TALK_SNOW",
+   "FLAG_TALK_LAMP",
+   "FLAG_TALK_MIA",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_NO_ENCOUNTERS",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_DUSK_PIM",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK",
+   "FLAG_FIRE_STREET",
+   "FLAG_FIRE_NAMES",
+   "FLAG_FIRE_ALECTO",
+   "FLAG_VAELEN_CAME",
+   "FLAG_MAELIS_WON"
+  ],
+  "off": [
+   "FLAG_CINDER_COOK",
+   "FLAG_CINDER_MINE"
+  ],
+  "keys": [
+   [
+    "UP",
+    16
+   ]
+  ]
+ },
+ "cinder-get-out": {
+  "about": "Kaelen and Ebba at the mine's mouth",
+  "scene": "Cinderpost",
+  "entrance": 1,
+  "at": [
+   340,
+   236
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SIXTY",
+   "FLAG_TALK_SNOW",
+   "FLAG_TALK_LAMP",
+   "FLAG_TALK_MIA",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_NO_ENCOUNTERS",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_DUSK_PIM",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK",
+   "FLAG_FIRE_STREET",
+   "FLAG_FIRE_NAMES",
+   "FLAG_FIRE_ALECTO",
+   "FLAG_VAELEN_CAME",
+   "FLAG_MAELIS_WON",
+   "FLAG_CINDER_COOK"
+  ],
+  "off": [
+   "FLAG_CINDER_MINE"
+  ],
+  "keys": [
+   [
+    "UP",
+    16
+   ]
+  ]
  }
 }
