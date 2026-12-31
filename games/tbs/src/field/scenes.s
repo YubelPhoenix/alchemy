@@ -392,6 +392,11 @@ gScenes:
 	scene FoundryHeart, 0x6bf, 0x11, 2, 0x157
 	scene NorthroadCaerVarethForge, 0x44f, 0x11, 2, 0x158
 	scene Cinderpost, 0x6fe, 0x11, 2, 0x159
+	scene BrokenPillar, 0x6fe, 0x11, 2, 0x15a
+	scene LavaAltar, 0x6fe, 0x11, 2, 0x15b
+	scene WarningGalleries, 0x6fe, 0x11, 2, 0x15c
+	scene TheSeal, 0x6fe, 0x11, 2, 0x15d
+	scene SunSide, 0x6fe, 0x11, 2, 0x15e
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

@@ -374,6 +374,11 @@ gArea_NameRules:
 	scene_name Foundry, -1, 13968
 	scene_name FoundryHeart, -1, 13968
 	scene_name Cinderpost, -1, 16825
+	scene_name BrokenPillar, -1, 16849
+	scene_name LavaAltar, -1, 16850
+	scene_name WarningGalleries, -1, 16851
+	scene_name TheSeal, -1, 16852
+	scene_name SunSide, -1, 16966
 	area_name 17, -1, 31
 	area_name 18, -1, 32
 	scene_name MercuryLighthouseAerie, -1, 33
@@ -548,6 +553,8 @@ gScene_BattleBackgroundRules:
 	backdrop NerethCanyonBackdrop, Canyon
 	backdrop NerethCathedralBackdrop, Cathedral
 	backdrop NerethFoundryBackdrop, Foundry
+	backdrop NerethMineBackdrop, BrokenPillar, LavaAltar
+	backdrop NerethSealBackdrop, WarningGalleries, TheSeal
 	backdrop NerethDrillBackdrop, Lockworks, UndertowCisterns
 	backdrop NerethTrenchBackdrop, RiftScarTrench
 	backdrop OssuaryBackdrop, OssuaryGallery, OssuaryVault

@@ -1121,6 +1121,7 @@ enum {
   SPRITE_NERETH_CINDER_LAD = 0x31e,
   SPRITE_NERETH_CINDER_OLD_MINER = 0x31f,
   SPRITE_NERETH_CINDERPOST = 0x320, ///< Cinderpost on the map
+  SPRITE_CINDERBACK = 0x321, ///< as it comes up out of the fire (0x322 is Glassback's battle sheet)
   SPRITE_BRENNA = 0x30b, ///< the smith of Caer Vareth (story_people/brenna.py)
   SPRITE_NERETH_DRILL_KEEPER = 0x27e, ///< on the map (0x27c and 0x27d are his battle sheets, Dresk's first)
 };

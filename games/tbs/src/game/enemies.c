@@ -5142,6 +5142,23 @@ const struct EnemyDefinition gEnemy_Definitions[] = {
         .coins = 3200,
         .experience = 9600,
     },
+    // Row 269: Glassback, a lizard of the mine under Cinderpost that has lain at the edge of the fire until its hide turned to glass.
+    {
+        .name = "              ",
+        .level = 40,
+        .hp = 620, .pp = 60,
+        .atk = 372,
+        .def = 172,
+        .agi = 120,
+        .luck = 18,
+        .turns = 1,
+        .elementPreset = 26,
+        .targetStrategy = TARGET_STRATEGY_RANDOM,
+        .abilities = {ABILITY_ATTACK, ABILITY_GLASS_TAIL, ABILITY_ATTACK, ABILITY_LAVA_SPIT, ABILITY_GLASS_TAIL, ABILITY_ATTACK, ABILITY_ATTACK, ABILITY_LAVA_SPIT},
+        .weakEffects = {ABILITY_EFFECT_DEFENSE_DOWN},
+        .coins = 260,
+        .experience = 620,
+    },
     {
         .name = "\xff",
     },

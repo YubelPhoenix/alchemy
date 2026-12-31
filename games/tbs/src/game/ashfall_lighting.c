@@ -102,7 +102,7 @@ static unsigned AshfallBelow_Color(unsigned c, unsigned policy, unsigned i, unsi
 static unsigned AshfallTown_Policy(void) {
   /* Bleakwatch's maps are painted without a sun already. */
   if (gSaveBlock.sceneId >= (s32)&SceneId_Bleakwatch && gSaveBlock.sceneId <= (s32)&SceneId_FoundryHeart) return 0;
-  if (gSaveBlock.sceneId >= (s32)&SceneId_Cinderpost && gSaveBlock.sceneId <= (s32)&SceneId_Cinderpost) return 0; /* nor the Obsidian Expanse's */
+  if (gSaveBlock.sceneId >= (s32)&SceneId_Cinderpost && gSaveBlock.sceneId <= (s32)&SceneId_SunSide) return 0; /* nor the Obsidian Expanse's */
   if (gSaveBlock.sceneId == (s32)&SceneId_NorthroadCaerVarethForge) return 0; /* painted by its own fire */
   if (AshfallWorlds_IsBelow() && !ASHFALL_IN_LOWER_WORLD) {
     if (ASHFALL_OUTDOOR_TOWN(gSaveBlock.sceneId)) return BELOW_OPEN;

@@ -191,6 +191,7 @@ static const u16 sHuntShare[][4] = {
     {1150, 112, 145, 112}, // Kaelen
     {1900, 108, 150, 122}, // Persephone
     {1350, 116, 150, 84}, // Cinderback
+    {150, 108, 136, 100}, // Glassback
 };
 
 /// Jezera's duel at Nythera is open from early on and stays open: "she is too
@@ -322,7 +323,7 @@ static void Enemy_KeepPace(struct Unit *unit, s32 index) {
 /// and the figures of scripted fights.
 static s32 Enemy_HasOwnMatch(s32 index) {
   return index == ENEMY_ROW_SARAH || index == ENEMY_ROW_JEZERA || index == ENEMY_ROW_GAOL_CAPTAIN || index == ENEMY_ROW_ROYAL_SENTINEL ||
-         (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_DRILL_KEEPER) || index == ENEMY_ROW_LAMP_MOTH || index == ENEMY_ROW_SOOT_MOTH || (index >= ENEMY_ROW_ACHLYS && index <= ENEMY_ROW_STOKER) || (index >= ENEMY_ROW_SALTPAW && index <= ENEMY_ROW_CINDERBACK) || index == 0 || index == 114 || index == 117 || index == 190;
+         (index >= ENEMY_ROW_NERETH_WOLF && index <= ENEMY_ROW_DRILL_KEEPER) || index == ENEMY_ROW_LAMP_MOTH || index == ENEMY_ROW_SOOT_MOTH || (index >= ENEMY_ROW_ACHLYS && index <= ENEMY_ROW_STOKER) || (index >= ENEMY_ROW_SALTPAW && index <= ENEMY_ROW_GLASSBACK) || index == 0 || index == 114 || index == 117 || index == 190;
 }
 
 s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
@@ -404,7 +405,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     Nereth_MatchParty(unit, sBeastShare[index - ENEMY_ROW_SNOW_JACKAL]);
   if (index == ENEMY_ROW_WHEELBACK)
     Nereth_MatchParty(unit, sHuntShare[0]);
-  if (index >= ENEMY_ROW_SALTPAW && index <= ENEMY_ROW_CINDERBACK)
+  if (index >= ENEMY_ROW_SALTPAW && index <= ENEMY_ROW_GLASSBACK)
     Nereth_MatchParty(unit, sHuntShare[1 + index - ENEMY_ROW_SALTPAW]);
   if (index == ENEMY_ROW_JEZERA)
     Jezera_MatchParty(unit);
@@ -441,6 +442,17 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     unit->baseAttack = unit->baseAttack * 74 / 100;
     unit->hp = unit->hpMax = unit->baseHp;
   }
+  /* On the way up from the mine two of the guard stand together, and before the seal Vaelen has one beside her. */
+  if (GameFlag_Get(FLAG_SEAL_GUARDS_PENDING) && (index == ENEMY_ROW_ACHLYS || index == ENEMY_ROW_NEMESIS)) {
+    unit->baseHp = unit->baseHp * (index == ENEMY_ROW_ACHLYS ? 46 : 74) / 100;
+    unit->baseAttack = unit->baseAttack * 74 / 100;
+    unit->hp = unit->hpMax = unit->baseHp;
+  }
+  if (GameFlag_Get(FLAG_VAELEN_PENDING) && (index == ENEMY_ROW_ACHLYS || index == ENEMY_ROW_VAELEN)) {
+    unit->baseHp = unit->baseHp * (index == ENEMY_ROW_ACHLYS ? 36 : 72) / 100;
+    unit->baseAttack = unit->baseAttack * 78 / 100;
+    unit->hp = unit->hpMax = unit->baseHp;
+  }
   if (!Enemy_HasOwnMatch(index))
     Enemy_KeepPace(unit, index);
   unit->baseHpRegen = enemy->hpRegen;
@@ -473,6 +485,7 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
                            : index >= ENEMY_ROW_FALLS_HERON && index <= ENEMY_ROW_GROTTO_MAW ? MsgEnemyFallsHeron + index - ENEMY_ROW_FALLS_HERON
                            : index == ENEMY_ROW_WHEELBACK ? MsgEnemyWheelback
                            : index == ENEMY_ROW_CINDERBACK ? MsgEnemyCinderback
+                           : index == ENEMY_ROW_GLASSBACK ? MsgEnemyGlassback
                            : index >= ENEMY_ROW_KAELEN && index <= ENEMY_ROW_PERSEPHONE ? MsgEnemyKaelen + index - ENEMY_ROW_KAELEN
                            : index >= ENEMY_ROW_SALTPAW && index <= ENEMY_ROW_BAKER ? MsgEnemySaltpaw + index - ENEMY_ROW_SALTPAW
                            : index >= ENEMY_ROW_LONGLEGS && index <= ENEMY_ROW_OLD_GOLD ? MsgEnemyLonglegs + index - ENEMY_ROW_LONGLEGS

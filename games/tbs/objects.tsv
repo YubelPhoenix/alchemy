@@ -1263,6 +1263,11 @@ main	rom_tail_02	games/tbs/src/map/fab_duskwatch/map
 main	rom_tail_02	games/tbs/src/map/fab_duskwatch_rooms/map
 main	rom_tail_02	games/tbs/src/map/fab_violet_forest/map
 main	rom_tail_02	games/tbs/src/map/fab_cinderpost/map
+main	rom_tail_02	games/tbs/src/map/fab_broken_pillar/map
+main	rom_tail_02	games/tbs/src/map/fab_lava_altar/map
+main	rom_tail_02	games/tbs/src/map/fab_warning_galleries/map
+main	rom_tail_02	games/tbs/src/map/fab_the_seal/map
+main	rom_tail_02	games/tbs/src/map/fab_sun_side/map
 main	rom_tail_02	games/tbs/src/map/fab_solace/map
 main	rom_tail_02	games/tbs/src/map/fab_solace_hut/map
 main	rom_tail_02	games/tbs/src/map/fab_canyon/map

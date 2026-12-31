@@ -619,7 +619,7 @@ s32 Message_Decode(s32 script, s32 clear) {
                                 name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_UNDERTOW_THREE_JAWS &&
                      argument <= ABILITY_LAST)
-              Message_DecodeRaw(argument >= ABILITY_LAVA_SLAM ? MsgAbilityLavaSlam + (argument - ABILITY_LAVA_SLAM) : argument >= ABILITY_LONG_KICK ? MsgUnleashLongKick + (argument - ABILITY_LONG_KICK) :
+              Message_DecodeRaw(argument == ABILITY_GLASS_TAIL ? MsgAbilityGlassTail : argument >= ABILITY_LAVA_SLAM ? MsgAbilityLavaSlam + (argument - ABILITY_LAVA_SLAM) : argument >= ABILITY_LONG_KICK ? MsgUnleashLongKick + (argument - ABILITY_LONG_KICK) :
                                 argument >= ABILITY_KAELEN_ON_GUARD ? MsgAbilityKaelenOnGuard + (argument - ABILITY_KAELEN_ON_GUARD) :
                                 argument >= ABILITY_SALTPAW_SHOWER ? MsgAbilitySaltpawShower + (argument - ABILITY_SALTPAW_SHOWER) :
                                 argument >= ABILITY_LONGLEGS_BOLT ? MsgAbilityLonglegsBolt + (argument - ABILITY_LONGLEGS_BOLT) :
@@ -1166,7 +1166,7 @@ s32 Message_Decode(s32 script, s32 clear) {
                                 name, MESSAGE_NAME_HALFWORDS);
             else if (argument >= ABILITY_UNDERTOW_THREE_JAWS &&
                      argument <= ABILITY_LAST)
-              Message_DecodeRaw(argument >= ABILITY_LAVA_SLAM ? MsgAbilityLavaSlam + (argument - ABILITY_LAVA_SLAM) : argument >= ABILITY_LONG_KICK ? MsgUnleashLongKick + (argument - ABILITY_LONG_KICK) :
+              Message_DecodeRaw(argument == ABILITY_GLASS_TAIL ? MsgAbilityGlassTail : argument >= ABILITY_LAVA_SLAM ? MsgAbilityLavaSlam + (argument - ABILITY_LAVA_SLAM) : argument >= ABILITY_LONG_KICK ? MsgUnleashLongKick + (argument - ABILITY_LONG_KICK) :
                                 argument >= ABILITY_KAELEN_ON_GUARD ? MsgAbilityKaelenOnGuard + (argument - ABILITY_KAELEN_ON_GUARD) :
                                 argument >= ABILITY_SALTPAW_SHOWER ? MsgAbilitySaltpawShower + (argument - ABILITY_SALTPAW_SHOWER) :
                                 argument >= ABILITY_LONGLEGS_BOLT ? MsgAbilityLonglegsBolt + (argument - ABILITY_LONGLEGS_BOLT) :

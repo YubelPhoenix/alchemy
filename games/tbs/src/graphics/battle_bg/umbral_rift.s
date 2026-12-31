@@ -61,6 +61,16 @@ Battle_NerethCathedralBackdrop:
 	.incbin "games/tbs/src/graphics/battle_bg/nereth_cathedral.gbapal"
 	.incbin "games/tbs/src/graphics/battle_bg/nereth_cathedral.bitmap.d7"
 	.balign 4, 0
+	.global Battle_NerethMineBackdrop
+Battle_NerethMineBackdrop:
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_mine.gbapal"
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_mine.bitmap.d7"
+	.balign 4, 0
+	.global Battle_NerethSealBackdrop
+Battle_NerethSealBackdrop:
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_seal.gbapal"
+	.incbin "games/tbs/src/graphics/battle_bg/nereth_seal.bitmap.d7"
+	.balign 4, 0
 	.global Battle_NerethFoundryBackdrop
 Battle_NerethFoundryBackdrop:
 	.incbin "games/tbs/src/graphics/battle_bg/nereth_foundry.gbapal"

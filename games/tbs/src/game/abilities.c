@@ -6284,6 +6284,14 @@ const struct AbilityDefinition gAbilityDefinitions[] = {
         .range = 7,
         .power = 17,
     },
+    // Glass Tail: it goes round once and hits two, Glassback.
+    {
+        .targetMode = ABILITY_TARGET_FOES,
+        .flags = ABILITY_USABLE_IN_BATTLE | ABILITY_FORMULA_ATTACK_MULTIPLIED,
+        .element = ELEMENT_NONE,
+        .range = 3,
+        .power = 11,
+    },
 };
 // clang-format on
 

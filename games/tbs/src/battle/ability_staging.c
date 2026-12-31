@@ -1285,5 +1285,6 @@ const u32 gAbilityAnimations[] = {
     BATTLE_ANIM_FIRE, // Molten Spit
     BATTLE_ANIM_GUARD, // Crust Over
     BATTLE_ANIM_VOLCANO, // Eruption
+    BATTLE_ANIM_BURR_SWING, // Glass Tail
 };
 // clang-format on

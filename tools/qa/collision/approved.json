@@ -112,6 +112,14 @@
    "phantom 36,27"
   ]
  },
+ "BrokenPillar": {
+  "map_sha256": "19f07510c64e272c5bc4548ba7502cdc4c74229928de1f821da8fc25b4b5f701",
+  "reason": "13,24 is the foot of the cliff, 8,8 the prop beside the gate",
+  "reviewed": [
+   "phantom 13,24",
+   "phantom 8,8"
+  ]
+ },
  "Canyon": {
   "map_sha256": "53d3c140a3acf3ee2bef8cfc4ff1318c3011415f1bd1b7eb70d939d631c661d9",
   "reason": "the firs' tips drawn; the ground is the same square for square as before",
@@ -124,6 +132,22 @@
   "map_sha256": "580a78ff1b3c52220adc8590d5334590f93318423560b55264fc4dce65178640",
   "reason": "kings, candles, flowers and buckets block; looked at on the overlay and walked in the game",
   "reviewed": []
+ },
+ "Cinderpost": {
+  "map_sha256": "af8a092cc4323d60389107def8c99eb824d1073b3b5e5d23bf236af67e2138eb",
+  "reason": "each is a loose shard of black glass standing on its square; seen in the picture",
+  "reviewed": [
+   "phantom 15,37",
+   "phantom 16,27",
+   "phantom 17,14",
+   "phantom 18,20",
+   "phantom 25,25",
+   "phantom 26,15",
+   "phantom 28,30",
+   "phantom 29,24",
+   "phantom 3,19",
+   "phantom 9,36"
+  ]
  },
  "Duskwatch": {
   "map_sha256": "a12068d594b171b537f4889a3ea9de29aeb5c2ff4c9d2dd4dfab5b87ba44aa92",
@@ -1331,6 +1355,21 @@
    "phantom 6,0",
    "phantom 6,33",
    "phantom 7,0"
+  ]
+ },
+ "SunSide": {
+  "map_sha256": "7826006aa494a005e2da2ef385db80343f59986f181cd8cd15b34acbd4e8a81c",
+  "reason": "the last of the meadow between the edge trees, and the path that goes on",
+  "reviewed": [
+   "phantom 37,39"
+  ]
+ },
+ "TheSeal": {
+  "map_sha256": "2f78004aacf25e725c94ab4a52af82c4e240834176e3d9d5c532da4bc3c0ddfd",
+  "reason": "25,27 and 7,16 are the stacked crates",
+  "reviewed": [
+   "phantom 25,27",
+   "phantom 7,16"
   ]
  },
  "VioletForest": {

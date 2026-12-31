@@ -1708,5 +1708,11 @@ const struct BattleSpriteDefinition gBattleSprites[] = {
         .heavyImpact = 1,
         .defeatSound = 1,
     },
+    // Enemy id 277: Glassback (creatures/glassback.py).
+    {
+        .animation = 802,
+        .attackAnim = 8,
+        .defeatSound = 1,
+    },
 };
 // clang-format on

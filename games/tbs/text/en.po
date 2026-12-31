@@ -85130,3 +85130,627 @@ msgstr "Somebody is asleep\nin there. He still\nhas his boots on.{end_wait}"
 msgctxt "MsgCinderPots"
 msgid "16844"
 msgstr "It's full of empty bowls.{end_wait}"
+
+msgctxt "MsgEnemyGlassback"
+msgid "16845"
+msgstr "Glassback"
+
+msgctxt "MsgAbilityGlassTail"
+msgid "16846"
+msgstr "Glass Tail"
+
+msgctxt "MsgKaelenStepsIn"
+msgid "16847"
+msgstr "Kaelen steps in front of\n{argument_actor_name:1}!"
+
+msgctxt "MsgWraithStrikes"
+msgid "16848"
+msgstr "The Wraith strikes, too!\n{argument_actor_name:1} takes {argument_signed_number} damage!"
+
+msgctxt "MsgPillarName"
+msgid "16849"
+msgstr "The Broken Pillar"
+
+msgctxt "MsgAltarName"
+msgid "16850"
+msgstr "The Lava Altar"
+
+msgctxt "MsgGalleryName"
+msgid "16851"
+msgstr "The Warning Galleries"
+
+msgctxt "MsgSealName"
+msgid "16852"
+msgstr "The Seal"
+
+msgctxt "MsgPillarCrust"
+msgid "16853"
+msgstr "The crust won't hold us\ntwice. It sinks, and\nthe lava slows down.{end_wait}"
+
+msgctxt "MsgPillarSlab"
+msgid "16854"
+msgstr "A great stone of black\nglass. Something broke\nthe top off, long ago.{end_wait}"
+
+msgctxt "MsgPillarKaelenLeave"
+msgid "16855"
+msgstr "I told you to leave.{end_wait}"
+
+msgctxt "MsgPillarGaretCome"
+msgid "16856"
+msgstr "Come with us. All of you.{end_wait}"
+
+msgctxt "MsgPillarKaelenTwo"
+msgid "16857"
+msgstr "We're nearly through.\nTwo more days.{end_wait}"
+
+msgctxt "MsgPillarMiaLied"
+msgid "16858"
+msgstr "Kaelen, she lied to you.{end_wait}"
+
+msgctxt "MsgPillarKaelenTook"
+msgid "16859"
+msgstr "She took us in when\nnobody else would. I'm\nnot listening to this.{end_wait}"
+
+msgctxt "MsgPillarEbbaKaelen"
+msgid "16860"
+msgstr "Kaelen...{end_wait}"
+
+msgctxt "MsgPillarKaelenBehind"
+msgid "16861"
+msgstr "Stay back there, Ebba.{end_wait}"
+
+msgctxt "MsgPillarIsaacFight"
+msgid "16862"
+msgstr "We don't want to fight you.{end_wait}"
+
+msgctxt "MsgPillarKaelenBelow"
+msgid "16863"
+msgstr "Ebba, get everyone below.\nI'll be right there.{end_wait}"
+
+msgctxt "MsgPillarMaam"
+msgid "16864"
+msgstr "Ma'am? We're still in here.{end_wait}"
+
+msgctxt "MsgPillarEbbaBack"
+msgid "16865"
+msgstr "Is she coming back?{end_wait}"
+
+msgctxt "MsgPillarKaelenKnows"
+msgid "16866"
+msgstr "She knows we're in here.{end_wait}"
+
+msgctxt "MsgPillarGaretAway"
+msgid "16867"
+msgstr "Isaac, Vaelen's\ngetting away.{end_wait}"
+
+msgctxt "MsgPillarLeave"
+msgid "16868"
+msgstr "Are we leaving\nthem in there?{end_wait}"
+
+msgctxt "MsgPillarLift"
+msgid "16869"
+msgstr "It's heavy. Should\nwe lift it together?{end_wait}"
+
+msgctxt "MsgPillarKaelenThem"
+msgid "16870"
+msgstr "Something came up out of\nthe fire down there. The\nothers are still with it.{end_wait}"
+
+msgctxt "MsgPillarGaretCant"
+msgid "16871"
+msgstr "We can't go now. They're\nstill down there.{end_wait}"
+
+msgctxt "MsgPillarEmpty"
+msgid "16872"
+msgstr "Nobody answers.{end_wait}"
+
+msgctxt "MsgCinderPerseYear"
+msgid "16873"
+msgstr "That one took me a year.\nBe careful with it.{end_wait}"
+
+msgctxt "MsgAltarKaelenEbba"
+msgid "16874"
+msgstr "Ebba, get behind me.{end_wait}"
+
+msgctxt "MsgAltarEbbaSword"
+msgid "16875"
+msgstr "You can put the\nsword down now.{end_wait}"
+
+msgctxt "MsgAltarKaelenMinute"
+msgid "16876"
+msgstr "In a minute.{end_wait}"
+
+msgctxt "MsgAltarEbbaBread"
+msgid "16877"
+msgstr "Here. It's from\nthe cookhouse.{end_wait}"
+
+msgctxt "MsgAltarKaelenBreath"
+msgid "16878"
+msgstr "Catch your breath. Then\nwe get everyone out.{end_wait}"
+
+msgctxt "MsgAltarMinerThanks"
+msgid "16879"
+msgstr "I thought that\nwas it for us.{end_wait}"
+
+msgctxt "MsgAltarMinerBoots"
+msgid "16880"
+msgstr "My boots melted.\nLook at them!{end_wait}"
+
+msgctxt "MsgAtroposTwenty"
+msgid "16881"
+msgstr "I was told there'd\nbe twenty.{end_wait}"
+
+msgctxt "MsgAtroposKaelenWho"
+msgid "16882"
+msgstr "Who told you that?{end_wait}"
+
+msgctxt "MsgAtroposLady"
+msgid "16883"
+msgstr "Your lady. She owes me\ntwenty people, and she\nsaid I could have you.{end_wait}"
+
+msgctxt "MsgAtroposKaelenWouldnt"
+msgid "16884"
+msgstr "She wouldn't.{end_wait}"
+
+msgctxt "MsgAtroposIsaacShut"
+msgid "16885"
+msgstr "She shut the gate, Kaelen.{end_wait}"
+
+msgctxt "MsgAtroposTake"
+msgid "16886"
+msgstr "I'll take the ones\nwho are here.{end_wait}"
+
+msgctxt "MsgAtroposGaretWont"
+msgid "16887"
+msgstr "No, you won't.{end_wait}"
+
+msgctxt "MsgAtroposAgain"
+msgid "16888"
+msgstr "You four. We've\ndone this before.{end_wait}"
+
+msgctxt "MsgAtroposGone"
+msgid "16889"
+msgstr "They got past me. One\nof them had a sword.{end_wait}"
+
+msgctxt "MsgAtroposGaretKaelen"
+msgid "16890"
+msgstr "That was Kaelen.{end_wait}"
+
+msgctxt "MsgAtroposOnlyYou"
+msgid "16891"
+msgstr "So now there's only you.{end_wait}"
+
+msgctxt "MsgAtroposEnough"
+msgid "16892"
+msgstr "That's enough.{end_wait}"
+
+msgctxt "MsgAtroposMiaFor"
+msgid "16893"
+msgstr "What did you want them for?{end_wait}"
+
+msgctxt "MsgAtroposFire"
+msgid "16894"
+msgstr "I had a fire to keep\nlit. I don't remember\nwho it was for.{end_wait}"
+
+msgctxt "MsgAltarKaelenUp"
+msgid "16895"
+msgstr "Ebba, get everyone\nup. We're going home.{end_wait}"
+
+msgctxt "MsgAltarIsaacYou"
+msgid "16896"
+msgstr "Aren't you going with them?{end_wait}"
+
+msgctxt "MsgAltarKaelenAsk"
+msgid "16897"
+msgstr "I have to ask her\nsomething first.{end_wait}"
+
+msgctxt "MsgGalleryOne"
+msgid "16898"
+msgstr "Houses, and people\nstanding in front of them.\nThe sun is over them.{end_wait}"
+
+msgctxt "MsgGalleryTwo"
+msgid "16899"
+msgstr "A round world. One half\nof it is lit, and the\nother half is black.{end_wait}"
+
+msgctxt "MsgGalleryThree"
+msgid "16900"
+msgstr "People are walking toward\nthe sun. The last one is\nstill in the dark.{end_wait}"
+
+msgctxt "MsgGalleryFour"
+msgid "16901"
+msgstr "A round door, shut. A woman\nand a child are outside it.{end_wait}"
+
+msgctxt "MsgGalleryFive"
+msgid "16902"
+msgstr "Somebody has cut this\none away. There was a\nman in it, and the sun.{end_wait}"
+
+msgctxt "MsgGalleryGaretSun"
+msgid "16903"
+msgstr "So there is a sun here.{end_wait}"
+
+msgctxt "MsgGalleryIvanSide"
+msgid "16904"
+msgstr "On the other side of the\nworld. It never comes\naround to this one.{end_wait}"
+
+msgctxt "MsgGalleryMiaShut"
+msgid "16905"
+msgstr "And whoever got there first\nshut the door behind them.{end_wait}"
+
+msgctxt "MsgGalleryIvanDust"
+msgid "16906"
+msgstr "The last one was cut away\nnot long ago. The dust is\nstill on the floor.{end_wait}"
+
+msgctxt "MsgGalleryGaretWren"
+msgid "16907"
+msgstr "Wren's dad had a peeled\nnose. He'd been there!{end_wait}"
+
+msgctxt "MsgGalleryIsaacTold"
+msgid "16908"
+msgstr "And somebody didn't want\nhim to tell anyone.{end_wait}"
+
+msgctxt "MsgWraithEnd"
+msgid "16909"
+msgstr "I've seen a world end.\nIt looked like this.{end_wait}"
+
+msgctxt "MsgWraithIsaacHelp"
+msgid "16910"
+msgstr "Then help us stop it.{end_wait}"
+
+msgctxt "MsgWraithIvanTell"
+msgid "16911"
+msgstr "Please tell me what I did.{end_wait}"
+
+msgctxt "MsgWraithOneWay"
+msgid "16912"
+msgstr "There was one way out,\nand you could only send\none person. You sent me.{end_wait}"
+
+msgctxt "MsgWraithKnew"
+msgid "16913"
+msgstr "You knew it was coming,\nand you didn't tell me\nuntil it was too late.{end_wait}"
+
+msgctxt "MsgWraithIvanScared"
+msgid "16914"
+msgstr "I must have been scared to.{end_wait}"
+
+msgctxt "MsgWraithIvanSaved"
+msgid "16915"
+msgstr "I saved you?{end_wait}"
+
+msgctxt "MsgWraithDidntAsk"
+msgid "16916"
+msgstr "I didn't ask you to! I\nwanted to stay with you.{end_wait}"
+
+msgctxt "MsgWraithEveryone"
+msgid "16917"
+msgstr "Everyone died, and I\nwas left by myself.{end_wait}"
+
+msgctxt "MsgWraithIvanSorry"
+msgid "16918"
+msgstr "I'm sorry.{end_wait}"
+
+msgctxt "MsgWraithAgain"
+msgid "16919"
+msgstr "Would you do it again?{end_wait}"
+
+msgctxt "MsgWraithIvanYes"
+msgid "16920"
+msgstr "Yes. I think I would.{end_wait}"
+
+msgctxt "MsgWraithAngry"
+msgid "16921"
+msgstr "I know. That's why\nI'm still angry.{end_wait}"
+
+msgctxt "MsgWraithIsaacForgive"
+msgid "16922"
+msgstr "You don't have to forgive\nhim. Just come with us.{end_wait}"
+
+msgctxt "MsgWraithAllRight"
+msgid "16923"
+msgstr "All right. I'm not\nwatching it happen again.{end_wait}"
+
+msgctxt "MsgGuardsStop"
+msgid "16924"
+msgstr "That's far enough.{end_wait}"
+
+msgctxt "MsgGuardsIsaacNames"
+msgid "16925"
+msgstr "Lethe made those names up.{end_wait}"
+
+msgctxt "MsgGuardsWhat"
+msgid "16926"
+msgstr "What names?{end_wait}"
+
+msgctxt "MsgGuardsMiaNotices"
+msgid "16927"
+msgstr "The ones on your notices.\nThey were only people\nwho'd been kind to her.{end_wait}"
+
+msgctxt "MsgGuardsYouKnew"
+msgid "16928"
+msgstr "You knew?{end_wait}"
+
+msgctxt "MsgGuardsDidntAsk"
+msgid "16929"
+msgstr "You didn't ask.{end_wait}"
+
+msgctxt "MsgGuardsSomething"
+msgid "16930"
+msgstr "Then they were guilty\nof something else.{end_wait}"
+
+msgctxt "MsgGuardsGaretBlanket"
+msgid "16931"
+msgstr "They gave her a blanket!{end_wait}"
+
+msgctxt "MsgGuardsAchlysDraw"
+msgid "16932"
+msgstr "Nemesis. Take the\none in front.{end_wait}"
+
+msgctxt "MsgGuardsUp"
+msgid "16933"
+msgstr "Get up.{end_wait}"
+
+msgctxt "MsgGuardsNo"
+msgid "16934"
+msgstr "No.{end_wait}"
+
+msgctxt "MsgGuardsNemesisTalk"
+msgid "16935"
+msgstr "Go on. I'm not\ngoing to stop you.{end_wait}"
+
+msgctxt "MsgSealVaelenTime"
+msgid "16936"
+msgstr "You're in time.\nIt opens today.{end_wait}"
+
+msgctxt "MsgSealIsaacOurs"
+msgid "16937"
+msgstr "If you force it, things\nbreak in our world, too.{end_wait}"
+
+msgctxt "MsgSealVaelenSome"
+msgid "16938"
+msgstr "I know. Some of it will.{end_wait}"
+
+msgctxt "MsgSealMiaPeople"
+msgid "16939"
+msgstr "There are people up there!{end_wait}"
+
+msgctxt "MsgSealVaelenHere"
+msgid "16940"
+msgstr "There are people here.\nI could only save six.{end_wait}"
+
+msgctxt "MsgSealVaelenYours"
+msgid "16941"
+msgstr "The six are yours,\nIsaac. Your mother.\nYour friends' families.{end_wait}"
+
+msgctxt "MsgSealIsaacElse"
+msgid "16942"
+msgstr "And everyone else?{end_wait}"
+
+msgctxt "MsgSealVaelenRoom"
+msgid "16943"
+msgstr "There isn't room.{end_wait}"
+
+msgctxt "MsgSealIsaacNo"
+msgid "16944"
+msgstr "Then no.{end_wait}"
+
+msgctxt "MsgSealKaelenShut"
+msgid "16945"
+msgstr "You shut the gate on us.{end_wait}"
+
+msgctxt "MsgSealVaelenYes"
+msgid "16946"
+msgstr "Yes.{end_wait}"
+
+msgctxt "MsgSealKaelenSix"
+msgid "16947"
+msgstr "Why didn't you tell\nme it was six?{end_wait}"
+
+msgctxt "MsgSealVaelenDigging"
+msgid "16948"
+msgstr "You would have\nstopped digging.{end_wait}"
+
+msgctxt "MsgSealAchlysReady"
+msgid "16949"
+msgstr "Ma'am. Behind me, please.{end_wait}"
+
+msgctxt "MsgSealIsaacSun"
+msgid "16950"
+msgstr "There's sun on the\nother side of your\nworld. Did you know?{end_wait}"
+
+msgctxt "MsgSealVaelenBeen"
+msgid "16951"
+msgstr "I've been there.{end_wait}"
+
+msgctxt "MsgSealMiaTell"
+msgid "16952"
+msgstr "Why didn't you tell anyone?{end_wait}"
+
+msgctxt "MsgSealVaelenNeeded"
+msgid "16953"
+msgstr "Then nobody would\nhave needed me.{end_wait}"
+
+msgctxt "MsgSealGaretWren"
+msgid "16954"
+msgstr "Wren's dad found\nit. He told people.{end_wait}"
+
+msgctxt "MsgSealVaelenStopped"
+msgid "16955"
+msgstr "Yes. I had him stopped.{end_wait}"
+
+msgctxt "MsgSealVeyraCourt"
+msgid "16956"
+msgstr "Get up. You're going to\ntell the court that.{end_wait}"
+
+msgctxt "MsgSealMysteryBack"
+msgid "16957"
+msgstr "You went back\nfor the miners.{end_wait}"
+
+msgctxt "MsgSealMysteryLeft"
+msgid "16958"
+msgstr "You left the miners.{end_wait}"
+
+msgctxt "MsgSealMysterySee"
+msgid "16959"
+msgstr "I did not see this coming.{end_wait}"
+
+msgctxt "MsgSealIsaacVale"
+msgid "16960"
+msgstr "Is Vale still going\nto be destroyed?{end_wait}"
+
+msgctxt "MsgSealMysteryKnow"
+msgid "16961"
+msgstr "I do not know anymore.{end_wait}"
+
+msgctxt "MsgSealGaretTake"
+msgid "16962"
+msgstr "I'll take that.{end_wait}"
+
+msgctxt "MsgSealDoor"
+msgid "16963"
+msgstr "It's a door. There's\ndaylight coming\nthrough the crack.{end_wait}"
+
+msgctxt "MsgGalleryGaretSomebody"
+msgid "16964"
+msgstr "Then somebody from here\nhas been over there.{end_wait}"
+
+msgctxt "MsgSealGaretMan"
+msgid "16965"
+msgstr "The man in that picture.\nHe told people.{end_wait}"
+
+msgctxt "MsgFarName"
+msgid "16966"
+msgstr "The Other Side"
+
+msgctxt "MsgFarTwoDays"
+msgid "16967"
+msgstr "Two days later, the\npeople they had sent for\ncame up through the mine.{end_wait}"
+
+msgctxt "MsgFarGaretOut"
+msgid "16968"
+msgstr "You can come out.\nIt's all right!{end_wait}"
+
+msgctxt "MsgFarWrenBright"
+msgid "16969"
+msgstr "It's so bright!{end_wait}"
+
+msgctxt "MsgFarGaretLook"
+msgid "16970"
+msgstr "Don't look right at it.{end_wait}"
+
+msgctxt "MsgFarWrenPapa"
+msgid "16971"
+msgstr "Papa didn't make it up.{end_wait}"
+
+msgctxt "MsgFarGaretHeDidnt"
+msgid "16972"
+msgstr "No. He didn't.{end_wait}"
+
+msgctxt "MsgFarWrenJar"
+msgid "16973"
+msgstr "This has my name on it.{end_wait}"
+
+msgctxt "MsgFarWrenBack"
+msgid "16974"
+msgstr "Is he coming back?{end_wait}"
+
+msgctxt "MsgFarGaretSorry"
+msgid "16975"
+msgstr "No. I'm sorry.{end_wait}"
+
+msgctxt "MsgFarWrenSome"
+msgid "16976"
+msgstr "He was getting me some.{end_wait}"
+
+msgctxt "MsgFarKaelenHome"
+msgid "16977"
+msgstr "I'm taking them home.\nAll of them this time.{end_wait}"
+
+msgctxt "MsgFarEbbaYou"
+msgid "16978"
+msgstr "She got us out. You didn't.{end_wait}"
+
+msgctxt "MsgFarCale"
+msgid "16979"
+msgstr "I can feel it on my hands.{end_wait}"
+
+msgctxt "MsgFarTilly"
+msgid "16980"
+msgstr "My potatoes would\ngo mad for this.{end_wait}"
+
+msgctxt "MsgFarBerit"
+msgid "16981"
+msgstr "Is it like this in\nAlderwatch every day?{end_wait}"
+
+msgctxt "MsgFarElin"
+msgid "16982"
+msgstr "I brought soup. I don't\nthink anybody's hungry yet.{end_wait}"
+
+msgctxt "MsgFarCassian"
+msgid "16983"
+msgstr "I had a speech ready. I\ncan't remember any of it.{end_wait}"
+
+msgctxt "MsgFarBram"
+msgid "16984"
+msgstr "I built a whole boat,\nand it was up a hill.{end_wait}"
+
+msgctxt "MsgFarPim"
+msgid "16985"
+msgstr "My coat's too hot!{end_wait}"
+
+msgctxt "MsgFarCook"
+msgid "16986"
+msgstr "Look at them. They've all\nforgotten to eat again.{end_wait}"
+
+msgctxt "MsgFarEbba"
+msgid "16987"
+msgstr "I thought it\nwould be smaller.{end_wait}"
+
+msgctxt "MsgFarWrenTalk"
+msgid "16988"
+msgstr "I'm going to\nstay here a bit.{end_wait}"
+
+msgctxt "MsgFarBedroll"
+msgid "16989"
+msgstr "A bedroll, and a\nfire that has been\nout for a long time.{end_wait}"
+
+msgctxt "MsgFarSky"
+msgid "16990"
+msgstr "The path goes on,\nout of sight.{end_wait}"
+
+msgctxt "MsgJournalGoalKaelen"
+msgid "16991"
+msgstr "Kaelen has taken her sister down\ninto the mine under Cinderpost."
+
+msgctxt "MsgJournalGoalGate"
+msgid "16992"
+msgstr "The gate is down with Kaelen and\nthe miners behind it."
+
+msgctxt "MsgJournalGoalBelow"
+msgid "16993"
+msgstr "Something came out of the fire.\nThe miners are in there with it."
+
+msgctxt "MsgJournalGoalClimb"
+msgid "16994"
+msgstr "Vaelen is at the old seal, at the\ntop of the climb."
+
+msgctxt "MsgJournalGoalDoor"
+msgid "16995"
+msgstr "The seal has cracked, and there\nis daylight behind it."
+
+msgctxt "MsgJournalGoalAfter"
+msgid "16996"
+msgstr "Nereth has its sun. Up in Weyard,\nVenus Lighthouse is still ahead."
+
+msgctxt "MsgCinderCookAfter"
+msgid "16997"
+msgstr "Everybody came back. I had\nto put the big pot on.{end_wait}"
+
+msgctxt "MsgCinderCookLeft"
+msgid "16998"
+msgstr "Some of them came\nback. Nobody's hungry.{end_wait}"
+
+msgctxt "MsgCinderMinerAfter"
+msgid "16999"
+msgstr "I'm going to see it\ntomorrow. I want to\nbe rested first.{end_wait}"
+
+msgctxt "MsgCinderMinerHome"
+msgid "17000"
+msgstr "No more digging. I\ndon't know what to\ndo with my hands.{end_wait}"
