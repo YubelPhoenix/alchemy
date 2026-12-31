@@ -30,11 +30,16 @@
 #define KEEPS_FACING(sprite, x, z, facing) {sprite, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(x), 0, PIXELS(z), facing, TALK_FACING_KEEP, 0}
 #define FRIENDS KEEPS_FACING(ACTOR_GARET, 0, 0, FACING_NORTH), KEEPS_FACING(ACTOR_IVAN, 0, 0, FACING_NORTH), KEEPS_FACING(ACTOR_MIA, 0, 0, FACING_NORTH)
 #define SOLACE_FROM_FIGHT 5
-enum { SOLACE_NOBODY = 90, SOLACE_BLANKETS, SOLACE_NEMESIS, SOLACE_WON };
+enum { SOLACE_NOBODY = 90, SOLACE_BLANKETS, SOLACE_NEMESIS, SOLACE_WON, SOLACE_ROOF };
 
 static void Solace_Calls(void) { STORY_CALL(Solace_NobodyHere, (void))() STORY_CALL_END; }
 static void Solace_Hut(void) { STORY_CALL(Solace_Blankets, (void))() STORY_CALL_END; }
 static void Solace_After(void) { STORY_CALL(Solace_Won, (void))() STORY_CALL_END; }
+static void Solace_Roof(void) { STORY_CALL(Solace_TheRoof, (void))() STORY_CALL_END; }
+/* She comes once the party has been gone from here, and has met her at Deep Berth. */
+static s32 Solace_SheIsThere(void) {
+  return GameFlag_Get(FLAG_SOLACE_WON) && GameFlag_Get(FLAG_PERSEPHONE_MET) && !GameFlag_Get(FLAG_PERSEPHONE_ROOF) && gSaveBlock.entrance != SOLACE_FROM_FIGHT;
+}
 static void Solace_Fight(void) {
   s16 oldSpecial = gSaveBlock.special, oldMusic = gSaveBlock.battleMusic;
   STORY_CALL(Solace_HerQuestion, (void))() STORY_CALL_END;
@@ -62,7 +67,8 @@ static void Solace_Task(void) {
   if (IN_HUT) { if (!GameFlag_Get(FLAG_SOLACE_BLANKETS)) gFieldWork->raisedTrigger = SOLACE_BLANKETS; }
   else if (GameFlag_Get(FLAG_SOLACE_PENDING)) gFieldWork->raisedTrigger = SOLACE_WON;
   else if (!GameFlag_Get(FLAG_SOLACE_READ)) { if (z < 348) gFieldWork->raisedTrigger = SOLACE_NOBODY; }
-  else if (!GameFlag_Get(FLAG_SOLACE_WON) && z < 212) gFieldWork->raisedTrigger = SOLACE_NEMESIS;
+  else if (!GameFlag_Get(FLAG_SOLACE_WON)) { if (z < 212) gFieldWork->raisedTrigger = SOLACE_NEMESIS; }
+  else if (Solace_SheIsThere() && z > 340 && z < 430) gFieldWork->raisedTrigger = SOLACE_ROOF;
 }
 s32 Solace_Initialize(void) {
   GameFlag_Set(FLAG_NO_ENCOUNTERS_IN_AREA);
@@ -72,7 +78,7 @@ s32 Solace_Initialize(void) {
   }
   if (gSaveBlock.entrance != SOLACE_FROM_FIGHT || gSaveBlock.sequenceResult <= 0 || gSaveBlock.sequenceResult >= 99) GameFlag_Clear(FLAG_SOLACE_PENDING); /* the result counts the beaten */
   if (GameFlag_Get(FLAG_SOLACE_PENDING)) Actor_SetPosition(ACTOR_SOLACE_NEMESIS, PIXELS(320), PIXELS(156));
-  if (!GameFlag_Get(FLAG_SOLACE_WON)) Task_Add(Solace_Task, TASK_PASS_FRAME - 10);
+  if (!GameFlag_Get(FLAG_SOLACE_WON) || Solace_SheIsThere()) Task_Add(Solace_Task, TASK_PASS_FRAME - 10);
   return 0;
 }
 
@@ -84,10 +90,10 @@ static const u32 sSolaceExits[] = {
     SCENE_EXITS(Solace), SCENE_EXIT(1, VioletForest, 2), SCENE_EXIT(2, SolaceHut, 2), SCENE_EXIT(4, LowerWorld, LOWER_WORLD_FROM(LOWER_SOLACE)), SCENE_EXITS_END,
 };
 static const u32 sHutExits[] = {SCENE_EXITS(SolaceHut), SCENE_EXIT(2, Solace, 2), SCENE_EXITS_END};
-static const struct ActorTemplate sSolaceActors[] = {KEEPS_FACING(SPRITE_NEMESIS, -64, -64, FACING_SOUTH), FRIENDS, {SCENE_TABLE_END}};
+static const struct ActorTemplate sSolaceActors[] = {KEEPS_FACING(SPRITE_NEMESIS, -64, -64, FACING_SOUTH), KEEPS_FACING(SPRITE_PERSEPHONE, -64, -64, FACING_SOUTH), FRIENDS, {SCENE_TABLE_END}};
 static const struct ActorTemplate sHutActors[] = {FRIENDS, {SCENE_TABLE_END}};
 static const struct Trigger sSolaceTriggers[] = {
-    {TRIGGER_RAISED, SOLACE_NOBODY, CONDITION_ALWAYS, EVENT(Solace_Calls)}, {TRIGGER_RAISED, SOLACE_NEMESIS, CONDITION_ALWAYS, EVENT(Solace_Fight)}, {TRIGGER_RAISED, SOLACE_WON, CONDITION_ALWAYS, EVENT(Solace_After)},
+    {TRIGGER_RAISED, SOLACE_NOBODY, CONDITION_ALWAYS, EVENT(Solace_Calls)}, {TRIGGER_RAISED, SOLACE_NEMESIS, CONDITION_ALWAYS, EVENT(Solace_Fight)}, {TRIGGER_RAISED, SOLACE_WON, CONDITION_ALWAYS, EVENT(Solace_After)}, {TRIGGER_RAISED, SOLACE_ROOF, CONDITION_ALWAYS, EVENT(Solace_Roof)},
     {TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1}, {TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2}, {TRIGGER_EXIT, 4, CONDITION_ALWAYS, 4},
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 41, CONDITION_ALWAYS, MSGNO(MsgSolaceShut)}, {TRIGGERS_END},
 };

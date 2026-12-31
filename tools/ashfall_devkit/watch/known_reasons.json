@@ -376,9 +376,16 @@
      "Field_FabFoundryHeart: gap 19,4",
      "Field_FabBrennaForge: gap 6,7"
     ]
+   },
+   {
+    "date": "2026-12-30",
+    "why": "Duskwatch 18,27 is where the top of a fir stands, looked at on the overlay",
+    "items": [
+     "Field_FabDuskwatch: gap 18,27"
+    ]
    }
   ],
-  "sha": "295feb37f4a008aee5621e46345a8a7d6029a89e"
+  "sha": "85a07966b4dd67020483293c7d75130f595a6e5a"
  },
  "cutpictures_known.json": {
   "accepted": [
@@ -433,9 +440,16 @@
      "Field_FabCathedral: 149 found",
      "Field_FabFoundryHeart: 19 found"
     ]
+   },
+   {
+    "date": "2026-12-30",
+    "why": "Duskwatch again with the firs' tips: paving seams, roof edges and the gaps between the pillars, looked at on the overlay; nothing on the trees",
+    "items": [
+     "Field_FabDuskwatch: 199 found"
+    ]
    }
   ],
-  "sha": "5c85e2a32821d251d6ed6f053be2c9859b867ed0"
+  "sha": "36f53543286d45290fb949f82620e933298e9d2b"
  },
  "sweep_known.json": {
   "accepted": [],

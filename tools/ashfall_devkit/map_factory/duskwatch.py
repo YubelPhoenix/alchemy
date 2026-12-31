@@ -58,6 +58,11 @@ def lifted(a, least=.74):
     v = a[..., :3].astype(int); pale = (v.min(-1) > least * 248) | (a[..., 3] == 0); ids, _ = label(np.pad(pale, 1, constant_values=True)); a = a.copy(); a[(ids == ids[0, 0])[1:-1, 1:-1]] = 0; return D.lone(a)
 
 
+def fir_tree():
+    """one fir of the snow country's, whole: its tip lies on the map's third layer, where the foot of a hut hangs over the same squares, and that stays behind"""
+    a = lifted(art(127, (20, 11, 23, 16), (0, 1, 2))); a[:8] = 0; a[:14, :16] = 0; return a
+
+
 def capped(a, deep=7, seed=1):
     """snow lies on whatever faces up: the first pixels of every column, raggedly, and thinly on the roof"""
     n = np.random.default_rng(seed); a = a.copy(); H_, W_ = a.shape[:2]; wave = (gaussian_filter(n.standard_normal(W_), 3, mode='wrap') * 8).round().astype(int); on = a[..., 3] > 0
@@ -101,7 +106,7 @@ def compose(after=False):
     for x in () if after else HEAPS:
         for q, dx, dz in ((L.item(D.CRATES), -1.9, 0), (L.item(D.CRATE), .2, .5), (L.item(L.BARREL), 1.1, .1), (L.item(L.WOODPILE), -1.2, 1), (L.item(D.CRATE), -.6, -.6), (L.item(L.BARREL), -2, 1.1)): put(capped(q, 2, int(x + dx * 5)), x + dx, WALL - .6 + dz)
     g = piece((16, 34, 18, 39), marble, 32, 69)[:, 2:18]; g[g[..., 3] > 0] = g[g[..., 3] > 0]; cap = np.zeros((10, 16, 4), np.uint8); cap[:] = (72, 64, 96, 255); cap[1:9, 1:15] = (216, 208, 184, 255); cap[3:8, 7:9] = (184, 56, 56, 255); cap[1:3, 1:15] = (200, 232, 248, 255); cap[3:5, (2, 5, 12)] = (200, 232, 248, 255); put(np.concatenate([cap, g]), GAUGE[0], GAUGE[1] - 2)   # ice on it
-    fir = lambda: recolour(lifted(art(127, (20, 11, 23, 16))), lambda h, l, s: (.60, l * .8, .3) if l > .6 else (.47, l * .55, .4) if h > .3 else (.07, l * .6, .3))
+    fir = lambda: recolour(fir_tree(), lambda h, l, s: (.60, l * .8, .3) if l > .6 else (.47, l * .55, .4) if h > .3 else (.07, l * .6, .3))
     b = art(199, (19, 7, 21, 9)); b[:9, :14] = 0; ice = recolour(lifted(b), lambda h, l, s: (.60, l * .85, .45))
     for x, z in FIRS: put(fir(), x, z)
     for x, z in ICE: put(ice, x, z)

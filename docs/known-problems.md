@@ -2,9 +2,9 @@
 
 Everything the tools found that was let stand, in the order a player would meet it. Written by `tools/ashfall_devkit/watch/waived.py`; do not edit.
 
-## Ground that looks open and is not, or the other way round: 831
+## Ground that looks open and is not, or the other way round: 829
 
-490 of 831 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
+490 of 829 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
 
 - FabVioletForest: 91
 - EditorMournhollow: 46
@@ -30,10 +30,10 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabLowerRooms: 13
 - FabSepulcherF2: 11
 - FabOssuary: 11
-- FabDuskwatch: 11
 - EditorOssuaryVault: 10
 - FabLowerQuays: 10
 - FabCanyon: 10
+- FabDuskwatch: 9
 - EditorNorthroadWaystation: 8
 - FabRiftFractured: 7
 - EditorVeilrestExterior: 6
@@ -100,9 +100,11 @@ Everything the tools found that was let stand, in the order a player would meet 
 
 2026-12-30, 5: looked at on the overlay: the foot of a barrel in the foundry and the stone under Brenna's anvil, drawn small on their squares
 
-## Pieces of scenery that look cut off: 9787
+2026-12-30, 1: Duskwatch 18,27 is where the top of a fir stands, looked at on the overlay
 
-118 of 141 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
+## Pieces of scenery that look cut off: 9806
+
+120 of 141 entries were let stand before 25 December 2026 without a reason, and are still to be looked at.
 
 - FabTrench: 532
 - FabLockworks: 507
@@ -111,12 +113,12 @@ Everything the tools found that was let stand, in the order a player would meet 
 - FabMoonlightVillage: 296
 - FabCaerVareth: 266
 - FabSilentThreshold: 255
-- FabCascadeGrotto: 221
 - FabAqueduct: 211
+- FabCascadeGrotto: 211
+- FabDuskwatch: 199
 - FabRiftArchive: 191
 - FabShoal: 171
 - FabDunrathCitadelF1: 169
-- FabDuskwatch: 167
 - FabFoundry: 161
 - FabRiftFractured: 155
 - FabRiftNexus: 154
@@ -155,8 +157,8 @@ Everything the tools found that was let stand, in the order a player would meet 
 - EditorOssuaryVault: 65
 - FabLowerQuaysDry: 64
 - EditorKalaySurveyCavern: 62
-- FabRopeBridge: 62
 - EditorOssuaryGallery: 61
+- FabRopeBridge: 59
 - FabDeepberthShip: 58
 - FabHighRoost: 52
 - FabObservatoryDesertSummit: 51
@@ -253,6 +255,8 @@ Everything the tools found that was let stand, in the order a player would meet 
 2026-12-30, 13: looked at on the drawn pictures, 30 December 2026: walls, doors, roofs, pools and paving that end in a straight line because they are built so; stands of trees where one crown meets the next
 
 2026-12-30, 2: the statues, candles and flower pots of the cathedral and the crates of the foundry stand on their own square; looked at on the overlay
+
+2026-12-30, 1: Duskwatch again with the firs' tips: paving seams, roof edges and the gaps between the pillars, looked at on the overlay; nothing on the trees
 
 ## Places walked through: people and doors: 12
 

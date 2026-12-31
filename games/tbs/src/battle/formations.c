@@ -2113,6 +2113,7 @@ const struct Formation gFormations[] = {
     [FORMATION_GROTTO_MAW_HERONS] = {.memberIds = {ENEMY_ROW_GROTTO_MAW, ENEMY_ROW_FALLS_HERON}, .minimumCounts = {1, 2}, .maximumCounts = {1, 2}},
     [FORMATION_GROTTO_MAWS] = {.memberIds = {ENEMY_ROW_GROTTO_MAW}, .minimumCounts = {2}, .maximumCounts = {2}},
     [FORMATION_GROTTO_LAMPS] = {.memberIds = {ENEMY_ROW_GROTTO_MAW, ENEMY_ROW_NERETH_LAMP_JELLY}, .minimumCounts = {1, 2}, .maximumCounts = {1, 2}},
+    [FORMATION_MAELIS_VEYRA] = {.layout = 2, .memberIds = {ENEMY_ROW_MAELIS, 200}, .minimumCounts = {1, 1}, .maximumCounts = {1, 1}},
     [FORMATION_MAELIS_SOLDIERS] = {.layout = 2, .memberIds = {ENEMY_ROW_MAELIS, ENEMY_ROW_KINGS_SOLDIER}, .minimumCounts = {1, 2}, .maximumCounts = {1, 2}},
 };
 

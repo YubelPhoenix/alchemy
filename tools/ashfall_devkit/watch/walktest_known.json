@@ -855,16 +855,14 @@
  ],
  "Field_FabDuskwatch": [
   "gap 18,36",
-  "gap 36,30",
   "wall 25,41",
   "gap 18,38",
   "gap 12,22",
   "gap 17,29",
-  "gap 19,37",
+  "gap 18,27",
   "wall 19,41",
   "wall 19,0",
-  "wall 24,0",
-  "gap 35,31"
+  "wall 24,0"
  ],
  "Field_FabDuskwatchRooms": [
   "gap 5,5",

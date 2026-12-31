@@ -434,6 +434,12 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     unit->baseHp = unit->baseHp * (index == ENEMY_ROW_MAELIS ? 56 : 44) / 100;
     unit->baseAttack = unit->baseAttack * (index == ENEMY_ROW_MAELIS ? 76 : 70) / 100;
   }
+  /* At Duskwatch Veyra stands beside her. */
+  if (GameFlag_Get(FLAG_MAELIS_PENDING) && (index == ENEMY_ROW_MAELIS || index == 200)) {
+    unit->baseHp = unit->baseHp * (index == 200 ? 50 : 60) / 100;
+    unit->baseAttack = unit->baseAttack * 74 / 100;
+    unit->hp = unit->hpMax = unit->baseHp;
+  }
   if (!Enemy_HasOwnMatch(index))
     Enemy_KeepPace(unit, index);
   unit->baseHpRegen = enemy->hpRegen;

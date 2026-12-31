@@ -204,7 +204,7 @@ void Infirm_DoorOpened(void);
 void Infirm_TalkToKegare(void);
 void Infirm_TalkToWraith(void);
 /* Duskwatch, in Namaris: the city, and its two houses in one room. */
-enum { ACTOR_DUSK_GUARD = ACTOR_FIRST_PLACED, ACTOR_DUSK_MAN, ACTOR_DUSK_PIM, ACTOR_DUSK_MELINOE, ACTOR_DUSK_WOMAN, ACTOR_DUSK_MAKARIA, ACTOR_DUSK_ALECTO, ACTOR_DUSK_HEART };
+enum { ACTOR_DUSK_GUARD = ACTOR_FIRST_PLACED, ACTOR_DUSK_MAN, ACTOR_DUSK_PIM, ACTOR_DUSK_MELINOE, ACTOR_DUSK_WOMAN, ACTOR_DUSK_MAKARIA, ACTOR_DUSK_ALECTO, ACTOR_DUSK_HEART, ACTOR_DUSK_VAELEN, ACTOR_DUSK_KAELEN, ACTOR_DUSK_MAELIS, ACTOR_DUSK_VEYRA };
 enum { ACTOR_WARM_WOMAN = ACTOR_FIRST_PLACED, ACTOR_WARM_COATS, ACTOR_WARM_PIM, ACTOR_DUSK_INNKEEPER };
 void Dusk_TheGate(void);
 void Dusk_NotTonight(void);
@@ -220,11 +220,12 @@ void Violet_Found(void);
 void Violet_NotRunning(void);
 void Violet_Won(void);
 /* Solace-Terrace. */
-enum { ACTOR_SOLACE_NEMESIS = ACTOR_FIRST_PLACED };
+enum { ACTOR_SOLACE_NEMESIS = ACTOR_FIRST_PLACED, ACTOR_SOLACE_PERSEPHONE };
 void Solace_NobodyHere(void);
 void Solace_Blankets(void);
 void Solace_HerQuestion(void);
 void Solace_Won(void);
+void Solace_TheRoof(void);
 /* Ropewalk Canyon. */
 enum { ACTOR_CANYON_KERES = ACTOR_FIRST_PLACED, ACTOR_CANYON_MELINOE, ACTOR_CANYON_WICK };
 void Canyon_BridgeClosed(void);
@@ -244,6 +245,8 @@ void Sun_GoodFire(void);
 void Dusk_TalkToGuard(void);
 void Dusk_TheNames(void);
 void Dusk_TalkToAlecto(void);
+void Dusk_VaelenComes(void);
+void Dusk_TheyGoHome(void);
 void Dusk_TalkToPimInside(void);
 enum { COATS_BOTH_WET = 0, COATS_DRY = 3, COATS_ONE = 4 };
 #endif

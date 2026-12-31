@@ -4126,6 +4126,15 @@
 #define FLAG_TALK_TOLD 0xd84
 /// The Monsterpedia's four prizes have been given (field/enemy_book.c). To 0xdb7.
 #define FLAG_BOOK_PRIZE 0xdb4
+/// Four more talks (13 to 16), and Vaelen at Duskwatch: she has come; Maelis and Veyra are being fought; they have been beaten; Persephone has been seen on the roof.
+#define FLAG_TALK_SIXTY 0xddc
+#define FLAG_TALK_SNOW 0xddd
+#define FLAG_TALK_LAMP 0xdde
+#define FLAG_TALK_MIA 0xddf
+#define FLAG_VAELEN_CAME 0xde0
+#define FLAG_MAELIS_PENDING 0xde1
+#define FLAG_MAELIS_WON 0xde2
+#define FLAG_PERSEPHONE_ROOF 0xde3
 /// Party talks that have been seen (field/party_talk.c).
 #define FLAG_TALK_BOOTS 0xd21
 #define FLAG_TALK_LINNA 0xd22

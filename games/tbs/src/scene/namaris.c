@@ -32,7 +32,8 @@
 #define KEEPS_FACING(sprite, x, z, facing) {sprite, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(x), 0, PIXELS(z), facing, TALK_FACING_KEEP, 0}
 #define FRIENDS KEEPS_FACING(ACTOR_GARET, 0, 0, FACING_NORTH), KEEPS_FACING(ACTOR_IVAN, 0, 0, FACING_NORTH), KEEPS_FACING(ACTOR_MIA, 0, 0, FACING_NORTH)
 #define DUSK_FROM_FIGHT 5
-enum { DUSK_GATE = 90, DUSK_TURNED_AWAY, DUSK_GAUGE, DUSK_WON, DUSK_WARM_ROOM };
+#define DUSK_FROM_MAELIS 6
+enum { DUSK_GATE = 90, DUSK_TURNED_AWAY, DUSK_GAUGE, DUSK_WON, DUSK_WARM_ROOM, DUSK_VAELEN, DUSK_MAELIS_WON };
 
 /* The guard lets nobody in before the boat has come over and Melinoe has been met on her hill. */
 static s32 Dusk_IsOpen(void) { return GameFlag_Get(FLAG_HAVEN_STEWARD_GONE) && GameFlag_Get(FLAG_MELINOE_MET); }
@@ -47,6 +48,28 @@ static void Dusk_Names(void) { STORY_CALL(Dusk_TheNames, (void))() STORY_CALL_EN
 static void Dusk_Alecto(void) { STORY_CALL(Dusk_TalkToAlecto, (void))() STORY_CALL_END; }
 static void Dusk_PimInside(void) { STORY_CALL(Dusk_TalkToPimInside, (void))() STORY_CALL_END; }
 static void Dusk_Won(void) { STORY_CALL(Dusk_FourDays, (void))() STORY_CALL_END; }
+static void Dusk_Home(void) { STORY_CALL(Dusk_TheyGoHome, (void))() STORY_CALL_END; }
+static s32 Dusk_VaelenIsDue(void) { return GameFlag_Get(FLAG_FIRE_NAMES) && GameFlag_Get(FLAG_FIRE_ALECTO) && !GameFlag_Get(FLAG_MAELIS_WON); }
+static void Dusk_Vaelen(void) {
+  s16 oldSpecial = gSaveBlock.special, oldMusic = gSaveBlock.battleMusic;
+  Event_Start();
+  STORY_CALL(Dusk_VaelenComes, (void))() STORY_CALL_END;
+  Field_RequestBattleFromEncounterTable(ENCOUNTER_ZONE_SEPULCHER_GUARDIAN, 0);
+  if (gFieldWork->encounter) {
+    gFieldWork->encounter = FORMATION_MAELIS_VEYRA;
+    gSaveBlock.special = (u16)(s32)&ResourceId_NerethGroundBackdrop;
+    gSaveBlock.battleMusic = MUS_NERETH_MAELIS_BATTLE;
+    gSaveBlock.sequenceResult = 0;
+    GameFlag_Set(FLAG_MAELIS_PENDING);
+    Event_SetAfterBattleDestination((s32)&SceneId_Duskwatch, DUSK_FROM_MAELIS);
+    Event_SetDefeatDestination(-1, -1);
+    Battle_SetType(BATTLE_TYPE_SCRIPTED);
+  } else {
+    gSaveBlock.special = oldSpecial;
+    gSaveBlock.battleMusic = oldMusic;
+  }
+  Event_End();
+}
 static void Dusk_Gauge(void) {
   s16 oldSpecial = gSaveBlock.special, oldMusic = gSaveBlock.battleMusic;
   Event_Start();
@@ -80,7 +103,9 @@ static void Dusk_Task(void) {
   s32 x, z;
   if (leader == NULL || GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) || GameFlag_Get(FLAG_MENU_OPEN) || gFieldWork->raisedTrigger) return;
   x = leader->x.part.pixel, z = leader->z.part.pixel;
-  if (GameFlag_Get(FLAG_DUSK_PENDING)) gFieldWork->raisedTrigger = DUSK_WON;
+  if (GameFlag_Get(FLAG_MAELIS_PENDING)) gFieldWork->raisedTrigger = DUSK_MAELIS_WON;
+  else if (Dusk_VaelenIsDue()) { if (x > 208 && x < 500 && z > 290 && z < 392) gFieldWork->raisedTrigger = DUSK_VAELEN; }
+  else if (GameFlag_Get(FLAG_DUSK_PENDING)) gFieldWork->raisedTrigger = DUSK_WON;
   else if (!GameFlag_Get(FLAG_DUSK_GATE)) {
     if (z < 424) gFieldWork->raisedTrigger = Dusk_IsOpen() ? DUSK_GATE : DUSK_TURNED_AWAY;
   } else if (!GameFlag_Get(FLAG_DUSK_WON) && GameFlag_Get(FLAG_DUSK_COAT) && x > 340 && x < 480 && z > 280 && z < 352) gFieldWork->raisedTrigger = DUSK_GAUGE;
@@ -109,6 +134,7 @@ s32 Namaris_Initialize(void) {
     return 0;
   }
   if (gSaveBlock.entrance != DUSK_FROM_FIGHT || gSaveBlock.sequenceResult <= 0 || gSaveBlock.sequenceResult >= 99) GameFlag_Clear(FLAG_DUSK_PENDING); /* the result counts the beaten */
+  if (gSaveBlock.entrance != DUSK_FROM_MAELIS || gSaveBlock.sequenceResult <= 0 || gSaveBlock.sequenceResult >= 99) GameFlag_Clear(FLAG_MAELIS_PENDING);
   if (GameFlag_Get(FLAG_FIRE_BACK)) { /* everybody has come back to be looked at */
     Dusk_OpenStreets();
     Actor_SetPosition(ACTOR_DUSK_GUARD, PIXELS(272), PIXELS(350));
@@ -119,12 +145,18 @@ s32 Namaris_Initialize(void) {
     Import_ActorSetAnimation(ACTOR_DUSK_HEART, 1);
   } else if (GameFlag_Get(FLAG_DUSK_WON)) Actor_SetPosition(ACTOR_DUSK_MELINOE, PIXELS(-64), PIXELS(-64)); /* she has gone, and her book with her */
   if (GameFlag_Get(FLAG_DUSK_PIM)) Actor_SetPosition(ACTOR_DUSK_PIM, PIXELS(-64), PIXELS(-64));
-  if (!GameFlag_Get(FLAG_DUSK_WON)) Task_Add(Dusk_Task, TASK_PASS_FRAME - 10);
+  if (GameFlag_Get(FLAG_MAELIS_PENDING)) {
+    Actor_SetPosition(ACTOR_DUSK_GUARD, PIXELS(216), PIXELS(350)); /* where they backed off to */
+    Actor_SetPosition(ACTOR_DUSK_MAN, PIXELS(200), PIXELS(336));
+    Actor_SetPosition(ACTOR_DUSK_MAELIS, PIXELS(308), PIXELS(344));
+    Actor_SetPosition(ACTOR_DUSK_VEYRA, PIXELS(288), PIXELS(350));
+  }
+  if (!GameFlag_Get(FLAG_DUSK_WON) || !GameFlag_Get(FLAG_MAELIS_WON)) Task_Add(Dusk_Task, TASK_PASS_FRAME - 10);
   return 0;
 }
 
 static const struct SceneEntrance sTownEntrances[] = {
-    IN(1, 352, 632, FACING_NORTH), IN(2, 136, 334, FACING_SOUTH), IN(3, 568, 318, FACING_SOUTH), IN(4, 352, 32, FACING_SOUTH), IN(DUSK_FROM_FIGHT, 392, 344, FACING_NORTH), {SCENE_TABLE_END},
+    IN(1, 352, 632, FACING_NORTH), IN(2, 136, 334, FACING_SOUTH), IN(3, 568, 318, FACING_SOUTH), IN(4, 352, 32, FACING_SOUTH), IN(DUSK_FROM_FIGHT, 392, 344, FACING_NORTH), IN(DUSK_FROM_MAELIS, 356, 350, FACING_WEST), {SCENE_TABLE_END},
 };
 static const struct SceneEntrance sRoomEntrances[] = {IN(2, 112, 152, FACING_NORTH), IN(3, 400, 152, FACING_NORTH), {SCENE_TABLE_END}};
 static const u32 sTownExits[] = {
@@ -135,7 +167,8 @@ static const u32 sRoomExits[] = {SCENE_EXITS(DuskwatchRooms), SCENE_EXIT(2, Dusk
 static const struct ActorTemplate sTownActors[] = {
     PERSON(SPRITE_NERETH_DUSK_GUARD, 328, 352, FACING_SOUTH), PERSON(SPRITE_NERETH_DUSK_MAN, 456, 312, FACING_WEST), KEEPS_FACING(SPRITE_NERETH_SHOAL_BOY, 280, 312, FACING_SOUTH),
     KEEPS_FACING(SPRITE_MELINOE, 408, 306, FACING_NORTH), KEEPS_FACING(SPRITE_NERETH_DUSK_WOMAN, -64, -64, FACING_WEST),
-    KEEPS_FACING(SPRITE_MAKARIA, -64, -64, FACING_SOUTH), KEEPS_FACING(SPRITE_ALECTO, -64, -64, FACING_SOUTH), KEEPS_FACING(SPRITE_FIRE, -64, -64, FACING_SOUTH), FRIENDS, {SCENE_TABLE_END},
+    KEEPS_FACING(SPRITE_MAKARIA, -64, -64, FACING_SOUTH), KEEPS_FACING(SPRITE_ALECTO, -64, -64, FACING_SOUTH), KEEPS_FACING(SPRITE_FIRE, -64, -64, FACING_SOUTH),
+    KEEPS_FACING(SPRITE_VAELEN, -64, -64, FACING_SOUTH), KEEPS_FACING(SPRITE_KAELEN, -64, -64, FACING_SOUTH), KEEPS_FACING(SPRITE_MAELIS, -64, -64, FACING_SOUTH), KEEPS_FACING(SPRITE_VEYRA, -64, -64, FACING_SOUTH), FRIENDS, {SCENE_TABLE_END},
 };
 static const struct ActorTemplate sRoomActors[] = {
     PERSON(SPRITE_NERETH_DUSK_WOMAN, 88, 116, FACING_SOUTH), KEEPS_FACING(SPRITE_NERETH_COATS, 128, 96, FACING_SOUTH), PERSON(SPRITE_NERETH_SHOAL_BOY, -64, -64, FACING_SOUTH),
@@ -144,6 +177,7 @@ static const struct ActorTemplate sRoomActors[] = {
 static const struct Trigger sTownTriggers[] = {
     {TRIGGER_RAISED, DUSK_GATE, CONDITION_ALWAYS, EVENT(Dusk_Gate)}, {TRIGGER_RAISED, DUSK_TURNED_AWAY, CONDITION_ALWAYS, EVENT(Dusk_TurnedAway)},
     {TRIGGER_RAISED, DUSK_GAUGE, CONDITION_ALWAYS, EVENT(Dusk_Gauge)}, {TRIGGER_RAISED, DUSK_WON, CONDITION_ALWAYS, EVENT(Dusk_Won)},
+    {TRIGGER_RAISED, DUSK_VAELEN, CONDITION_ALWAYS, EVENT(Dusk_Vaelen)}, {TRIGGER_RAISED, DUSK_MAELIS_WON, CONDITION_ALWAYS, EVENT(Dusk_Home)},
     OUT(1), OUT(2), OUT(3), OUT(4),
     TALK(ACTOR_DUSK_GUARD, CONDITION_ALWAYS, EVENT(Dusk_Guard)), TALK(ACTOR_DUSK_MAKARIA, CONDITION_ALWAYS, EVENT(Dusk_Names)), TALK(ACTOR_DUSK_ALECTO, CONDITION_ALWAYS, EVENT(Dusk_Alecto)),
     TALK(ACTOR_DUSK_MAN, CONDITION_ALWAYS, EVENT(Dusk_Man)), TALK(ACTOR_DUSK_PIM, CONDITION_ALWAYS, EVENT(Dusk_Pim)), TALK(ACTOR_DUSK_MELINOE, FLAG_FIRE_BACK, MSGNO(MsgDuskMelWarmer)), TALK(ACTOR_DUSK_MELINOE, IF_FLAG_SET(FLAG_FIRE_BACK), MSGNO(MsgFireSixtyTwo)),

@@ -84710,3 +84710,287 @@ msgstr "You got 2000 coins.{end_wait}"
 msgctxt "MsgRunaWhistle"
 msgid "16739"
 msgstr "You got Runa's whistle.\nRare monsters will show up\nmore often.{end_wait}"
+
+msgctxt "MsgTalkSixty"
+msgid "16740"
+msgstr "Sixty-Two"
+
+msgctxt "MsgTalkSixty1"
+msgid "16741"
+msgstr "I knew some of those names.{end_wait}"
+
+msgctxt "MsgTalkSixty2"
+msgid "16742"
+msgstr "From the beds?{end_wait}"
+
+msgctxt "MsgTalkSixty3"
+msgid "16743"
+msgstr "They sewed them\non the blankets.{end_wait}"
+
+msgctxt "MsgTalkSixty4"
+msgid "16744"
+msgstr "Makaria didn't\nknow, though.{end_wait}"
+
+msgctxt "MsgTalkSixty5"
+msgid "16745"
+msgstr "She didn't ask, either.{end_wait}"
+
+msgctxt "MsgTalkSixty6"
+msgid "16746"
+msgstr "Would you have?{end_wait}"
+
+msgctxt "MsgTalkSixty7"
+msgid "16747"
+msgstr "I don't know.{end_wait}"
+
+msgctxt "MsgTalkSixty8"
+msgid "16748"
+msgstr "I would have wanted\nto believe it.{end_wait}"
+
+msgctxt "MsgTalkSixty9"
+msgid "16749"
+msgstr "So would I. That's why\nI want to find Vaelen.{end_wait}"
+
+msgctxt "MsgTalkSnow"
+msgid "16750"
+msgstr "Snow"
+
+msgctxt "MsgTalkSnow1"
+msgid "16751"
+msgstr "I'm not cold.{end_wait}"
+
+msgctxt "MsgTalkSnow2"
+msgid "16752"
+msgstr "Your teeth are chattering.{end_wait}"
+
+msgctxt "MsgTalkSnow3"
+msgid "16753"
+msgstr "I'm chewing.{end_wait}"
+
+msgctxt "MsgTalkSnow4"
+msgid "16754"
+msgstr "Chewing what?{end_wait}"
+
+msgctxt "MsgTalkSnow5"
+msgid "16755"
+msgstr "...Snow.{end_wait}"
+
+msgctxt "MsgTalkSnow6"
+msgid "16756"
+msgstr "You're eating the snow?{end_wait}"
+
+msgctxt "MsgTalkSnow7"
+msgid "16757"
+msgstr "I was hungry!{end_wait}"
+
+msgctxt "MsgTalkSnow8"
+msgid "16758"
+msgstr "Garet, a wolf was\nstanding there.{end_wait}"
+
+msgctxt "MsgTalkSnow9"
+msgid "16759"
+msgstr "...Which part?{end_wait}"
+
+msgctxt "MsgTalkLamp"
+msgid "16760"
+msgstr "The Lamp"
+
+msgctxt "MsgTalkLamp1"
+msgid "16761"
+msgstr "I keep waking up and\nthinking it's early.{end_wait}"
+
+msgctxt "MsgTalkLamp2"
+msgid "16762"
+msgstr "It's always early here.{end_wait}"
+
+msgctxt "MsgTalkLamp3"
+msgid "16763"
+msgstr "My sister would hate this.\nShe sleeps till noon.{end_wait}"
+
+msgctxt "MsgTalkLamp4"
+msgid "16764"
+msgstr "How would she\nknow it's noon?{end_wait}"
+
+msgctxt "MsgTalkLamp5"
+msgid "16765"
+msgstr "Mom yells.{end_wait}"
+
+msgctxt "MsgTalkLamp6"
+msgid "16766"
+msgstr "I miss windows. I miss\nlight coming in one.{end_wait}"
+
+msgctxt "MsgTalkLamp7"
+msgid "16767"
+msgstr "We'll see it again.{end_wait}"
+
+msgctxt "MsgTalkLamp8"
+msgid "16768"
+msgstr "First thing I'm doing\nis getting sunburned.{end_wait}"
+
+msgctxt "MsgTalkMia"
+msgid "16769"
+msgstr "Mia"
+
+msgctxt "MsgTalkMia1"
+msgid "16770"
+msgstr "Kegare changed the\nbandages better than I do.{end_wait}"
+
+msgctxt "MsgTalkMia2"
+msgid "16771"
+msgstr "She learned it\nfrom watching you.{end_wait}"
+
+msgctxt "MsgTalkMia3"
+msgid "16772"
+msgstr "I was angry at\nher for months.{end_wait}"
+
+msgctxt "MsgTalkMia4"
+msgid "16773"
+msgstr "Then she looked tired, and\nI handed her the water.{end_wait}"
+
+msgctxt "MsgTalkMia5"
+msgid "16774"
+msgstr "Do you wish you hadn't?{end_wait}"
+
+msgctxt "MsgTalkMia6"
+msgid "16775"
+msgstr "No. I wish I'd\ndone it sooner.{end_wait}"
+
+msgctxt "MsgVaelenKaelenNine"
+msgid "16776"
+msgstr "The shaft needs nine\nmore days, ma'am.{end_wait}"
+
+msgctxt "MsgVaelenFive"
+msgid "16777"
+msgstr "You have five.{end_wait}"
+
+msgctxt "MsgVaelenKaelenInFive"
+msgid "16778"
+msgstr "Then I'll do it in five.{end_wait}"
+
+msgctxt "MsgVaelenMiaWhat"
+msgid "16779"
+msgstr "Do what in five?{end_wait}"
+
+msgctxt "MsgVaelenKaelenUp"
+msgid "16780"
+msgstr "Open the way up. For\neveryone. Didn't she\ntell you?{end_wait}"
+
+msgctxt "MsgVaelenGoOn"
+msgid "16781"
+msgstr "Go on ahead, Kaelen.\nYour sister's waiting.{end_wait}"
+
+msgctxt "MsgVaelenMakariaTold"
+msgid "16782"
+msgstr "You told me you'd\ntake them in.{end_wait}"
+
+msgctxt "MsgVaelenCareOfThem"
+msgid "16783"
+msgstr "I told you I'd\ntake care of them.{end_wait}"
+
+msgctxt "MsgVaelenVeyraName"
+msgid "16784"
+msgstr "The man you sent us.\nDid he know my name?{end_wait}"
+
+msgctxt "MsgVaelenNeverKing"
+msgid "16785"
+msgstr "No. He was never your king.{end_wait}"
+
+msgctxt "MsgVaelenVeyraBowed"
+msgid "16786"
+msgstr "I bowed to him every day.{end_wait}"
+
+msgctxt "MsgVaelenSixPlaces"
+msgid "16787"
+msgstr "I have six places. I\ncan make room for you.{end_wait}"
+
+msgctxt "MsgVaelenGaretSix"
+msgid "16788"
+msgstr "Six? She thinks\nit's everyone.{end_wait}"
+
+msgctxt "MsgVaelenHarder"
+msgid "16789"
+msgstr "She works harder that way.{end_wait}"
+
+msgctxt "MsgVaelenIsaacGive"
+msgid "16790"
+msgstr "Give mine to somebody\nwho lives here.{end_wait}"
+
+msgctxt "MsgVaelenMaelisMine"
+msgid "16791"
+msgstr "That's mine.{end_wait}"
+
+msgctxt "MsgVaelenStopThem"
+msgid "16792"
+msgstr "Stop them, and you\ncan have it back.{end_wait}"
+
+msgctxt "MsgVaelenIsaacDont"
+msgid "16793"
+msgstr "You don't have to do this.{end_wait}"
+
+msgctxt "MsgVaelenMaelisNothing"
+msgid "16794"
+msgstr "I have nothing else left.{end_wait}"
+
+msgctxt "MsgVaelenGaretYou"
+msgid "16795"
+msgstr "You too?{end_wait}"
+
+msgctxt "MsgVaelenVeyraAlone"
+msgid "16796"
+msgstr "I don't want to fight\nyou. But I won't\nleave her alone.{end_wait}"
+
+msgctxt "MsgVaelenMaelisKnew"
+msgid "16797"
+msgstr "I knew it wasn't him.\nI knew when he spoke.{end_wait}"
+
+msgctxt "MsgVaelenVeyraWhy"
+msgid "16798"
+msgstr "Why didn't you tell me?{end_wait}"
+
+msgctxt "MsgVaelenMaelisBuried"
+msgid "16799"
+msgstr "You buried him. Then\nhe came home. I didn't\nknow how to tell you.{end_wait}"
+
+msgctxt "MsgVaelenVeyraHome"
+msgid "16800"
+msgstr "Come home. Tell the\ncourt what you did.{end_wait}"
+
+msgctxt "MsgVaelenMaelisWith"
+msgid "16801"
+msgstr "Will you come with me?{end_wait}"
+
+msgctxt "MsgVaelenVeyraYes"
+msgid "16802"
+msgstr "Yes.{end_wait}"
+
+msgctxt "MsgRoofMissed"
+msgid "16803"
+msgstr "They missed one. It\nwas under a bed.{end_wait}"
+
+msgctxt "MsgRoofGaretWhere"
+msgid "16804"
+msgstr "Where is he?{end_wait}"
+
+msgctxt "MsgRoofYoungOne"
+msgid "16805"
+msgstr "I fed it to a young\none. It's still\nlearning to chew.{end_wait}"
+
+msgctxt "MsgRoofMiaPerson"
+msgid "16806"
+msgstr "That was a person!{end_wait}"
+
+msgctxt "MsgRoofHowMany"
+msgid "16807"
+msgstr "It was a small one. How\nmany of mine is it now?{end_wait}"
+
+msgctxt "MsgRoofIsaacDown"
+msgid "16808"
+msgstr "Come down here and\nI'll tell you.{end_wait}"
+
+msgctxt "MsgRoofNotEnough"
+msgid "16809"
+msgstr "No. You haven't\ngot enough yet.{end_wait}"
+
+msgctxt "MsgJournalGoalMine"
+msgid "16810"
+msgstr "Vaelen is opening a way up, at a\nmine in the Obsidian Expanse."
