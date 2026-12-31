@@ -641,7 +641,7 @@ Who is lost: his mother and the two little ones.
 **The guard's names, as the author set them** (25 December 2026): **Achlys** (first Leda), **Lethe** (first Azuki, his sprites), **Nemesis** (first Rhea, from Menardi). All three are Greek: the mist over the eyes at death, the river that makes the dead forget, and the one who comes to collect. Where this file quotes him, the old names were changed too.
 
 ## The ending (shown to the author and approved, 25 December 2026: "yes this is a dark story")
-Wren's father is dead and Vaelen had it done: he is the one nobody can save. Vaelen lives and faces the court (my recommendation, put to him with the lines). Not built.
+Wren's father is dead and Vaelen had it done: he is the one nobody can save. Vaelen lives and faces the court (my recommendation, put to him with the lines). **Built 30 December 2026**: `story_obsidian.inc` (the seal, the side with the sun, the court), and before the ship sails from Lalivero the gate, Sarah and Kalay (`After_*`; scenes GateDay, ShoreDay, KalayDay, begun by the wharf's guard once FLAG_SUN_SEEN is set).
 What it rests on: Vaelen knows sunburn (MsgLaidVaelenSunburn, the laid table) because she has been to the side with the sun; Wren's father came home once with a peeling nose (14205-14279).
 1. **Vaelen is beaten.** Isaac: "There's sun on the other side of your world. Did you know?" / Vaelen: "I've been there." / Mia: "Why didn't you tell anyone?" / Vaelen: "Then nobody would have needed me." / Garet: "Wren's dad found it. He told people." / Vaelen: "Yes. I had him stopped." / Veyra: "Get up. You're going to tell the court that."
 2. **`???`, before she leaves with Heart.** "I did not see this coming." / Isaac: "Is Vale still going to be destroyed?" / "I do not know anymore." / Garet: "I'll take that."
@@ -650,7 +650,7 @@ What it rests on: Vaelen knows sunburn (MsgLaidVaelenSunburn, the laid table) be
 5. **Kalay.** Wraith: "I grew up here. It looks the same." / Ivan: "You could stay." / Wraith: "I can't. Not yet." / Ivan: "You never told me your name." / Wraith: "I know." / Ivan: "Will I see you again?" / Wraith: "Maybe. Be careful, all right?" She leaves; the original ending plays as it always did.
 To settle when it is built: how the party knows of the sun's side by scene 1, and that Wren's father found it (the Warning Galleries can show the first; the second needs a line or a find before the last fight, shown to the author first).
 
-### Into The Lost Age (shown to the author and approved, 25 December 2026; not built)
+### Into The Lost Age (shown to the author and approved, 25 December 2026; built 30 December, all but "After the credits": the original's own ending already has Jenna find Felix)
 The original finale stays as it is. Three short scenes round it, built with the ending:
 - **After the Fusion Dragon, the Tunnel Ruins: the gate has shut for good.** Garet: "It's shut. I told Wren I'd come back." / Mia: "She has people looking after her now." / Ivan: "If Babi hears about this place, he'll try to dig it open." / Isaac: "Then we don't tell him. We don't tell anyone." (Why nobody in The Lost Age speaks of Nereth.)
 - **Sarah hears of Sheba.** Sarah: "Did anyone see her land?" / Isaac: "No." / Sarah: "Then I'm going to look." She goes along the coast. Who Sheba is to her is still not said.
