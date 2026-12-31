@@ -132,6 +132,8 @@
 #define MUS_NERETH_BOSS 36
 /// Chosen: Vaelen, where she is seen (laid_table.inc).
 #define MUS_NERETH_VAELEN 37
+/// No Room for You: Vaelen at the last door, tools/music/compose_four.py.
+#define MUS_NERETH_VAELEN_BATTLE 47
 /// What I Signed, and Nobody Else Can Know: Maelis, at Reedhaven (reedhaven.inc).
 #define MUS_NERETH_MAELIS 38
 #define MUS_NERETH_MAELIS_BATTLE 48

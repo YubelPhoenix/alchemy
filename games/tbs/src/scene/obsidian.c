@@ -74,7 +74,7 @@ FIGHT(Pillar_Beast, Pillar_BeastComes, FORMATION_CINDERBACK, NerethMineBackdrop,
 FIGHT(Altar_Beast, Altar_BeastComes, FORMATION_CINDERBACK, NerethMineBackdrop, MUS_NERETH_BOSS, FLAG_CINDERBACK_PENDING, LavaAltar, AFTER_FIRST_FIGHT)
 FIGHT(Altar_Atropos, Altar_SheCounts, FORMATION_ATROPOS_ALTAR, NerethMineBackdrop, MUS_ATROPOS_BATTLE, FLAG_ALTAR_PENDING, LavaAltar, AFTER_SECOND_FIGHT)
 FIGHT(Gallery_Guards, Gallery_TheTwo, FORMATION_NEMESIS_ACHLYS, NerethSealBackdrop, MUS_ACHLYS_BATTLE, FLAG_SEAL_GUARDS_PENDING, WarningGalleries, AFTER_FIRST_FIGHT)
-FIGHT(Seal_Vaelen, Seal_SixPlaces, FORMATION_VAELEN_ACHLYS, NerethSealBackdrop, MUS_NERETH_BOSS, FLAG_VAELEN_PENDING, TheSeal, AFTER_FIRST_FIGHT)
+FIGHT(Seal_Vaelen, Seal_SixPlaces, FORMATION_VAELEN_ACHLYS, NerethSealBackdrop, MUS_NERETH_VAELEN_BATTLE, FLAG_VAELEN_PENDING, TheSeal, AFTER_FIRST_FIGHT)
 #define TELLS(name, story) static void name(void) { STORY_CALL(story, (void))() STORY_CALL_END; }
 TELLS(Cinder_Cook, Cinder_EatFirst)
 TELLS(Cinder_Bowl, Cinder_TalkToCook)
