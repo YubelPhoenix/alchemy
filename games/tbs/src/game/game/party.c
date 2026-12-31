@@ -190,9 +190,12 @@ static const u16 sHuntShare[][4] = {
     {880, 114, 140, 100}, // the Baker
     {1150, 112, 145, 112}, // Kaelen
     {1900, 108, 150, 122}, // Persephone
-    {1350, 116, 150, 84}, // Cinderback
+    {1080, 110, 140, 84}, // Cinderback
     {150, 108, 136, 100}, // Glassback
 };
+
+/// Menardi Atropos at the Lava Altar, the same way.
+static const u16 sAltarShare[4] = {1050, 64, 138, 104};
 
 /// New Game Plus: Weyard's own, an ordinary one and a boss, the same way.
 static const u16 sPlusShare[][4] = {
@@ -448,15 +451,20 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     unit->baseAttack = unit->baseAttack * 74 / 100;
     unit->hp = unit->hpMax = unit->baseHp;
   }
+  /* Menardi Atropos at the Lava Altar has no more than the party can answer; in the Rift, long after, she is as she was made. */
+  if (GameFlag_Get(FLAG_ALTAR_PENDING) && index == ENEMY_ROW_MENARDI_ATROPOS) {
+    unit->baseHp = unit->baseAttack = unit->baseDefense = unit->baseAgility = 1;
+    Nereth_MatchParty(unit, sAltarShare);
+  }
   /* On the way up from the mine two of the guard stand together, and before the seal Vaelen has one beside her. */
   if (GameFlag_Get(FLAG_SEAL_GUARDS_PENDING) && (index == ENEMY_ROW_ACHLYS || index == ENEMY_ROW_NEMESIS)) {
-    unit->baseHp = unit->baseHp * (index == ENEMY_ROW_ACHLYS ? 46 : 74) / 100;
-    unit->baseAttack = unit->baseAttack * 74 / 100;
+    unit->baseHp = unit->baseHp * (index == ENEMY_ROW_ACHLYS ? 44 : 62) / 100;
+    unit->baseAttack = unit->baseAttack * 70 / 100;
     unit->hp = unit->hpMax = unit->baseHp;
   }
   if (GameFlag_Get(FLAG_VAELEN_PENDING) && (index == ENEMY_ROW_ACHLYS || index == ENEMY_ROW_VAELEN)) {
-    unit->baseHp = unit->baseHp * (index == ENEMY_ROW_ACHLYS ? 36 : 72) / 100;
-    unit->baseAttack = unit->baseAttack * 78 / 100;
+    unit->baseHp = unit->baseHp * (index == ENEMY_ROW_ACHLYS ? 26 : 50) / 100;
+    unit->baseAttack = unit->baseAttack * 54 / 100;
     unit->hp = unit->hpMax = unit->baseHp;
   }
   if (!Enemy_HasOwnMatch(index)) {

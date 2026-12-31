@@ -224,6 +224,13 @@ s32 Hunt_Damage(struct Unit *target, s32 targetId, s32 amount, s32 spell) {
   if (targetId <= ALLY_MAX && gBattleWork->turn.unitId > ALLY_MAX && gBattleWork->turn.abilityId == ABILITY_PERSEPHONE_NIGHTFALL && amount > target->hpMax * 4 / 5)
     return target->hpMax * 4 / 5;
 
+  /* Menardi Atropos at the Lava Altar: her fire was made for the end of the Rift. */
+  if (targetId <= ALLY_MAX && gBattleWork->turn.unitId > ALLY_MAX && amount > 1 && GameFlag_GetFar(FLAG_ALTAR_PENDING) &&
+      UNIT_KIND(Unit_GetFar(gBattleWork->turn.unitId)) == ENEMY_ID_FIRST + ENEMY_ROW_MENARDI_ATROPOS)
+    return amount * 42 / 100;
+  /* Vaelen and Achlys together before the seal: the spells of two, a little weaker than one's alone (their weapons: Nereth_MatchParty). */
+  if (targetId <= ALLY_MAX && gBattleWork->turn.unitId > ALLY_MAX && amount > 1 && spell && GameFlag_GetFar(FLAG_VAELEN_PENDING))
+    return amount * 82 / 100;
   if (targetId > ALLY_MAX)
     amount = Hunt_PastLimit(target, amount);
   if (targetId > ALLY_MAX && amount > 0 && row == ENEMY_ROW_CINDERBACK) {

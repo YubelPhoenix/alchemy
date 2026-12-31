@@ -85862,3 +85862,123 @@ msgstr "No. You can't.{end_wait}"
 msgctxt "MsgJournalGoalPersephone"
 msgid "17027"
 msgstr "Every monster is in the book.\nGo back to the hole there."
+
+msgctxt "MsgLaterBerthGirl"
+msgid "17028"
+msgstr "Is it true you can't\nlook right at it?{end_wait}"
+
+msgctxt "MsgLaterBerthBoatman"
+msgid "17029"
+msgstr "People keep asking me to\nrow them to the sun. I tell\nthem it isn't on the water.{end_wait}"
+
+msgctxt "MsgLaterBerthYoung"
+msgid "17030"
+msgstr "My hands went red over\nthere. It's only from the\nsun. I showed everybody.{end_wait}"
+
+msgctxt "MsgLaterBerthMother"
+msgid "17031"
+msgstr "We sat in the grass for an\nhour. Nobody said much.{end_wait}"
+
+msgctxt "MsgLaterShoalCart"
+msgid "17032"
+msgstr "Everyone wants a cart to\nthe mine now. I never\nthought I'd say that.{end_wait}"
+
+msgctxt "MsgLaterShoalWoman"
+msgid "17033"
+msgstr "I took the washing with\nme. It was dry in an hour!{end_wait}"
+
+msgctxt "MsgLaterShoalBoy"
+msgid "17034"
+msgstr "My shadow's really\ndark over there!{end_wait}"
+
+msgctxt "MsgLaterQuayFisher"
+msgid "17035"
+msgstr "I found the bakery's\noven. I want to see\nif it still lights.{end_wait}"
+
+msgctxt "MsgLaterQuayGrandmother"
+msgid "17036"
+msgstr "It's too far for me. My\ngranddaughter's bringing\nme some of the grass.{end_wait}"
+
+msgctxt "MsgLaterQuayGirl"
+msgid "17037"
+msgstr "I gave Grandma the grass.\nShe won't put it down!{end_wait}"
+
+msgctxt "MsgLaterMireGirl"
+msgid "17038"
+msgstr "Can we go and see it?\nEverybody else has.{end_wait}"
+
+msgctxt "MsgLaterRaker"
+msgid "17039"
+msgstr "A man paid me for a\nsack today. He said\nthank you, too.{end_wait}"
+
+msgctxt "MsgLaterRakerWoman"
+msgid "17040"
+msgstr "My boys went to see\nthe sun. They told\nme not to wait up.{end_wait}"
+
+msgctxt "MsgLaterVeylanKeeper"
+msgid "17041"
+msgstr "I've started a new\nbook. It's for the\nones who come back.{end_wait}"
+
+msgctxt "MsgLaterElderResidential"
+msgid "17042"
+msgstr "They took the second\ntax off. We're keeping\nwhat we sowed.{end_wait}"
+
+msgctxt "MsgLaterElderSister"
+msgid "17043"
+msgstr "My sister wrote! She's on\nthe side with the sun. She\nwants me to come and see.{end_wait}"
+
+msgctxt "MsgLaterElderCart"
+msgid "17044"
+msgstr "The patrol let my cart\ngo by today. They\ndidn't even look in it.{end_wait}"
+
+msgctxt "MsgLaterElderMiller"
+msgid "17045"
+msgstr "The miller nailed his copy\nto the door. Nobody's\nwatching him now.{end_wait}"
+
+msgctxt "MsgLaterElderSeed"
+msgid "17046"
+msgstr "Father dug up the\nseed grain. We're\nplanting it tomorrow!{end_wait}"
+
+msgctxt "MsgLaterElderDeed"
+msgid "17047"
+msgstr "I asked about my deed\nagain. They say it counts.{end_wait}"
+
+msgctxt "MsgLaterElderCoats"
+msgid "17048"
+msgstr "I made the coats too\nwarm. The children took\nthem off over there.{end_wait}"
+
+msgctxt "MsgLaterElderBells"
+msgid "17049"
+msgstr "They rang the bells for\nplanting day. I'd\nforgotten what it was for.{end_wait}"
+
+msgctxt "MsgLaterVarethFlowers"
+msgid "17050"
+msgstr "My daughter picked me\nsome flowers over\nthere. They're yellow!{end_wait}"
+
+msgctxt "MsgLaterVarethThrone"
+msgid "17051"
+msgstr "They've put a sheet\nover the throne. I find\nit easier to look at.{end_wait}"
+
+msgctxt "MsgLaterVarethSing"
+msgid "17052"
+msgstr "We sang to the river\nlast night. Nobody\ncame to arrest us.{end_wait}"
+
+msgctxt "MsgLaterVarethNeighbor"
+msgid "17053"
+msgstr "My neighbor went home\nto Eldermere. I still\nmake too much soup.{end_wait}"
+
+msgctxt "MsgLaterVarethGate"
+msgid "17054"
+msgstr "The north gate stays\nopen all night now. I\nkeep going out to check.{end_wait}"
+
+msgctxt "MsgLaterVarethSon"
+msgid "17055"
+msgstr "My son wants to go and\nlive on the other side. I\nsaid he can go and look.{end_wait}"
+
+msgctxt "MsgLaterVarethHusband"
+msgid "17056"
+msgstr "They both went to\nsee the sun. They\nhad to share a cart.{end_wait}"
+
+msgctxt "MsgLaterVarethBanner"
+msgid "17057"
+msgstr "They want a new banner.\nI asked what goes on it.\nThey don't know yet.{end_wait}"

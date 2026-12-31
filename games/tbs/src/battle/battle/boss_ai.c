@@ -1078,6 +1078,8 @@ static s32 BossAI_AtroposChooseSlot(struct Unit *unit, s32 firstPick) {
   u32 memory = unit->aiActionIndex;
   s32 roll;
   s32 late = unit->hp * 2 <= unit->hpMax;
+  /* At the Lava Altar the party is far from the Rift's level: she reaches for a death seldom, and never before she is hurt. */
+  s32 altar = GameFlag_GetFar(FLAG_ALTAR_PENDING);
   // Dragon Driver is the uncosted enemy-ability fallback.
   if (!firstPick)
     return ATROPOS_DRAGON_DRIVER;
@@ -1087,12 +1089,12 @@ static s32 BossAI_AtroposChooseSlot(struct Unit *unit, s32 firstPick) {
   // round. Only staged actions count. Her normal Mars pressure remains active.
   if (view.alive > 1 && !(memory & (ATROPOS_DEATH_USED | ATROPOS_SEVERE_USED |
                                      ATROPOS_EXECUTION_RECOVERY))) {
-    if (roll < (late ? 128 : 96)) {
+    if (roll < (altar ? late ? 56 : 0 : late ? 128 : 96)) {
       if (unit->psySeal || unit->pp < 18 || (memory & ATROPOS_NEXT_DEATH_SIZE))
         return ATROPOS_DEATH_SIZE;
       return ATROPOS_ANNIHILATION;
     }
-    if (roll < 160)
+    if (roll < (altar ? 72 : 160))
       return ATROPOS_SEVERE_BLOW;
   }
   if (unit->psySeal)
