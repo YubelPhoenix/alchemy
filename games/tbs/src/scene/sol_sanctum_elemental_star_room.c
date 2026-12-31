@@ -573,12 +573,12 @@ static void SolSanctumElementalStarRoom_DemandElementalStars(void) {
   Actor_RunRepeatedMotion(ACTOR_KRADEN, 2);
   Import_ActorSetAnimation(ACTOR_KRADEN, ANIM_SHAKE_HEAD);
   SolSanctumElementalStarRoom_ShowMessageAndWait(ACTOR_KRADEN, 10);
-  // The masked speaker stays in the northern dark until the guarantee.
-  // Keep his actor slot and voice; the message window handles offscreen speakers.
-  Actor_SetPosition(ACTOR_FELIX_MASKED, 0, 0);
-  Actor_FaceDirection(ACTOR_FELIX_MASKED, FACING_SOUTH, 0);
+  // The masked man is still outside: a voice from the doorway and no face, until
+  // SolSanctumElementalStarRoom_FelixFloatsDown brings him in.
+  Actor_GetById(ACTOR_ALEX)->sprite->flags = 0;
+  Actor_SetPosition(ACTOR_ALEX, PIXELS(471), PIXELS(262));
   Event_WaitFrames(1);
-  SolSanctumElementalStarRoom_ShowMessageAndWait(ACTOR_FELIX_MASKED, 10);
+  SolSanctumElementalStarRoom_ShowMessageAndWait(ACTOR_ALEX, 10);
   Actor_ShowEmote(ACTOR_JENNA, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
   Actor_ShowEmote(ACTOR_KRADEN, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 30);
   Actor_FaceDirection(ACTOR_JENNA, FACING_NORTH, 0);
@@ -588,7 +588,8 @@ static void SolSanctumElementalStarRoom_DemandElementalStars(void) {
   // Let the second voice line play over the hostages, not a reveal shot.
   Event_WaitFrames(40);
   SolSanctumElementalStarRoom_ShowMessageAndWait(
-      SPEAKER_WINDOW_ABOVE | ACTOR_FELIX_MASKED, 20);
+      ACTOR_ALEX, 20);
+  Actor_SetPosition(ACTOR_ALEX, 0, 0);
   Actor_LinkPair(ACTOR_JENNA, ACTOR_KRADEN, 0);
   Event_WaitFrames(20);
   Actor_StartRepeatedMotion(ACTOR_JENNA, 2);
@@ -655,6 +656,60 @@ static void SolSanctumElementalStarRoom_DemandElementalStars(void) {
   Actor_RunRepeatedMotion(ACTOR_KRADEN, 2);
 }
 
+/// The masked man comes into the room the way the others did: small above the
+/// arrival platform, growing to his full size over a growing shadow, then
+/// floating down onto it and walking forward.
+static void SolSanctumElementalStarRoom_FelixFloatsDown(void) {
+  struct Actor *felix = Actor_GetById(ACTOR_FELIX_MASKED);
+  struct Actor *shadow = Actor_GetById(ACTOR_PLATFORM_SHADOW);
+  s32 i;
+
+  Actor_FaceDirection(ACTOR_JENNA, FACING_NORTH, 0);
+  Actor_FaceDirection(ACTOR_KRADEN, FACING_NORTHWEST + FACING_STEP, 0);
+  Actor_FaceDirection(ACTOR_SATUROS, FACING_NORTHWEST + FACING_STEP, 0);
+  FieldCamera_SetSpeed(PIXELS(2), PIXELS(1) / 4);
+  FieldCamera_MoveTo(PIXELS(471), -1, PIXELS(309), 1);
+  FieldCamera_WaitForArrival();
+  Actor_FaceDirection(ACTOR_FELIX_MASKED, FACING_SOUTH, 0);
+  felix->sprite->flags = 0;
+  felix->scaleX = Q16_ONE / 10;
+  felix->scaleY = Q16_ONE / 10;
+  shadow->scaleX = Q16_ONE / 10;
+  shadow->scaleY = Q16_ONE / 10;
+  Actor_SetSpriteColorById(ACTOR_FELIX_MASKED, SPRITE_COLOR_BLINK);
+  Actor_SetPosition(ACTOR_FELIX_MASKED, PIXELS(471), PIXELS(290));
+  felix->motionFlags = 0;
+  felix->y.fixed = PIXELS(40);
+  Import_ActorSetPosition(ACTOR_PLATFORM_SHADOW, PIXELS(471), PIXELS(290));
+  Event_PlaySong(SE_WARP);
+  Actor_SetSpritePriority(ACTOR_FELIX_MASKED, 2);
+  for (i = 0; i != 90; i++) {
+    felix->y.fixed -= PIXELS(1) / 10;
+    felix->scaleX += Q16_ONE / 100;
+    felix->scaleY += Q16_ONE / 100;
+    shadow->scaleX += Q16_ONE / 100;
+    shadow->scaleY += Q16_ONE / 100;
+    Event_WaitFrames(1);
+  }
+  felix->motionFlags = 5;
+  Event_WaitFrames(80);
+  for (i = 0; i != 60; i++) {
+    felix->y.fixed -= PIXELS(1) / 2;
+    Event_WaitFrames(1);
+  }
+  felix->motionFlags = 3;
+  Event_WaitFrames(30);
+  felix->sprite->flags = 1;
+  felix->scaleX = Q16_ONE;
+  felix->scaleY = Q16_ONE;
+  Import_ActorSetPosition(ACTOR_PLATFORM_SHADOW, 0, 0);
+  Actor_SetSpritePriority(ACTOR_FELIX_MASKED, 1);
+  felix->priorityFlags |= 1;
+  Actor_SetSpriteColorById(ACTOR_FELIX_MASKED, SPRITE_COLOR_NORMAL);
+  Actor_SetSpeed(ACTOR_FELIX_MASKED, PIXELS(1) / 2, PIXELS(1) / 4);
+  Actor_WalkToAndWait(ACTOR_FELIX_MASKED, 471, 306);
+}
+
 /// Menardi offers a guarantee of the hostages' safety: the masked man must
 /// remove his mask. Isaac and Garet hear the name Felix, Jenna's brother, whom
 /// they thought lost on the day of the Boulder.
@@ -665,14 +720,8 @@ static void SolSanctumElementalStarRoom_OfferHostageGuarantee(void) {
   Actor_FaceDirection(ACTOR_MENARDI, FACING_NORTH + FACING_STEP, 40);
   Actor_RunRepeatedMotion(ACTOR_MENARDI, 2);
   SolSanctumElementalStarRoom_ShowMessageAndWait(ACTOR_MENARDI, 20);
-  // Menardi has offered the guarantee. Now show the masked man walking in.
-  Actor_SetPosition(ACTOR_FELIX_MASKED, PIXELS(471), PIXELS(270));
-  Actor_FaceDirection(ACTOR_FELIX_MASKED, FACING_SOUTH, 0);
-  FieldCamera_SetSpeed(PIXELS(2), PIXELS(1) / 4);
-  FieldCamera_MoveTo(PIXELS(471), -1, PIXELS(309), 1);
-  FieldCamera_WaitForArrival();
-  Actor_SetSpeed(ACTOR_FELIX_MASKED, PIXELS(1) / 2, PIXELS(1) / 4);
-  Actor_WalkToAndWait(ACTOR_FELIX_MASKED, 471, 306);
+  // Menardi has told him to take off the mask: now he comes down into the room.
+  SolSanctumElementalStarRoom_FelixFloatsDown();
   Actor_FaceDirection(ACTOR_FELIX_MASKED, FACING_SOUTH + FACING_STEP, 40);
   Actor_RunRepeatedMotion(ACTOR_FELIX_MASKED, 2);
   Actor_SetAttachedEffect(ACTOR_FELIX_MASKED,
