@@ -332,7 +332,7 @@ static void Shoal_TalkOldMan(void) {
  * boatman's, 6 the smith's, 7 the lock workers', 8 Berit's, 9 the ship. */
 static const struct SceneEntrance sBerthEntrances[] = {
     IN(1, 488, 760, FACING_NORTH), IN(2, 328, 200, FACING_SOUTH), IN(3, 584, 216, FACING_SOUTH), IN(4, 376, 392, FACING_SOUTH), IN(5, 488, 392, FACING_SOUTH),
-    IN(6, 600, 392, FACING_SOUTH), IN(7, 392, 568, FACING_SOUTH), IN(8, 792, 184, FACING_SOUTH), IN(9, 120, 360, FACING_SOUTH), IN(10, 840, 264, FACING_NORTH), IN(11, 456, 392, FACING_WEST), {SCENE_TABLE_END},
+    IN(6, 600, 392, FACING_SOUTH), IN(7, 392, 568, FACING_SOUTH), IN(8, 792, 184, FACING_SOUTH), IN(9, 120, 360, FACING_SOUTH), IN(10, 840, 264, FACING_NORTH), IN(11, 456, 392, FACING_WEST), IN(12, 740, 344, FACING_EAST), {SCENE_TABLE_END},
 };
 static const struct SceneEntrance sRoomEntrances[] = {
     IN(2, 64, 152, FACING_NORTH), IN(3, 480, 152, FACING_NORTH), IN(4, 800, 152, FACING_NORTH), IN(5, 80, 424, FACING_NORTH),
@@ -547,7 +547,7 @@ s32 Zealandia_Initialize(void) {
     Task_Add(Berth_LadderTask, TASK_PASS_FRAME - 10);
   }
   if (SCENE_IS(DeepBerth)) Berth_VeyraInitialize();
-  if (SCENE_IS(DeepBerth) && Berth_PersephoneWaits()) Task_Add(Berth_PersephoneTask, TASK_PASS_FRAME - 12);
+  if (SCENE_IS(DeepBerth)) Berth_PersephoneInitialize();
   if (SCENE_IS(DeepBerth) && sarah && Actor_GetById(BERTH_ELIN) != NULL) Actor_SetPosition(BERTH_ELIN, PIXELS(-64), PIXELS(-64));
   return 0;
 }

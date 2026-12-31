@@ -352,7 +352,7 @@ void AnotherVale_PrepareParty(void) {
 /// The flags of New Game Plus by the byte: whether it is one, the levels, the
 /// coins; then the Monsterpedia's.
 #define PLUS_FLAG(i) ((i) < 1 ? FLAG_NEW_GAME_PLUS & ~7 : (i) < 5 ? FLAG_PLUS_LEVEL + ((i) - 1) * 8 : (i) < 7 ? FLAG_PLUS_COINS + ((i) - 5) * 8 : \
-                      (i) < 39 ? 0x600 + ((i) - 7) * 8 : FLAG_ENEMY_WIDE_BEATEN + ((i) - 39) * 8)
+                      (i) < 39 ? 0x600 + ((i) - 7) * 8 : (i) < 47 ? FLAG_ENEMY_WIDE_BEATEN + ((i) - 39) * 8 : FLAG_BOOK_PRIZE & ~7)
 
 /// Puts back exactly the game the File Screen had made: a new save block with
 /// the names and window colours the player chose, in childhood. No part of the
@@ -362,11 +362,11 @@ void AnotherVale_RestoreNewGame(void) {
   u32 seed = ANOTHER_VALE_SEED;
   s32 hue = gSaveBlock.windowColor[0];
   s32 brightness = gSaveBlock.windowColor[1];
-  u8 plus[47]; /* what a finished game has handed on: New Game Plus (menu/file_screen.c) */
+  u8 plus[48]; /* what a finished game has handed on: New Game Plus (menu/file_screen.c) */
   s32 i;
   s32 k;
 
-  for (i = 0; i < 47; i++)
+  for (i = 0; i < 48; i++)
     plus[i] = GameFlag_GetByteFar(PLUS_FLAG(i));
   for (i = 0; i < 8; i++)
     for (k = 0; k < 15; k++)
@@ -378,7 +378,7 @@ void AnotherVale_RestoreNewGame(void) {
   SaveBlock_InitializeDefaultsFar();
   if (plus[0] & 1 << (FLAG_NEW_GAME_PLUS & 7)) {
     plus[0] = 1 << (FLAG_NEW_GAME_PLUS & 7);
-    for (i = 0; i < 47; i++)
+    for (i = 0; i < 48; i++)
       GameFlag_SetByteFar(PLUS_FLAG(i), plus[i]);
   }
   for (i = 0; i < UNIT_NAME_KEPT_IN; i++)

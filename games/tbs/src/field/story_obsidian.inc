@@ -865,6 +865,106 @@ void SunSide_WrenFirst(void) {
 #undef K
 #undef E
 
+/* ---- Before they sail: "Into The Lost Age" and Kalay, approved by the author, 25 December 2026. ---- */
+#define S ACTOR_SHORE_SARAH
+#define W ACTOR_KALAY_WRAITH
+/* The wharf is open, and those who have stood in Nereth's sun have something left to do. */
+void After_OneMoreLook(void) {
+  if (!GameFlag_GetFar(FLAG_SUN_SEEN) || GameFlag_GetFar(FLAG_AFTER_GATE)) return;
+  Event_StartFar();
+  Event_WaitFramesFar(20);
+  Story_Speak(G, MsgAfterGaretWren, 0);
+  Event_SetDestinationFar((s32)&SceneId_GateDay, 1);
+  Event_EndFar();
+}
+void After_TheGateIsShut(void) {
+  static const s16 round[3][2] = {{184, 174}, {152, 190}, {216, 190}}; /* Garet, Ivan, Mia */
+  Event_StartFar();
+  Event_StartScreenTransitionFar();
+  Event_WaitTransitionFramesFar();
+  Obs_Look(200, 176);
+  Lamp_Friends(round, I);
+  Actor_ArmCallbackFar(G, FACING_NORTH, 0);
+  Actor_ArmCallbackFar(V, FACING_NORTH, 0);
+  Actor_ArmCallbackFar(M, FACING_NORTH, 70);
+  Story_Speak(G, MsgAfterGateGaret, 0);
+  Event_WaitFramesFar(30);
+  Actor_SetAngleTowardFar(M, G, 10);
+  Story_Speak(M, MsgAfterGateMia, 0);
+  Actor_SetAngleTowardFar(G, M, 40);
+  Actor_SetAngleTowardFar(V, I, 0);
+  Actor_SetAngleTowardFar(I, V, 10);
+  Story_Speak(V, MsgAfterGateIvan, 0);
+  Story_Speak(I, MsgAfterGateIsaac, 0);
+  Actor_ArmCallbackFar(G, FACING_NORTH, 80);
+  GameFlag_SetFar(FLAG_AFTER_GATE);
+  Event_SetExitRequestFar(1);
+  Event_EndFar();
+}
+void After_SarahGoesToLook(void) {
+  static const s16 round[3][2] = {{88, 206}, {84, 230}, {104, 240}};
+  s32 i;
+  Event_StartFar();
+  Event_StartScreenTransitionFar();
+  Event_WaitTransitionFramesFar();
+  Lamp_Friends(round, I);
+  Actor_ArmCallbackFar(I, FACING_EAST, 0);
+  Story_Walk(S, 180, 212);
+  Story_Walk(S, 130, 216);
+  for (i = 0; i < 3; i++) Actor_SetAngleTowardFar(G + i, S, 0);
+  Event_WaitFramesFar(20);
+  Story_Speak(S, MsgAfterSarahLand, 0);
+  Story_Speak(I, MsgAfterSarahIsaac, 0);
+  Event_WaitFramesFar(50);
+  Story_Speak(S, MsgAfterSarahLook, 0);
+  Story_Walk(S, 180, 212);
+  Story_Walk(S, 250, 200);
+  Story_Place(S, -64, -64);
+  Event_WaitFramesFar(30);
+  GameFlag_SetFar(FLAG_AFTER_SARAH);
+  if (GameFlag_GetFar(FLAG_WRAITH_JOINS)) {
+    Actor_SetAngleTowardFar(V, I, 10);
+    Actor_SetAngleTowardFar(I, V, 0);
+    Story_Speak(V, MsgAfterIvanKalay, 0);
+  }
+  Event_SetExitRequestFar(GameFlag_GetFar(FLAG_WRAITH_JOINS) ? 1 : 2);
+  Event_EndFar();
+}
+void After_ItLooksTheSame(void) {
+  static const s16 back[3][2] = {{206, 170}, {256, 148}, {244, 178}}; /* Ivan goes up to her; the others wait */
+  Event_StartFar();
+  Event_StartScreenTransitionFar();
+  Event_WaitTransitionFramesFar();
+  Obs_Look(232, 156);
+  Lamp_Friends(back, W);
+  Actor_SetAngleTowardFar(I, W, 0);
+  Actor_ArmCallbackFar(V, FACING_NORTH, 60);
+  Story_Speak(W, MsgAfterWraithSame, 0);
+  Actor_SetAngleTowardFar(V, W, 10);
+  Story_Speak(V, MsgAfterIvanStay, 0);
+  Event_WaitFramesFar(50);
+  Story_Speak(W, MsgAfterWraithNotYet, 0);
+  Event_WaitFramesFar(30);
+  Story_Speak(V, MsgAfterIvanName, 0);
+  Actor_SetAngleTowardFar(W, V, 30);
+  Story_Speak(W, MsgAfterWraithKnow, 0);
+  Event_WaitFramesFar(40);
+  Story_Speak(V, MsgAfterIvanAgain, 0);
+  Story_Speak(W, MsgAfterWraithMaybe, 0);
+  Story_Walk(W, 208, 152);
+  Actor_SetAngleTowardFar(V, W, 0);
+  Story_Walk(W, 150, 152);
+  Actor_ArmCallbackFar(V, FACING_WEST, 0);
+  Story_Walk(W, 100, 152);
+  Story_Place(W, -64, -64);
+  Event_WaitFramesFar(90);
+  GameFlag_SetFar(FLAG_AFTER_KALAY);
+  Event_SetExitRequestFar(1);
+  Event_EndFar();
+}
+#undef S
+#undef W
+
 /* The court (approved with the ending). What it decides is not told. */
 void Court_SheStays(void) {
   Event_StartFar();

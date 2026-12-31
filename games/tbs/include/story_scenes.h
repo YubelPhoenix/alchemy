@@ -290,5 +290,12 @@ void SunSide_WrenFirst(void);
 /* The court, that same day; the party is not there. */
 enum { ACTOR_COURT_REGISTRAR = ACTOR_FIRST_PLACED, ACTOR_COURT_MAELIS, ACTOR_COURT_VEYRA };
 void Court_SheStays(void);
+/* Before they sail (approved, 25 December 2026): the gate, Sarah, Kalay. */
+enum { ACTOR_SHORE_SARAH = ACTOR_FIRST_PLACED };
+enum { ACTOR_KALAY_WRAITH = ACTOR_FIRST_PLACED };
+void After_OneMoreLook(void);
+void After_TheGateIsShut(void);
+void After_SarahGoesToLook(void);
+void After_ItLooksTheSame(void);
 enum { COATS_BOTH_WET = 0, COATS_DRY = 3, COATS_ONE = 4 };
 #endif

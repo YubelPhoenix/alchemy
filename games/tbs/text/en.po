@@ -85766,3 +85766,99 @@ msgstr "You don't have to stay.{end_wait}"
 msgctxt "MsgCourtVeyra"
 msgid "17003"
 msgstr "I know.{end_wait}"
+
+msgctxt "MsgAfterGaretWren"
+msgid "17004"
+msgstr "Can we go by the gate\nfirst? I want to see Wren.{end_wait}"
+
+msgctxt "MsgAfterGateGaret"
+msgid "17005"
+msgstr "It's shut. I told\nWren I'd come back.{end_wait}"
+
+msgctxt "MsgAfterGateMia"
+msgid "17006"
+msgstr "She has people looking\nafter her now.{end_wait}"
+
+msgctxt "MsgAfterGateIvan"
+msgid "17007"
+msgstr "If Babi hears about\nthis place, he'll\ntry to dig it open.{end_wait}"
+
+msgctxt "MsgAfterGateIsaac"
+msgid "17008"
+msgstr "Then we don't tell him.\nWe don't tell anyone.{end_wait}"
+
+msgctxt "MsgAfterSarahLand"
+msgid "17009"
+msgstr "Did anyone see her land?{end_wait}"
+
+msgctxt "MsgAfterSarahIsaac"
+msgid "17010"
+msgstr "No.{end_wait}"
+
+msgctxt "MsgAfterSarahLook"
+msgid "17011"
+msgstr "Then I'm going to look.{end_wait}"
+
+msgctxt "MsgAfterIvanKalay"
+msgid "17012"
+msgstr "I want to see Kalay\nbefore we go.{end_wait}"
+
+msgctxt "MsgAfterWraithSame"
+msgid "17013"
+msgstr "I grew up here. It\nlooks the same.{end_wait}"
+
+msgctxt "MsgAfterIvanStay"
+msgid "17014"
+msgstr "You could stay.{end_wait}"
+
+msgctxt "MsgAfterWraithNotYet"
+msgid "17015"
+msgstr "I can't. Not yet.{end_wait}"
+
+msgctxt "MsgAfterIvanName"
+msgid "17016"
+msgstr "You never told\nme your name.{end_wait}"
+
+msgctxt "MsgAfterWraithKnow"
+msgid "17017"
+msgstr "I know.{end_wait}"
+
+msgctxt "MsgAfterIvanAgain"
+msgid "17018"
+msgstr "Will I see you again?{end_wait}"
+
+msgctxt "MsgAfterWraithMaybe"
+msgid "17019"
+msgstr "Maybe. Be careful,\nall right?{end_wait}"
+
+msgctxt "MsgPersephoneLast"
+msgid "17020"
+msgstr "That was the last one.{end_wait}"
+
+msgctxt "MsgPersephoneGaretCount"
+msgid "17021"
+msgstr "You told us to keep count.{end_wait}"
+
+msgctxt "MsgPersephoneByHand"
+msgid "17022"
+msgstr "I raised that one by hand.{end_wait}"
+
+msgctxt "MsgPersephoneIsaacMany"
+msgid "17023"
+msgstr "How many people did it eat?{end_wait}"
+
+msgctxt "MsgPersephoneDontCount"
+msgid "17024"
+msgstr "I don't count those.{end_wait}"
+
+msgctxt "MsgPersephoneMore"
+msgid "17025"
+msgstr "I can make more.{end_wait}"
+
+msgctxt "MsgPersephoneIsaacNo"
+msgid "17026"
+msgstr "No. You can't.{end_wait}"
+
+msgctxt "MsgJournalGoalPersephone"
+msgid "17027"
+msgstr "Every monster is in the book.\nGo back to the hole there."

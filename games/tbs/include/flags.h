@@ -4175,6 +4175,8 @@
 #define FLAG_AFTER_SARAH 0xe02
 #define FLAG_AFTER_KALAY 0xe03
 /// New Game Plus: this game was begun from a finished one. The levels Isaac, Garet, Ivan and Mia had, eight flags each, and their coins by the hundred, sixteen.
+#define FLAG_PERSEPHONE_PENDING 0xe05 ///< her fight, at Deep Berth
+#define FLAG_PERSEPHONE_BEATEN 0xe06
 #define FLAG_NEW_GAME_PLUS 0xe04
 #define FLAG_PLUS_LEVEL 0xe08
 #define FLAG_PLUS_COINS 0xe28

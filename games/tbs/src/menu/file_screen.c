@@ -410,7 +410,7 @@ s32 __divsi3(s32, s32);
 /// New Game Plus: what a finished game hands to the next one. Levels, coins and
 /// the Monsterpedia; Djinn, gear and Psynergy are found again.
 static struct {
-  u8 begun, level[4], book[32], wide[8];
+  u8 begun, level[4], book[32], wide[8], prizes;
   s32 coins;
 } sPlus;
 #define BOOK_FLAGS 0x600 ///< a flag for each enemy beaten (field/enemy_book.c)
@@ -437,6 +437,7 @@ static s32 FileScreen_ChoosePlus(void) {
     sPlus.book[i] = GameFlag_GetByte(BOOK_FLAGS + i * 8);
   for (i = 0; i < 8; i++)
     sPlus.wide[i] = GameFlag_GetByte(FLAG_ENEMY_WIDE_BEATEN + i * 8);
+  sPlus.prizes = GameFlag_GetByte(FLAG_BOOK_PRIZE & ~7) & 15 << (FLAG_BOOK_PRIZE & 7);
   sPlus.coins = gSaveBlock.coins / 100;
   if (sPlus.coins > 0xffff)
     sPlus.coins = 0xffff;
@@ -454,6 +455,7 @@ static void FileScreen_BeginPlus(void) {
     GameFlag_SetByte(BOOK_FLAGS + i * 8, sPlus.book[i]);
   for (i = 0; i < 8; i++)
     GameFlag_SetByte(FLAG_ENEMY_WIDE_BEATEN + i * 8, sPlus.wide[i]);
+  GameFlag_SetByte(FLAG_BOOK_PRIZE & ~7, sPlus.prizes); /* what the book has given it gives once */
   GameFlag_SetByte(FLAG_PLUS_COINS, sPlus.coins & 255);
   GameFlag_SetByte(FLAG_PLUS_COINS + 8, sPlus.coins >> 8);
 }
