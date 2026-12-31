@@ -139,5 +139,11 @@
  "Field_FabSunRoom": 9,
  "Field_FabFoundry": 161,
  "Field_FabFoundryHeart": 19,
- "Field_FabBrennaForge": 5
+ "Field_FabBrennaForge": 5,
+ "Field_FabCinderpost": 72,
+ "Field_FabBrokenPillar": 139,
+ "Field_FabLavaAltar": 63,
+ "Field_FabWarningGalleries": 46,
+ "Field_FabTheSeal": 39,
+ "Field_FabSunSide": 46
 }

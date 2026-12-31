@@ -78,6 +78,7 @@ static const struct HalfTurn sHalf[] = {
 #define HALF_KEEPS 8 ///< it came, and may come again
 #define HALF_BLOW 16 ///< each weapon hit that has landed, in bits 4 and 5
 #define HALF_SPOKE 64 ///< Nemesis has been asked
+#define HALF_AGAIN 128 ///< on Hard, a second time at a quarter
 #define HALF(unitId) (gBattleWork->half[(unitId) - FIRST_ENEMY_UNIT])
 
 static const struct HalfTurn *Half_Of(struct Unit *unit) {
@@ -138,11 +139,15 @@ s32 Half_TakesTurn(s32 unitId) {
     return 0;
   unit = Unit_GetFar(unitId);
   Guard_HelpMeUp(unitId, unit);
-  if (HALF(unitId) & HALF_DONE)
-    return 0;
+  if (HALF(unitId) & HALF_DONE) {
+    /* On Hard it gathers itself once more, at a quarter of its HP. */
+    if (!GameFlag_GetFar(FLAG_ASHFALL_HARD) || (HALF(unitId) & (HALF_AGAIN | HALF_READY)) || unit->hp * 4 > unit->hpMax)
+      return 0;
+    HALF(unitId) |= HALF_AGAIN;
+  }
   if (unit->hp <= 0 || unit->hp * 2 > unit->hpMax || (half = Half_Of(unit)) == 0)
     return 0;
-  HALF(unitId) = HALF_DONE | HALF_READY | HALF_FRESH;
+  HALF(unitId) = (HALF(unitId) & (HALF_AGAIN | HALF_SPOKE)) | HALF_DONE | HALF_READY | HALF_FRESH;
   if (unit->baseActionCount < 2 && Half_Alone())
     unit->baseActionCount = unit->actionsPerRound = 2; /* no more waiting its turn */
   Half_Flash();

@@ -858,8 +858,28 @@ void SunSide_WrenFirst(void) {
   FieldCamera_FollowActorFar(I, 1);
   Lamp_Friends(0, 0);
   GameFlag_SetFar(FLAG_SUN_SEEN);
+  if (!GameFlag_GetFar(FLAG_COURT_SEEN)) Event_SetExitRequestFar(4);
   Event_EndFar();
 }
 #undef W
 #undef K
 #undef E
+
+/* The court (approved with the ending). What it decides is not told. */
+void Court_SheStays(void) {
+  Event_StartFar();
+  Obs_Look(144, 200);
+  Event_WaitFramesFar(80);
+  Story_Walk(ACTOR_COURT_VEYRA, 166, 236);
+  Story_Walk(ACTOR_COURT_VEYRA, 166, 200);
+  Actor_ArmCallbackFar(ACTOR_COURT_VEYRA, FACING_NORTH, 20);
+  Actor_SetAngleTowardFar(ACTOR_COURT_MAELIS, ACTOR_COURT_VEYRA, 30);
+  Story_Speak(ACTOR_COURT_MAELIS, MsgCourtMaelis, 0);
+  Actor_SetAngleTowardFar(ACTOR_COURT_VEYRA, ACTOR_COURT_MAELIS, 20);
+  Story_Speak(ACTOR_COURT_VEYRA, MsgCourtVeyra, 0);
+  Actor_ArmCallbackFar(ACTOR_COURT_VEYRA, FACING_NORTH, 30);
+  Actor_ArmCallbackFar(ACTOR_COURT_MAELIS, FACING_NORTH, 140);
+  GameFlag_SetFar(FLAG_COURT_SEEN);
+  Event_SetExitRequestFar(4);
+  Event_EndFar();
+}

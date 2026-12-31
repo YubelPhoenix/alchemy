@@ -194,6 +194,12 @@ static const u16 sHuntShare[][4] = {
     {150, 108, 136, 100}, // Glassback
 };
 
+/// New Game Plus: Weyard's own, an ordinary one and a boss, the same way.
+static const u16 sPlusShare[][4] = {
+    {125, 104, 104, 106},
+    {980, 118, 136, 118},
+};
+
 /// Jezera's duel at Nythera is open from early on and stays open: "she is too
 /// strong for an early game party" (the author, 29 December 2026). It is
 /// beside Vault, met at level 8 at most and often by Isaac and Garet alone,
@@ -453,8 +459,13 @@ s32 BattleUnit_Set(s32 unitId, s32 enemyId, s32 suffix) {
     unit->baseAttack = unit->baseAttack * 78 / 100;
     unit->hp = unit->hpMax = unit->baseHp;
   }
-  if (!Enemy_HasOwnMatch(index))
-    Enemy_KeepPace(unit, index);
+  if (!Enemy_HasOwnMatch(index)) {
+    /* In a game begun from a finished one they are all as strong as the party, from the first wolf on. */
+    if (GameFlag_Get(FLAG_NEW_GAME_PLUS) && !GameFlag_Get(FLAG_CHILDHOOD))
+      Nereth_MatchParty(unit, sPlusShare[enemy->hp >= BOSS_LEARN_HP]);
+    else
+      Enemy_KeepPace(unit, index);
+  }
   unit->baseHpRegen = enemy->hpRegen;
   unit->basePpRegen = enemy->ppRegen;
   // The "???" commander's name is its own message: row 0's is Ash Jenna's.

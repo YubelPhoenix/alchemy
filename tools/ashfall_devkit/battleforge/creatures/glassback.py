@@ -41,7 +41,7 @@ POSES = [P(), P(sink=.03, jaw=.13), P(up=.42, jaw=.34, tail=.2, step=.12), P(lun
 def write():
     from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); import namaris_four as N_
     pal = Image.open(N_.MON / 'nemesis.png').getpalette(); f = np.stack([small(*draw(POSES[n], yaw, g)) for n, g in ((0, .55), (1, .7), (2, .7), (3, 1.0), (2, .9), (3, 1.2), (4, .4)) for yaw in (F, B)])
-    low = max(int(np.nonzero(q[..., 3].any(1))[0].max()) for q in f[:2]); f = np.stack([np.roll(q, 60 - low, 0) for q in f]); rgb = f.reshape(-1, 64, 4).copy(); rgb[..., :3] = rgb[..., :3] // 12 * 12
+    f = np.stack([np.roll(q, 60 - int(np.nonzero(q[..., 3].sum(1) > 255 * 2)[0].max()), 0) for q in f]); rgb = f.reshape(-1, 64, 4).copy(); rgb[..., :3] = rgb[..., :3] // 12 * 12
     o = Image.fromarray(N_.paletted(rgb, pal).astype('uint8'), 'P'); o.putpalette(pal); o.save(N_.MON / 'glassback.png')
 
 

@@ -535,6 +535,8 @@ s32 BattleFormation_BuildEnemyList(s32 recordId) {
         additionalRoom = fittingCount;
       extraCounts[memberOrEnemyIndex] =
           ((additionalRoom + 1) * Random16()) >> 16;
+      if (GameFlag_GetFar(FLAG_ASHFALL_HARD)) /* on Hard as many come as there is room for */
+        extraCounts[memberOrEnemyIndex] = additionalRoom;
     } else {
       extraCounts[memberOrEnemyIndex] = 0;
     }

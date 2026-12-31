@@ -383,9 +383,104 @@
     "items": [
      "Field_FabDuskwatch: gap 18,27"
     ]
+   },
+   {
+    "date": "2026-12-30",
+    "why": "looked at 30 December: loose shards, crates and barrels that fill part of their square",
+    "items": [
+     "Field_FabCinderpost: gap 30,17",
+     "Field_FabCinderpost: gap 9,36",
+     "Field_FabCinderpost: gap 3,32",
+     "Field_FabCinderpost: gap 3,23",
+     "Field_FabCinderpost: gap 26,15",
+     "Field_FabCinderpost: gap 25,25",
+     "Field_FabCinderpost: gap 18,20",
+     "Field_FabCinderpost: gap 25,12",
+     "Field_FabCinderpost: gap 15,37",
+     "Field_FabCinderpost: gap 27,11",
+     "Field_FabCinderpost: gap 26,12",
+     "Field_FabCinderpost: gap 40,21",
+     "Field_FabCinderpost: gap 14,33",
+     "Field_FabCinderpost: gap 17,11",
+     "Field_FabCinderpost: gap 26,28",
+     "Field_FabCinderpost: gap 3,19",
+     "Field_FabCinderpost: gap 28,30",
+     "Field_FabCinderpost: gap 17,14",
+     "Field_FabCinderpost: gap 29,24",
+     "Field_FabCinderpost: gap 8,20",
+     "Field_FabCinderpost: gap 39,25",
+     "Field_FabCinderpost: gap 12,22",
+     "Field_FabCinderpost: gap 13,21",
+     "Field_FabCinderpost: gap 10,19",
+     "Field_FabCinderpost: gap 11,20",
+     "Field_FabCinderpost: gap 12,28",
+     "Field_FabCinderpost: gap 15,17",
+     "Field_FabCinderpost: gap 16,27",
+     "Field_FabCinderpost: gap 11,28",
+     "Field_FabCinderpost: gap 6,20",
+     "Field_FabCinderpost: gap 14,10",
+     "Field_FabCinderpost: gap 15,11",
+     "Field_FabCinderpost: gap 13,17",
+     "Field_FabCinderpost: gap 24,35",
+     "Field_FabBrokenPillar: gap 17,57",
+     "Field_FabBrokenPillar: gap 8,8",
+     "Field_FabBrokenPillar: gap 26,25",
+     "Field_FabBrokenPillar: gap 26,17",
+     "Field_FabBrokenPillar: gap 17,12",
+     "Field_FabBrokenPillar: gap 22,15",
+     "Field_FabBrokenPillar: gap 15,10",
+     "Field_FabBrokenPillar: gap 10,25",
+     "Field_FabBrokenPillar: gap 18,10",
+     "Field_FabBrokenPillar: gap 24,10",
+     "Field_FabBrokenPillar: gap 14,17",
+     "Field_FabBrokenPillar: gap 15,55",
+     "Field_FabBrokenPillar: gap 11,16",
+     "Field_FabBrokenPillar: gap 28,25",
+     "Field_FabBrokenPillar: gap 13,12",
+     "Field_FabBrokenPillar: gap 24,12",
+     "Field_FabBrokenPillar: gap 22,10",
+     "Field_FabBrokenPillar: gap 29,8",
+     "Field_FabBrokenPillar: gap 12,12",
+     "Field_FabLavaAltar: gap 7,29",
+     "Field_FabLavaAltar: gap 29,26",
+     "Field_FabLavaAltar: gap 9,31",
+     "Field_FabLavaAltar: gap 21,32",
+     "Field_FabLavaAltar: gap 13,32",
+     "Field_FabLavaAltar: gap 6,25",
+     "Field_FabLavaAltar: gap 8,29",
+     "Field_FabLavaAltar: gap 23,31",
+     "Field_FabLavaAltar: gap 27,31",
+     "Field_FabWarningGalleries: gap 27,12",
+     "Field_FabWarningGalleries: gap 48,13",
+     "Field_FabWarningGalleries: gap 10,22",
+     "Field_FabWarningGalleries: gap 24,18",
+     "Field_FabWarningGalleries: gap 4,12",
+     "Field_FabWarningGalleries: gap 44,10",
+     "Field_FabTheSeal: gap 7,16",
+     "Field_FabTheSeal: gap 14,30",
+     "Field_FabTheSeal: gap 12,14",
+     "Field_FabTheSeal: gap 9,27",
+     "Field_FabTheSeal: gap 27,16",
+     "Field_FabTheSeal: gap 7,22",
+     "Field_FabTheSeal: gap 20,41",
+     "Field_FabTheSeal: gap 24,15",
+     "Field_FabTheSeal: gap 14,33",
+     "Field_FabTheSeal: gap 28,24",
+     "Field_FabTheSeal: gap 25,27",
+     "Field_FabTheSeal: gap 10,15",
+     "Field_FabTheSeal: gap 9,19",
+     "Field_FabTheSeal: gap 15,36",
+     "Field_FabTheSeal: gap 29,19",
+     "Field_FabTheSeal: gap 13,29",
+     "Field_FabTheSeal: gap 13,17",
+     "Field_FabTheSeal: gap 8,16",
+     "Field_FabTheSeal: gap 26,27",
+     "Field_FabSunSide: wall 18,39",
+     "Field_FabSunSide: wall 22,39"
+    ]
    }
   ],
-  "sha": "85a07966b4dd67020483293c7d75130f595a6e5a"
+  "sha": "4f66a00ecd6563c2cc76f5d868c5c39210e64b0f"
  },
  "cutpictures_known.json": {
   "accepted": [
@@ -447,9 +542,21 @@
     "items": [
      "Field_FabDuskwatch: 199 found"
     ]
+   },
+   {
+    "date": "2026-12-30",
+    "why": "looked at 30 December: the plates of crust, the crates and the edges of paths in the black glass; nothing is cut in half",
+    "items": [
+     "Field_FabCinderpost: 72 found",
+     "Field_FabBrokenPillar: 139 found",
+     "Field_FabLavaAltar: 63 found",
+     "Field_FabWarningGalleries: 46 found",
+     "Field_FabTheSeal: 39 found",
+     "Field_FabSunSide: 46 found"
+    ]
    }
   ],
-  "sha": "36f53543286d45290fb949f82620e933298e9d2b"
+  "sha": "0f7599f64ecbe1e5a43276b47d16f64d80c37309"
  },
  "sweep_known.json": {
   "accepted": [],
@@ -559,9 +666,18 @@
      "clipped old_thatch: frame 3 is cut off on the left",
      "clipped old_thatch: frame 10 is cut off on the right"
     ]
+   },
+   {
+    "date": "2026-12-30",
+    "why": "it crouches to strike: a few dots",
+    "items": [
+     "jumps   cinderback: from the front, the feet move 4 across and 2 up or down",
+     "jumps   cinderback: from the back, the feet move 6 across and 1 up or down",
+     "jumps   glassback: from the back, the feet move 4 across and 0 up or down"
+    ]
    }
   ],
-  "sha": "0cd5b6934f2bca9c1b6c7793060d868c5f52ea1e"
+  "sha": "9d9b5ee55cb561fc38dd805ab46584d0cddbda3a"
  },
  "copycats_known.json": {
   "accepted": [],

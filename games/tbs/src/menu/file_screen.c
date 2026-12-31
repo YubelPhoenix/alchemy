@@ -407,6 +407,57 @@ struct SaveLinkGreeting {
 /// at one site (its FAKEMATCH tag).
 s32 __divsi3(s32, s32);
 
+/// New Game Plus: what a finished game hands to the next one. Levels, coins and
+/// the Monsterpedia; Djinn, gear and Psynergy are found again.
+static struct {
+  u8 begun, level[4], book[32], wide[8];
+  s32 coins;
+} sPlus;
+#define BOOK_FLAGS 0x600 ///< a flag for each enemy beaten (field/enemy_book.c)
+
+/// Offers it when there is a finished game to begin from. 0: a new game, with or
+/// without it; -1: back to the menu.
+static s32 FileScreen_ChoosePlus(void) {
+  s32 i;
+
+  sPlus.begun = 0;
+  if (!(*(s16 *)gTitleBattleOptionEnabled & 2))
+    return 0;
+  FieldMessage_Show(MsgPlusAsk, FIELD_MESSAGE_ZOOM | FIELD_MESSAGE_KEEP_OPEN);
+  i = FieldYesNo_Ask(1);
+  TextPrinter_CloseFinishedWindows();
+  if (i != 0)
+    return 0;
+  if (Save_LoadRecordIntoWork(5) != 0) /* the finished ones only */
+    return -1;
+  sPlus.begun = 1;
+  for (i = 0; i < 4; i++)
+    sPlus.level[i] = Unit_Get(i)->level;
+  for (i = 0; i < 32; i++)
+    sPlus.book[i] = GameFlag_GetByte(BOOK_FLAGS + i * 8);
+  for (i = 0; i < 8; i++)
+    sPlus.wide[i] = GameFlag_GetByte(FLAG_ENEMY_WIDE_BEATEN + i * 8);
+  sPlus.coins = gSaveBlock.coins / 100;
+  if (sPlus.coins > 0xffff)
+    sPlus.coins = 0xffff;
+  return 0;
+}
+static void FileScreen_BeginPlus(void) {
+  s32 i;
+
+  if (!sPlus.begun)
+    return;
+  GameFlag_Set(FLAG_NEW_GAME_PLUS);
+  for (i = 0; i < 4; i++)
+    GameFlag_SetByte(FLAG_PLUS_LEVEL + i * 8, sPlus.level[i]);
+  for (i = 0; i < 32; i++)
+    GameFlag_SetByte(BOOK_FLAGS + i * 8, sPlus.book[i]);
+  for (i = 0; i < 8; i++)
+    GameFlag_SetByte(FLAG_ENEMY_WIDE_BEATEN + i * 8, sPlus.wide[i]);
+  GameFlag_SetByte(FLAG_PLUS_COINS, sPlus.coins & 255);
+  GameFlag_SetByte(FLAG_PLUS_COINS + 8, sPlus.coins >> 8);
+}
+
 /// The overlay's initialize entry: the File Screen. At entrance
 /// 2, after the credits, it offers to save the cleared game and goes on to the
 /// world map. Otherwise it loops on the start menu until the player starts a
@@ -513,8 +564,11 @@ menu_top:;
     // Hidden button codes expand the list of names offered for a new game:
     // Isaac alone, with the first code to Mia, with the second to Sheba. B on
     // the first name goes back to the menu.
+    if (FileScreen_ChoosePlus() == -1)
+      goto menu_top;
     v5 = gRandomSeed;
     SaveBlock_InitializeDefaults();
+    FileScreen_BeginPlus();
     ANOTHER_VALE_SEED = v5;
     WindowColor_Apply(gSaveBlock.windowColor[0], gSaveBlock.windowColor[1]);
     v5 = 1;

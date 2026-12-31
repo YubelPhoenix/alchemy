@@ -134,10 +134,11 @@ s32 Save_ScanRecordFlags(void) {
                 SUMMARY_DISTANCE(party[4], sendFlag)] != 0) {
         gTitleSendOptionEnabled = 1;
         sentCount++;
+        (*(s16 *)&gTitleBattleOptionEnabled) |= 2; /* there is a finished game: New Game Plus (menu/file_screen.c) */
       }
       if (flags[i * sizeof(struct SaveFileSummary) +
                 SUMMARY_DISTANCE(party[4], flagCount)] != 0) {
-        (*(s16 *)&gTitleBattleOptionEnabled) = 1;
+        (*(s16 *)&gTitleBattleOptionEnabled) |= 1;
       }
     }
 

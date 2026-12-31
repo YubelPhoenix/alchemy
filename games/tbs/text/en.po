@@ -85754,3 +85754,15 @@ msgstr "I'm going to see it\ntomorrow. I want to\nbe rested first.{end_wait}"
 msgctxt "MsgCinderMinerHome"
 msgid "17000"
 msgstr "No more digging. I\ndon't know what to\ndo with my hands.{end_wait}"
+
+msgctxt "MsgPlusAsk"
+msgid "17001"
+msgstr "There is a finished game here.\nBegin again with its levels,\ncoins and Monsterpedia?"
+
+msgctxt "MsgCourtMaelis"
+msgid "17002"
+msgstr "You don't have to stay.{end_wait}"
+
+msgctxt "MsgCourtVeyra"
+msgid "17003"
+msgstr "I know.{end_wait}"

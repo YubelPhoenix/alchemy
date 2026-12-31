@@ -3267,5 +3267,79 @@
    ]
   },
   "why_allowed": "she is looking at the sun, and at the jar"
+ },
+ "court": {
+  "about": "Maelis before the court",
+  "scene": "CourtDay",
+  "entrance": 1,
+  "at": [
+   8,
+   8
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SIXTY",
+   "FLAG_TALK_SNOW",
+   "FLAG_TALK_LAMP",
+   "FLAG_TALK_MIA",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_NO_ENCOUNTERS",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_DUSK_PIM",
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK",
+   "FLAG_FIRE_STREET",
+   "FLAG_FIRE_NAMES",
+   "FLAG_FIRE_ALECTO",
+   "FLAG_VAELEN_CAME",
+   "FLAG_MAELIS_WON",
+   "FLAG_CINDER_COOK",
+   "FLAG_CINDER_MINE",
+   "FLAG_KAELEN_WON",
+   "FLAG_PILLAR_BACK",
+   "FLAG_CINDERBACK_WON",
+   "FLAG_ALTAR_WON",
+   "FLAG_KAELEN_SAVED",
+   "FLAG_SEAL_GUARDS_WON",
+   "FLAG_WRAITH_JOINS",
+   "FLAG_DARK_RIFT_KARIS_BEATEN",
+   "FLAG_INFIRM_WRAITH",
+   "FLAG_VAELEN_WON",
+   "FLAG_SUN_SEEN"
+  ],
+  "off": [
+   "FLAG_COURT_SEEN"
+  ],
+  "keys": [
+   [
+    "wait",
+    0.1
+   ]
+  ]
  }
 }

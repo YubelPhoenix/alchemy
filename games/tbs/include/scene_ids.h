@@ -683,6 +683,7 @@ extern char SceneId_LavaAltar;
 extern char SceneId_WarningGalleries;
 extern char SceneId_TheSeal;
 extern char SceneId_SunSide;
+extern char SceneId_CourtDay; ///< the court of Caer Vareth, seen without the party
 extern char SceneId_Bleakwatch;
 extern char SceneId_BleakwatchRooms;
 extern char SceneId_Weighhouse;

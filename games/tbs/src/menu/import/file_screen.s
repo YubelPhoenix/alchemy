@@ -42,6 +42,8 @@
 	.set import.GameFlag_Get, 1
 	.set import.GameFlag_Set, 1
 	.set import.GameFlag_Clear, 1
+	.set import.GameFlag_SetByte, 1
+	.set import.GameFlag_GetByte, 1
 	.set import.Party_AddMember, 1
 	.set import.Party_RemoveMember, 1
 	.set import.Party_StartChildhood, 1

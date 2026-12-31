@@ -4169,6 +4169,15 @@
 #define FLAG_PILLAR_CRUST_TOLD 0xdfe
 /// The way through the seal is open, and those who were helped have come through it.
 #define FLAG_SUN_SEEN 0xdff
+/// The court has been seen; and the last of it, up in Weyard (field/story_after.inc): the Tunnel Ruins' gate, Sarah on the coast, Kalay.
+#define FLAG_COURT_SEEN 0xe00
+#define FLAG_AFTER_GATE 0xe01
+#define FLAG_AFTER_SARAH 0xe02
+#define FLAG_AFTER_KALAY 0xe03
+/// New Game Plus: this game was begun from a finished one. The levels Isaac, Garet, Ivan and Mia had, eight flags each, and their coins by the hundred, sixteen.
+#define FLAG_NEW_GAME_PLUS 0xe04
+#define FLAG_PLUS_LEVEL 0xe08
+#define FLAG_PLUS_COINS 0xe28
 /// Party talks that have been seen (field/party_talk.c).
 #define FLAG_TALK_BOOTS 0xd21
 #define FLAG_TALK_LINNA 0xd22

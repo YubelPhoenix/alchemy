@@ -373,12 +373,13 @@ gArea_NameRules:
 	scene_name SunRoom, -1, 13945
 	scene_name Foundry, -1, 13968
 	scene_name FoundryHeart, -1, 13968
-	scene_name Cinderpost, -1, 16825
-	scene_name BrokenPillar, -1, 16849
-	scene_name LavaAltar, -1, 16850
-	scene_name WarningGalleries, -1, 16851
-	scene_name TheSeal, -1, 16852
-	scene_name SunSide, -1, 16966
+	scene_name Cinderpost, -1, 14366
+	scene_name BrokenPillar, -1, 14390
+	scene_name LavaAltar, -1, 14391
+	scene_name WarningGalleries, -1, 14392
+	scene_name TheSeal, -1, 14393
+	scene_name SunSide, -1, 14507
+	scene_name CourtDay, -1, 11389
 	area_name 17, -1, 31
 	area_name 18, -1, 32
 	scene_name MercuryLighthouseAerie, -1, 33

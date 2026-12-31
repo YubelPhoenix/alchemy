@@ -397,6 +397,7 @@ gScenes:
 	scene WarningGalleries, 0x6fe, 0x11, 2, 0x15c
 	scene TheSeal, 0x6fe, 0x11, 2, 0x15d
 	scene SunSide, 0x6fe, 0x11, 2, 0x15e
+	scene CourtDay, 0x6fe, 0x11, 2, 0x120
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.
