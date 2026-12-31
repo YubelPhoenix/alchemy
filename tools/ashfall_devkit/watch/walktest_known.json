@@ -1052,44 +1052,24 @@
   "gap 12,12"
  ],
  "Field_FabLavaAltar": [
+  "gap 26,25",
   "gap 7,29",
-  "gap 29,26",
+  "gap 29,28",
   "gap 9,31",
-  "gap 21,32",
+  "gap 11,26",
   "gap 13,32",
   "gap 6,25",
+  "gap 28,28",
   "gap 8,29",
+  "gap 9,28",
   "gap 23,31",
+  "gap 15,35",
   "gap 27,31"
  ],
- "Field_FabWarningGalleries": [
-  "gap 27,12",
-  "gap 48,13",
-  "gap 10,22",
-  "gap 24,18",
-  "gap 4,12",
-  "gap 44,10"
- ],
  "Field_FabTheSeal": [
-  "gap 7,16",
-  "gap 14,30",
-  "gap 12,14",
-  "gap 9,27",
-  "gap 27,16",
-  "gap 7,22",
-  "gap 20,41",
-  "gap 24,15",
-  "gap 14,33",
-  "gap 28,24",
-  "gap 25,27",
-  "gap 10,15",
-  "gap 9,19",
-  "gap 15,36",
-  "gap 29,19",
-  "gap 13,29",
-  "gap 13,17",
-  "gap 8,16",
-  "gap 26,27"
+  "gap 23,14",
+  "gap 13,27",
+  "gap 12,27"
  ],
  "Field_FabSunSide": [
   "wall 18,39",

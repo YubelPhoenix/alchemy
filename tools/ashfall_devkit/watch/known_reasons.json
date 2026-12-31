@@ -478,9 +478,24 @@
      "Field_FabSunSide: wall 18,39",
      "Field_FabSunSide: wall 22,39"
     ]
+   },
+   {
+    "date": "2026-12-30",
+    "why": "looked at 30 December: columns, loose glass and crates that fill part of their square",
+    "items": [
+     "Field_FabLavaAltar: gap 26,25",
+     "Field_FabLavaAltar: gap 29,28",
+     "Field_FabLavaAltar: gap 11,26",
+     "Field_FabLavaAltar: gap 28,28",
+     "Field_FabLavaAltar: gap 9,28",
+     "Field_FabLavaAltar: gap 15,35",
+     "Field_FabTheSeal: gap 23,14",
+     "Field_FabTheSeal: gap 13,27",
+     "Field_FabTheSeal: gap 12,27"
+    ]
    }
   ],
-  "sha": "4f66a00ecd6563c2cc76f5d868c5c39210e64b0f"
+  "sha": "70c32fd5a6cf20ad6c3efd318ffc58cc9fd8fcb0"
  },
  "cutpictures_known.json": {
   "accepted": [
@@ -554,9 +569,18 @@
      "Field_FabTheSeal: 39 found",
      "Field_FabSunSide: 46 found"
     ]
+   },
+   {
+    "date": "2026-12-30",
+    "why": "looked at 30 December: straight courses of laid stone, columns and the picture frames; nothing is cut in half",
+    "items": [
+     "Field_FabLavaAltar: 81 found",
+     "Field_FabWarningGalleries: 124 found",
+     "Field_FabTheSeal: 68 found"
+    ]
    }
   ],
-  "sha": "0f7599f64ecbe1e5a43276b47d16f64d80c37309"
+  "sha": "aa14c793dc248a318df36d7a61fc93a5c82335ec"
  },
  "sweep_known.json": {
   "accepted": [],

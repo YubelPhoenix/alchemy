@@ -27,7 +27,7 @@ def floor(low, where, noise, colour, worn=1.1, piece=(265, (4, 12, 6, 14))):
 
 def column(colour, broken=0):
     """the tall column of map 265, 32 wide; `broken`: how many dots are gone from its top"""
-    a = art(265, (12, 2, 13, 11)); a = a.copy(); a = a[14:]; c = recolour(a, colour); c = pad(c, 16)
+    a = art(265, (12, 2, 13, 11))[14:]; a = np.concatenate([a[:32], a[-46:]]); c = recolour(a, colour)      # without the claws that lie over its middle
     if broken:
         n = np.random.default_rng(broken); e = broken + gaussian_filter(n.standard_normal(c.shape[1]), 1.6) * 9; q = np.arange(c.shape[0])[:, None] < e[None]; c[q] = 0; r = ~q & (np.arange(c.shape[0])[:, None] < e[None] + 2.2) & (c[..., 3] > 0); c[r, :3] = np.clip(c[r, :3] * 1.35 + 12, 0, 248).astype(np.uint8) & 248
     return c
@@ -40,7 +40,7 @@ def pad(a, w):
 
 def post(colour):
     """the round column of map 217 on its foot"""
-    a = art(217, (13, 9, 14, 13)); return recolour(lone(a, lambda r, g, b: ~((r > 200) & (b < 60)) & True), colour)
+    a = art(217, (12, 9, 16, 14), (1,)); a = a[:, 16:32]; return recolour(a[np.flatnonzero(a[..., 3].any(1))[0]:np.flatnonzero(a[..., 3].any(1))[-1] + 1], colour)
 
 
 def sun(colour):
@@ -52,4 +52,12 @@ def steps(colour, w=4):
 
 
 def face(colour):
-    a = art(211, (20, 5, 23, 11)); return recolour(a, colour)
+    a = art(211, (20, 5, 23, 11), (2,)); return recolour(a, colour)
+
+
+def drop(low, gulf, stands, colour, deep=54):
+    """where the floor ends: a wall of laid stone goes down under `stands`, and then nothing"""
+    H, W = low.shape[:2]; low[gulf, :3] = (8, 4, 20); wall = tiled(recolour(art(268, (4, 30, 7, 32)), colour), H // 16, W // 16); run = np.zeros(W, int)
+    for y in range(H):
+        run = np.where(stands[y], 1, np.where((run > 0) & gulf[y], run + 1, 0)); k = (run > 1) & (run <= deep); f = np.clip(1.05 - run / deep, .12, 1); f = np.ceil(f * 5) / 5
+        row = (y - (y - run[k])) % 32; low[y, k, :3] = np.clip(wall[row + 0, np.arange(W)[k] % 48, :3] * f[k][:, None], 0, 248).astype(np.uint8) & 248; low[y, (run == 2) | (run == 3), :3] = (24, 16, 40)

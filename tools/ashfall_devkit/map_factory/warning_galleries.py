@@ -9,6 +9,7 @@ from scipy.ndimage import distance_transform_edt
 import deepberth as D
 import glass_cave as V
 import last_quays as L
+import old_hall as O
 from cinderpost import ROCK, basalt, art, recolour, over
 from lava_altar import main, old_stone
 
@@ -72,13 +73,27 @@ def picture(k):
     return p
 
 
+COLUMN = O.tint(.70, .13, .80)
+
+
+def cut_stone(low, m, up, noise):
+    """the wall is laid as well as the floor, but for its ends, where the glass has come through"""
+    Z, X = np.mgrid[:H * 16, :W * 16] / 16 + 1 / 32; run = np.zeros(W * 16, int) + 9999
+    brick = O.tiled(recolour(art(265, (8, 3, 9, 5)), O.tint(.72, .15, .56)), H, W)
+    for y in range(H * 16 - 1, -1, -1):
+        run = np.where(up[y], run + 1, 0); k = (run > 0) & (run < 96) & (X[y] > 3.9) & (X[y] < 48.4) & (y < 12 * 16); low[y, k] = brick[y, k]; low[y, k & (run > 91), :3] = (120, 108, 140); low[y, k & (run > 88) & (run <= 91), :3] = (32, 24, 44)
+    laid = m & (Z < 18.2) & (X > 4) & (X < 48) | m & (Z >= 17.4) & (X > 5.8) & (X < 10.4); hole = (noise(14) > 2.15) & (distance_transform_edt(laid) > 8); laid = O.floor(low, laid & ~hole, noise, O.tint(.71, .15, 1.02, .02), .8)
+    d = np.minimum(np.minimum(X - 5, 47 - X), np.minimum(Z - 11.25, 17.25 - Z)); k = laid & (np.abs(d) < .26); low[k, :3] = np.clip(low[k, :3] * 1.32 + 10, 0, 248).astype(np.uint8) & 248          # a paler row of stones runs round it
+
+
 def compose():
-    noise = V.noises(W, H, 23); m = V.rooms(W, H, ROOMS, noise, .16); none = np.zeros(m.shape, bool); V.FACE = 100; low, up = V.cave(W, H, m, none, WAYS, noise); V.FACE = 52; low = V.light(low, none); high = np.zeros_like(low)
+    noise = V.noises(W, H, 23); m = V.rooms(W, H, ROOMS, noise, .16); none = np.zeros(m.shape, bool); V.FACE = 100; low, up = V.cave(W, H, m, none, (), noise); V.FACE = 52; low = V.light(low, none); cut_stone(low, m, up, noise); high = np.zeros_like(low)
     ev = np.where(up.reshape(H, 16, W, 16).mean((1, 3)) > .42, 255, 0); todo = []
     for i, x in enumerate(AT):
         over(low, picture(i), x * 16, 6 * 16); f = next(z for z in range(H) if (ev[z, x:x + 4] == 0).all()); ev[f - 1, x:x + 4] = 60 + i
-    pillar = recolour(D.lone(art(216, (12, 17, 13, 20), (0, 1))), old_stone)
-    for x in (11, 19, 27, 35, 43): over(low, pillar, x * 16 - 8 + 8, 6 * 16 + 12); 
+    whole, half = O.column(COLUMN), O.column(COLUMN, 30)
+    for x, q in ((3.6, half), (11, whole), (19, whole), (27, half), (35, whole), (43, whole)):
+        f = int(np.argmin(up[10 * 16 - 60:10 * 16 + 60, int(x * 16) + 8])) + 100 + 6; over(low, q, int(x * 16), f - q.shape[0])
     foot = max(int(np.argmin(up[10 * 16 - 60:10 * 16 + 60, WAY * 16 + q])) + 100 for q in (4, 16, 28)); foot = (foot + 15) // 16 * 16; V.mouth(low, WAY, foot); f = foot // 16; ev[f - 4:f, WAY - 1:WAY + 3] = 255; ev[f, WAY:WAY + 2] = 0; ev[f - 1, WAY:WAY + 2] = 2
     for k, x, z in (('one', 4, 12), ('stack', 42, 12), ('one', 48, 13), ('two', 20, 17), ('one', 33, 18), ('one', 15, 12), ('two', 27, 12), ('stack', 13, 18), ('one', 10, 22), ('two', 38, 18), ('one', 24, 18)):
         q = art(213, (*ROCK[k], ROCK[k][0] + 1, ROCK[k][1] + 1), (0, 1)); r, g, b = (q[..., i].astype(int) for i in range(3)); q = q.copy(); q[~(r > b + 24)] = 0

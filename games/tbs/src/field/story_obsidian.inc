@@ -311,10 +311,12 @@ void Pillar_AfterBeast(void) {
 static const s16 sOnTheShore[3][2] = {{256, 464}, {316, 466}, {288, 484}}; /* Garet, Ivan, Mia */
 void Altar_BeastComes(void) {
   Event_StartFar();
-  Obs_InTheAir(P, 336, 372, 20);
   Story_Walk(I, 288, 460);
   Lamp_Friends(sOnTheShore, I);
   Actor_ArmCallbackFar(I, FACING_NORTH, 0);
+  Obs_Look(272, 230); /* the altar in the fire, and the way out to it gone down */
+  Event_WaitFramesFar(80);
+  Obs_InTheAir(P, 336, 372, 20);
   Actor_SetAngleTowardFar(G, P, 0);
   Actor_SetAngleTowardFar(V, P, 0);
   Actor_SetAngleTowardFar(M, P, 0);
@@ -607,6 +609,10 @@ static void Seal_Others(void) {
 }
 void Seal_SixPlaces(void) {
   Event_StartFar();
+  Story_Walk(I, 288, 296);
+  Obs_Look(288, 130); /* the door */
+  Event_WaitFramesFar(100);
+  Obs_Look(288, 256);
   Story_Walk(I, 288, 276);
   Lamp_Friends(sBeforeTheSeal, L);
   Actor_ArmCallbackFar(I, FACING_NORTH, 0);
@@ -692,8 +698,8 @@ void Seal_TheSunIsThere(void) {
   Story_Place(A, -64, -64);
   Event_WaitFramesFar(50);
   /* she has been here all along */
-  Story_Place(Q, 414, 236);
-  Story_Place(H, 398, 270);
+  Story_Place(Q, 382, 236);
+  Story_Place(H, 380, 280);
   Actor_ArmCallbackFar(Q, FACING_WEST, 0);
   Actor_ArmCallbackFar(H, FACING_WEST, 0);
   Story_Walk(Q, 372, 252);
@@ -708,7 +714,7 @@ void Seal_TheSunIsThere(void) {
   Story_Speak(Q, MsgSealMysteryKnow, 0);
   Story_Speak(G, MsgSealGaretTake, 0);
   Actor_ArmCallbackFar(Q, FACING_EAST, 20);
-  Story_Walk(Q, 414, 240);
+  Story_Walk(Q, 382, 244);
   Story_AshLeaves(Q);
   Story_AshLeaves(H);
   Event_WaitFramesFar(40);

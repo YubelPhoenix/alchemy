@@ -623,6 +623,15 @@
    "same_level_wall 11,8,11,9"
   ]
  },
+ "LavaAltar": {
+  "map_sha256": "f252943add4b893e7007c93af5d182c1f8dc9d7fdf3293283c7880bce12e8ca1",
+  "reason": "loose glass at 26,25 and 29,28; the broken end of the way over the fire at 18,22",
+  "reviewed": [
+   "phantom 18,22",
+   "phantom 26,25",
+   "phantom 29,28"
+  ]
+ },
  "LowerQuaysDry": {
   "map_sha256": "e1f658957aea74ddb9d162bce952c60bce6a047a9483eb23576efef32efe2429",
   "reason": "Seen by eye over the map, 29 December 2026: the map's own edge, the feet of the palms and the jungle round it, and the ends of boats; puddles are walked through now",
