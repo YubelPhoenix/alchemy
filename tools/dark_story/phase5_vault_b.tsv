@@ -51,7 +51,7 @@
 04808	message	I woke up tied here.{page_break}I never saw who\ndid it.{end_wait}
 04809	message	Those crates weren't\nhere yesterday.{end_wait}
 04810	message	The stolen goods\nmust be inside.{end_wait}
-04811	message	So you found us.{end_wait}
-04812	message	Hammet's boy brought\ncompany.{page_break}You should've\nstayed downstairs.{end_wait}
-04828	MsgVaultVaultThievesCaught	Even if we give it back,\nwe're still going to jail?{end_wait}
-04829	MsgVaultTheseKidsNothingWorryAbout	They're just children.\nDon't worry about them.{end_wait}
+04811	message	Who moved those crates?{end_wait}
+04812	message	It's Hammet's boy. He's\nbrought two more with\nhim!{end_wait}
+04828	MsgVaultVaultThievesCaught	You said we could walk\naway if we gave it back!{end_wait}
+04829	MsgVaultTheseKidsNothingWorryAbout	Three boys against us?\nTake the one with the\nrod first.{end_wait}

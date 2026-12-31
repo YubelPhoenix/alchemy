@@ -1,6 +1,7 @@
 /* Ashfall's longer story scenes, in the main ROM: the rooms' overlays have no space for them. See include/story_scenes.h.
  * Every scene plays once and is remembered (docs/ashfall-plot-audit.md). */
 #include "types.h"
+#include "eventforge_walk.h"
 #include "actor.h"
 #include "scene_tables.h"
 #include "event_layer.h"
@@ -640,25 +641,34 @@ void Goma_BreadOnTheStep(void) {
 }
 /* The other two come out from behind Isaac, and go back. */
 static void Goma_Friends(s32 out) {
-  static const s16 at[2][2] = {{526, 264}, {578, 264}};
   s32 i;
   if (out) Story_Walk(I, 552, 274);
-  for (i = 0; i < 2; i++) {
-    struct Actor *leader = Actor_GetByIdFar(I);
-    if (out) Actor_SetHorizontalPositionWithTerrainFar(G + i, leader->x.fixed, leader->z.fixed);
-    Story_Walk(G + i, out ? at[i][0] : leader->x.part.pixel, out ? at[i][1] : leader->z.part.pixel);
-    if (out) Actor_ArmCallbackFar(G + i, FACING_SOUTH, 0);
-    else Story_Place(G + i, 0, 0);
+  if (out) {
+    static const struct EventforgeWalk spread[] = {
+      {G, 1, 0, 0, 526, 264}, {V, 1, 0, 0, 578, 264}
+    };
+    Story_Place(G, 544, 252);
+    Story_Place(V, 560, 252);
+    EVENTFORGE_WALK(spread);
+    Actor_ArmCallbackFar(G, FACING_SOUTH, 0);
+    Actor_ArmCallbackFar(V, FACING_SOUTH, 0);
+  } else {
+    for (i = 0; i < 2; i++) {
+      Story_Walk(G + i, 552, 274);
+      Story_Place(G + i, 0, 0);
+    }
   }
   if (out) Actor_ArmCallbackFar(I, FACING_SOUTH, 0);
 }
 static void Goma_Leave(void) {
+  static const struct EventforgeWalk leave[] = {
+    {O, 1, 0, 0, 552, 370},
+    {P, 1, 0, 0, 534, 370},
+    {Y, 1, 0, 0, 570, 370}
+  };
   s32 who;
-  for (who = O; who <= Y; who++) Actor_ResetAndSetPositionInMode2Far(who, 552, 340);
-  for (who = O; who <= Y; who++) {
-    Actor_WaitForMoveByIdFar(who);
-    Story_Place(who, -64, -64);
-  }
+  EVENTFORGE_WALK(leave);
+  for (who = O; who <= Y; who++) Story_Place(who, -64, -64);
 }
 s32 Goma_MeetDrivers(void) {
   s32 blows;

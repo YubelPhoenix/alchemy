@@ -121,6 +121,7 @@
 #include "mem.h"
 #include "field_effect.h"
 #include "io_reg.h"
+#include "ashfall_day_night.h"
 #include "io_write_queue.h"
 #include "ability_ids.h"
 #include "actor_script.h"
@@ -1274,6 +1275,12 @@ static void WorldMap_ShowHammetsCaravan(void) {
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
   WorldMap_Freeze();
+#if ASHFALL_DAY_NIGHT
+  // The regular field clock is suspended while the caravan owns the camera.
+  REG_BLDCNT = BLDCNT_TGT1_BG1 | BLDCNT_TGT1_BG2 | BLDCNT_TGT1_BG3 |
+               BLDCNT_EFFECT_DARKEN | BLDCNT_TGT2_ALL;
+  REG_BLDY = AshfallClock_Darkness(gSaveBlock.ashfallDayClock);
+#endif
   FieldCamera_MoveTo(-1, -1, -1, 0);
   WaitFrames(1);
   Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(8) / 5, PIXELS(4) / 5);

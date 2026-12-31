@@ -31,11 +31,9 @@
     (scene) == (s16)(s32)&SceneId_SuhallaGateDew || \
     (scene) == (s16)(s32)&SceneId_AlpineCrossing || \
     (scene) == (s16)(s32)&SceneId_ObservatoryExterior || \
-    (scene) == (s16)(s32)&SceneId_GomaCaveBridge || \
     (scene) == (s16)(s32)&SceneId_BilibinBarricade || \
     (scene) == (s16)(s32)&SceneId_KolimaBridge || \
     (scene) == (s16)(s32)&SceneId_TretTreeBranch || \
-    (scene) == (s16)(s32)&SceneId_MercuryLighthouseExterior || \
     (scene) == (s16)(s32)&SceneId_FuchinTempleGrounds || \
     (scene) == (s16)(s32)&SceneId_ValeCaveMouth || \
     (scene) == (s16)(s32)&SceneId_TolbiShipDeck || \

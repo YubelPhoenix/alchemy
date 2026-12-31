@@ -255,6 +255,13 @@ static void KolimaForestFloodgate_ClearSwitchRoots(void) {
   GameFlag_Set(FLAG_WEYARD_FLOODGATE_ROOTS_CLEARED);
 }
 
+static void KolimaForestFloodgate_RootHint(void) {
+  Event_Start();
+  Event_SetMessageId(MsgWeyardFloodgateRoots);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 12);
+  Event_End();
+}
+
 static void KolimaForestFloodgate_FlipFloodgateSwitch(void) {
   s32 nextShakeChance;
 
@@ -262,9 +269,7 @@ static void KolimaForestFloodgate_FlipFloodgateSwitch(void) {
    * clears the native ivy actor. After that, the original reversible puzzle
    * and its map/collision updates run exactly as before. */
   if (!GameFlag_Get(FLAG_WEYARD_FLOODGATE_ROOTS_CLEARED)) {
-    Event_Start();
-    FieldMessage_Show(MsgWeyardFloodgateRoots, 1);
-    Event_End();
+    KolimaForestFloodgate_RootHint();
     return;
   }
 
@@ -696,7 +701,7 @@ struct Trigger gKolimaForestFloodgateTriggers[] = {
     {PSYNERGY_ON_ACTOR(ABILITY_WHIRLWIND), ACTOR_SWITCH_ROOTS,
      FLAG_WEYARD_FLOODGATE_ROOTS_CLEARED, EVENT(KolimaForestFloodgate_ClearSwitchRoots)},
     {TRIGGER_TALK, ACTOR_SWITCH_ROOTS, FLAG_WEYARD_FLOODGATE_ROOTS_CLEARED,
-     MSGNO(MsgWeyardFloodgateRoots)},
+     EVENT(KolimaForestFloodgate_RootHint)},
     {EXAMINE_TRIGGER(EXAMINE_SILENT), MB_KOLIMA_FOREST_FLOODGATE_SWITCH,
      CONDITION_ALWAYS, EVENT(KolimaForestFloodgate_FlipFloodgateSwitch)},
     {EXAMINE_TRIGGER(EXAMINE_CHEST), 100, 0xf00, FIND_ITEM(ITEM_FUR_COAT)},

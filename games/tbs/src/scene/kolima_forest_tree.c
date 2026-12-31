@@ -200,6 +200,10 @@ static void KolimaForestTree_TalkToLaurel(void) {
   if (GameFlag_Get(FLAG_KOLIMA_CURSE_LIFTED) != 0) {
     Event_SetMessageId(MsgKolimaForestKolimaAlive);
     Event_ShowMessageAndWait(ACTOR_LAUREL, 0);
+  } else if (GameFlag_Get(FLAG_TRET_DEFEATED)) {
+    Event_SetMessageId(MsgLaurelSpringHint);
+    Event_ShowMessageAndWait(ACTOR_LAUREL, 0);
+    GameFlag_Set(FLAG_LAUREL_EXPLAINED_WATER);
   } else if (Event_GetFlag(FLAG_MET_LAUREL) != 0) {
     Event_SetMessageId(MsgKolimaLeaveBeforeForest);
     Event_ShowMessageAndWait(ACTOR_LAUREL, 0);

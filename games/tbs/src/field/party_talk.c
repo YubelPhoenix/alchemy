@@ -308,6 +308,10 @@ struct Waiting {
 static s32 Talk_Waits(const struct Talk *talk) {
   s32 i;
 
+  if (talk->seen == FLAG_TALK_TREES &&
+      (!GameFlag_GetFar(FLAG_LAUREL_EXPLAINED_WATER) ||
+       GameFlag_GetFar(FLAG_KOLIMA_CURSE_LIFTED)))
+    return 0;
   if (!GameFlag_GetFar(talk->from) || GameFlag_GetFar(talk->seen) || (talk->gone != 0 && GameFlag_GetFar(talk->gone)))
     return 0;
   for (i = 0; i < FACES; i++)

@@ -1,7 +1,7 @@
 # Sarah’s staged Vault introduction and independent optional spar
-13055	MsgSarahVaultInquiry	Have you seen a girl?\nShort golden hair,\ngreen eyes.{end_wait}
-13056	MsgSarahVaultWitnessReply	Sorry, miss. Travelers\ncome and go every day.\nI don't know that girl.{end_wait}
-13057	MsgSarahVaultWitnessThanks	I see. Thank you anyway.{end_wait}
-13058	MsgSarahVaultIsaac	We're looking for\nsomeone, too.{end_wait}
-13059	MsgSarahVaultParting	Then I hope you find\nwhoever you seek.\nSafe travels.{end_wait}
-13060	MsgSarahVaultSparOffer	A pike keeps foes at bay.\nBut a sword can slip past.\nWill you spar with me?{end_wait}
+13055	MsgSarahVaultInquiry	Excuse me. Have you seen\na girl with short blond\nhair? About this tall?{end_wait}
+13056	MsgSarahVaultWitnessReply	I was inside all night.\nI didn't see anyone.\nAsk at the inn.{end_wait}
+13057	MsgSarahVaultWitnessThanks	I see. Thank you.{end_wait}
+13058	MsgSarahVaultIsaac	I can't say for sure.\nSomeone took a friend\nof ours, too.{end_wait}
+13059	MsgSarahVaultParting	Then we ought to compare\nwhat we've heard.{end_wait}
+13060	MsgSarahVaultSparOffer	Before you go... would\nyou spar with me?{page_break}I haven't crossed blades\nwith anyone since I left\nhome.{end_wait}

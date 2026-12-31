@@ -715,14 +715,14 @@ static void SolSanctumElementalStarRoom_FelixFloatsDown(void) {
 /// remove his mask. Isaac and Garet hear the name Felix, Jenna's brother, whom
 /// they thought lost on the day of the Boulder.
 static void SolSanctumElementalStarRoom_OfferHostageGuarantee(void) {
+  // The masked man must be on the platform before Menardi addresses him.
+  SolSanctumElementalStarRoom_FelixFloatsDown();
   Actor_FaceDirection(ACTOR_JENNA, FACING_SOUTHWEST, 0);
   Actor_FaceDirection(ACTOR_KRADEN, FACING_SOUTH + FACING_STEP, 0);
   Actor_FaceDirection(ACTOR_SATUROS, FACING_WEST, 0);
   Actor_FaceDirection(ACTOR_MENARDI, FACING_NORTH + FACING_STEP, 40);
   Actor_RunRepeatedMotion(ACTOR_MENARDI, 2);
   SolSanctumElementalStarRoom_ShowMessageAndWait(ACTOR_MENARDI, 20);
-  // Menardi has told him to take off the mask: now he comes down into the room.
-  SolSanctumElementalStarRoom_FelixFloatsDown();
   Actor_FaceDirection(ACTOR_FELIX_MASKED, FACING_SOUTH + FACING_STEP, 40);
   Actor_RunRepeatedMotion(ACTOR_FELIX_MASKED, 2);
   Actor_SetAttachedEffect(ACTOR_FELIX_MASKED,

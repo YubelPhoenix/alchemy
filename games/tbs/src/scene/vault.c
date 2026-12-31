@@ -899,6 +899,8 @@ enum {
 };
 
 static void Vault_SarahVictoryFrame(void) {
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_VAULT_SARAH, 0);
+  Actor_FaceActor(ACTOR_VAULT_SARAH, ACTOR_PARTY_LEADER, 0);
   FieldCamera_MoveWithinMapBounds(PIXELS(VAULT_SARAH_VICTORY_LEADER_X), -1,
                                   PIXELS(VAULT_SARAH_CAMERA_Z), 0);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_VAULT_SARAH, 0);
@@ -906,10 +908,12 @@ static void Vault_SarahVictoryFrame(void) {
 }
 
 static void Vault_SarahLeave(void) {
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_VAULT_SARAH, 0);
   Actor_WalkToAndWait(ACTOR_VAULT_SARAH, VAULT_SARAH_EXIT_X,
                       VAULT_SARAH_VICTORY_Z);
   Actor_WalkToAndWait(ACTOR_VAULT_SARAH, VAULT_SARAH_EXIT_X,
                       VAULT_SARAH_EXIT_Z);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_VAULT_SARAH, 0);
   Actor_ConfigureSpriteColor(ACTOR_VAULT_SARAH, SPRITE_COLOR_HIDDEN);
 }
 

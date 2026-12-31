@@ -3142,7 +3142,7 @@
 #define FLAG_SURVEY_ALCOVE_REWARD 0xabb
 // Fresh Tret restoration only; old saves never inherit these gates.
 #define FLAG_WEYARD_TRET_ROOTS_PENDING 0xabc // kept: old saves may hold it; nothing reads it
-#define FLAG_WEYARD_TRET_LAUREL_HEARD 0xabd // kept: old saves may hold it; nothing reads it
+#define FLAG_LAUREL_EXPLAINED_WATER 0xabd // Same conversation bit as the earlier Laurel hint.
 #define FLAG_WEYARD_TRET_ROOTS_HEARD 0xabe // kept: old saves may hold it; nothing reads it
 #define FLAG_WEYARD_TRET_ROOTS_FIGHT 0xabf // kept: old saves may hold it; nothing reads it
 // Gondowan dispatch is armed by the fresh post-Colosso audience only.

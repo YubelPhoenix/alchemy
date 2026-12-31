@@ -106,6 +106,7 @@
 #include "system.h"
 #include "bilibin.h"
 #include "types.h"
+#include "eventforge_walk.h"
 #include "event_layer.h"
 #include "event_inline.h"
 #include "scene_tables.h"
@@ -313,37 +314,67 @@ static void Bilibin_GustJoins(void) {
   Djinn_JoinParty(ACTOR_GUST, ELEMENT_JUPITER, DJINNI_INDEX(DJINNI_GUST));
 }
 
+static void Bilibin_JezeraWarning(void) {
+  Event_Start();
+  Actor_FaceActor(ACTOR_BURGUNDY_VISITOR, ACTOR_PARTY_LEADER, 0);
+  Event_SetMessageId(MsgBilibinJezeraQuestion);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 14);
+  Event_SetMessageId(MsgBilibinJezeraAnswer);
+  Event_ShowMessageThenWait(ACTOR_BURGUNDY_VISITOR, 0, 12);
+  Event_SetMessageId(MsgMoonlightBilibinVisitor);
+  Event_ShowMessageThenWait(ACTOR_BURGUNDY_VISITOR, 0, 12);
+  Event_End();
+}
+
 static void Bilibin_EarlyAshJennaScene(s32 arriving) {
   if (GameFlag_Get(FLAG_WEYARD_ASH_EARLY) || GameFlag_Get(FLAG_SATUROS_BEATEN_AT_MERCURY)) return;
   Event_Start();
   if (arriving) {
-    Actor_SetPosition(ACTOR_WEYARD_ASH_EARLY, PIXELS(224), PIXELS(344));
+    static const struct EventforgeWalk approach[] = {
+      { ACTOR_WEYARD_ASH_EARLY, 1, 0, 0, 240, 448 },
+      { ACTOR_GARET, 1, 0, 0, 219, 474 },
+      { ACTOR_IVAN, 1, 0, 0, 261, 474 }
+    };
+    Actor_SetPosition(ACTOR_WEYARD_ASH_EARLY, PIXELS(240), PIXELS(400));
+    Actor_SetPosition(ACTOR_GARET, PIXELS(232), PIXELS(491));
+    Actor_SetPosition(ACTOR_IVAN, PIXELS(248), PIXELS(491));
     Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_EARLY, 0);
     Event_StartScreenTransition();
     Event_WaitTransitionFrames();
-    Event_WaitFrames(12);
-    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 224, 448);
-    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_EARLY, 0);
+    EVENTFORGE_WALK(approach);
+    Actor_FaceActor(ACTOR_GARET, ACTOR_WEYARD_ASH_EARLY, 0);
+    Actor_FaceActor(ACTOR_IVAN, ACTOR_WEYARD_ASH_EARLY, 0);
   }
   Actor_FaceActor(ACTOR_WEYARD_ASH_EARLY, ACTOR_PARTY_LEADER, 0);
   Event_SetMessageId(MsgWeyardEarlyAsh1);
   Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_EARLY, 0, 20);
   Event_SetMessageId(MsgWeyardEarlyAshIsaac);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  if (arriving) {
+    Event_SetMessageId(MsgBilibinGaretCalls);
+    Event_ShowMessageThenWait(ACTOR_GARET | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 14);
+  }
   Event_SetMessageId(MsgWeyardEarlyAsh2);
   Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_EARLY, 0, 20);
   Event_SetMessageId(MsgWeyardEarlyAshRefusal);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  if (arriving) {
+    Event_SetMessageId(MsgBilibinIvanWarns);
+    Event_ShowMessageThenWait(ACTOR_IVAN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 14);
+  }
   Event_SetMessageId(MsgWeyardEarlyAsh3);
   Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_EARLY, 0, 20);
   if (arriving) {
-    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 224, 344);
-  } else {
-    /* The alternate talk route starts in the village square. */
-    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 280, 344);
-    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 224, 344);
-    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 224, 448);
-    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_EARLY, 240, 488);
+    static const struct EventforgeWalk leave[] = {
+      { ACTOR_WEYARD_ASH_EARLY, 1, 0, 0, 240, 384 }
+    };
+    static const struct EventforgeWalk rejoin[] = {
+      { ACTOR_GARET, 1, 0, 0, 240, 472 }, { ACTOR_IVAN, 1, 0, 0, 240, 472 }
+    };
+    EVENTFORGE_WALK(leave);
+    EVENTFORGE_WALK(rejoin);
+    Actor_SetPosition(ACTOR_GARET, 0, 0);
+    Actor_SetPosition(ACTOR_IVAN, 0, 0);
   }
   Actor_SetPosition(ACTOR_WEYARD_ASH_EARLY, PIXELS(-64), PIXELS(-64));
   GameFlag_Set(FLAG_WEYARD_ASH_EARLY);
@@ -1454,6 +1485,8 @@ struct ActorTemplate gBilibinActorTemplates[] = {
         PIXELS(296), 0, PIXELS(344), FACING_SOUTHWEST, TALK_FACING_PARTY, 0 },
     { SPRITE_MOONLIGHT_BURGUNDY, IF_FLAG_SET(FLAG_NYTHERA_CONTAINED), MOVEMENT_TYPE_STAND,
         PIXELS(56), 0, PIXELS(232), FACING_EAST, TALK_FACING_PARTY, 0 },
+    { ACTOR_GARET, FLAG_WEYARD_ASH_EARLY, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_IVAN, FLAG_WEYARD_ASH_EARLY, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 
@@ -1556,7 +1589,7 @@ static void Bilibin_GomaBridgeThanks(void) {
 }
 
 struct Trigger gBilibinTriggers[] = {
-    { TRIGGER_TALK, ACTOR_BURGUNDY_VISITOR, IF_FLAG_SET(FLAG_NYTHERA_CONTAINED), MSGNO(MsgMoonlightBilibinVisitor) },
+    { TRIGGER_TALK, ACTOR_BURGUNDY_VISITOR, IF_FLAG_SET(FLAG_NYTHERA_CONTAINED), EVENT(Bilibin_JezeraWarning) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_BURGUNDY_VISITOR, IF_FLAG_SET(FLAG_NYTHERA_CONTAINED), MSGNO(MsgMoonlightBilibinVisitorMind) },
     { TRIGGER_TALK, ACTOR_WEYARD_ASH_EARLY, FLAG_WEYARD_ASH_EARLY, EVENT(Bilibin_EarlyAshJenna) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), ACTOR_WEYARD_ASH_EARLY, FLAG_WEYARD_ASH_EARLY, MSGNO(MsgWeyardEarlyAshMind) },

@@ -78,6 +78,7 @@
 #include "heap_slots.h"
 #include "map_grid.h"
 #include "types.h"
+#include "eventforge_walk.h"
 #include "event_layer.h"
 #include "scene_tables.h"
 #include "ability_ids.h"
@@ -236,6 +237,8 @@ static void BilibinCave_AshSay(s32 message) {
 static void BilibinCave_MeetAshJenna(void) {
   if (!BilibinCave_ShouldMeetAshJenna()) return;
   Event_Start();
+  Actor_SetPosition(ACTOR_GARET, PIXELS(80), PIXELS(450));
+  Actor_SetPosition(ACTOR_IVAN, PIXELS(120), PIXELS(450));
   if (gSaveBlock.entrance == BILIBIN_CAVE_ENTRANCE_AFTER_ASH_JENNA &&
       gSaveBlock.sequenceResult == 1) {
     Actor_SetPosition(ACTOR_WEYARD_ASH_CAVE, PIXELS(104), PIXELS(424));
@@ -244,10 +247,17 @@ static void BilibinCave_MeetAshJenna(void) {
     Event_StartScreenTransition();
     Event_WaitTransitionFrames();
     BilibinCave_AshSay(MsgAshBilibinAfter);
-    Event_SetMessageId(MsgAshBilibinIsaacAfter);
-    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0, 20);
-    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_CAVE, 264, 424);
+    {
+      static const struct EventforgeWalk path[] = { {ACTOR_WEYARD_ASH_CAVE, 1, 0, 0, 240, 424} };
+      EVENTFORGE_WALK(path);
+    }
     Actor_SetPosition(ACTOR_WEYARD_ASH_CAVE, PIXELS(-64), PIXELS(-64));
+    Event_SetMessageId(MsgCaveGaretAfter);
+    Event_ShowMessageThenWait(ACTOR_GARET | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 14);
+    Event_SetMessageId(MsgAshBilibinIsaacAfter);
+    Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 14);
+    Actor_SetPosition(ACTOR_GARET, 0, 0);
+    Actor_SetPosition(ACTOR_IVAN, 0, 0);
     GameFlag_Set(FLAG_WEYARD_ASH_EARLY);
     GameFlag_Set(FLAG_ASH_JENNA_BILIBIN_WON);
     Event_End();
@@ -259,7 +269,10 @@ static void BilibinCave_MeetAshJenna(void) {
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
   Event_WaitFrames(12);
-  Actor_WalkToAndWait(ACTOR_WEYARD_ASH_CAVE, 104, 424);
+  {
+    static const struct EventforgeWalk path[] = { {ACTOR_WEYARD_ASH_CAVE, 1, 0, 0, 104, 424} };
+    EVENTFORGE_WALK(path);
+  }
   Actor_FaceActor(ACTOR_WEYARD_ASH_CAVE, ACTOR_PARTY_LEADER, 0);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_CAVE, 0);
   if (!GameFlag_Get(FLAG_WEYARD_ASH_EARLY)) {
@@ -270,10 +283,17 @@ static void BilibinCave_MeetAshJenna(void) {
     Event_SetMessageId(MsgWeyardEarlyAshRefusal);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0, 20);
   } else {
-    BilibinCave_AshSay(MsgWeyardEarlyAshRecall);
+    BilibinCave_AshSay(MsgAshBilibinRecall);
     Event_SetMessageId(MsgWeyardEarlyAshRecallIsaac);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0, 20);
   }
+  Event_SetMessageId(MsgCaveGaretCalls);
+  Event_ShowMessageThenWait(ACTOR_GARET | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 14);
+  Actor_FaceActor(ACTOR_WEYARD_ASH_CAVE, ACTOR_GARET, 0);
+  Event_WaitFrames(24);
+  Event_SetMessageId(MsgCaveIvanWarns);
+  Event_ShowMessageThenWait(ACTOR_IVAN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 14);
+  Actor_FaceActor(ACTOR_WEYARD_ASH_CAVE, ACTOR_PARTY_LEADER, 0);
   BilibinCave_AshSay(MsgAshBilibinThreat);
   Event_SetMessageId(MsgAshBilibinIsaacBefore);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0, 20);
@@ -824,6 +844,8 @@ struct ActorTemplate gBilibinCaveEntranceActorTemplates[] = {
         PIXELS(136), 0, PIXELS(208), FACING_SOUTH, TALK_FACING_KEEP, 0 },
     { SPRITE_ASH_JENNA, FLAG_WEYARD_ASH_EARLY, MOVEMENT_TYPE_STAND,
         PIXELS(104), 0, PIXELS(416), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { ACTOR_GARET, FLAG_ASH_JENNA_BILIBIN_WON, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
+    { ACTOR_IVAN, FLAG_ASH_JENNA_BILIBIN_WON, MOVEMENT_TYPE_STAND, 0, 0, 0, FACING_NORTH, TALK_FACING_KEEP, 0 },
     { SCENE_TABLE_END },
 };
 

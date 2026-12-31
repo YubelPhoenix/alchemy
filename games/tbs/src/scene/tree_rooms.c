@@ -768,6 +768,7 @@ static void TreeRooms_PlayPostBattleConversation(void) {
   Actor_RunScriptAndWait(ACTOR_IVAN, actions);
   Event_WaitFrames(20);
   Actor_GetById(ACTOR_PARTY_LEADER)->priorityFlags |= ACTOR_PRIORITY_AUTOMATIC;
+  GameFlag_Clear(FLAG_LAUREL_EXPLAINED_WATER);
   GameFlag_Set(FLAG_TRET_DEFEATED);
   Task_AddFrame(TretPalette_UpdateMapTint, TASK_PASS_FRAME);
   Event_End();

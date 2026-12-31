@@ -22868,36 +22868,23 @@ msgstr ""
 
 msgctxt "message"
 msgid "04811"
-msgstr ""
-"So you found us.{end_wait}"
+msgstr "Who moved those crates?{end_wait}"
 
 msgctxt "message"
 msgid "04812"
-msgstr ""
-"Hammet's boy brought\n"
-"company.{page_break}You should've\n"
-"stayed downstairs.{end_wait}"
+msgstr "It's Hammet's boy. He's\nbrought two more with\nhim!{end_wait}"
 
 msgctxt "message"
 msgid "04813"
-msgstr ""
-"Hammet left this town.\n"
-"Why risk your lives\n"
-"for a man who ran?{end_wait}"
+msgstr "Still looking for your\nmaster, boy? You're in\nthe wrong town.{end_wait}"
 
 msgctxt "message"
 msgid "04814"
-msgstr ""
-"Hammet is in worse\n"
-"hands than ours now.\n"
-"He will cost Kalay dearly.{end_wait}"
+msgstr "By now, someone's got a\nmuch richer prize than\nanything in this loft.{end_wait}"
 
 msgctxt "message"
 msgid "04815"
-msgstr ""
-"He fled to Lunpa\n"
-"when the mountain fell.\n"
-"That was his mistake.{end_wait}"
+msgstr "He took the road to\nLunpa when the rocks\nstarted falling.{end_wait}"
 
 msgctxt "message"
 msgid "04816"
@@ -22946,48 +22933,31 @@ msgstr ""
 
 msgctxt "message"
 msgid "04823"
-msgstr ""
-"See, we're not so\n"
-"bad. How about it?\n"
-"Will you let us go?{end_now}"
+msgstr "Look, we'll give it all\nback. Will you let us\ngo?{end_now}"
 
 msgctxt "message"
 msgid "04824"
-msgstr ""
-"Seriously? If we return\n"
-"all the stolen goods and\n"
-"repent, you'll let us go?{end_wait}"
+msgstr "You mean it? We hand it\nover and we walk out\nof here?{end_wait}"
 
 msgctxt "message"
 msgid "04825"
-msgstr ""
-"You must be joking!\n"
-"We stole this stuff fair\n"
-"and square!{end_wait}"
+msgstr "And trust them to keep\nquiet? Are you mad?{end_wait}"
 
 msgctxt "message"
 msgid "04826"
-msgstr ""
-"You've seen too much.\n"
-"We cannot let you leave.{end_wait}"
+msgstr "They've seen our faces.\nThey'll go straight to\nthe mayor.{end_wait}"
 
 msgctxt "message"
 msgid "04827"
-msgstr ""
-"Cut off the ladder!\n"
-"Nobody leaves this room!{end_wait}"
+msgstr "Pull up the ladder!\nDon't let them out!{end_wait}"
 
 msgctxt "MsgVaultVaultThievesCaught"
 msgid "04828"
-msgstr ""
-"Even if we give it back,\n"
-"we're still going to jail?{end_wait}"
+msgstr "You said we could walk\naway if we gave it back!{end_wait}"
 
 msgctxt "MsgVaultTheseKidsNothingWorryAbout"
 msgid "04829"
-msgstr ""
-"They're just children.\n"
-"Don't worry about them.{end_wait}"
+msgstr "Three boys against us?\nTake the one with the\nrod first.{end_wait}"
 
 msgctxt "message"
 msgid "04830"
@@ -25688,75 +25658,43 @@ msgstr ""
 
 msgctxt "message"
 msgid "05283"
-msgstr ""
-"Kolima cut into me.\n"
-"I remember every blow.{page_break}Let them stand as trees.\n"
-"Let them learn what it\n"
-"means to be helpless.{end_wait}"
+msgstr "I felt the first axe\nbite. Then another.{page_break}Let them stand rooted\nas I did. Let them hear\nthe axe coming.{end_wait}"
 
 msgctxt "message"
 msgid "05284"
-msgstr ""
-"Please listen, travelers.\n"
-"Tret and I are dying.{end_wait}"
+msgstr "Listen to his voice.\nCan you hear how faint\nit's grown?{end_wait}"
 
 msgctxt "message"
 msgid "05285"
-msgstr ""
-"If we wither away,\n"
-"this whole forest\n"
-"will die with us.{end_wait}"
+msgstr "When the last of his\nroots wither, the forest\nwill die with him.{end_wait}"
 
 msgctxt "message"
 msgid "05286"
-msgstr ""
-"Then Kolima dies, too.\n"
-"They will not outlive me,\n"
-"Laurel.{end_wait}"
+msgstr "Then let Kolima die with\nus, Laurel.{end_wait}"
 
 msgctxt "message"
 msgid "05287"
-msgstr ""
-"Tret once protected\n"
-"this forest. He would\n"
-"never have wished this.{end_wait}"
+msgstr "He used to shelter their\nchildren in his branches.{end_wait}"
 
 msgctxt "message"
 msgid "05288"
-msgstr ""
-"His heart is torn.\n"
-"The anger is all\n"
-"that answers now.{end_wait}"
+msgstr "I've called to him since\nthe stones fell. Only\nhis anger answers me.{end_wait}"
 
 msgctxt "message"
 msgid "05289"
-msgstr ""
-"That anger became a curse.\n"
-"It turned Kolima's people\n"
-"into trees.{end_wait}"
+msgstr "It reached all the way\nto Kolima. Every man,\nwoman and child...{end_wait}"
 
 msgctxt "message"
 msgid "05290"
-msgstr ""
-"The kind Tret is still\n"
-"somewhere inside him.\n"
-"But I can't reach him.{end_wait}"
+msgstr "Somewhere inside him,\nthe Tret I knew is still\nalive.{end_wait}"
 
 msgctxt "message"
 msgid "05291"
-msgstr ""
-"Hroom! Kindness did nothing\n"
-"when their axes fell.{page_break}I won't give them\n"
-"another chance.{end_wait}"
+msgstr "I sheltered them, Laurel!\nAnd they came back with\naxes!{end_wait}"
 
 msgctxt "message"
 msgid "05292"
-msgstr ""
-"There is another side\n"
-"to Tret, buried beneath\n"
-"his anger.{page_break}Help him find it.\n"
-"It's the only way\n"
-"to break this curse.{end_wait}"
+msgstr "Go inside the tree.\nFind the heart of him.{page_break}If he can hear you, he\nmay yet lift the curse.{end_wait}"
 
 msgctxt "message"
 msgid "05293"
@@ -26068,35 +26006,23 @@ msgstr ""
 
 msgctxt "message"
 msgid "05344"
-msgstr ""
-"Then I must free them.\n"
-"They won't die\n"
-"for my anger.{end_wait}"
+msgstr "I must set them free.\nThey've suffered enough.{end_wait}"
 
 msgctxt "message"
 msgid "05345"
-msgstr ""
-"I can't reach them.\n"
-"My strength won't carry\n"
-"that far anymore.{end_wait}"
+msgstr "My roots... I can't\nfeel them beyond the\nedge of the forest.{end_wait}"
 
 msgctxt "message"
 msgid "05346"
-msgstr ""
-"Forgive me, Kolima...\n"
-"Please, let them live.{end_wait}"
+msgstr "Kolima... I'm sorry.{end_wait}"
 
 msgctxt "message"
 msgid "05347"
-msgstr ""
-"Tret's too weak\n"
-"to undo the curse.{end_wait}"
+msgstr "Tret? Open your eyes!{end_wait}"
 
 msgctxt "message"
 msgid "05348"
-msgstr ""
-"Then we help him.{page_break}The villagers are\n"
-"still waiting.{end_wait}"
+msgstr "He tried to lift the\ncurse. He's too weak.{end_wait}"
 
 msgctxt "message"
 msgid "05349"
@@ -26112,7 +26038,7 @@ msgstr ""
 
 msgctxt "message"
 msgid "05351"
-msgstr "Let's go, {actor_name:1}.{end_wait}"
+msgstr "Hurry, {actor_name:1}.{end_wait}"
 
 msgctxt "message"
 msgid "05352"
@@ -59621,11 +59547,11 @@ msgstr "You saw the opening\nbefore I did. Well played.{page_break}I'll check th
 
 msgctxt "MsgDarkSarahVaultGreet"
 msgid "10922"
-msgstr "Forgive me. My name is\nSarah, a knight from the\nWestern Continent.{page_break}I seek a girl.\nShort golden hair,\ngreen eyes.{page_break}She's family. I'd rather\nnot give her name to\nstrangers.{end_wait}"
+msgstr "I'm Sarah. I'm a knight\nfrom across the western\nsea.{page_break}The girl I'm looking for\nis family. Green eyes,\nshort golden hair.{page_break}Have you seen her?{end_wait}"
 
 msgctxt "MsgDarkSarahVaultBeaten"
 msgid "10923"
-msgstr "You got inside my reach.\nNot many manage that.{page_break}I hope our roads cross\nagain, {actor_name:1}. I owe you\na better match.{end_wait}"
+msgstr "I thought I'd caught you\non that last turn.{page_break}You saw it coming, didn't\nyou? I'll remember that,\n{actor_name:1}.{end_wait}"
 
 msgctxt "MsgDarkSarahTolbiGreet"
 msgid "10924"
@@ -61671,7 +61597,7 @@ msgstr ""
 
 msgctxt "MsgAlderwatchAjaAfter001"
 msgid "11348"
-msgstr "I see.{page_break}There's considerably more\nto this power than I had\nanticipated.{end_wait}"
+msgstr "So that's the extent\nof your power.{page_break}More than I expected.{end_wait}"
 
 msgctxt "MsgAlderwatchAjaAfter002"
 msgid "11349"
@@ -61679,7 +61605,7 @@ msgstr "Why did you attack me?{end_wait}"
 
 msgctxt "MsgAlderwatchAjaAfter003"
 msgid "11350"
-msgstr "I needed to understand\nwhat I might face in\nthe future.{page_break}You've given me much to\nconsider.{end_wait}"
+msgstr "I needed to know what\nI'd be facing.{page_break}Now I do.{end_wait}"
 
 msgctxt "MsgAlderwatchAjaAfter004"
 msgid "11351"
@@ -61687,7 +61613,7 @@ msgstr "Are you going to hurt\nthese people?{end_wait}"
 
 msgctxt "MsgAlderwatchAjaAfter005"
 msgid "11352"
-msgstr "That depends entirely\nupon whether they become\nan obstacle to me.{end_wait}"
+msgstr "That depends. Do they\nintend to get in my way?{end_wait}"
 
 msgctxt "MsgAlderwatchAjaAfter006"
 msgid "11353"
@@ -61695,11 +61621,11 @@ msgstr "I won't let that happen.{end_wait}"
 
 msgctxt "MsgAlderwatchAjaAfter007"
 msgid "11354"
-msgstr "There were others who\nstood against me\nin my world.{page_break}I underestimated them,\nand it cost me dearly.{end_wait}"
+msgstr "Others stood against me\nin my world. I thought\nI could ignore them.{page_break}I paid dearly for that.{end_wait}"
 
 msgctxt "MsgAlderwatchAjaAfter008"
 msgid "11355"
-msgstr "I'll afford you no such\nadvantage.{end_wait}"
+msgstr "I won't make that mistake\nwith you.{end_wait}"
 
 msgctxt "MsgAlderwatchAjaAfter009"
 msgid "11356"
@@ -61711,7 +61637,7 @@ msgstr "You may call me Aja.{end_wait}"
 
 msgctxt "MsgAlderwatchAjaAfter011"
 msgid "11358"
-msgstr "Remember this encounter,\nboy. You may come to\nregret having survived it.{end_wait}"
+msgstr "Remember my name, boy.\nYou may yet wish you'd\ndied here.{end_wait}"
 
 msgctxt "MsgWeyardAjaBilibinInquiry"
 msgid "11359"
@@ -62087,27 +62013,27 @@ msgstr "I searched for the\nplaces I remembered.\nNone of them were here.{page_b
 
 msgctxt "MsgWeyardEarlyAsh1"
 msgid "11452"
-msgstr "{actor_name:1}. I've been\nwaiting for you.{end_wait}"
+msgstr "{actor_name:1}! You came.{end_wait}"
 
 msgctxt "MsgWeyardEarlyAshIsaac"
 msgid "11453"
-msgstr "Jenna...? What happened\nto your clothes?{end_wait}"
+msgstr "Jenna! How did you get\naway from Saturos and\nMenardi?{end_wait}"
 
 msgctxt "MsgWeyardEarlyAsh2"
 msgid "11454"
-msgstr "Come on, {actor_name:1}.\nJust you and me.\n{actor_name:2} can wait.{end_wait}"
+msgstr "{actor_name:1}... I knew\nyou'd come for me.{page_break}Why did you bring\n{actor_name:2}?{end_wait}"
 
 msgctxt "MsgWeyardEarlyAshRefusal"
 msgid "11455"
-msgstr "Why would you ask me\nto leave him behind?\nYou're not Jenna.{end_wait}"
+msgstr "What about Kraden? Did\nFelix get out with you?{end_wait}"
 
 msgctxt "MsgWeyardEarlyAsh3"
 msgid "11456"
-msgstr "Oh, you noticed. Next time,\nI wonder how long it'll\ntake you.{end_wait}"
+msgstr "I've waited so long to\nhear you say my name.{page_break}And all you want to know\nis where the others are.{end_wait}"
 
 msgctxt "MsgWeyardEarlyAshMind"
 msgid "11457"
-msgstr "Will he follow me if\nI call him by name?{end_wait}"
+msgstr "If I tell him where they\nare, he'll leave me here.{end_wait}"
 
 msgctxt "MsgWeyardEarlyKegare1"
 msgid "11458"
@@ -62163,11 +62089,11 @@ msgstr "So this is where it\nbegan. How curious.{end_wait}"
 
 msgctxt "MsgWeyardEarlyAshRecall"
 msgid "11471"
-msgstr "You again. Still keeping\nyour friends close?{end_wait}"
+msgstr "You came after me.{end_wait}"
 
 msgctxt "MsgWeyardEarlyAshRecallIsaac"
 msgid "11472"
-msgstr "You tried to make me leave\n{actor_name:2} behind.{end_wait}"
+msgstr "You wanted me to leave\n{actor_name:2} behind. Why?{end_wait}"
 
 msgctxt "MsgWeyardEarlyKegareRecall"
 msgid "11473"
@@ -63111,15 +63037,15 @@ msgstr "The food from Xian\nhelped us get by.{page_break}They said a girl named\
 
 msgctxt "MsgWeyardSarahImilRoom"
 msgid "11708"
-msgstr "There's a room inside.\nI paid for it already.{end_wait}"
+msgstr "The room's paid for.\nLean on me. It's only\na few more steps.{end_wait}"
 
 msgctxt "MsgWeyardSarahImilTraveler"
 msgid "11709"
-msgstr "You said you were\nlooking for someone.\nWhy spend your time here?{end_wait}"
+msgstr "But what about the girl\nyou were looking for?{end_wait}"
 
 msgctxt "MsgWeyardSarahImilAnswer"
 msgid "11710"
-msgstr "I can spare a room.\nI won't leave you\nout in this cold.{end_wait}"
+msgstr "She'd never forgive me\nif I left you out here.{end_wait}"
 
 msgctxt "MsgWeyardSarahImilSheltered"
 msgid "11711"
@@ -63227,15 +63153,15 @@ msgstr "I am a hero destined\nto fail.{page_break}No matter how many times\nI st
 
 msgctxt "MsgWeyardAshAmbushJenna"
 msgid "11737"
-msgstr "You still travel with them.\nI had hoped you would\nlearn to leave them behind.{end_wait}"
+msgstr "I thought if I asked you\nto come with me, you\nwould.{end_wait}"
 
 msgctxt "MsgWeyardAshAmbushChief"
 msgid "11738"
-msgstr "She paid us to stop you.\nYour friends can go.\nYou're staying here.{end_wait}"
+msgstr "She paid us to keep you\nhere, lad. Your friends\ncan take the road.{end_wait}"
 
 msgctxt "MsgWeyardAshAmbushIsaac"
 msgid "11739"
-msgstr "I'm not leaving them. If\nyou want me, you'll have to\nfight all of us.{end_wait}"
+msgstr "Look at their swords.\nWhat did you tell them\nto do if I said no?{end_wait}"
 
 msgctxt "MsgWeyardAshAmbushChoice"
 msgid "11740"
@@ -63243,15 +63169,15 @@ msgstr "Confront the hired men?{end_now}"
 
 msgctxt "MsgWeyardAshAmbushDecline"
 msgid "11741"
-msgstr "Then go.\nI'll find another way\nto get you alone.{end_wait}"
+msgstr "Go on, then. See how far\nyou get.{end_wait}"
 
 msgctxt "MsgWeyardAshAmbushChiefLost"
 msgid "11742"
-msgstr "We're done here.\nNo amount of money\nis worth dying for.{end_wait}"
+msgstr "Keep the money! I'm not\ndying for this!{end_wait}"
 
 msgctxt "MsgWeyardAshAmbushJennaLost"
 msgid "11743"
-msgstr "You chose them again.\nLet's see if you still\ncan when it costs you.{end_wait}"
+msgstr "You didn't even have to\nask. They stood beside\nyou.{end_wait}"
 
 msgctxt "MsgWeyardAltinFoodRequest"
 msgid "11744"
@@ -65507,7 +65433,7 @@ msgstr "Only descriptions go on\nthe public notices. The\nmerchant keeps the nam
 
 msgctxt "MsgWeyardFloodgateRoots"
 msgid "12305"
-msgstr "Vines have wound around\nthe floodgate lever.\nIvan's Whirlwind may help.{end_wait}"
+msgstr "The vines are wrapped\naround the lever.{page_break}Ivan, can you cut them\nwith Whirlwind?{end_wait}"
 
 msgctxt "MsgWeyardHeartSurveyPressure"
 msgid "12306"
@@ -65811,11 +65737,11 @@ msgstr "Mournhollow"
 
 msgctxt "MsgWeyardAshAmbushIsaacAfter"
 msgid "12381"
-msgstr "They were ready to hurt us.\nBut I saw you leave them\nto fight on their own.{end_wait}"
+msgstr "You could have stood\nbeside us, too.{end_wait}"
 
 msgctxt "MsgWeyardAshAmbushJennaAfter"
 msgid "12382"
-msgstr "They chose their price. One\nday you'll have to choose\nyours.{end_wait}"
+msgstr "And when you find her?\nWhere do I stand then?{end_wait}"
 
 msgctxt "MsgWeyardAjaAccountWorkerBurden"
 msgid "12383"
@@ -68521,27 +68447,27 @@ msgstr "...{end_wait}"
 
 msgctxt "MsgSarahVaultInquiry"
 msgid "13055"
-msgstr "Do travelers stop here?\nI'm looking for someone\nwho may have passed by.{end_wait}"
+msgstr "Excuse me. Have you seen\na girl with short blond\nhair? About this tall?{end_wait}"
 
 msgctxt "MsgSarahVaultWitnessReply"
 msgid "13056"
-msgstr "They stop at the inn.\nI'm sorry, miss. I can't\nhelp you any further.{end_wait}"
+msgstr "I was inside all night.\nI didn't see anyone.\nAsk at the inn.{end_wait}"
 
 msgctxt "MsgSarahVaultWitnessThanks"
 msgid "13057"
-msgstr "I see. Thank you anyway.{end_wait}"
+msgstr "I see. Thank you.{end_wait}"
 
 msgctxt "MsgSarahVaultIsaac"
 msgid "13058"
-msgstr "We're looking for\nsomeone, too.{end_wait}"
+msgstr "I can't say for sure.\nSomeone took a friend\nof ours, too.{end_wait}"
 
 msgctxt "MsgSarahVaultParting"
 msgid "13059"
-msgstr "Then I hope you have better\nluck than I've had.{end_wait}"
+msgstr "Then we ought to compare\nwhat we've heard.{end_wait}"
 
 msgctxt "MsgSarahVaultSparOffer"
 msgid "13060"
-msgstr "Three strokes, then a\nwide sweep. Guard the\nfourth, if you can.{end_wait}"
+msgstr "Before you go... would\nyou spar with me?{page_break}I haven't crossed blades\nwith anyone since I left\nhome.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside0"
 msgid "13061"
@@ -68577,7 +68503,7 @@ msgstr "That trembling again. It's\ngetting worse.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside4"
 msgid "13069"
-msgstr "The women at the meeting\nhouse are keeping vigil.{page_break}Speak softly if\nyou go inside.{end_wait}"
+msgstr "The women have gathered\nin the meeting house.{page_break}They're keeping vigil.\nPlease go in quietly.{end_wait}"
 
 msgctxt "MsgMoonlightLocalOutside4Mind"
 msgid "13070"
@@ -68671,11 +68597,11 @@ msgstr "Nythera"
 
 msgctxt "MsgMoonlightBilibinVisitor"
 msgid "13092"
-msgstr "So this is your sunlit\nworld. No wonder your eyes\nlook like that.{end_wait}"
+msgstr "A girl in red asked\nwhich road you'd taken.{page_break}I followed her here.\nShe was calling your\nname in her sleep.{end_wait}"
 
 msgctxt "MsgMoonlightBilibinVisitorMind"
 msgid "13093"
-msgstr "He had his sword ready.\nWhy didn't he swing?{end_wait}"
+msgstr "The light stings even\nthrough the cloth. How\nfar has that girl gone?{end_wait}"
 
 msgctxt "MsgMoonlightVisitorReturn"
 msgid "13094"
@@ -71120,23 +71046,23 @@ msgstr "Mia's Double"
 
 msgctxt "MsgAshBilibinRecall"
 msgid "13703"
-msgstr "Still dragging them along?\nI thought you'd know\nbetter by now.{end_wait}"
+msgstr "You came after me.\nI knew you would.{end_wait}"
 
 msgctxt "MsgAshBilibinThreat"
 msgid "13704"
-msgstr "What if I hurt them?\nWould you finally look\nat me instead?{end_wait}"
+msgstr "If I burn him, will you\nfinally stop looking\nover your shoulder?{end_wait}"
 
 msgctxt "MsgAshBilibinIsaacBefore"
 msgid "13705"
-msgstr "Stay behind me, everyone.\nI'm not leaving anyone\nwith you.{end_wait}"
+msgstr "Jenna, put that out!\nBoth of you, get back!{end_wait}"
 
 msgctxt "MsgAshBilibinAfter"
 msgid "13706"
-msgstr "You'd bleed for them.\nLet's see what happens\nwhen that isn't enough.{end_wait}"
+msgstr "You'd take a flame meant\nfor him. Would you do\nthe same for me?{end_wait}"
 
 msgctxt "MsgAshBilibinIsaacAfter"
 msgid "13707"
-msgstr "She's gone. Come on.\nWe've got to get to Imil.{end_wait}"
+msgstr "I came all this way for\nyou, Jenna...{end_wait}"
 
 msgctxt "MsgAjaKalayGateRecall"
 msgid "13708"
@@ -71261,7 +71187,7 @@ msgstr "We're not copies of her.{page_break}We each have our own life,\nbut the 
 
 msgctxt "MsgNytheraStoryNight"
 msgid "13738"
-msgstr "The device holds the night\naround us. In daylight, we\nwould disappear.{end_wait}"
+msgstr "The device holds the\nnight over our valley.{page_break}Few of us can endure\nthe sun. Jezera can,\nbut it hurts her.{end_wait}"
 
 msgctxt "MsgNytheraStoryNames"
 msgid "13739"
@@ -71489,7 +71415,7 @@ msgstr "Then we'll tell people\nwhere to look.{end_wait}"
 
 msgctxt "MsgWeyardImilAlexHistory"
 msgid "13795"
-msgstr "Mia looks after us all.\nShe had an apprentice\nonce. Alex.{page_break}He left without a word.\nShe still sets out his cup.{end_wait}"
+msgstr "Alex and Mia are kin.\nThey grew up together\nin the Mercury Clan.{page_break}He left without a word.\nShe still sets out his cup.{end_wait}"
 
 msgctxt "MsgWeyardMercuryAlexIvan"
 msgid "13796"
@@ -73462,23 +73388,23 @@ msgstr "...She knows.{end_wait}"
 
 msgctxt "MsgGomaStop"
 msgid "14283"
-msgstr "That's far enough!{page_break}You've had our cart. You'll\nnot have the rest.{end_wait}"
+msgstr "Stop right there!{page_break}You took our cart. What\nelse do you want?{end_wait}"
 
 msgctxt "MsgGomaGaretCart"
 msgid "14284"
-msgstr "Your cart? We only just\ngot here.{end_wait}"
+msgstr "Cart? We just came out\nof the cave!{end_wait}"
 
 msgctxt "MsgGomaSmiled"
 msgid "14285"
-msgstr "That's what the last ones\ntold us.{end_wait}"
+msgstr "That's where the others\ncame from, too.{end_wait}"
 
 msgctxt "MsgGomaIvanHungry"
 msgid "14286"
-msgstr "{actor_name:1}... they aren't\nbandits. They haven't eaten\nin three days.{end_wait}"
+msgstr "{actor_name:1}, they're starving.\nThree days with nothing\nto eat...{end_wait}"
 
 msgctxt "MsgGomaIvanAfraid"
 msgid "14287"
-msgstr "The old man's thinking of\nhis wife. He's more afraid\nof us than we are of him.{end_wait}"
+msgstr "He keeps thinking about\nhis wife. He's afraid\nhe won't get home.{end_wait}"
 
 msgctxt "MsgGomaAsk"
 msgid "14288"
@@ -73514,7 +73440,7 @@ msgstr "Flour, for Bilibin. There's\nhomes there with nothing\nin the pot.{end_w
 
 msgctxt "MsgGomaGaretSat"
 msgid "14296"
-msgstr "You sat on a pile of flour\nfor three days, starving?{end_wait}"
+msgstr "You had flour all this\ntime? Why didn't you\nuse some of it?{end_wait}"
 
 msgctxt "MsgGomaNotOurs"
 msgid "14297"
@@ -73522,15 +73448,15 @@ msgstr "It's not ours. It belongs\nto Bilibin.{end_wait}"
 
 msgctxt "MsgGomaTell"
 msgid "14298"
-msgstr "We'll take it on from here.\nAnd we'll tell them who\nshared his supper.{end_wait}"
+msgstr "We'll see it through to\ntown. I'll tell them who\ngave up his supper, too.{end_wait}"
 
 msgctxt "MsgGomaMove"
 msgid "14299"
-msgstr "Move aside.\nWe have to get by.{end_wait}"
+msgstr "We didn't take your cart.\nLet us through.{end_wait}"
 
 msgctxt "MsgGomaThrough"
 msgid "14300"
-msgstr "Then you'll have to come\nthrough us, boy.{end_wait}"
+msgstr "I let the last lot past.\nI won't do it again.{end_wait}"
 
 msgctxt "MsgGomaGaretBandits"
 msgid "14301"
@@ -82184,39 +82110,39 @@ msgstr "The Trees"
 
 msgctxt "MsgTalkTrees1"
 msgid "16111"
-msgstr "I leaned on one of those\ntrees. Before we knew.{end_wait}"
+msgstr "I put my hand on one\nof those trees.{end_wait}"
 
 msgctxt "MsgTalkTrees2"
 msgid "16112"
-msgstr "You couldn't have known.{end_wait}"
+msgstr "Back in Kolima?{end_wait}"
 
 msgctxt "MsgTalkTrees3"
 msgid "16113"
-msgstr "What if he felt it?{end_wait}"
+msgstr "I felt something move\nunder the bark. I thought\nit was a beetle.{end_wait}"
 
 msgctxt "MsgTalkTrees4"
 msgid "16114"
-msgstr "They cut Tret first. He\nwas angry.{end_wait}"
+msgstr "You think someone was\ntrying to answer you?{end_wait}"
 
 msgctxt "MsgTalkTrees5"
 msgid "16115"
-msgstr "There were kids in that\nvillage, Ivan.{end_wait}"
+msgstr "I pulled my hand away,\nIvan.{end_wait}"
 
 msgctxt "MsgTalkTrees6"
 msgid "16116"
-msgstr "I know. I'm not saying he\nwas right.{end_wait}"
+msgstr "You went into Tret for\nthem. All the way to\nhis heart.{end_wait}"
 
 msgctxt "MsgTalkTrees7"
 msgid "16117"
-msgstr "The stones that did this\ncame from Mt. Aleph.{end_wait}"
+msgstr "When we get back, show\nme which tree it was.{end_wait}"
 
 msgctxt "MsgTalkTrees8"
 msgid "16118"
-msgstr "And we were there.{end_wait}"
+msgstr "Why?{end_wait}"
 
 msgctxt "MsgTalkTrees9"
 msgid "16119"
-msgstr "Yeah. Let's go find that\nwater.{end_wait}"
+msgstr "We'll wait there with\nthem until they can\ntalk to us again.{end_wait}"
 
 msgctxt "MsgTalkImil"
 msgid "16120"
@@ -86049,3 +85975,47 @@ msgstr "What's that light?{end_wait}"
 msgctxt "MsgCliffVaelenWho"
 msgid "17073"
 msgstr "I don't know. Find\nout who lit it.{end_wait}"
+
+msgctxt "MsgImilSarahGreetsIsaac"
+msgid "17074"
+msgstr "{actor_name:1}! You made it\nthrough the pass.{page_break}Forgive me. This man's\nhalf frozen. I've got\nto get him inside.{end_wait}"
+
+msgctxt "MsgBilibinGaretCalls"
+msgid "17075"
+msgstr "Jenna! It's us!{page_break}Why are you looking at\nme like that?{end_wait}"
+
+msgctxt "MsgBilibinIvanWarns"
+msgid "17076"
+msgstr "{actor_name:1}, listen to me.\nShe's scared we'll take\nyou away from her.{end_wait}"
+
+msgctxt "MsgCaveGaretCalls"
+msgid "17077"
+msgstr "Jenna, it's Garet.\nLet me help you.{page_break}You can tell me what\nthey did. I won't say\na word.{end_wait}"
+
+msgctxt "MsgCaveIvanWarns"
+msgid "17078"
+msgstr "Garet, her hands!\nShe's gathering fire!{end_wait}"
+
+msgctxt "MsgCaveGaretAfter"
+msgid "17079"
+msgstr "She could've burned you\nalive... and you still\ntried to reach her.{end_wait}"
+
+msgctxt "MsgBilibinJezeraQuestion"
+msgid "17080"
+msgstr "Jezera? You followed us?\nWhat about the sunlight?{end_wait}"
+
+msgctxt "MsgBilibinJezeraAnswer"
+msgid "17081"
+msgstr "I traveled by night.{page_break}There's something you\nought to know.{end_wait}"
+
+msgctxt "MsgNytheraVigilOne"
+msgid "17082"
+msgstr "My sister went to the\nfalls three nights ago.\nI keep her place here.{end_wait}"
+
+msgctxt "MsgNytheraVigilTwo"
+msgid "17083"
+msgstr "We take turns listening.\nIf she calls, someone\nwill hear her.{end_wait}"
+
+msgctxt "MsgLaurelSpringHint"
+msgid "17084"
+msgstr "There was a spring in\nImil. Its waters healed\neven the deepest wounds.{page_break}They called it Hermes'\nWater. If any remains,\nbring it to Tret.{page_break}Pour it over his roots.\nPlease hurry.{end_wait}"

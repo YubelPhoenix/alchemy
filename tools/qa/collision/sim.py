@@ -69,11 +69,18 @@ def parse_actors(root, path, array):
     t = Path(root, path).read_text(encoding='utf-8', errors='replace')
     mm = re.search(r'struct\s+ActorTemplate\s+' + re.escape(array) + r'\[\]\s*=\s*\{(.*?)\n\};', t, re.S)
     if not mm: raise SystemExit(f'actor array {array} not found in {path}')
+    # Resolve numeric sign coordinates from the same scene's services.
+    # Unknown expressions still trigger the row-count check below.
+    constants = Path(root, path).with_name('alderwatch_services.inc')
+    body = mm[1]
+    if Path(path).name == 'alderwatch_actor_tables.inc' and constants.exists():
+        for key, value in re.findall(r'^#define (ALDERWATCH_SIGN_[XZ])\s+(-?\d+)\s*$', constants.read_text(), re.M):
+            body = body.replace('PIXELS(' + key + ')', 'PIXELS(' + value + ')')
     out = []
     # Elevation may be a raw integer or PIXELS(n); never drop a template row
     # because its Y coordinate is expressed in fixed-point pixel units.
     elevation = r'(?:-?\d+|PIXELS\(-?\d+\))'
-    for r in re.finditer(r'\{\s*(SPRITE_\w+),\s*(\w+(?:\(\w+\))?),\s*(?:ALDERWATCH_SCRIPT\((\w+)\)|\w+),\s*PIXELS\((-?\d+)\),\s*' + elevation + r',\s*PIXELS\((-?\d+)\)[^}]*\}\s*,?\s*(?:/\*\s*([\w ]+?)\s*\*/)?', mm[1]):
+    for r in re.finditer(r'\{\s*(SPRITE_\w+),\s*(\w+(?:\(\w+\))?),\s*(?:ALDERWATCH_SCRIPT\((\w+)\)|\w+),\s*PIXELS\((-?\d+)\),\s*' + elevation + r',\s*PIXELS\((-?\d+)\)[^}]*\}\s*,?\s*(?:/\*\s*([\w ]+?)\s*\*/)?', body):
         wp = []
         if r[3]:
             rt = re.search(r'static\s+s32\s+' + re.escape(r[3]) + r'\[\]\s*=\s*\{(.*?)\n\};', t, re.S)

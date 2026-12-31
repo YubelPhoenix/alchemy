@@ -87,6 +87,7 @@
 #include "system.h"
 #include "heap_slots.h"
 #include "types.h"
+#include "eventforge_walk.h"
 #include "text/msg_ids.h"
 #include "event_layer.h"
 #include "scene_tables.h"
@@ -576,6 +577,9 @@ static void Imil_SarahEscortTraveler(void) {
   Event_Start();
   Actor_FaceActor(ACTOR_WEYARD_SARAH, ACTOR_WEYARD_TRAVELER, 0);
   Actor_FaceActor(ACTOR_WEYARD_TRAVELER, ACTOR_WEYARD_SARAH, 0);
+  Actor_FaceActor(ACTOR_WEYARD_SARAH, ACTOR_PARTY_LEADER, 0);
+  SARAH_SAYS(ACTOR_WEYARD_SARAH | SPEAKER_WINDOW_ABOVE, MsgImilSarahGreetsIsaac);
+  Actor_FaceActor(ACTOR_WEYARD_SARAH, ACTOR_WEYARD_TRAVELER, 0);
   SARAH_SAYS(ACTOR_WEYARD_SARAH | SPEAKER_WINDOW_ABOVE, MsgWeyardSarahImilRoom);
   Event_SetMessageId(MsgWeyardSarahImilTraveler);
   Event_ShowMessageAndWait(ACTOR_WEYARD_TRAVELER | SPEAKER_WINDOW_ABOVE, 0);
@@ -1375,34 +1379,27 @@ static void Imil_MeetMiaAtOldCouplesHouse(void) {
   Actor_Stop(ACTOR_PARTY_LEADER);
   Actor_Stop(ACTOR_GARET);
   Actor_Stop(ACTOR_IVAN);
+  // Clear the aisle before Mia crosses Garet's old position.
+  {
+    static const struct EventforgeWalk aside[] = {
+      {ACTOR_PARTY_LEADER, 2, 0, 0, 132, 206},
+      {ACTOR_GARET, 2, 0, 0, 127, 222},
+      {ACTOR_IVAN, 2, 0, 0, 114, 238}
+    };
+    EVENTFORGE_WALK(aside);
+  }
   Actor_SetSpeed(ACTOR_MIA, PIXELS(3), PIXELS(3) / 2);
   Actor_GetById(ACTOR_MIA)->timer = 0;
   Actor_SetScript(ACTOR_MIA, gImil_MiaRunOutScript);
   while (Actor_GetById(ACTOR_MIA)->timer == 0) {
     WaitFrames(1);
   }
+  Actor_RefreshSelectorById(ACTOR_MIA);
+  Event_WaitFrames(38);
   // The old woman explains Alex before the party follows Mia.
   Actor_FaceActor(ACTOR_OLD_WOMAN, ACTOR_PARTY_LEADER, 10);
   Event_SetMessageId(MsgWeyardImilAlexHistory);
   FieldEvent_ShowMessageThenWait(ACTOR_OLD_WOMAN, 0, 20);
-  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTH, 0);
-  Actor_FaceDirection(ACTOR_GARET, FACING_SOUTH, 0);
-  Actor_FaceDirection(ACTOR_IVAN, FACING_SOUTH, 10);
-  Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(4), PIXELS(2));
-  Actor_SetSpeed(ACTOR_GARET, PIXELS(4), PIXELS(2));
-  Actor_SetSpeed(ACTOR_IVAN, PIXELS(4), PIXELS(2));
-  Event_PlaySong(SE_JUMP);
-  Actor_GetById(ACTOR_PARTY_LEADER)->steeringFlags &= ~ACTOR_FACES_MOTION;
-  Actor_GetById(ACTOR_GARET)->steeringFlags &= ~ACTOR_FACES_MOTION;
-  Actor_GetById(ACTOR_IVAN)->steeringFlags &= ~ACTOR_FACES_MOTION;
-  Actor_SetDestination(ACTOR_PARTY_LEADER, 132, 206);
-  Actor_SetDestination(ACTOR_GARET, 136, 221);
-  Actor_SetDestination(ACTOR_IVAN, 122, 238);
-  Actor_RefreshSelectorById(ACTOR_MIA);
-  Event_WaitFrames(80);
-  Actor_GetById(ACTOR_PARTY_LEADER)->steeringFlags |= ACTOR_FACES_MOTION;
-  Actor_GetById(ACTOR_GARET)->steeringFlags |= ACTOR_FACES_MOTION;
-  Actor_GetById(ACTOR_IVAN)->steeringFlags |= ACTOR_FACES_MOTION;
   Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(4) / 5, PIXELS(2) / 5);
   Actor_SetSpeed(ACTOR_GARET, PIXELS(4) / 5, PIXELS(2) / 5);
   Actor_SetSpeed(ACTOR_IVAN, PIXELS(4) / 5, PIXELS(2) / 5);

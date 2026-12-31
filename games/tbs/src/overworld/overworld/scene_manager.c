@@ -515,6 +515,12 @@ s32 SceneManager_Run(s32 entrance) {
             !work->revealActive && !GameFlag_GetFar(FLAG_MENU_OPEN) &&
             !gScreenFadeFrames && !gScreenFadeTargetLevel) {
 #if ASHFALL_DAY_NIGHT
+          if (((s16)gSaveBlock.sceneId == (s32)&SceneId_Vale ||
+               (s16)gSaveBlock.sceneId == (s32)&SceneId_ValePlaza ||
+               (s16)gSaveBlock.sceneId == (s32)&SceneId_ValeKradensCottage) &&
+              GameFlag_GetFar(FLAG_SANCTUM_QUEST_ACCEPTED) &&
+              !GameFlag_GetFar(FLAG_VALE_PARTY_LEFT))
+            gSaveBlock.ashfallDayClock = ASHFALL_CLOCK_INITIAL;
           AshfallLighting_Tick(work->mode == ACTOR_SYSTEM_WORLD_MAP,
                                &lastTownLevel);
 #endif

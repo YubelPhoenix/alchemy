@@ -57,6 +57,7 @@
 
 #include "speaker.h"
 #include "flags.h"
+#include "ashfall_day_night.h"
 #include "save_block.h"
 #include "unit/scene/sanctum.h"
 #include "unit/overworld/overworld.h"
@@ -384,6 +385,7 @@ static void Sanctum_ReconsiderQuest(void) {
         Sound_PlaySong(MUS_INN);
         Sound_WaitForSong();
         GameFlag_Set(FLAG_SANCTUM_QUEST_ACCEPTED);
+        gSaveBlock.ashfallDayClock = ASHFALL_CLOCK_INITIAL;
         Import_EventSetExitRequest(SANCTUM_TO_VALE_PLAZA);
       }
     }
@@ -1133,6 +1135,7 @@ static void Sanctum_RequestQuestAcceptance(void) {
     Event_PlaySong(MUS_INN);
     Sound_WaitForSong();
     GameFlag_Set(FLAG_SANCTUM_QUEST_ACCEPTED);
+    gSaveBlock.ashfallDayClock = ASHFALL_CLOCK_INITIAL;
     Import_EventSetExitRequest(SANCTUM_TO_VALE_PLAZA);
   } else {
     Event_WaitFrames(30);

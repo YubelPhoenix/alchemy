@@ -14,14 +14,14 @@ SRC = (ROOT / 'games/tbs/src/scene/alderwatch_events.inc').read_text()
 def test_departure_is_short_and_southbound():
     points = SRC.split('sAlderwatchDeparture[] = {', 1)[1].split('};', 1)[0]
     path = [(int(x), int(z)) for x,z in re.findall(r'\{\s*(\d+),\s*(\d+)\s*\}', points)]
-    assert path == [(20, 16), (20, 26)]
-    assert path[-1][1]*16+8 - 280 == 144
+    assert path == [(15, 23), (15, 30)]
+    assert path[-1][1]*16+8 - 392 == 96
     m = core.Map(ROOT, 'alderwatch/exterior')
-    assert sim.edge(m, 21, 16, 'W')
-    for z in range(16, 26):
-        assert sim.edge(m, 20, z, 'S'), z
+    assert sim.edge(m, 16, 23, 'W')
+    for z in range(23, 30):
+        assert sim.edge(m, 15, z, 'S'), z
     actors = sim.parse_actors(ROOT, 'games/tbs/src/scene/alderwatch_actor_tables.inc', 'sAlderwatchActors')
-    corridor = {(328, 264 + 16*i) for i in range(11)}
+    corridor = {(248, 376 + 16*i) for i in range(8)}
     for actor in actors:
         assert tuple(actor['pixel']) not in corridor
         assert not corridor.intersection(map(tuple,actor['waypoints']))

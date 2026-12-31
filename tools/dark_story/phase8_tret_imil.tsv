@@ -5,16 +5,16 @@
 05280	message	Your curse couldn't\nchange them into trees.\nTheir power stopped it.{end_wait}
 05281	message	What if they can help?\nThe villagers are still\ntrapped under your curse.{end_wait}
 05282	message	Even if Kolima is freed,\nwe're still dying, Tret.\nThat hasn't changed.{end_wait}
-05283	message	Kolima cut into me.\nI remember every blow.{page_break}Let them stand as trees.\nLet them learn what it\nmeans to be helpless.{end_wait}
-05284	message	Please listen, travelers.\nTret and I are dying.{end_wait}
-05285	message	If we wither away,\nthis whole forest\nwill die with us.{end_wait}
-05286	message	Then Kolima dies, too.\nThey will not outlive me,\nLaurel.{end_wait}
-05287	message	Tret once protected\nthis forest. He would\nnever have wished this.{end_wait}
-05288	message	His heart is torn.\nThe anger is all\nthat answers now.{end_wait}
-05289	message	That anger became a curse.\nIt turned Kolima's people\ninto trees.{end_wait}
-05290	message	The kind Tret is still\nsomewhere inside him.\nBut I can't reach him.{end_wait}
-05291	message	Hroom! Kindness did nothing\nwhen their axes fell.{page_break}I won't give them\nanother chance.{end_wait}
-05292	message	There is another side\nto Tret, buried beneath\nhis anger.{page_break}Help him find it.\nIt's the only way\nto break this curse.{end_wait}
+05283	message	I felt the first axe\nbite. Then another.{page_break}Let them stand rooted\nas I did. Let them hear\nthe axe coming.{end_wait}
+05284	message	Listen to his voice.\nCan you hear how faint\nit's grown?{end_wait}
+05285	message	When the last of his\nroots wither, the forest\nwill die with him.{end_wait}
+05286	message	Then let Kolima die with\nus, Laurel.{end_wait}
+05287	message	He used to shelter their\nchildren in his branches.{end_wait}
+05288	message	I've called to him since\nthe stones fell. Only\nhis anger answers me.{end_wait}
+05289	message	It reached all the way\nto Kolima. Every man,\nwoman and child...{end_wait}
+05290	message	Somewhere inside him,\nthe Tret I knew is still\nalive.{end_wait}
+05291	message	I sheltered them, Laurel!\nAnd they came back with\naxes!{end_wait}
+05292	message	Go inside the tree.\nFind the heart of him.{page_break}If he can hear you, he\nmay yet lift the curse.{end_wait}
 05293	message	Please don't leave him.\nIf he dies, Kolima\nwill never be free.{end_wait}
 05294	message	Go deep into the forest.\nFind Tret while you can.{end_wait}
 05295	message	Enough, Laurel.\nNo human can be trusted.{page_break}I'd sooner die\nthan put my life\nin their hands.{end_wait}
@@ -31,8 +31,8 @@
 05335	message	Thank you. I couldn't bear\nto die as that thing.{end_wait}
 05336	message	My roots are failing.\nThere's little time left.{page_break}Go. I'll remember\nwhat you did for me.{end_wait}
 05340	message	Do you still need\nmy help?{end_now}
-05344	message	Then I must free them.\nThey won't die\nfor my anger.{end_wait}
-05345	message	I can't reach them.\nMy strength won't carry\nthat far anymore.{end_wait}
+05344	message	I must set them free.\nThey've suffered enough.{end_wait}
+05345	message	My roots... I can't\nfeel them beyond the\nedge of the forest.{end_wait}
 05361	message	Your branches are moving.\nThe forest is healing!{end_wait}
 05419	message	Fair warning: there's a\nbad sickness going around.{page_break}Keep your hood up and\nyour hands clean.{end_wait}
 05420	message	I don't know you. Are\nyou sure you're not\nlying to me?{end_wait}
