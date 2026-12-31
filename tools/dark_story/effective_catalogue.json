@@ -10,10 +10,7 @@
     "04288": {
       "context": "message",
       "tsv": "You said you'd free\\n{actor_name:6} once we hand over\\nthe Elemental Stars.{page_break}You promised.{end_wait}",
-      "effective": "You said our friends\\nwould be safe if we\\nhanded over the Stars.{page_break}You promised.{end_wait}",
-      "removed_runtime_tokens": [
-        "{actor_name:6}"
-      ]
+      "effective": "You said you'd let\\n{actor_name:6} go if we gave\\nyou the Elemental Stars.{page_break}You promised!{end_wait}"
     },
     "09992": {
       "context": "message",
@@ -1777,7 +1774,10 @@
     "03685": {
       "context": "MsgValeBigBoyWhy",
       "tsv": "I'm frightened too,\\n{actor_name:1}. But I need you to\\nget to the plaza alone.{end_now}",
-      "effective": "I'm frightened too,\\n{actor_name:1}. But I need you\\nto reach the plaza alone.{end_now}"
+      "effective": "I know it's scary, but\\nyou're a big boy now.\\nCan you go without me?{end_now}",
+      "removed_runtime_tokens": [
+        "{actor_name:1}"
+      ]
     },
     "03693": {
       "context": "message",
@@ -1787,12 +1787,12 @@
     "03700": {
       "context": "MsgValeHey",
       "tsv": "Hey! {actor_name:1}!\\nThank God it's you!{end_wait}",
-      "effective": "Hey! {actor_name:1}!\\nThank the gods it's you!{end_wait}"
+      "effective": "Hey! {actor_name:1}! Am\\nI glad to see you!{end_wait}"
     },
     "03879": {
       "context": "MsgValeAsStubbornAsYourFather",
       "tsv": "You're as stubborn as your\\nfather was. God help me.{end_wait}",
-      "effective": "You're as stubborn as\\nyour father was.\\nGods help me.{end_wait}"
+      "effective": "You're as stubborn\\nas your father was!{end_wait}"
     },
     "03913": {
       "context": "message",
@@ -1807,17 +1807,17 @@
     "04168": {
       "context": "MsgSolSanctumKradenTheElementsAreThe",
       "tsv": "As I've taught you,\\nthe four elements form\\nthe basis of all matter.{end_wait}",
-      "effective": "Here, the four elements\\nare gathered in one place.{end_wait}"
+      "effective": "I've told you all this\\nmany times. Everything\\ncomes from the elements.{end_wait}"
     },
     "04206": {
       "context": "message",
       "tsv": "Bags? What are they for?{end_wait}",
-      "effective": "Those bags you brought?\\nCan they hold the Stars?{end_wait}"
+      "effective": "What are those bags for?{end_wait}"
     },
     "04377": {
       "context": "MsgSolSanctumFloatingEyeThing",
       "tsv": "Did that floating eye\\nthing just save us?{end_now}",
-      "effective": "Did the Wise One really\\njust save us?{end_now}"
+      "effective": "Did that floating\\neye just save us?{end_now}"
     },
     "06180": {
       "context": "MsgSanctumWhenYouStayInXianFor",
@@ -2653,6 +2653,3253 @@
       "context": "message",
       "tsv": "Brand",
       "effective": "Singe"
+    },
+    "03667": {
+      "context": "message",
+      "tsv": "Come on, sweetheart.\\nI need you to wake up.{end_wait}",
+      "effective": "Please, sweetheart,\\nyou have to wake up!{end_wait}"
+    },
+    "03668": {
+      "context": "message",
+      "tsv": "The boulder on Mt. Aleph\\nis about to fall!\\nWe have to get outside.{end_wait}",
+      "effective": "The boulder on Mt. Aleph\\nis about to fall! We\\nhave to get out of here.{end_wait}"
+    },
+    "03672": {
+      "context": "message",
+      "tsv": "Do you have everything\\nyou need? Think fast.{end_now}",
+      "effective": "Do you have everything\\nyou want to bring?{end_now}"
+    },
+    "03673": {
+      "context": "message",
+      "tsv": "There's no time. Leave it.\\nWe can replace it later.\\nCome with me.{end_wait}",
+      "effective": "I'm sorry, but there's no\\ntime to go back for it.\\nWe have to leave now.{end_wait}"
+    },
+    "03674": {
+      "context": "message",
+      "tsv": "Good. Leave it behind,\\n{actor_name:1}. Stay close to me.{end_wait}",
+      "effective": "That's my boy. Things\\ncan be replaced,\\n{actor_name:1}. You can't.{end_wait}"
+    },
+    "03675": {
+      "context": "MsgValeDoraHurryBoulder",
+      "tsv": "{actor_name:1}, Dora, hurry!\\nThe Boulder's going to\\ndrop any second!{end_wait}",
+      "effective": "{actor_name:1}, Dora, hurry!\\nThat boulder could\\ncome down any second!{end_wait}"
+    },
+    "03676": {
+      "context": "MsgValeKyleAbleStop",
+      "tsv": "Kyle, can they hold it?{end_wait}",
+      "effective": "Kyle, can they stop it?{end_wait}"
+    },
+    "03677": {
+      "context": "message",
+      "tsv": "Not for long. Go. Now.{end_wait}",
+      "effective": "I don't think so. They\\ncan only slow it down.{end_wait}"
+    },
+    "03678": {
+      "context": "message",
+      "tsv": "Get to the plaza, both of\\nyou. I'll catch up.{end_wait}",
+      "effective": "You two head for the\\nplaza. I'll catch up\\nwith you there.{end_wait}"
+    },
+    "03679": {
+      "context": "message",
+      "tsv": "You're coming too,\\nright?{end_wait}",
+      "effective": "You're not coming with us?{end_wait}"
+    },
+    "03680": {
+      "context": "message",
+      "tsv": "Not yet. People are still\\ntrapped in their homes.{end_wait}",
+      "effective": "I can't yet. There are\\nstill people stuck in\\ntheir houses.{end_wait}"
+    },
+    "03681": {
+      "context": "message",
+      "tsv": "Then let me help!\\nI'm not leaving you!{end_wait}",
+      "effective": "Then let me help you, Kyle!{end_wait}"
+    },
+    "03682": {
+      "context": "message",
+      "tsv": "No. It's too dangerous.\\nDora, please. Take care\\nof {actor_name:1}.{end_wait}",
+      "effective": "It's too dangerous.\\nPlease, Dora, just\\nlook after {actor_name:1}.{end_wait}"
+    },
+    "03683": {
+      "context": "message",
+      "tsv": "{actor_name:1} knows the way.\\nHe can reach the plaza.\\nI'll be right behind him.{end_wait}",
+      "effective": "{actor_name:1} is old enough to\\nget to the plaza by\\nhimself. He knows the way.{end_wait}"
+    },
+    "03684": {
+      "context": "message",
+      "tsv": "You know the way,\\n{actor_name:1}. Don't you?{end_now}",
+      "effective": "You can find it on your\\nown, can't you, {actor_name:1}?{end_now}"
+    },
+    "03686": {
+      "context": "MsgValeKnowWayGo",
+      "tsv": "Follow the road south.\\nStay clear of the cliffs.\\nGo straight to the plaza.{end_wait}",
+      "effective": "Just follow the road south\\nand you'll come to the\\nplaza. Please be careful!{end_wait}"
+    },
+    "03687": {
+      "context": "MsgValeHuh",
+      "tsv": "Huh? {actor_name:1}?\\nWhat are you doing here?{end_wait}",
+      "effective": "Huh? {actor_name:1}? What\\nare you doing here?{end_wait}"
+    },
+    "03689": {
+      "context": "message",
+      "tsv": "Sorry I shoved you. I've\\njust got to get out of\\nhere. Now.{end_wait}",
+      "effective": "Sorry I shoved you. I just\\nwant to get out of here.{end_wait}"
+    },
+    "03690": {
+      "context": "message",
+      "tsv": "Get out of the doorway!\\nI can't stay here!{end_wait}",
+      "effective": "This is no time to play\\naround! Move, boy!{end_wait}"
+    },
+    "03691": {
+      "context": "message",
+      "tsv": "We need to reach the plaza.\\nBefore the path is gone.{end_wait}",
+      "effective": "Well, we'd better get\\nto the plaza before\\nthe boulder does.{end_wait}"
+    },
+    "03694": {
+      "context": "MsgValeWantDumpStuff",
+      "tsv": "But everything I own\\nis in this chest!",
+      "effective": "What? You want me to leave\\nall my stuff behind?"
+    },
+    "03696": {
+      "context": "MsgValeKnowRightOk",
+      "tsv": "All right. Leave it.\\nI'm coming with you.{end_wait}",
+      "effective": "You're right. Forget\\nthe chest! Let's get\\nout of here!{end_wait}"
+    },
+    "03697": {
+      "context": "MsgValeDontLeaveMeHere",
+      "tsv": "Wait, {actor_name:1}!\\nDon't go without me.{end_now}",
+      "effective": "Hey, {actor_name:1}! You're\\nnot going to leave me\\nhere, are you?{end_now}"
+    },
+    "03699": {
+      "context": "message",
+      "tsv": "...Yeah. You're right.\\nIt's only stuff. Let's go.{end_wait}",
+      "effective": "Okay, okay, you're right.\\nIt's only stuff. Let's go!{end_wait}"
+    },
+    "03703": {
+      "context": "message",
+      "tsv": "Hmph. It's not like you to\\nget caught off guard,\\n{actor_name:1}.{end_wait}",
+      "effective": "You, late? That's not like\\nyou, {actor_name:1}. I thought\\nI'd be the last one out.{end_wait}"
+    },
+    "03704": {
+      "context": "message",
+      "tsv": "Oh. You saw the elders go\\nto help the others?\\nGods keep them.{end_wait}",
+      "effective": "Oh, you were watching\\nthe elders go off to\\nhelp. I saw them too.{end_wait}"
+    },
+    "03705": {
+      "context": "message",
+      "tsv": "Thank goodness. Stay with\\nme. I don't want to be\\nalone out there.{end_wait}",
+      "effective": "I'm glad you're\\nhere. I didn't want\\nto go by myself.{end_wait}"
+    },
+    "03706": {
+      "context": "message",
+      "tsv": "Everyone is heading south\\nto the plaza. If it holds,\\nthat's where we'll be safe.{end_wait}",
+      "effective": "Everybody's going to the\\nplaza, down at the south\\nend of the village.{end_wait}"
+    },
+    "03707": {
+      "context": "MsgValeNorthLeadsToMtAleph",
+      "tsv": "Not north. The Boulder is\\ncoming down from that\\nway.{end_wait}",
+      "effective": "We can't go north. That's\\nwhere the boulder is!{end_wait}"
+    },
+    "03708": {
+      "context": "message",
+      "tsv": "The plaza's that way.\\nSouth. Come on.{end_wait}",
+      "effective": "The plaza is that way.\\nWe have to go south.{end_wait}"
+    },
+    "03710": {
+      "context": "message",
+      "tsv": "Then we find another way.\\nFast.{end_wait}",
+      "effective": "Then we'll have to find\\nanother way around.{end_wait}"
+    },
+    "03711": {
+      "context": "MsgValeTheBoulderIsFalling",
+      "tsv": "{text_effect:4}The Boulder! It's\\nfalling! Run! Run!{end_wait}",
+      "effective": "{text_effect:4}Aaah! The boulder's\\nfalling! Run!{end_wait}"
+    },
+    "03713": {
+      "context": "message",
+      "tsv": "If our Psynergy gives out,\\nthe whole village is lost!{end_wait}",
+      "effective": "If our Psynergy runs\\nout, it'll flatten\\nthe whole village!{end_wait}"
+    },
+    "03714": {
+      "context": "message",
+      "tsv": "{text_effect:4}Hold... hold on! Until\\nthe last of them is safe!{end_wait}",
+      "effective": "{text_effect:4}We have to hold it\\nuntil everyone is out!{end_wait}"
+    },
+    "03715": {
+      "context": "message",
+      "tsv": "Hurry, boys! Run!!!\\nDon't look back!{end_wait}",
+      "effective": "Keep running, boys!\\nYou're almost there!{end_wait}"
+    },
+    "03716": {
+      "context": "message",
+      "tsv": "Run, {actor_name:1}!\\nIt's right behind us!{end_wait}",
+      "effective": "Come on, {actor_name:1}, run!\\nIt's right behind us!{end_wait}"
+    },
+    "03717": {
+      "context": "MsgValeRockslideDestroyedFence",
+      "tsv": "The rockslide... it took\\nthe fence. The monsters\\nare getting in...{end_wait}",
+      "effective": "A rockslide broke the\\nfence, and now there are\\nmonsters everywhere...{end_wait}"
+    },
+    "03718": {
+      "context": "message",
+      "tsv": "I'm hurt... badly. Do you\\nthink I'm going to die?{end_now}",
+      "effective": "They got me pretty bad...\\nAm I going to die?{end_now}"
+    },
+    "03719": {
+      "context": "message",
+      "tsv": "I knew it... Leave me.\\nSave yourselves...{end_wait}",
+      "effective": "I knew it. You boys\\ngo on without me...{end_wait}"
+    },
+    "03720": {
+      "context": "message",
+      "tsv": "Gods... you're really\\nleaving me here. For the\\nmonsters to...{end_wait}",
+      "effective": "So you're just going\\nto leave me here for\\nthe monsters...{end_wait}"
+    },
+    "03721": {
+      "context": "message",
+      "tsv": "Wait... that's strange...\\nI'm not even hurt!{end_wait}",
+      "effective": "Wait a minute...\\nI'm not even hurt!{end_wait}"
+    },
+    "03722": {
+      "context": "message",
+      "tsv": "But the monsters are real.\\nBe careful. Please.{end_wait}",
+      "effective": "I wasn't kidding about\\nthe monsters, though.{page_break}Watch out for them on\\nyour way to the plaza!{end_wait}"
+    },
+    "03723": {
+      "context": "MsgValeSaveYourselves",
+      "tsv": "I knew it... Leave me.\\nSave yourselves...{end_wait}",
+      "effective": "I knew it. You boys\\ngo on without me...{end_wait}"
+    },
+    "03724": {
+      "context": "MsgValeNoBrother",
+      "tsv": "Oh no... my brother!\\n{actor_name:5}!{end_wait}",
+      "effective": "Oh no! {actor_name:5}!\\nThat's my brother!{end_wait}"
+    },
+    "03725": {
+      "context": "message",
+      "tsv": "Hang on, {actor_name:5}!\\nPlease, hang on!{end_wait}",
+      "effective": "Hang on, {actor_name:5}!\\nDon't let go!{end_wait}"
+    },
+    "03726": {
+      "context": "message",
+      "tsv": "We can still reach\\n{actor_name:5}. There has to\\nbe a way.{end_wait}",
+      "effective": "He'll be all right! We'll\\nfind a way to get him out.{end_wait}",
+      "removed_runtime_tokens": [
+        "{actor_name:5}"
+      ]
+    },
+    "03728": {
+      "context": "message",
+      "tsv": "The rope won't reach.\\nWe need Psynergy. Do you\\nhave any left?{end_wait}",
+      "effective": "The rope is too short.\\nWe'll have to use Psynergy.\\nDo you have any left?{end_wait}"
+    },
+    "03729": {
+      "context": "message",
+      "tsv": "I've nothing left. Kyle?\\nPlease. Tell me you can.{end_wait}",
+      "effective": "No, I used all of mine.\\nWhat about you, Kyle?{end_wait}"
+    },
+    "03730": {
+      "context": "message",
+      "tsv": "I'm drained. I spent it\\nall getting people out...\\nI'm sorry.{end_wait}",
+      "effective": "Mine's gone too. I\\nused it getting people\\nout of their houses.{end_wait}"
+    },
+    "03731": {
+      "context": "message",
+      "tsv": "We need help. Someone...\\nanyone with Psynergy.{end_wait}",
+      "effective": "Then we have to go and find\\nsomeone who has some left.{end_wait}"
+    },
+    "03732": {
+      "context": "message",
+      "tsv": "How long can {actor_name:5}\\nhold on? Look at the\\ncurrent...{end_wait}",
+      "effective": "Can {actor_name:5} hold\\non for that long?{end_wait}"
+    },
+    "03734": {
+      "context": "message",
+      "tsv": "Then get help. Be quick!\\nEvery second counts!{end_wait}",
+      "effective": "Then go and get help,\\nand please hurry!{end_wait}"
+    },
+    "03735": {
+      "context": "message",
+      "tsv": "{actor_name:6}, go with them.\\nPlease. I'll stay here.{end_wait}",
+      "effective": "{actor_name:6}, will you go\\nwith them? We'll stay\\nwith your brother.{end_wait}"
+    },
+    "03736": {
+      "context": "message",
+      "tsv": "Find someone. Please.\\nDon't come back alone.{end_wait}",
+      "effective": "You can find somebody\\nto help us, can't you?{end_wait}"
+    },
+    "03738": {
+      "context": "message",
+      "tsv": "All right. Let's go.{end_wait}",
+      "effective": "All right. Let's go!{end_wait}"
+    },
+    "03739": {
+      "context": "MsgValeGoLookNorth",
+      "tsv": "I'll check the north path.\\nGet to the plaza.\\nDon't follow me.{end_wait}",
+      "effective": "I'll try the north side\\nof the village. You go\\nto the plaza, all right?{end_wait}"
+    },
+    "03740": {
+      "context": "message",
+      "tsv": "Yes, ma'am. Anyone with\\nPsynergy left. Anyone\\nat all.{end_wait}",
+      "effective": "Yes, ma'am. Anyone who\\nhas Psynergy left, right?{end_wait}"
+    },
+    "03742": {
+      "context": "message",
+      "tsv": "You saw it, didn't you?\\nYou saw what happened.{end_now}",
+      "effective": "Did you see what happened?{end_now}"
+    },
+    "03743": {
+      "context": "message",
+      "tsv": "I have to find help.\\n{actor_name:5} is still in\\nthe river!{end_wait}",
+      "effective": "I have to find help\\nbefore {actor_name:5} drowns!{end_wait}"
+    },
+    "03744": {
+      "context": "message",
+      "tsv": "{actor_name:5} fell in the river.\\nI need someone with\\nPsynergy. Please!{end_wait}",
+      "effective": "{actor_name:5} fell in the river.{page_break}I'm looking for someone\\nwith enough Psynergy to\\npull him out.{end_wait}"
+    },
+    "03745": {
+      "context": "MsgValeDontSupposeTwo",
+      "tsv": "Could you boys help?\\nMy Psynergy is almost\\ngone.{end_now}",
+      "effective": "I don't suppose you\\nboys could help?{end_now}"
+    },
+    "03746": {
+      "context": "message",
+      "tsv": "{actor_name:6} went to the plaza\\nfor help. Go to her.{end_wait}",
+      "effective": "{actor_name:6} went to the\\nplaza to find help.\\nWould you go with her?{end_wait}"
+    },
+    "03747": {
+      "context": "message",
+      "tsv": "You don't have to help.\\nJust get yourselves to the\\nplaza and stay alive.{end_wait}",
+      "effective": "You don't have to if you're\\nscared. Just get to the\\nplaza, where it's safe.{end_wait}"
+    },
+    "03748": {
+      "context": "MsgValeOh",
+      "tsv": "Oh, {actor_name:1}... thank\\ngoodness. Thank goodness.{end_wait}",
+      "effective": "Oh, {actor_name:1}... I'm so\\nglad you're all right.{end_wait}"
+    },
+    "03749": {
+      "context": "MsgValeTwoDontEnough",
+      "tsv": "We need more Psynergy\\nto save {actor_name:5}. Run to\\nthe plaza for help.{end_wait}",
+      "effective": "You two don't have enough\\nPsynergy to pull him out.{page_break}Please go and find\\nsomeone who does.{end_wait}",
+      "removed_runtime_tokens": [
+        "{actor_name:5}"
+      ]
+    },
+    "03750": {
+      "context": "MsgValeHangOnFelixHelpIsOn",
+      "tsv": "{actor_name:5}, look at me!\\nHelp is coming.\\nKeep holding on!{end_wait}",
+      "effective": "Hang on, {actor_name:5}!\\nThey've gone to get help!{end_wait}"
+    },
+    "03751": {
+      "context": "MsgValeDontLetGoFelix",
+      "tsv": "Hold on, {actor_name:5}!\\nWe're still here!{end_wait}",
+      "effective": "Don't let go, {actor_name:5}!\\nWe're right here!{end_wait}"
+    },
+    "03753": {
+      "context": "message",
+      "tsv": "Ten years ago, I'd have\\nhelped. Now I'm just an\\nold woman. Forgive me.{end_wait}",
+      "effective": "If I were ten years\\nyounger, I'd help. I'm\\ntoo old for it now.{end_wait}"
+    },
+    "03754": {
+      "context": "message",
+      "tsv": "I thought not. Psynergy\\nbelongs to the young and\\nstrong. Not to me.{end_wait}",
+      "effective": "I thought not. You have\\nto be young and strong\\nto use Psynergy.{end_wait}"
+    },
+    "03755": {
+      "context": "MsgValeOldWomanCannotUsePsynergy",
+      "tsv": "You want an old woman to\\nuse Psynergy now?{page_break}Don't ask the impossible.{end_wait}",
+      "effective": "You want an old woman\\nlike me to use Psynergy?{page_break}You might as well\\nask me to fly!{end_wait}"
+    },
+    "03756": {
+      "context": "MsgValeExhaustedFromFallingRocks",
+      "tsv": "{text_effect:4}Ohhh... I'm spent.{page_break}I used everything I had\\nturning rocks aside...\\nIt wasn't enough.{end_wait}",
+      "effective": "{text_effect:4}Ohhh... I'm worn out.{page_break}I used up all my\\nPsynergy knocking\\nrocks out of the way.{end_wait}"
+    },
+    "03757": {
+      "context": "MsgValeFelixFellInRiver",
+      "tsv": "Oh no. Little {actor_name:5} fell\\nin the river?{page_break}That's why {actor_name:6} looked\\nso frightened...{end_wait}",
+      "effective": "Little {actor_name:5}\\nfell in the river?{page_break}So that's why {actor_name:6}\\nlooked so upset.{end_wait}"
+    },
+    "03758": {
+      "context": "MsgValeIHaveSomePsynergyLeft",
+      "tsv": "I have a little Psynergy\\nleft. Not much. Enough\\nto try.{end_wait}",
+      "effective": "I've got a little Psynergy\\nleft. Watch this!{end_wait}"
+    },
+    "03760": {
+      "context": "MsgValeWentOffWay",
+      "tsv": "{actor_name:6} went that way!\\nShe was crying.{end_wait}",
+      "effective": "{actor_name:6} ran off that\\nway. She was crying.{end_wait}"
+    },
+    "03761": {
+      "context": "MsgValeSureHelp",
+      "tsv": "Please... help {actor_name:5}.{end_wait}",
+      "effective": "Please help {actor_name:5}.{end_wait}"
+    },
+    "03763": {
+      "context": "message",
+      "tsv": "What? It's coming down on\\nthe village? The elders are\\nholding it back?{page_break}They're the strongest\\nAdepts we have. If they\\nfail... Gods.{end_wait}",
+      "effective": "It's falling on the\\nvillage, and the elders\\nare holding it back?{page_break}They're the strongest\\nAdepts we have. If they\\ncan't do it, no one can.{end_wait}"
+    },
+    "03764": {
+      "context": "message",
+      "tsv": "They always said it would\\nfall someday.{page_break}I knew a storm like this\\nwould shake it loose.{end_wait}",
+      "effective": "People always said that\\nboulder would fall someday.{page_break}I just knew a storm\\nlike this would do it.{end_wait}"
+    },
+    "03765": {
+      "context": "message",
+      "tsv": "{actor_name:6} begged me to help\\n{actor_name:5}.{page_break}I would, if it didn't take\\nPsynergy. I'm so sorry.{end_wait}",
+      "effective": "{actor_name:6} asked me\\nto help {actor_name:5}.{page_break}I don't have any Psynergy.\\nIf I did, I'd go right now.{end_wait}"
+    },
+    "03766": {
+      "context": "MsgValeGoAidElders",
+      "tsv": "Go to the elders! They\\ncan't hold the Boulder\\nmuch longer!{end_wait}",
+      "effective": "Go and help the elders!\\nThey can't hold that\\nboulder much longer.{end_wait}"
+    },
+    "03767": {
+      "context": "message",
+      "tsv": "We can't let the Boulder\\nbury Vale. We can't.{end_wait}",
+      "effective": "If that boulder gets\\npast them, there won't\\nbe a village anymore.{end_wait}"
+    },
+    "03768": {
+      "context": "message",
+      "tsv": "Let's help the elders.\\nNow.{end_wait}",
+      "effective": "Let's go help the elders.{end_wait}"
+    },
+    "03769": {
+      "context": "message",
+      "tsv": "Stay together, boys.\\nHurry, but watch\\nwhere you step.{end_wait}",
+      "effective": "We're counting on\\nyou, boys. Watch\\nyour step out there.{end_wait}"
+    },
+    "03771": {
+      "context": "message",
+      "tsv": "{actor_name:2}, {actor_name:1}...\\nyou came to help me?{end_wait}",
+      "effective": "{actor_name:2}, {actor_name:1}...\\nDid you come to help me?{end_wait}"
+    },
+    "03773": {
+      "context": "message",
+      "tsv": "Whatever the reason, I\\nneed you two to help\\n{actor_name:6}.{end_wait}",
+      "effective": "Either way, I want you\\ntwo to go with {actor_name:6}.{end_wait}"
+    },
+    "03774": {
+      "context": "message",
+      "tsv": "Good boys. {actor_name:6} could\\nuse your help.{end_wait}",
+      "effective": "Good boys! She\\ncould use the help.{end_wait}",
+      "removed_runtime_tokens": [
+        "{actor_name:6}"
+      ]
+    },
+    "03775": {
+      "context": "message",
+      "tsv": "There. I'm charged. Let's\\ngo.{end_wait}",
+      "effective": "There! I'm all charged up!{end_wait}"
+    },
+    "03776": {
+      "context": "message",
+      "tsv": "How are you holding up?\\nIs your Psynergy back?{end_wait}",
+      "effective": "How do you feel? Is\\nyour Psynergy back?{end_wait}"
+    },
+    "03777": {
+      "context": "message",
+      "tsv": "Enough for {actor_name:5}. The\\nPsynergy Stone helped.{end_wait}",
+      "effective": "I've got enough to\\nsave {actor_name:5}, thanks\\nto the Psynergy Stone.{end_wait}"
+    },
+    "03778": {
+      "context": "message",
+      "tsv": "Good. {actor_name:6}, you heard\\nhim. Run. Hurry!{end_wait}",
+      "effective": "You heard him, {actor_name:6}.\\nNow hurry back!{end_wait}"
+    },
+    "03779": {
+      "context": "message",
+      "tsv": "The path may be blocked.\\nYou two know the way.\\nShow them.{end_wait}",
+      "effective": "There may be rocks\\nin the way by now.{page_break}You two know the path, so\\nshow them how to get there.{end_wait}"
+    },
+    "03781": {
+      "context": "MsgValeRaceAgainstTime",
+      "tsv": "Every second counts!\\nHurry, boys!{end_wait}",
+      "effective": "Hurry, boys! There\\nisn't much time!{end_wait}"
+    },
+    "03782": {
+      "context": "MsgValeMomDadBack",
+      "tsv": "Mom! Dad!{pause_20_skippable} We're back!\\nPlease... answer me!{end_wait}",
+      "effective": "Mom! Dad! We're back!{end_wait}"
+    },
+    "03783": {
+      "context": "message",
+      "tsv": "...{actor_name:6}? Is that\\nyou?{end_wait}",
+      "effective": "{actor_name:6}? Is that you?{end_wait}"
+    },
+    "03785": {
+      "context": "message",
+      "tsv": "I couldn't find anyone who\\ncould help.{page_break}...What about you? Did\\nyou find someone?{end_wait}",
+      "effective": "I couldn't find anyone\\nwho could help.{page_break}Did you have any luck?{end_wait}"
+    },
+    "03786": {
+      "context": "message",
+      "tsv": "You're in time. Barely.{end_wait}",
+      "effective": "You made it just in time.{end_wait}"
+    },
+    "03787": {
+      "context": "message",
+      "tsv": "Then my brother's still...\\nhe's still alive?{end_wait}",
+      "effective": "Then my brother is still...{end_wait}"
+    },
+    "03788": {
+      "context": "message",
+      "tsv": "{actor_name:5} is alive.{pause_20_skippable}\\nHe's hanging on.{end_wait}",
+      "effective": "He's all right. He's\\nstill hanging on.{end_wait}",
+      "removed_runtime_tokens": [
+        "{actor_name:5}"
+      ]
+    },
+    "03789": {
+      "context": "message",
+      "tsv": "Come down here! Help us\\nsave {actor_name:5}!{end_wait}",
+      "effective": "Come down here, and\\nwe can get him out!{end_wait}",
+      "removed_runtime_tokens": [
+        "{actor_name:5}"
+      ]
+    },
+    "03790": {
+      "context": "MsgValeNoItCantBeKyleIt",
+      "tsv": "No...{pause_20_skippable} Kyle...\\nPlease... come back...{end_wait}",
+      "effective": "No... Kyle... This\\ncan't be happening...{end_wait}"
+    },
+    "03791": {
+      "context": "MsgValeMomDadFelixPleaseDontLeave",
+      "tsv": "Mom... Dad...{pause_20_skippable} {actor_name:5}...{pause_20_skippable}{pause_20_skippable}\\nPlease...{pause_20_skippable} answer me...{end_wait}",
+      "effective": "Mom... Dad... {actor_name:5}...\\nDon't leave me all alone...{end_wait}"
+    },
+    "03792": {
+      "context": "MsgValeBoulderNeedGet",
+      "tsv": "{actor_name:1}... the Boulder...\\nIf we don't get help,\\neveryone drowns...{end_wait}",
+      "effective": "{actor_name:1}, the boulder hit\\nthem... If we don't get\\nhelp, they'll all drown!{end_wait}"
+    },
+    "03793": {
+      "context": "MsgValeIllGo",
+      "tsv": "{text_effect:4}Oh...{pause_20_skippable} oh gods...{pause_20_skippable} I'll go.\\nI'll go!{end_wait}",
+      "effective": "{text_effect:4}Oh... Oh no...\\nI... I'll go!{end_wait}"
+    },
+    "03794": {
+      "context": "MsgValeICantMoveGetHelp",
+      "tsv": "{text_effect:4}It's no use.{pause_20_skippable} I can't\\nmove...{pause_20_skippable}{pause_20_skippable} {actor_name:1}, please!\\nGet help!{end_wait}",
+      "effective": "{text_effect:4}I can't... My legs\\nwon't move... {actor_name:1},\\nplease go get help!{end_wait}"
+    },
+    "03796": {
+      "context": "message",
+      "tsv": "I can't let him go alone...\\nI won't.{end_wait}",
+      "effective": "I can't let him\\ngo by himself.{end_wait}"
+    },
+    "03797": {
+      "context": "message",
+      "tsv": "I'm scared too.\\nBut I won't leave him.{end_wait}",
+      "effective": "I'm scared too, you\\nknow. But we have\\nto stick together.{end_wait}"
+    },
+    "03798": {
+      "context": "MsgValeOnlyTwoSurvived",
+      "tsv": "Only two of us escaped.\\nThe others never made\\nit out of the Sanctum.{end_wait}",
+      "effective": "So only the two of\\nus made it out.{end_wait}"
+    },
+    "03799": {
+      "context": "message",
+      "tsv": "We underestimated the\\ndefenses inside Sol\\nSanctum.{end_wait}",
+      "effective": "Who could have known\\nSol Sanctum would\\nfight back like that?{end_wait}"
+    },
+    "03800": {
+      "context": "message",
+      "tsv": "We barely escaped\\nwith our lives.{end_wait}",
+      "effective": "We're lucky that even\\ntwo of us lived.{end_wait}"
+    },
+    "03801": {
+      "context": "message",
+      "tsv": "That switch set off\\na trap. We should have\\nseen it coming.{end_wait}",
+      "effective": "It was that switch. It\\nmust have been a trap.{end_wait}"
+    },
+    "03802": {
+      "context": "message",
+      "tsv": "Could a trap inside\\nthe Sanctum really have\\ncaused this storm?{end_wait}",
+      "effective": "But for a trap to bring\\non a storm like this...{end_wait}"
+    },
+    "03803": {
+      "context": "message",
+      "tsv": "That's the power of\\nAlchemy. We were fools\\nto take it lightly.{end_wait}",
+      "effective": "That's what Alchemy\\ncan do. Now we've seen\\nit for ourselves.{end_wait}"
+    },
+    "03804": {
+      "context": "message",
+      "tsv": "We must understand the\\nSanctum's defenses before\\nwe attempt this again.{end_wait}",
+      "effective": "We'll have to learn\\nhow the sanctum works\\nbefore we try again.{end_wait}"
+    },
+    "03805": {
+      "context": "message",
+      "tsv": "And next time, we can't\\nafford to fail.{end_wait}",
+      "effective": "And next time,\\nwe won't fail.{end_wait}"
+    },
+    "03807": {
+      "context": "message",
+      "tsv": "You were listening to us,\\njust now...\\nweren't you?{end_now}",
+      "effective": "You were listening to us\\njust now, weren't you?{end_now}"
+    },
+    "03809": {
+      "context": "message",
+      "tsv": "{actor_name:1}... they look\\nfrightening.{page_break}Are you sure you should\\ntalk to them?{end_wait}",
+      "effective": "{actor_name:1}, they look scary.{page_break}Are you sure you\\nshould talk to them?{end_wait}"
+    },
+    "03810": {
+      "context": "message",
+      "tsv": "You must forget what you\\nheard tonight. All of it.{end_wait}",
+      "effective": "You need to forget\\neverything you heard.{end_wait}"
+    },
+    "03811": {
+      "context": "message",
+      "tsv": "You heard too much.\\nWe can't let you leave.{end_wait}",
+      "effective": "Don't worry. We'll\\nhelp you forget!{end_wait}"
+    },
+    "03812": {
+      "context": "MsgValeDoorWontOpen",
+      "tsv": "The door won't open.{page_break}The impact must have torn\\nit off its hinges. We're\\ntrapped.{end_wait}",
+      "effective": "The door won't open.{page_break}The boulder must have\\nknocked it off its hinges.{end_wait}"
+    },
+    "03813": {
+      "context": "MsgValeThinkForgetThings",
+      "tsv": "Leave the chest?\\nWhat if it's gone when\\nI come back?{end_wait}",
+      "effective": "You really think I should\\njust leave it here?{end_wait}"
+    },
+    "03814": {
+      "context": "MsgValeRockHitsLose",
+      "tsv": "I can't outrun the rocks\\nwith this thing.\\nI know that now.{end_wait}",
+      "effective": "If a rock comes down now,\\nI'll never get out of the\\nway with this thing.{end_wait}"
+    },
+    "03815": {
+      "context": "MsgValeRightDitchStuff",
+      "tsv": "Forget the chest.\\nLet's get out of here.{end_wait}",
+      "effective": "You're right. I'm leaving\\nit. Let's get out of here.{end_wait}"
+    },
+    "03817": {
+      "context": "message",
+      "tsv": "{actor_name:1}! Is that roof\\nfixed yet? The next storm\\nwon't wait for us.{end_wait}",
+      "effective": "{actor_name:1}! Are you done\\nwith that roof yet?{end_wait}"
+    },
+    "03818": {
+      "context": "message",
+      "tsv": "Almost done? Good.\\nKeep at it.{end_wait}",
+      "effective": "Almost? All right,\\nkeep at it!{end_wait}"
+    },
+    "03820": {
+      "context": "message",
+      "tsv": "Heh... still training,\\n{actor_name:2}?{end_wait}",
+      "effective": "Still training, {actor_name:2}?{end_wait}"
+    },
+    "03822": {
+      "context": "message",
+      "tsv": "You put your whole heart\\ninto it, {actor_name:2}.{end_wait}",
+      "effective": "You really put your heart\\ninto it, don't you?{end_wait}",
+      "removed_runtime_tokens": [
+        "{actor_name:2}"
+      ]
+    },
+    "03823": {
+      "context": "message",
+      "tsv": "Oh. I'm just finishing up.\\nDon't mind me.{end_wait}",
+      "effective": "Oh, hey. I was\\njust finishing up.{end_wait}"
+    },
+    "03824": {
+      "context": "message",
+      "tsv": "Good. It's time, and I was\\nabout to leave without you.{end_wait}",
+      "effective": "Good, because it's time\\nto go. I was about to\\nleave you behind.{end_wait}"
+    },
+    "03825": {
+      "context": "message",
+      "tsv": "Say... what happened to\\nyou two, back then?{end_wait}",
+      "effective": "Hey, {actor_name:2}. What really\\nhappened to you two?{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:2}"
+      ]
+    },
+    "03826": {
+      "context": "message",
+      "tsv": "The night of the storm...\\nIs that why you two study\\nPsynergy so hard?{end_wait}",
+      "effective": "That storm three years\\nago... Is that why you\\nstudy Psynergy so hard?{end_wait}"
+    },
+    "03827": {
+      "context": "message",
+      "tsv": "Yes. But my family\\nisn't coming back.{page_break}Neither is {actor_name:1}{possessive_suffix}\\nfather...{end_wait}",
+      "effective": "It's nice of you to worry\\nabout me, but my family\\nisn't coming back,{page_break}and neither is\\n{actor_name:1}{possessive_suffix} father.{end_wait}"
+    },
+    "03828": {
+      "context": "message",
+      "tsv": "I don't want to forget.\\nI just want one day when\\nit doesn't hurt.{end_wait}",
+      "effective": "I wish I could forget\\nthat day. I wish\\neverybody would.{end_wait}"
+    },
+    "03829": {
+      "context": "message",
+      "tsv": "That night... we went for\\nhelp. They found us\\nunconscious in the mud.{end_now}",
+      "effective": "We went to get help, and\\nthe next thing I knew, we\\nwere waking up in bed.{end_now}"
+    },
+    "03830": {
+      "context": "message",
+      "tsv": "Well... let's get {actor_name:1}\\nand go to Kraden's.{end_now}",
+      "effective": "Well, let's get {actor_name:1}\\nand go to Kraden's.{end_now}"
+    },
+    "03832": {
+      "context": "message",
+      "tsv": "Huh? You were going to say\\nsomething, weren't you?{end_wait}",
+      "effective": "Huh? You were about to say\\nsomething, weren't you?{end_wait}"
+    },
+    "03841": {
+      "context": "message",
+      "tsv": "Keep up, or I'll leave you\\nbehind.{end_wait}",
+      "effective": "If you're too slow,\\nI'm leaving you here.{end_wait}"
+    },
+    "03843": {
+      "context": "MsgValeGoodJob",
+      "tsv": "That's... good. Thank you,\\n{actor_name:1}.{end_wait}",
+      "effective": "Nice work, {actor_name:1}.{end_wait}"
+    },
+    "03846": {
+      "context": "message",
+      "tsv": "You're looking more like\\nyour father every day,\\n{actor_name:1}.{end_wait}",
+      "effective": "I can always count on\\nyou, {actor_name:1}. You're\\njust like your father.{end_wait}"
+    },
+    "03847": {
+      "context": "message",
+      "tsv": "What is it, {actor_name:1}?\\nDo you still think about\\nthat night?{end_now}",
+      "effective": "What is it, {actor_name:1}?\\nAre you thinking\\nabout that day again?{end_now}"
+    },
+    "03850": {
+      "context": "MsgValeWorkingYourselvesBone",
+      "tsv": "You and {actor_name:2} work\\nyourselves to the bone,\\nchasing Psynergy.{end_wait}",
+      "effective": "You and {actor_name:2} have\\nbeen working so hard\\non your Psynergy.{end_wait}"
+    },
+    "03851": {
+      "context": "message",
+      "tsv": "Would anything have been\\ndifferent if you had been\\nstronger? Be honest.{end_now}",
+      "effective": "Do you think it would have\\ngone differently if you'd\\nbeen stronger back then?{end_now}"
+    },
+    "03854": {
+      "context": "MsgValeDevastatedWhenKyle",
+      "tsv": "When Kyle died, I thought\\nI'd never get up again.{end_wait}",
+      "effective": "When Kyle died, I\\ndidn't know what\\nto do with myself.{end_wait}"
+    },
+    "03855": {
+      "context": "message",
+      "tsv": "Some mornings I still\\nreach for him. Then I\\nremember.{end_wait}",
+      "effective": "I'd still set a place\\nfor him at the table.{end_wait}"
+    },
+    "03856": {
+      "context": "message",
+      "tsv": "I've learned to live with\\nit. That's not the same\\nas being healed.{end_wait}",
+      "effective": "It took me a long time,\\nbut I'm all right now.{end_wait}"
+    },
+    "03857": {
+      "context": "message",
+      "tsv": "But you're here, {actor_name:1}.\\nAnd so am I.{end_wait}",
+      "effective": "I have you, {actor_name:1}.{end_wait}"
+    },
+    "03858": {
+      "context": "message",
+      "tsv": "You're nearly seventeen.\\nYou have Kyle's eyes.\\nSome days it's hard.{end_wait}",
+      "effective": "You're almost seventeen\\nnow, and you look so\\nmuch like Kyle did.{end_wait}"
+    },
+    "03859": {
+      "context": "message",
+      "tsv": "I want to see the life\\nyou make for yourself.{end_wait}",
+      "effective": "I can't wait to see what\\nyou do with your life.{end_wait}"
+    },
+    "03868": {
+      "context": "message",
+      "tsv": "You're not climbing\\nMt. Aleph just for fun,\\nare you?{end_wait}",
+      "effective": "Is this some kind of game?{end_wait}"
+    },
+    "03874": {
+      "context": "message",
+      "tsv": "Alchemy... If it's so\\npowerful, why couldn't\\nit save them?{end_wait}",
+      "effective": "I just wonder what good\\nAlchemy ever did anyone.{end_wait}"
+    },
+    "03875": {
+      "context": "message",
+      "tsv": "Your mother would rather\\nsee you grow into a happy,\\nordinary man.{end_wait}",
+      "effective": "I'd be happy to see\\nyou grow up to be\\nan ordinary man.{end_wait}"
+    },
+    "03876": {
+      "context": "message",
+      "tsv": "But I suppose you'll go\\nanyway...{end_now}",
+      "effective": "But you still want\\nto go, don't you?{end_now}"
+    },
+    "03877": {
+      "context": "message",
+      "tsv": "Well. If that doesn't stop\\nyou, nothing will.{end_wait}",
+      "effective": "Well, if that didn't\\ntalk you out of it,\\nnothing will!{end_wait}"
+    },
+    "03878": {
+      "context": "message",
+      "tsv": "It's kind of you to humor\\nme. I know you don't mean\\nit.{end_wait}",
+      "effective": "You're only saying\\nthat to be nice.{end_wait}"
+    },
+    "03891": {
+      "context": "message",
+      "tsv": "This old house is barely\\nstanding. It won't take\\nmuch more.{end_wait}",
+      "effective": "If you stay much\\nlonger, this old house\\nis going to fall down.{end_wait}"
+    },
+    "03897": {
+      "context": "MsgValeKradenIsWaitingForUs",
+      "tsv": "Kraden is waiting for us.\\nLet's hear what he has\\nto say before we leave.{end_wait}",
+      "effective": "Kraden's waiting for us.\\nLet's go to his house.{end_wait}"
+    },
+    "03899": {
+      "context": "MsgValeKradenHadVisitors",
+      "tsv": "Kraden had visitors this\\nmorning. They never said\\nwhere they came from.{page_break}I hope he knows what\\nthey want from him.{end_wait}",
+      "effective": "Kraden had visitors\\nthis morning.{page_break}I wonder what they\\nwanted with him.{end_wait}"
+    },
+    "03901": {
+      "context": "message",
+      "tsv": "Good. Some say prayer\\nkeeps Vale safe.{page_break}I prayed that night too.{end_wait}",
+      "effective": "Good for you! That's what\\nkeeps the village safe.{page_break}I wish more people had\\ndone it three years ago.{end_wait}"
+    },
+    "03902": {
+      "context": "message",
+      "tsv": "Then go today,\\n{protagonist_name}. The elders say\\nMt. Aleph protects us.{page_break}I wish I believed them.{end_wait}",
+      "effective": "Shame on you, {protagonist_name}!\\nMt. Aleph watches over us.{page_break}You should thank\\nit every day.{end_wait}"
+    },
+    "03903": {
+      "context": "MsgValeADifficultTimeThreeYears",
+      "tsv": "You had a terrible time\\nthree years ago. Didn't\\nyou?{end_now}",
+      "effective": "You had a hard time three\\nyears ago, didn't you?{end_now}"
+    },
+    "03904": {
+      "context": "message",
+      "tsv": "You lost your father.\\n{actor_name:6} lost her family.{page_break}Her grandparents took\\nher in. Thank goodness.{end_wait}",
+      "effective": "You lost your father,\\nand {actor_name:6} lost her\\nwhole family.{page_break}I'm glad she had\\nher grandparents\\nto take her in.{end_wait}"
+    },
+    "03905": {
+      "context": "message",
+      "tsv": "You kept going, {actor_name:1}.{page_break}I still remember how\\n{actor_name:6} looked that day.{end_wait}",
+      "effective": "You're a strong\\nboy, {actor_name:1}. You\\ngot through it.{page_break}It broke my heart to see\\n{actor_name:6} that day, though.{end_wait}"
+    },
+    "03906": {
+      "context": "MsgValeChosenPeople",
+      "tsv": "They say we're a chosen\\npeople because of our\\nPsynergy.{page_break}Nobody's ever told me what\\nwe were chosen for.{end_wait}",
+      "effective": "We're a chosen\\npeople. That's why\\nwe have Psynergy.{page_break}Nobody's ever told me what\\nwe were chosen for, though.{end_wait}"
+    },
+    "03909": {
+      "context": "message",
+      "tsv": "I told them where Kraden\\nlives. Not one thank you.\\nThey barely looked at me.{page_break}Strange folk. They watched\\neverything.{end_wait}",
+      "effective": "I told them where\\nKraden lives, and they\\ndidn't even thank me.{page_break}Some people have\\nno manners.{end_wait}"
+    },
+    "03910": {
+      "context": "message",
+      "tsv": "A visitor greets the mayor.\\nThat's decency.{page_break}Those people have none. I\\ndon't trust them.{end_wait}",
+      "effective": "When you come to a new\\ntown, you visit the mayor.{page_break}Those people didn't, and\\nI think it's shameful.{end_wait}"
+    },
+    "03911": {
+      "context": "MsgValePracticePsynergy",
+      "tsv": "You should practice your\\nPsynergy.{page_break}You won't get better just\\nstanding around.{end_wait}",
+      "effective": "The more you practice\\nyour Psynergy, the\\nbetter you get.{page_break}Standing around here\\nwon't help you.{end_wait}"
+    },
+    "03914": {
+      "context": "message",
+      "tsv": "Really? Fine, here's a\\nlittle sample.{end_wait}",
+      "effective": "Really? All right,\\nI'll show you.{end_wait}"
+    },
+    "03915": {
+      "context": "MsgValeBeholdPowerPsynergy",
+      "tsv": "Behold! The power of\\nPsynergy! Hah!{pause_20_skippable} ...Well? Not\\nimpressed?{end_wait}",
+      "effective": "Behold the power of\\nPsynergy! Hah! Pretty\\ngood, isn't it?{end_wait}"
+    },
+    "03919": {
+      "context": "MsgValePuppiesPlayingOver",
+      "tsv": "The puppies are playing\\nover there.{page_break}At least someone's having a\\ngood time.{end_wait}",
+      "effective": "There are some puppies\\nplaying over there.{page_break}I could watch them all day.{end_wait}"
+    },
+    "03920": {
+      "context": "message",
+      "tsv": "Those who wield Psynergy\\nare called Adepts.{page_break}We're supposed to be the\\nservants of good. Never\\nforget that, they say.{end_wait}",
+      "effective": "People who can use Psynergy\\nare called Adepts.{page_break}An Adept is supposed\\nto help people.\\nDon't forget that!{end_wait}"
+    },
+    "03921": {
+      "context": "message",
+      "tsv": "Our Psynergy came from Mt.\\nAleph. A divine gift, they\\nsay.{page_break}It's why wishes come true\\nhere. When they come true.{end_wait}",
+      "effective": "Our Psynergy comes\\nfrom Mt. Aleph.{page_break}If you ask me, that's\\nwhy wishes come true\\nin this village.{end_wait}"
+    },
+    "03922": {
+      "context": "message",
+      "tsv": "Psynergy is meant to\\nprotect people.{page_break}That's what we were\\ntaught, anyway.{end_wait}",
+      "effective": "Psynergy is for keeping\\npeople safe. You must never\\nuse it to hurt anyone!{end_wait}"
+    },
+    "03923": {
+      "context": "MsgValeGoodWeaponsDrawOutStrength",
+      "tsv": "A good blade isn't just\\nsharp. It makes you\\nstronger, too.{page_break}My father used to say that.\\nI finally get what he\\nmeant, {protagonist_name}.{end_wait}",
+      "effective": "A good weapon isn't\\njust sharp. It makes\\nyou stronger, too.{page_break}My father used to say\\nthat. I think I finally\\nknow what he meant.{end_wait}",
+      "removed_runtime_tokens": [
+        "{protagonist_name}"
+      ]
+    },
+    "03924": {
+      "context": "MsgValeGoodArmorDrawsOutStrength",
+      "tsv": "Good armor isn't just\\ntough. It makes you\\nstronger, too.{page_break}That's what they say,\\nanyway. I don't really get\\nit.{end_wait}",
+      "effective": "Good armor isn't\\njust tough. It makes\\nyou stronger, too.{page_break}That's what they\\ntell me, anyway. I\\ndon't really get it.{end_wait}"
+    },
+    "03925": {
+      "context": "MsgValeAWiseManFleesWhen",
+      "tsv": "If you're hurt, run.\\nThere's no shame in it.{page_break}I'd rather see you back\\nhere than dead.{end_wait}",
+      "effective": "If you get hurt in a\\nfight, run away. There's\\nnothing wrong with that.{end_wait}"
+    },
+    "03926": {
+      "context": "MsgValeMyFatherAlsoDiedInThat",
+      "tsv": "My father died in the\\nstorm too.{page_break}I train every morning.\\nI can't lose anyone else.{end_wait}",
+      "effective": "My father died in\\nthat storm too.{page_break}So I train every day.\\nNext time, I'll be ready.{end_wait}"
+    },
+    "03928": {
+      "context": "MsgValeTheThreeTravelersSeemOdd",
+      "tsv": "Those three travelers\\nare staying at my inn.\\nThey keep to themselves.{page_break}I wish I knew what\\nbrought them to Vale.{end_wait}",
+      "effective": "Those three travelers\\nare staying at my inn.{page_break}They haven't caused\\ntrouble, but they\\nseem strange to me.{end_wait}"
+    },
+    "03929": {
+      "context": "MsgValeOneOfTheMenFromThat",
+      "tsv": "One of them wears a mask.\\nHe doesn't even take it off\\nto eat.{page_break}Maybe he has scars under\\nit.{end_wait}",
+      "effective": "One of them wears a\\nmask. He won't even\\ntake it off to eat!{page_break}Maybe he has a scar he\\ndoesn't want anyone to see.{end_wait}"
+    },
+    "03930": {
+      "context": "MsgValeTwoOfThoseThreeGuestsStaying",
+      "tsv": "Two of our three guests\\nwent out this morning.\\nThey didn't say where.{end_wait}",
+      "effective": "Two of our three\\nguests have gone out.{end_wait}"
+    },
+    "03933": {
+      "context": "message",
+      "tsv": "Then we have nothing to\\ndiscuss. Be off.{end_wait}",
+      "effective": "Then go away.{end_wait}"
+    },
+    "03935": {
+      "context": "MsgValeAtTheVeryLeastVisitorsShould",
+      "tsv": "Visitors should introduce\\nthemselves to the mayor.\\nIt's basic respect.{page_break}There's a group in town\\nthat won't. What's this\\nworld coming to?{end_wait}",
+      "effective": "Visitors should come and\\nsay hello to the mayor.{page_break}There's a group in\\ntown right now that\\nwon't even do that.{page_break}I don't know what the\\nworld is coming to.{end_wait}"
+    },
+    "03936": {
+      "context": "MsgValeIHearKradenHasGuestsAgain",
+      "tsv": "Kraden has guests again.\\nPopular, for a sage.{end_wait}",
+      "effective": "I hear Kraden has guests\\nagain. He's popular for an\\nold man who reads all day.{end_wait}"
+    },
+    "03937": {
+      "context": "MsgValeGaretHasGrownQuiteStrongIn",
+      "tsv": "{actor_name:2} has grown strong\\nthese three years.{page_break}But he won't speak of\\nwhat happened that night.{end_wait}",
+      "effective": "{actor_name:2} has gotten\\nso strong these\\nlast three years.{page_break}Would you keep an\\neye on him for me?{end_wait}"
+    },
+    "03938": {
+      "context": "MsgValeYouAndGaretAreOlderNow",
+      "tsv": "You and {actor_name:2} are older.\\nThere's no time to waste\\nplaying around.{end_wait}",
+      "effective": "You and {actor_name:2} aren't\\nchildren anymore. You can't\\nspend all day playing.{end_wait}"
+    },
+    "03940": {
+      "context": "message",
+      "tsv": "Your stone crushed my\\nflowers! My mother's\\nflowers!{end_wait}",
+      "effective": "You dropped your training\\nrock right on my flowers!{end_wait}"
+    },
+    "03942": {
+      "context": "MsgValeIllGetYouForMy",
+      "tsv": "I'll get you for those\\nflowers. Just see what\\nhappens...{pause_20_skippable} tonight.{end_wait}",
+      "effective": "I'll get you back for my\\nflowers, {actor_name:2}. Just\\nwait until tonight!{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:2}"
+      ]
+    },
+    "03943": {
+      "context": "MsgValeYoureInTroubleNowGaretYour",
+      "tsv": "You're in trouble now,\\n{actor_name:2}.{page_break}Your sister is furious.{end_wait}",
+      "effective": "You're in big\\ntrouble, {actor_name:2}.{page_break}Your sister is really mad!{end_wait}"
+    },
+    "03944": {
+      "context": "MsgValeIToldGaretItWas",
+      "tsv": "I told that oaf {actor_name:2}\\nit was fine.{page_break}But what do I do about\\nthis hole?{end_wait}",
+      "effective": "I told {actor_name:2} it was\\nall right, the big oaf.{page_break}But what am I going to\\ndo about this hole?{end_wait}"
+    },
+    "03945": {
+      "context": "MsgValeItWontRainForSome",
+      "tsv": "No rain for a while,\\nit seems.{page_break}So I'll have you fix it\\nlater, {actor_name:1}.{end_wait}",
+      "effective": "It doesn't look like rain.{page_break}You can fix it for\\nme later, {actor_name:1}.{end_wait}"
+    },
+    "03946": {
+      "context": "MsgValeMyGranddaughterJennaIsFinallyHappy",
+      "tsv": "{actor_name:6} smiles more now.{page_break}You and {actor_name:2} helped\\nher, {actor_name:1}. I see that.{end_wait}",
+      "effective": "My granddaughter smiles\\nagain these days.{page_break}I have you and {actor_name:2}\\nto thank for that.{end_wait}",
+      "removed_runtime_tokens": [
+        "{actor_name:1}",
+        "{actor_name:6}"
+      ]
+    },
+    "03947": {
+      "context": "MsgValeIHopeYouTwoWontBe",
+      "tsv": "Please, don't take\\n{actor_name:6} beyond Vale.{page_break}I can't lose her too.{end_wait}",
+      "effective": "Please don't take {actor_name:6}\\noutside the village.{page_break}I couldn't stand it if\\nanything happened to her.{end_wait}"
+    },
+    "03948": {
+      "context": "MsgValeJennaIsTheSpittingImageOf",
+      "tsv": "{actor_name:6} looks so much\\nlike her mother.{page_break}Some days I can't bear\\nto look too long.{end_wait}",
+      "effective": "{actor_name:6} looks just\\nlike her mother did.{page_break}I only want her\\nto be happy.{end_wait}"
+    },
+    "03951": {
+      "context": "message",
+      "tsv": "I thought... never mind.{page_break}If he advances the sages'\\nwisdom, good for him.\\nSome knowledge isn't free.{end_wait}",
+      "effective": "I thought maybe...\\nOh, never mind.{page_break}If he does figure it\\nall out, good for him.{end_wait}"
+    },
+    "03953": {
+      "context": "MsgValeDoYouEverDreamOfSeeing",
+      "tsv": "Do you dream of the world\\noutside the village?{page_break}Someday I'm leaving Vale.\\nI swear I am.{end_wait}",
+      "effective": "Do you ever think about\\nwhat's outside the village?{page_break}Someday I'm going to\\nleave Vale and find out!{end_wait}"
+    },
+    "03954": {
+      "context": "MsgValeFewPeopleOutsideOfValePossess",
+      "tsv": "Few outside Vale have\\nPsynergy. That's why we\\nneed permission to leave.{page_break}...To protect the secret.\\nThat's what they tell us.{end_wait}",
+      "effective": "Hardly anyone outside\\nVale has Psynergy, so we\\nneed permission to leave.{page_break}It's supposed\\nto be a secret.{end_wait}"
+    },
+    "03955": {
+      "context": "MsgValeLetsScareKradensVisitors",
+      "tsv": "Old man Kraden's got\\nvisitors.{page_break}Let's scare 'em with some\\nPsynergy. Want to?{end_now}",
+      "effective": "Old man Kraden's\\ngot visitors.{page_break}Want to use our Psynergy\\nand scare them?{end_now}"
+    },
+    "03956": {
+      "context": "message",
+      "tsv": "You're more of a prankster\\nthan I thought...\\nI like that.{end_wait}",
+      "effective": "Ha! I didn't know you\\nhad it in you, {actor_name:1}.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "03957": {
+      "context": "message",
+      "tsv": "You're too serious,\\n{actor_name:1}.{page_break}Only someone with Psynergy\\nwould guess it was us.{end_wait}",
+      "effective": "You're no fun, {actor_name:1}.{page_break}They'd never even\\nknow it was us.{end_wait}"
+    },
+    "03958": {
+      "context": "MsgValeHearAwfulGrowls",
+      "tsv": "Do you hear those growls\\npast the fence? That\\ndoesn't sound natural.",
+      "effective": "Do you hear that\\ngrowling on the other\\nside of the fence?"
+    },
+    "03959": {
+      "context": "message",
+      "tsv": "You hear it too, don't you?\\n{text_effect:4}I... I'm scared...{end_wait}",
+      "effective": "You do, don't you?\\n{text_effect:4}I... I'm scared...{end_wait}"
+    },
+    "03960": {
+      "context": "message",
+      "tsv": "Really? Only I can hear\\nthem? Maybe I'm going mad.{end_wait}",
+      "effective": "You don't? So I'm the\\nonly one who can hear it?{end_wait}"
+    },
+    "03961": {
+      "context": "MsgValeThisPlaceLooksJustLikeIt",
+      "tsv": "It looks just like it did\\nthree years ago, after\\nthe storm...{end_wait}",
+      "effective": "This is just how it\\nlooked after the storm...{end_wait}"
+    },
+    "03962": {
+      "context": "MsgValeIsaacWatchOutDontGetToo",
+      "tsv": "{actor_name:1}, stay back from\\nthe river! Please!{end_wait}",
+      "effective": "{actor_name:1}, be careful! Don't\\nget so close to the river!{end_wait}"
+    },
+    "03963": {
+      "context": "MsgValeFoodStoredForWinter",
+      "tsv": "We keep food here for\\nthe winter.{page_break}We learned to prepare\\nafter that storm.{end_wait}",
+      "effective": "We keep our winter\\nfood in this hut.{page_break}I wish we'd been this\\nready three years ago.{end_wait}"
+    },
+    "03965": {
+      "context": "message",
+      "tsv": "You must be heading to\\nKraden's cottage...\\nWatch yourself.{end_wait}",
+      "effective": "Oh, you're going to\\nKraden's cottage.\\nGo ahead, then.{end_wait}"
+    },
+    "03966": {
+      "context": "MsgValeDontGoBeyondKradensCottage",
+      "tsv": "Stay near Kraden's\\ncottage, children.{page_break}The mountain path is\\ndangerous. If you see\\nmonsters, turn back.{end_wait}",
+      "effective": "Don't go any farther\\nthan Kraden's cottage.{page_break}There are monsters all\\nover the place past there.{end_wait}"
+    },
+    "03967": {
+      "context": "MsgValeMtAlephLooksBeautifulTodayIts",
+      "tsv": "Mt. Aleph looks beautiful\\ntoday.{page_break}It makes me nervous when\\nit's this quiet.{end_wait}",
+      "effective": "Mt. Aleph looks beautiful\\ntoday. It's so peaceful.{end_wait}"
+    },
+    "03968": {
+      "context": "MsgValeValeStaysPristineBecauseOfMt",
+      "tsv": "Vale stays so clean because\\nof Mt. Aleph.{page_break}If we ever spoil it, the\\nmountain will be angry with\\nus.{end_wait}",
+      "effective": "Mt. Aleph keeps Vale\\nclean and beautiful.{page_break}If we ever stopped taking\\ncare of it, we'd be sorry.{end_wait}"
+    },
+    "03969": {
+      "context": "MsgValeYourGrandpaIsTheMayor",
+      "tsv": "I envy you, {actor_name:2}. Your\\ngrandpa's the mayor.{page_break}Do you envy him too,\\n{actor_name:1}?{end_now}",
+      "effective": "You're so lucky\\nyour grandpa's the\\nmayor, {actor_name:2}.{page_break}Don't you think\\nso, {actor_name:1}?{end_now}"
+    },
+    "03970": {
+      "context": "message",
+      "tsv": "Yeah... When travelers\\ncome, he hears all about\\nthe outside world.{end_wait}",
+      "effective": "Yeah. When travelers\\ncome, you get to hear\\nall their stories.{end_wait}"
+    },
+    "03971": {
+      "context": "message",
+      "tsv": "Hmph. I can't believe you\\ndon't envy him, {actor_name:1}.{page_break}I'd give anything to hear\\na traveler's stories.{end_wait}",
+      "effective": "You don't? I would love to\\nhear all those stories.{end_wait}",
+      "removed_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "03972": {
+      "context": "MsgValeValeMustRemainHiddenPsynergysSecrets",
+      "tsv": "Nobody can know about Vale.\\nPsynergy could end up in\\nthe wrong hands.{page_break}That's our oldest law, and\\nthere's a good reason for\\nit.{end_wait}",
+      "effective": "Nobody outside can\\nknow about Vale.{page_break}Bad people might come\\nfor our Psynergy.{page_break}That's been the law\\nhere since long ago.{end_wait}"
+    },
+    "03973": {
+      "context": "MsgValeTheyKnowLittleOfThe",
+      "tsv": "They know nothing of what\\nthe Sanctum holds.{end_wait}",
+      "effective": "The people here know almost\\nnothing about Sol Sanctum.{end_wait}"
+    },
+    "03974": {
+      "context": "message",
+      "tsv": "The elders will let no one\\ninside. Not even Kraden.{end_wait}",
+      "effective": "The elders won't let anyone\\ngo in, not even Kraden.{end_wait}"
+    },
+    "03975": {
+      "context": "message",
+      "tsv": "Kraden...{pause_20_skippable} He knew more\\nthan he was telling us.{end_wait}",
+      "effective": "What about Kraden?\\nCan he help us?{end_wait}"
+    },
+    "03976": {
+      "context": "message",
+      "tsv": "He knows this mountain\\nbetter than anyone.{end_wait}",
+      "effective": "He knows a great deal.\\nYes, we could use him.{end_wait}"
+    },
+    "03977": {
+      "context": "message",
+      "tsv": "He refused to help us.{end_wait}",
+      "effective": "But he's more stubborn\\nthan I expected.{end_wait}"
+    },
+    "03978": {
+      "context": "message",
+      "tsv": "And he asks too many\\nquestions.{end_wait}",
+      "effective": "And he's clever. He knew\\nwe were hiding something.{end_wait}"
+    },
+    "03979": {
+      "context": "message",
+      "tsv": "Then we'll find another\\nway inside.{end_wait}",
+      "effective": "If he won't come with us\\nwillingly, then we could...{end_wait}"
+    },
+    "03982": {
+      "context": "message",
+      "tsv": "Were you listening to our\\nconversation?{end_now}",
+      "effective": "Were you listening to us?{end_now}"
+    },
+    "03983": {
+      "context": "message",
+      "tsv": "You heard us.{pause_20_skippable} How much\\ndo you know?{end_wait}",
+      "effective": "I see. Then we can't let\\nyou go around telling\\npeople what you heard.{end_wait}"
+    },
+    "03984": {
+      "context": "message",
+      "tsv": "Hmph.{pause_20_skippable} I suppose I should\\ntake you at your word.{end_wait}",
+      "effective": "Hmph. I suppose I'll have\\nto take your word for it.{end_wait}"
+    },
+    "03986": {
+      "context": "message",
+      "tsv": "Sneaking?{pause_20_skippable} Who are you to\\naccuse me?{end_wait}",
+      "effective": "Sneaking? You have\\nsome nerve, boy!{end_wait}"
+    },
+    "03987": {
+      "context": "message",
+      "tsv": "So Kraden's appointment\\nwas with you...{end_wait}",
+      "effective": "So you're the ones\\nKraden was waiting for.{end_wait}"
+    },
+    "03988": {
+      "context": "message",
+      "tsv": "Yeah. We're going to him\\nright now.{end_wait}",
+      "effective": "Yeah, and we're on our\\nway to see him right now.{end_wait}"
+    },
+    "03989": {
+      "context": "message",
+      "tsv": "And this appointment is\\nimportant enough to\\ndrive us off?{end_now}",
+      "effective": "And you're so\\nimportant that he\\nsent us away for you?{end_now}"
+    },
+    "03990": {
+      "context": "message",
+      "tsv": "Pfeh. If your errand\\noutweighs ours, then...\\ngo.{end_wait}",
+      "effective": "Pfeh! If he'd rather\\ntalk to you, then go.{end_wait}"
+    },
+    "03991": {
+      "context": "message",
+      "tsv": "Kraden has sent us away.\\nHe is waiting for you.{end_wait}",
+      "effective": "He is waiting for you.{end_wait}"
+    },
+    "03994": {
+      "context": "message",
+      "tsv": "Are you sure, Saturos?\\nThey heard everything.{end_wait}",
+      "effective": "Are you sure about\\nthis, Saturos?{end_wait}"
+    },
+    "03995": {
+      "context": "message",
+      "tsv": "Menardi, let them go.\\nThey are not our concern.{end_wait}",
+      "effective": "They're children, Menardi.\\nThey won't get in our way.{end_wait}"
+    },
+    "03997": {
+      "context": "MsgValeDoNotKeepKradenWaiting",
+      "tsv": "Go on, children. Don't\\nkeep Kraden waiting.{end_wait}",
+      "effective": "Go on, children. You\\nshouldn't keep him waiting.{end_wait}"
+    },
+    "03998": {
+      "context": "MsgValeLeaveBeforeWeChangeMinds",
+      "tsv": "Leave. Before we change\\nour minds.{end_wait}",
+      "effective": "You'd better go before\\nwe change our minds.{end_wait}"
+    },
+    "03999": {
+      "context": "MsgValeWho",
+      "tsv": "Who were they? Something\\nabout them felt wrong.{end_wait}",
+      "effective": "Who were those people?{end_wait}"
+    },
+    "04000": {
+      "context": "message",
+      "tsv": "They knew the name\\nSol Sanctum.{end_wait}",
+      "effective": "They know too much\\nabout Sol Sanctum...{end_wait}"
+    },
+    "04001": {
+      "context": "message",
+      "tsv": "And spoke of things the\\nelders never taught me.{end_wait}",
+      "effective": "They know things even\\nthe elders don't.{end_wait}"
+    },
+    "04003": {
+      "context": "message",
+      "tsv": "The elements of Alchemy:\\nearth, water, fire, wind.{page_break}They mean to set them in\\nmotion?{end_wait}",
+      "effective": "Earth, water,\\nfire, and wind...{page_break}They want to set all\\nfour of them free?{end_wait}"
+    },
+    "04004": {
+      "context": "message",
+      "tsv": "And the four Elemental\\nStars are the key? Gods\\nhelp us.{end_wait}",
+      "effective": "And they need the four\\nElemental Stars to do it?{end_wait}"
+    },
+    "04005": {
+      "context": "message",
+      "tsv": "I've studied for years,\\nand I still know so little.{end_wait}",
+      "effective": "I've studied Alchemy\\nall my life, and I\\nnever knew any of that.{end_wait}"
+    },
+    "04009": {
+      "context": "message",
+      "tsv": "It's those two, isn't it?\\nSaturos and Menardi,\\nI believe.{end_wait}",
+      "effective": "It's those two, isn't\\nit? Weren't their names\\nSaturos and Menardi?{end_wait}"
+    },
+    "04010": {
+      "context": "message",
+      "tsv": "Are they still out there?\\nThey don't give up easily.{end_wait}",
+      "effective": "Are they still out\\nthere? They don't\\ngive up, do they?{end_wait}"
+    },
+    "04012": {
+      "context": "message",
+      "tsv": "I think so...{end_wait}",
+      "effective": "I think they did, yes.{end_wait}"
+    },
+    "04013": {
+      "context": "message",
+      "tsv": "You think so?{end_wait}",
+      "effective": "You think?{end_wait}"
+    },
+    "04014": {
+      "context": "message",
+      "tsv": "Mt. Aleph, Sol Sanctum...{page_break}They spoke as if they had\\nseen them. With their\\nown eyes.{end_wait}",
+      "effective": "They asked me about Mt.\\nAleph and Sol Sanctum.{page_break}They talked as if\\nthey'd been there.{end_wait}"
+    },
+    "04016": {
+      "context": "MsgValeYouCannotEnterMtAleph",
+      "tsv": "Yes.{pause_20_skippable} No one climbs Mt.\\nAleph without a very good\\nreason.{end_wait}",
+      "effective": "It is. Nobody is allowed\\nup Mt. Aleph without a\\nvery good reason.{end_wait}"
+    },
+    "04017": {
+      "context": "MsgValeKradenIWaitedYearsFor",
+      "tsv": "I've studied the Sanctum\\nfor years.{page_break}The elders never\\nlet me inside.{end_wait}",
+      "effective": "I waited for years, and\\nthe elders still won't\\nlet me into the sanctum.{page_break}So how do two strangers\\nknow what's in there?{end_wait}"
+    },
+    "04018": {
+      "context": "MsgValeJennaTheyMightBeThieves",
+      "tsv": "If they went inside,\\nthey broke Vale's laws!{end_wait}",
+      "effective": "If they went in\\nwithout permission,\\nthey could be thieves!{end_wait}"
+    },
+    "04019": {
+      "context": "message",
+      "tsv": "We should tell the elders\\nbefore someone gets hurt.{end_wait}",
+      "effective": "We have to tell the elders!{end_wait}"
+    },
+    "04021": {
+      "context": "message",
+      "tsv": "We don't know if they\\nwere telling the truth.{end_wait}",
+      "effective": "I don't know if any\\nof it was true.{end_wait}"
+    },
+    "04022": {
+      "context": "message",
+      "tsv": "We need proof before we\\naccuse anyone.{end_wait}",
+      "effective": "We can't accuse them of\\nanything until we know.{end_wait}"
+    },
+    "04024": {
+      "context": "message",
+      "tsv": "Then we go and look.{end_wait}",
+      "effective": "We go and see\\nfor ourselves.{end_wait}"
+    },
+    "04025": {
+      "context": "message",
+      "tsv": "Inside Sol Sanctum?\\nWithout permission?{end_wait}",
+      "effective": "You mean go into\\nSol Sanctum?{end_wait}"
+    },
+    "04028": {
+      "context": "message",
+      "tsv": "Just because Mt. Aleph is\\nforbidden?{end_now}",
+      "effective": "Because Mt. Aleph\\nis forbidden?{end_now}"
+    },
+    "04029": {
+      "context": "MsgValeKradenWeOnlyCheckThe",
+      "tsv": "We only want to see if\\nthey've been up there.{page_break}Surely that's acceptable...\\nisn't it?{end_wait}",
+      "effective": "We'd only be checking\\nwhether they've been there.{page_break}I'm sure that would\\nbe all right!{end_wait}"
+    },
+    "04030": {
+      "context": "MsgValeKradenWeOnlyCheckMt",
+      "tsv": "We only need to learn\\nif they climbed Mt. Aleph.{end_wait}",
+      "effective": "That's right. We're\\nonly going to look.{end_wait}"
+    },
+    "04031": {
+      "context": "MsgValeFineIfTheyDontSee",
+      "tsv": "If no one sees us...\\nwe'll be fine. Right?{end_now}",
+      "effective": "And if nobody sees us,\\nnobody will get mad, right?{end_now}"
+    },
+    "04033": {
+      "context": "message",
+      "tsv": "You say no, but I know\\nyou're curious.{end_wait}",
+      "effective": "You say no, but I can\\ntell you want to go!{end_wait}"
+    },
+    "04034": {
+      "context": "MsgValeJennaOurSecret",
+      "tsv": "Not a word to anyone.\\nAgreed?{end_now}",
+      "effective": "Let's keep this\\na secret, okay?{end_now}"
+    },
+    "04035": {
+      "context": "message",
+      "tsv": "No, {actor_name:1}.{pause_20_skippable} Not a word to\\nyour mother. Promise.{end_wait}",
+      "effective": "No, {actor_name:1}! You can't\\neven tell your mother!{end_wait}"
+    },
+    "04037": {
+      "context": "message",
+      "tsv": "You'll be our leader.\\nOkay, {protagonist_name}?{end_now}",
+      "effective": "You can be our leader.\\nOkay, {protagonist_name}?{end_now}"
+    },
+    "04038": {
+      "context": "MsgValeGaretYouCanHandleThe",
+      "tsv": "The path to Sol Sanctum\\nis dangerous.{page_break}Stay alert,\\n{protagonist_name}.{end_wait}",
+      "effective": "The way to Sol\\nSanctum is dangerous,{page_break}but you can handle it,\\ncan't you, {protagonist_name}?{end_wait}"
+    },
+    "04039": {
+      "context": "message",
+      "tsv": "You're more careful than\\n{actor_name:2}, {protagonist_name}.{page_break}You'll be fine!{end_wait}",
+      "effective": "You're more careful than\\n{actor_name:2}, {protagonist_name}, so\\nwe'll be fine!{end_wait}"
+    },
+    "04041": {
+      "context": "MsgValeGaretIllTakeOverIf",
+      "tsv": "The mountain is dangerous.{page_break}If you hesitate,\\nI'll take the lead.{end_wait}",
+      "effective": "There are some dangerous\\nplaces on the way,{page_break}so I'll take over\\nif you get scared.{end_wait}"
+    },
+    "04042": {
+      "context": "message",
+      "tsv": "If {actor_name:2} leads, we'll be\\nthe nervous ones.{page_break}Don't you agree, Kraden?{end_wait}",
+      "effective": "If {actor_name:2} leads, we'll be\\nthe ones who are scared.{page_break}Don't you think so, Kraden?{end_wait}"
+    },
+    "04044": {
+      "context": "MsgValeKradenOurBestBet",
+      "tsv": "We may not get another\\nchance to find out.{end_wait}",
+      "effective": "I think this is\\nour best chance.{end_wait}"
+    },
+    "04046": {
+      "context": "MsgValeNotSneakingUpMtAleph",
+      "tsv": "You aren't thinking of\\nclimbing Mt. Aleph?{end_now}",
+      "effective": "You're not going to sneak\\nup Mt. Aleph, are you?{end_now}"
+    },
+    "04047": {
+      "context": "message",
+      "tsv": "The elders forbid it.\\nYou know that.{end_wait}",
+      "effective": "It's sacred. Nobody goes up\\nthere without permission.{end_wait}"
+    },
+    "04048": {
+      "context": "message",
+      "tsv": "I'll overlook it this time.{page_break}But I'm watching you,\\n{actor_name:1}.{end_wait}",
+      "effective": "Well, I'll let\\nit go this time.{page_break}But I've got my eye\\non you, {actor_name:1}.{end_wait}"
+    },
+    "04049": {
+      "context": "MsgValeMtAlephIsASacredPeak",
+      "tsv": "Mt. Aleph is sacred.\\nNo one enters freely.{end_wait}",
+      "effective": "Mt. Aleph is sacred. Nobody\\nis allowed to climb it!{end_wait}"
+    },
+    "04050": {
+      "context": "message",
+      "tsv": "There are monsters ahead.\\nKeep your guard up.{end_wait}",
+      "effective": "There are monsters past\\nhere, so be careful.{end_wait}"
+    },
+    "04051": {
+      "context": "MsgSolSanctumKradenFirstTimeAtSol",
+      "tsv": "So this is Sol Sanctum.\\nEven I have never been\\npermitted inside.{end_wait}",
+      "effective": "So this is Sol Sanctum.\\nI've waited years to\\nsee the inside of it.{end_wait}"
+    },
+    "04052": {
+      "context": "message",
+      "tsv": "Look at the stonework.\\nIt's older than Vale.{end_wait}",
+      "effective": "Take a good look. This\\nplace is older than Vale.{end_wait}"
+    },
+    "04053": {
+      "context": "message",
+      "tsv": "I doubt that. Few people\\nhave ever been allowed\\ninside.{end_wait}",
+      "effective": "Not many people have\\never gotten to see it.{end_wait}"
+    },
+    "04054": {
+      "context": "MsgSolSanctumWrongKraden",
+      "tsv": "Kraden? You've gone quiet.\\nWhat is it?{end_wait}",
+      "effective": "What's wrong, Kraden?{end_wait}"
+    },
+    "04055": {
+      "context": "message",
+      "tsv": "Those strangers spoke of\\na passage deeper inside.{end_wait}",
+      "effective": "Those two said there\\nwas a hidden passage\\nsomewhere inside.{end_wait}"
+    },
+    "04056": {
+      "context": "message",
+      "tsv": "I've studied this place\\nfor years. Now I'm here.{end_wait}",
+      "effective": "I've read everything there\\nis about this place, and\\nsomething looks odd to me.{end_wait}"
+    },
+    "04057": {
+      "context": "message",
+      "tsv": "I thought it would feel\\ndifferent.{end_wait}",
+      "effective": "It isn't how I\\nthought it would be.{end_wait}"
+    },
+    "04058": {
+      "context": "message",
+      "tsv": "Different how, Kraden?{end_wait}",
+      "effective": "What do you mean?{end_wait}"
+    },
+    "04059": {
+      "context": "message",
+      "tsv": "A temple to the sun,\\nand hardly any light.{end_wait}",
+      "effective": "It was built to honor the\\nsun, but there's hardly\\nany light in here.{end_wait}"
+    },
+    "04060": {
+      "context": "message",
+      "tsv": "I've never understood\\nwhy they built it so.{end_wait}",
+      "effective": "You'd think they would\\nhave put something in\\nhere for the sun.{end_wait}"
+    },
+    "04061": {
+      "context": "message",
+      "tsv": "A hidden passage could\\nanswer that question.{end_wait}",
+      "effective": "If there is a hidden\\npassage, then maybe\\nthat's where it is.{end_wait}"
+    },
+    "04062": {
+      "context": "message",
+      "tsv": "We came to investigate.\\nLet's keep looking.{end_wait}",
+      "effective": "Well! Let's see if\\nwe can find it!{end_wait}"
+    },
+    "04063": {
+      "context": "message",
+      "tsv": "He means it. Gods help\\nus. Should we, {actor_name:1}?{end_now}",
+      "effective": "I think he's\\nserious. Should we\\nhelp him, {actor_name:1}?{end_now}"
+    },
+    "04064": {
+      "context": "MsgSolSanctumDangerousSplitStay",
+      "tsv": "Splitting up is a bad\\nidea in a place like this.\\nStay close.{end_wait}",
+      "effective": "We'd better not split\\nup, though. This\\nplace is dangerous.{end_wait}"
+    },
+    "04065": {
+      "context": "MsgSolSanctumCantSeriouslyWant",
+      "tsv": "Turn back now? After\\ncoming this far? You can't\\nmean that.{end_wait}",
+      "effective": "You can't really want to\\ngo back. We just got here!{end_wait}"
+    },
+    "04066": {
+      "context": "message",
+      "tsv": "We'll help. But nobody\\ngoes anywhere alone.{end_wait}",
+      "effective": "Let's help him. We should\\nall stick together.{end_wait}"
+    },
+    "04067": {
+      "context": "MsgSolSanctumFound",
+      "tsv": "This is it. We found it.{end_wait}",
+      "effective": "This is it! We found it!{end_wait}"
+    },
+    "04068": {
+      "context": "message",
+      "tsv": "The mark of the sun.\\nThis must be the place.{end_wait}",
+      "effective": "That's the mark of the\\nsun. This must be the\\nheart of Sol Sanctum.{end_wait}"
+    },
+    "04069": {
+      "context": "message",
+      "tsv": "Then the strangers knew\\nwhat they were saying.{end_wait}",
+      "effective": "Then those two were\\ntelling the truth!{end_wait}"
+    },
+    "04070": {
+      "context": "message",
+      "tsv": "Which means they may\\nhave been inside.{end_wait}",
+      "effective": "But if it's true,\\nthat means they must\\nhave been in here.{end_wait}"
+    },
+    "04071": {
+      "context": "message",
+      "tsv": "They came here for\\nsomething. What was it?{end_wait}",
+      "effective": "They were thieves!\\nThey came here to\\nsteal something!{end_wait}"
+    },
+    "04072": {
+      "context": "message",
+      "tsv": "We should tell the elders\\nwhat we've found.{end_wait}",
+      "effective": "Let's go back and\\ntell everybody!{end_wait}"
+    },
+    "04073": {
+      "context": "message",
+      "tsv": "Kraden? Why aren't you\\nmoving?{end_wait}",
+      "effective": "Kraden? What's the matter?{end_wait}"
+    },
+    "04074": {
+      "context": "message",
+      "tsv": "We're close. I know it.{end_wait}",
+      "effective": "We're so close...{end_wait}"
+    },
+    "04075": {
+      "context": "message",
+      "tsv": "Close to what, exactly?{end_wait}",
+      "effective": "Close to what?{end_wait}"
+    },
+    "04076": {
+      "context": "message",
+      "tsv": "We found the hidden way.{page_break}You want to turn back\\nwithout seeing it?{end_wait}",
+      "effective": "We've come all the way to\\nthe heart of Sol Sanctum.{page_break}How can we just turn\\naround and go home?{end_wait}"
+    },
+    "04077": {
+      "context": "message",
+      "tsv": "And that's a problem?\\nSounds sensible to me.{end_wait}",
+      "effective": "What's wrong\\nwith going home?{end_wait}"
+    },
+    "04078": {
+      "context": "message",
+      "tsv": "Alchemy's origins may\\nbe just ahead.{end_wait}",
+      "effective": "This could be where\\nAlchemy began. It would\\nbe such a waste...{end_wait}"
+    },
+    "04079": {
+      "context": "message",
+      "tsv": "Just a little farther?\\nPlease?{end_now}",
+      "effective": "What do you say? Shall we\\ngo just a little farther?{end_now}"
+    },
+    "04080": {
+      "context": "MsgSolSanctumThank",
+      "tsv": "Thank you. Truly.{end_wait}",
+      "effective": "Thank you!{end_wait}"
+    },
+    "04081": {
+      "context": "MsgSolSanctumGoBackVillage",
+      "tsv": "Then go back without me.\\nI have to see this.{end_wait}",
+      "effective": "Then you go on home. I'll\\nlook around by myself.{end_wait}"
+    },
+    "04082": {
+      "context": "MsgSolSanctumPutWayDont",
+      "tsv": "We're not leaving you\\nhere alone.{end_wait}",
+      "effective": "Well, now we have to go.\\nWe can't leave you here.{end_wait}"
+    },
+    "04083": {
+      "context": "message",
+      "tsv": "I want to know, too.\\nEven if I shouldn't.{end_wait}",
+      "effective": "I want to see what's\\nin there, too.{end_wait}"
+    },
+    "04084": {
+      "context": "message",
+      "tsv": "Then we'll go together.\\nNot much farther.{end_wait}",
+      "effective": "Do you? Then we'll only\\ngo a little farther!{end_wait}"
+    },
+    "04085": {
+      "context": "message",
+      "tsv": "Then it's settled.\\nStay close, all of you.{end_wait}",
+      "effective": "Good, then that's\\nsettled. Let's go!{end_wait}"
+    },
+    "04086": {
+      "context": "MsgSolSanctumWhRoom",
+      "tsv": "What is this place?{end_wait}",
+      "effective": "Wh-what is this room?{end_wait}"
+    },
+    "04087": {
+      "context": "message",
+      "tsv": "That's Luna. The moon.{end_wait}",
+      "effective": "That's a picture\\nof Luna, the moon.{end_wait}"
+    },
+    "04088": {
+      "context": "message",
+      "tsv": "A chamber for night.{end_wait}",
+      "effective": "This must be the\\nroom of night.{end_wait}"
+    },
+    "04089": {
+      "context": "message",
+      "tsv": "And another for day?\\nThey must be connected.{end_now}",
+      "effective": "So the other one is\\nday? They must be\\nconnected somehow.{end_now}"
+    },
+    "04090": {
+      "context": "MsgSolSanctumLunaSolRooms",
+      "tsv": "Luna and Sol.{page_break}Two rooms built to work\\ntogether. But how?{end_wait}",
+      "effective": "One room for Luna\\nand one for Sol.{page_break}There has to be some\\nsecret to them. But what?{end_wait}"
+    },
+    "04091": {
+      "context": "MsgSolSanctumRoomLunaOne",
+      "tsv": "Luna and Sol. Someone\\nplanned this carefully.{end_wait}",
+      "effective": "One for Luna and one\\nfor Sol. That can't\\nbe an accident.{end_wait}"
+    },
+    "04092": {
+      "context": "MsgSolSanctumMeanLookFarther",
+      "tsv": "I don't understand it.\\n{actor_name:1}, look farther up\\nthe passage. Please?{end_now}",
+      "effective": "What does it mean?{page_break}{actor_name:1}, would you\\ngo and look farther\\nup the passage?{end_now}"
+    },
+    "04093": {
+      "context": "MsgSolSanctumKradenLetMeKnowWhat",
+      "tsv": "Tell me what you find.\\nDon't move anything yet.{end_wait}",
+      "effective": "Tell me what you find.{end_wait}"
+    },
+    "04094": {
+      "context": "message",
+      "tsv": "Wait there. Don't touch\\nanything.{end_wait}",
+      "effective": "Then wait right there.{end_wait}"
+    },
+    "04095": {
+      "context": "MsgSolSanctumKradenJustWaitOverThere",
+      "tsv": "Stay over there. Please.{end_wait}",
+      "effective": "Just wait over there.{end_wait}"
+    },
+    "04096": {
+      "context": "MsgSolSanctumWayLeadsOutSanctum",
+      "tsv": "That way leads out. So\\nwhatever it is, it's in\\nthese rooms.{end_wait}",
+      "effective": "That way leads out of the\\nsanctum. What we want\\nmust be in these rooms.{end_wait}"
+    },
+    "04098": {
+      "context": "message",
+      "tsv": "{actor_name:1} found something.\\nI can feel it.{end_wait}",
+      "effective": "{actor_name:1} must have\\nfound something!{end_wait}"
+    },
+    "04099": {
+      "context": "message",
+      "tsv": "{actor_name:1}! Stop! Don't!\\nYou're about to make a\\nterrible mistake!{end_wait}",
+      "effective": "{actor_name:1}! Stop!\\nYou're about to\\nmake a big mistake!{end_wait}"
+    },
+    "04102": {
+      "context": "message",
+      "tsv": "{actor_name:1}, this mechanism\\nis extraordinary.{end_wait}",
+      "effective": "You've found a very\\ninteresting device\\nhere, {actor_name:1}.{end_wait}"
+    },
+    "04103": {
+      "context": "message",
+      "tsv": "But look at the floor.\\nThis may be a trap.{end_wait}",
+      "effective": "But look at the\\nfloor. I think it's\\nsome kind of trap.{end_wait}"
+    },
+    "04104": {
+      "context": "message",
+      "tsv": "A trap? Here?{end_wait}",
+      "effective": "This is a trap?{end_wait}"
+    },
+    "04105": {
+      "context": "message",
+      "tsv": "Look at the pattern\\nin the Luna room.{end_wait}",
+      "effective": "Go look at the Luna room,\\nand you'll see what I mean.{end_wait}"
+    },
+    "04106": {
+      "context": "message",
+      "tsv": "You've been looking\\nin the right place.{end_wait}",
+      "effective": "You've done well, though.\\nIt means we're looking in\\nthe right place.{end_wait}"
+    },
+    "04107": {
+      "context": "message",
+      "tsv": "Move the wrong statue,\\nand the trap will spring.{end_wait}",
+      "effective": "But if you move the\\nwrong statue, you'll\\nset off the trap.{end_wait}"
+    },
+    "04108": {
+      "context": "message",
+      "tsv": "Why would anyone trap\\na place like this?{end_wait}",
+      "effective": "Why would anyone\\nput a trap in here?{end_wait}"
+    },
+    "04109": {
+      "context": "message",
+      "tsv": "To keep intruders out.\\nOr keep something in.{end_wait}",
+      "effective": "I don't know, but\\nthey must be hiding\\nsomething important.{end_wait}"
+    },
+    "04110": {
+      "context": "message",
+      "tsv": "We need to understand\\nit before we go on.{end_wait}",
+      "effective": "It could even be the\\nkey to Alchemy itself.{end_wait}"
+    },
+    "04111": {
+      "context": "message",
+      "tsv": "Shall I tell you more?{end_now}",
+      "effective": "Would you like me\\nto tell you more?{end_now}"
+    },
+    "04112": {
+      "context": "MsgSolSanctumHonestlyDoubtUnderstand",
+      "tsv": "Watch the two beams.\\nTry to make them meet\\nbefore opening the seals.{end_wait}",
+      "effective": "Watch the two beams of\\nlight. Get them to meet\\nbefore you open the seals.{end_wait}"
+    },
+    "04113": {
+      "context": "MsgSolSanctumHmphWellTold",
+      "tsv": "Hmm.{pause_20_skippable} Then try it\\nwithout me. Watch what\\nthe light does.{end_wait}",
+      "effective": "Hmph. All right, then\\nfigure it out yourselves!{end_wait}"
+    },
+    "04114": {
+      "context": "MsgSolSanctumTryFindSolution",
+      "tsv": "I brought you here.\\nWe must solve this\\nsafely before we go on.{end_wait}",
+      "effective": "We have to solve\\nthis before we can\\ngo any farther.{end_wait}"
+    },
+    "04115": {
+      "context": "message",
+      "tsv": "More puzzles. Of course.{end_wait}",
+      "effective": "Great. Another puzzle.{end_wait}"
+    },
+    "04116": {
+      "context": "message",
+      "tsv": "I'll watch the lights\\nin the Luna room.\\nTry the other statues.{end_wait}",
+      "effective": "I'll keep an eye on\\nthe Luna room. You try\\nthe other statues.{end_wait}"
+    },
+    "04117": {
+      "context": "message",
+      "tsv": "I think I've worked\\nsomething out.{end_wait}",
+      "effective": "I have an idea...{end_wait}"
+    },
+    "04118": {
+      "context": "message",
+      "tsv": "The light changes things.\\nLet's test it.{end_wait}",
+      "effective": "The light must have\\nsomething to do with\\nit. Let's try it.{end_wait}"
+    },
+    "04119": {
+      "context": "message",
+      "tsv": "{actor_name:1}{pause_20_skippable}, let's work\\nthis out ourselves.{end_wait}",
+      "effective": "{actor_name:1}, let's see\\nif we can figure\\nthis out ourselves.{end_wait}"
+    },
+    "04124": {
+      "context": "message",
+      "tsv": "Well done, {actor_name:1}.\\nLet's look more closely.{end_wait}",
+      "effective": "Good work, {actor_name:1}!{end_wait}"
+    },
+    "04126": {
+      "context": "message",
+      "tsv": "{actor_name:1} moved the statues\\nand two beams of light\\nshot out of them.{page_break}Then the floor opened.\\nThat hole just...\\nappeared.{end_wait}",
+      "effective": "When {actor_name:1} moved those\\nstatues, two beams of\\nlight came out of them.{page_break}Then this hole opened\\nup in the floor.{end_wait}"
+    },
+    "04127": {
+      "context": "message",
+      "tsv": "Then {actor_name:1} dropped the\\nstatue straight into it.{end_wait}",
+      "effective": "And then {actor_name:1} dropped\\nthe statue in it.{end_wait}"
+    },
+    "04128": {
+      "context": "message",
+      "tsv": "Hmm.{pause_20_skippable} Well done, all of\\nyou. Truly.{end_wait}",
+      "effective": "Hmm... Good work, everyone!{end_wait}"
+    },
+    "04129": {
+      "context": "message",
+      "tsv": "The statues were part\\nof the trap.{end_wait}",
+      "effective": "So the statues set\\noff the trap...{end_wait}"
+    },
+    "04130": {
+      "context": "message",
+      "tsv": "And that one must have\\nbeen the way to stop it.{end_wait}",
+      "effective": "...and that other one was\\nthere to turn it off.{end_wait}"
+    },
+    "04131": {
+      "context": "message",
+      "tsv": "It seems safe now.\\nFor the moment.{end_wait}",
+      "effective": "We should be all right now.{end_wait}"
+    },
+    "04132": {
+      "context": "message",
+      "tsv": "I'll watch from the Luna\\nroom. Match the first\\nseal to its far corner.{end_wait}",
+      "effective": "I'll watch from\\nthe Luna room.{page_break}Start with one seal,\\nthen do the one in\\nthe opposite corner.{end_wait}"
+    },
+    "04133": {
+      "context": "MsgSolSanctumYouFoundIt",
+      "tsv": "There. You found it,\\n{actor_name:1}.{end_wait}",
+      "effective": "You found it, {actor_name:1}.{end_wait}"
+    },
+    "04134": {
+      "context": "message",
+      "tsv": "Light the opposite seal\\nnext. Then complete\\nthe remaining pair.{end_wait}",
+      "effective": "Now do the other\\ntwo the same way.{end_wait}"
+    },
+    "04136": {
+      "context": "message",
+      "tsv": "But nothing else has\\nchanged. Nothing I can\\nsee...{end_wait}",
+      "effective": "But nothing else\\nlooks any different.{end_wait}"
+    },
+    "04137": {
+      "context": "message",
+      "tsv": "Someone went to great\\ntrouble to build this.{page_break}There must be more\\nwe haven't seen.{end_wait}",
+      "effective": "That's strange. They\\nwent to all that trouble\\nto put a trap here,{page_break}and this is all\\nthat happens?{end_wait}"
+    },
+    "04138": {
+      "context": "message",
+      "tsv": "Check the room again.\\nSomething has changed.{end_wait}",
+      "effective": "Something else must have\\nchanged. Let's look for it.{end_wait}"
+    },
+    "04139": {
+      "context": "MsgSolSanctumLookSymbolFloor",
+      "tsv": "Look!{pause_20_skippable} The symbol on the\\nfloor! Sol turned into\\nLuna!{end_wait}",
+      "effective": "Look! The symbol on\\nthe floor! It changed\\nfrom Sol to Luna!{end_wait}"
+    },
+    "04140": {
+      "context": "message",
+      "tsv": "We must have missed\\nsomething in this room.{end_wait}",
+      "effective": "There has to be\\nsomething in this room.{end_wait}"
+    },
+    "04141": {
+      "context": "message",
+      "tsv": "Careful. That way leads\\nout of the Sanctum.{end_wait}",
+      "effective": "If we go this way, we'll\\nleave the sanctum.{end_wait}"
+    },
+    "04144": {
+      "context": "message",
+      "tsv": "Wait up, {actor_name:1}!\\nI'm coming!{end_wait}",
+      "effective": "Wait for me,\\n{actor_name:1}! I'm coming!{end_wait}"
+    },
+    "04147": {
+      "context": "message",
+      "tsv": "Stone grinds against\\nstone somewhere nearby.{end_wait}",
+      "effective": "You hear stone moving\\nsomewhere nearby.{end_wait}"
+    },
+    "04149": {
+      "context": "MsgSanctumWieldersPsynergyCalledAdeptsAdepts",
+      "tsv": "People who use Psynergy\\nare called Adepts.{page_break}We were supposed to help\\npeople. Don't forget it.{end_wait}",
+      "effective": "People who can use Psynergy\\nare called Adepts.{page_break}An Adept should always help\\npeople. Never forget that.{end_wait}"
+    },
+    "04150": {
+      "context": "MsgSanctumOurPsynergyWasGivenToUs",
+      "tsv": "Mt. Aleph gave us our\\nPsynergy. It's a sacred\\ngift, not a weapon.{page_break}It answers the wishes\\nof the chosen... and it\\ncan be taken away.{end_wait}",
+      "effective": "Our Psynergy is a\\ngift from Mt. Aleph.{page_break}It's there to answer\\nour prayers, so treat\\nit with respect.{end_wait}"
+    },
+    "04151": {
+      "context": "MsgSanctumPsynergyIsAPowerThatShould",
+      "tsv": "Psynergy is for helping\\npeople. Never for harm.\\nRemember that.{end_wait}",
+      "effective": "Psynergy should only be\\nused to help people,\\nnever to hurt them!{end_wait}"
+    },
+    "04153": {
+      "context": "message",
+      "tsv": "The hidden passage.{page_break}Watch your footing.\\nWe don't know what's ahead.{end_wait}",
+      "effective": "It looks like we found\\nthe hidden passage.{page_break}It'll be more dangerous\\nfrom here on, so watch\\nyour step.{end_wait}"
+    },
+    "04155": {
+      "context": "message",
+      "tsv": "Perhaps Psynergy is\\nthe way...{page_break}{protagonist_name}{pause_20_skippable}, try yours.\\nSee if it reaches.{end_wait}",
+      "effective": "Maybe you could reach\\nthem with Psynergy.{page_break}Give it a try, {protagonist_name}!{end_wait}"
+    },
+    "04157": {
+      "context": "message",
+      "tsv": "Is that... the sea?{end_wait}",
+      "effective": "Is that the sea?{end_wait}"
+    },
+    "04158": {
+      "context": "message",
+      "tsv": "No. The sea moves.\\nThis is perfectly still.{end_wait}",
+      "effective": "It can't be. The\\nsea has waves.{end_wait}"
+    },
+    "04160": {
+      "context": "message",
+      "tsv": "Water stretching farther\\nthan you can see.\\nThat's the sea.{end_wait}",
+      "effective": "It's water that goes\\non and on, farther\\nthan you can see.{end_wait}"
+    },
+    "04161": {
+      "context": "message",
+      "tsv": "I'll show you the sea\\nsomeday. I promise.{end_wait}",
+      "effective": "You'd have to see it.\\nI'll take you there\\nmyself someday.{end_wait}"
+    },
+    "04162": {
+      "context": "message",
+      "tsv": "The Elemental Stars!\\nSo the old accounts\\nwere true after all.{end_wait}",
+      "effective": "The Elemental Stars...{end_wait}"
+    },
+    "04163": {
+      "context": "message",
+      "tsv": "They're real...\\nAll four of them.{end_wait}",
+      "effective": "They're real! The\\nElemental Stars are real!{end_wait}"
+    },
+    "04164": {
+      "context": "message",
+      "tsv": "You taught us this...\\nElements are what all\\nmatter is made of.{end_wait}",
+      "effective": "You taught us about those.\\nEverything is made out of\\nthe elements, right?{end_wait}"
+    },
+    "04165": {
+      "context": "message",
+      "tsv": "Stone, wood... even us.\\nAll of it, from four\\nelements.{page_break}Did I get that right,\\n{actor_name:1}?{end_now}",
+      "effective": "Rocks, trees, even us.\\nIt's all made from\\nthose four things.{page_break}Did I get it\\nright, {actor_name:1}?{end_now}"
+    },
+    "04166": {
+      "context": "message",
+      "tsv": "Yes. Just so.{end_wait}",
+      "effective": "That's right.{end_wait}"
+    },
+    "04167": {
+      "context": "message",
+      "tsv": "No, {protagonist_name}.\\n{actor_name:2} is quite right.{end_wait}",
+      "effective": "No, {protagonist_name}, {actor_name:2}\\nis quite right.{end_wait}"
+    },
+    "04170": {
+      "context": "message",
+      "tsv": "According to legend, the\\nElemental Stars contain{page_break}the purest essence\\nof the four elements.{end_wait}",
+      "effective": "The old stories say that\\neach Elemental Star{page_break}holds one element\\nin its purest form.{end_wait}"
+    },
+    "04171": {
+      "context": "message",
+      "tsv": "And now we're standing\\nin front of them.{end_wait}",
+      "effective": "And here they are,\\nright in front of us!{end_wait}"
+    },
+    "04172": {
+      "context": "message",
+      "tsv": "The Venus Star.\\nThe stone of earth...{end_wait}",
+      "effective": "The Venus Star, the\\nstone of earth!{end_wait}"
+    },
+    "04173": {
+      "context": "message",
+      "tsv": "Mercury. The star of\\nwater, in all its forms.{end_wait}",
+      "effective": "The Mercury Star, with\\nall the power of water!{end_wait}"
+    },
+    "04174": {
+      "context": "message",
+      "tsv": "And Mars, glowing red, with\\nfire sealed inside it.{end_wait}",
+      "effective": "That red one is the\\nMars Star. There's\\nfire sealed inside it!{end_wait}"
+    },
+    "04175": {
+      "context": "message",
+      "tsv": "Jupiter, with the fury of\\nthe wind bound in it!{end_wait}",
+      "effective": "And the Jupiter Star, which\\nholds the power of wind!{end_wait}"
+    },
+    "04176": {
+      "context": "message",
+      "tsv": "Kraden, are you all right?{end_wait}",
+      "effective": "Kraden, why are you\\ngetting so excited?{end_wait}"
+    },
+    "04177": {
+      "context": "message",
+      "tsv": "How can you ask that?\\nLook at them!{end_wait}",
+      "effective": "How can you not be excited?\\nJust look at them!{end_wait}"
+    },
+    "04178": {
+      "context": "message",
+      "tsv": "The source of Alchemy...\\nright in front of us.{end_wait}",
+      "effective": "That's where all\\nAlchemy comes from!{end_wait}"
+    },
+    "04179": {
+      "context": "message",
+      "tsv": "...I've told you this\\nbefore, haven't I?{end_now}",
+      "effective": "Haven't I told you\\nall of this before?{end_now}"
+    },
+    "04180": {
+      "context": "message",
+      "tsv": "Huh? I must have dozed\\noff, because I haven't\\ngot a clue what he means.{end_wait}",
+      "effective": "I must have been asleep,\\nbecause I have no idea\\nwhat he's talking about.{end_wait}"
+    },
+    "04181": {
+      "context": "message",
+      "tsv": "There's a great deal\\nwe still don't know.{end_wait}",
+      "effective": "I suppose it is a\\nlot to take in.{end_wait}"
+    },
+    "04182": {
+      "context": "MsgSolSanctumKradenTheWisdomStone",
+      "tsv": "The Wisdom Stone...\\nAlso called the Sage's\\nStone.{end_wait}",
+      "effective": "The Stone of Sages... Some\\ncall it the Wisdom Stone.{end_wait}"
+    },
+    "04183": {
+      "context": "message",
+      "tsv": "It could change matter.\\nSome legends even claim\\nit could restore the dead.{end_wait}",
+      "effective": "They say it can turn\\nlead into gold,{page_break}and even keep a\\nperson from dying!{end_wait}"
+    },
+    "04184": {
+      "context": "message",
+      "tsv": "Now you understand,\\ndon't you?{end_now}",
+      "effective": "You understand\\nnow, don't you?{end_now}"
+    },
+    "04185": {
+      "context": "message",
+      "tsv": "The study of Alchemy\\nbegan with the search\\nfor that stone.{end_wait}",
+      "effective": "People began to study\\nAlchemy because they were\\nlooking for that stone.{end_wait}"
+    },
+    "04186": {
+      "context": "message",
+      "tsv": "Think of the power held\\nwithin the Elemental\\nStars.{page_break}That's what the study\\nof Alchemy seeks to\\nunderstand.{end_wait}",
+      "effective": "Still no?{page_break}There wouldn't be\\nany Alchemy without\\nthe Elemental Stars.{end_wait}"
+    },
+    "04187": {
+      "context": "MsgSolSanctumTheStarsHaveEnormousPower",
+      "tsv": "I don't understand all\\nof that, but the Stars\\nare powerful, aren't they?{end_wait}",
+      "effective": "I don't really get how\\nit works, but they're\\nreally powerful, right?{end_wait}"
+    },
+    "04188": {
+      "context": "message",
+      "tsv": "In the wrong hands, even\\none Star could change\\nthe fate of a nation.{end_wait}",
+      "effective": "Powerful? With just\\none of them, you could\\nconquer a kingdom!{end_wait}"
+    },
+    "04189": {
+      "context": "message",
+      "tsv": "Imagine what someone\\nmight do with all four.{end_wait}",
+      "effective": "And there are four\\nof them here.{end_wait}"
+    },
+    "04190": {
+      "context": "message",
+      "tsv": "You're not saying someone\\ncould use them to rule\\nthe whole world, are you?{end_wait}",
+      "effective": "Don't scare us like\\nthat, Kraden. I\\nalmost believed you!{page_break}Heh... Conquer a kingdom...{end_wait}"
+    },
+    "04191": {
+      "context": "message",
+      "tsv": "I cannot rule out the\\npossibility.{end_wait}",
+      "effective": "Well, who knows\\nif it's true?{end_wait}"
+    },
+    "04192": {
+      "context": "message",
+      "tsv": "I've spent my life\\nstudying Alchemy.{page_break}Now I can finally examine\\nthe Stars themselves.{end_wait}",
+      "effective": "That's why I've wanted to\\nfind them all my life.{page_break}I want to know what\\nthey really are.{end_wait}"
+    },
+    "04193": {
+      "context": "message",
+      "tsv": "And now they're right\\nthere. Before me...{end_wait}",
+      "effective": "And now they're\\nright there...{end_wait}"
+    },
+    "04196": {
+      "context": "message",
+      "tsv": "I need a closer look.\\nJust one moment.{end_wait}",
+      "effective": "But I have to see\\nthem up close!{end_wait}"
+    },
+    "04197": {
+      "context": "message",
+      "tsv": "Let us get them.\\nThat ledge isn't safe.{end_wait}",
+      "effective": "Kraden, stop! Let\\nthe boys do it!{end_wait}"
+    },
+    "04198": {
+      "context": "message",
+      "tsv": "Oh, I couldn't...{pause_20_skippable}\\nWould you mind?{end_wait}",
+      "effective": "Oh, I couldn't ask\\nthem to... Would you?{end_wait}"
+    },
+    "04199": {
+      "context": "message",
+      "tsv": "He'll do it. Right,\\n{protagonist_name}?{end_now}",
+      "effective": "You'd be happy to get them\\nfor him, right, {protagonist_name}?{end_now}"
+    },
+    "04200": {
+      "context": "MsgSolSanctumJennaWontYouPlease",
+      "tsv": "Please, {protagonist_name}?\\nKraden can't reach them\\nsafely on his own.{end_now}",
+      "effective": "Come on, {protagonist_name}.\\nWon't you please do it?{end_now}"
+    },
+    "04201": {
+      "context": "MsgSolSanctumJennaThankYou",
+      "tsv": "Good. Thank you.{end_wait}",
+      "effective": "Thank you!{end_wait}"
+    },
+    "04202": {
+      "context": "message",
+      "tsv": "Take this, {protagonist_name}.\\nYou'll need it.{end_wait}",
+      "effective": "You'll need\\nthese, {protagonist_name}.{end_wait}"
+    },
+    "04205": {
+      "context": "MsgSolSanctumTheBagsAreFromKradens",
+      "tsv": "Those bags came from your\\ncottage, didn't they,\\nKraden?{end_wait}",
+      "effective": "Those are from your\\ncottage, aren't\\nthey, Kraden?{end_wait}"
+    },
+    "04207": {
+      "context": "message",
+      "tsv": "They're woven from Mythril\\nthread. Nothing else will\\nwork.{end_wait}",
+      "effective": "They're made of Mythril\\nthread. They'll hold\\nthe Stars safely.{end_wait}"
+    },
+    "04208": {
+      "context": "message",
+      "tsv": "I brought them in case\\nwe found the Stars.\\nI had hoped we might.{end_wait}",
+      "effective": "I brought them\\nalong, just in case.{end_wait}"
+    },
+    "04209": {
+      "context": "message",
+      "tsv": "Now fetch the Elemental\\nStars and seal each one\\nin a bag.{end_wait}",
+      "effective": "Now, put the Elemental\\nStars in those bags\\nand bring them here.{end_wait}"
+    },
+    "04212": {
+      "context": "message",
+      "tsv": "Good. Now bring back\\nthe remaining Stars.{end_wait}",
+      "effective": "Good, good! Now go\\nand get the others!{end_wait}"
+    },
+    "04217": {
+      "context": "MsgSolSanctumKradenBringTheStarsHere",
+      "tsv": "Bag each Elemental Star\\nand bring them to me.{end_wait}",
+      "effective": "Now, put the Elemental\\nStars in the bags and\\nbring them here.{end_wait}"
+    },
+    "04218": {
+      "context": "MsgSolSanctumJennaBeCareful",
+      "tsv": "Be careful, both of you.\\nPlease.{end_wait}",
+      "effective": "Be careful, you two.{end_wait}"
+    },
+    "04219": {
+      "context": "MsgSolSanctumKradenFetchTheOthers",
+      "tsv": "Careful. Bring the others.{end_wait}",
+      "effective": "Good, good! Now go\\nand get the others!{end_wait}"
+    },
+    "04220": {
+      "context": "MsgSolSanctumJennaKradenIsGiddy",
+      "tsv": "Kraden, slow down.\\nYou're frightening me.{end_wait}",
+      "effective": "Kraden, you're\\nlike a little kid.{end_wait}"
+    },
+    "04221": {
+      "context": "MsgSolSanctumLooksLikeTheyveSpottedUs",
+      "tsv": "They've spotted us\\nalready.{end_wait}",
+      "effective": "It looks like\\nthey've seen us.{end_wait}"
+    },
+    "04222": {
+      "context": "message",
+      "tsv": "I thought we had\\na little more time.{end_wait}",
+      "effective": "I hoped they would get\\nall of the Stars first.{end_wait}"
+    },
+    "04223": {
+      "context": "message",
+      "tsv": "You came to take\\nthe Elemental Stars!{end_wait}",
+      "effective": "You! You're here to steal\\nthe Elemental Stars!{end_wait}"
+    },
+    "04224": {
+      "context": "message",
+      "tsv": "Master Kraden...{pause_20_skippable} Thieves,\\nyou say? Us?{end_wait}",
+      "effective": "Master Kraden... Are\\nyou calling us thieves?{end_wait}"
+    },
+    "04225": {
+      "context": "message",
+      "tsv": "You kept this place\\nfrom us, Kraden.{end_wait}",
+      "effective": "You heard about this\\nplace from us, and then\\nyou came here without us.{end_wait}"
+    },
+    "04226": {
+      "context": "message",
+      "tsv": "If they give you the\\nStars, what will you\\ndo with us?{end_wait}",
+      "effective": "What are you going\\nto do with us once\\nyou have the Stars?{end_wait}"
+    },
+    "04227": {
+      "context": "message",
+      "tsv": "How do we know you won't\\nkill us once you have\\nwhat you want?{end_wait}",
+      "effective": "I'm sure they'll get rid\\nof us as soon as they\\ndon't need us anymore!{end_wait}"
+    },
+    "04228": {
+      "context": "message",
+      "tsv": "No one has to die here.{end_wait}",
+      "effective": "Calm down. Nobody is\\ngoing to hurt you.{end_wait}"
+    },
+    "04229": {
+      "context": "message",
+      "tsv": "That was our agreement.\\nWasn't it?{end_wait}",
+      "effective": "That was our\\nagreement, wasn't it?{end_wait}"
+    },
+    "04230": {
+      "context": "message",
+      "tsv": "If they cooperate,\\nno one gets hurt.{end_wait}",
+      "effective": "That depends on whether\\nthey do as we say.{end_wait}"
+    },
+    "04231": {
+      "context": "message",
+      "tsv": "Give us the Stars, and\\nyour friends will live.{end_wait}",
+      "effective": "If they give us the Stars,\\nnothing will happen to you.{end_wait}"
+    },
+    "04232": {
+      "context": "message",
+      "tsv": "We're asking you\\nto make a choice.{end_wait}",
+      "effective": "What more do you want?{end_wait}"
+    },
+    "04233": {
+      "context": "message",
+      "tsv": "You heard us. If you wish\\nto save your friends, give\\nus the Elemental Stars.{end_wait}",
+      "effective": "You heard us. If you want\\nto save your friends,{page_break}give us the\\nElemental Stars!{end_wait}"
+    },
+    "04234": {
+      "context": "message",
+      "tsv": "Will you accept our terms?{end_now}",
+      "effective": "Will you do it?{end_now}"
+    },
+    "04236": {
+      "context": "message",
+      "tsv": "Good, {actor_name:1}.{pause_20_skippable}\\nDon't hand them over!{end_wait}",
+      "effective": "Good, {actor_name:1}! You\\ncan't give them the\\nElemental Stars!{end_wait}"
+    },
+    "04237": {
+      "context": "MsgSolSanctumWhyDenyDont",
+      "tsv": "Why refuse us? Don't you\\nwant your friends safe?{end_wait}",
+      "effective": "Why won't you do it?\\nDon't you care what\\nhappens to your friends?{end_wait}"
+    },
+    "04238": {
+      "context": "message",
+      "tsv": "And why should we\\nbelieve you'll spare them?{end_wait}",
+      "effective": "How do we know you'll\\nkeep your word once\\nyou have the Stars?{end_wait}"
+    },
+    "04239": {
+      "context": "message",
+      "tsv": "You want a guarantee?\\nThen look at him.{end_wait}",
+      "effective": "You want proof? Hmm...\\nI have an idea.{end_wait}"
+    },
+    "04240": {
+      "context": "message",
+      "tsv": "Remove your mask.{end_wait}",
+      "effective": "You'll have to take\\noff your mask.{end_wait}"
+    },
+    "04241": {
+      "context": "message",
+      "tsv": "Y-you mean...{end_wait}",
+      "effective": "You mean...{end_wait}"
+    },
+    "04242": {
+      "context": "message",
+      "tsv": "Ah. Of course. Fine.\\nHe will be our\\nguarantee.{end_wait}",
+      "effective": "Ah, of course. That will do\\nnicely. He'll be our proof.{end_wait}"
+    },
+    "04243": {
+      "context": "message",
+      "tsv": "Under the circumstances,\\nwe have little choice.{page_break}{actor_name:5}. Remove your\\nmask.{end_wait}",
+      "effective": "I don't see any other way.{page_break}Take off your\\nmask, {actor_name:5}!{end_wait}"
+    },
+    "04245": {
+      "context": "message",
+      "tsv": "He said {actor_name:5}.{pause_20_skippable}\\nThat's what he said.\\nWasn't it?{end_now}",
+      "effective": "He called that man\\n{actor_name:5}. That's what\\nhe said, isn't it?{end_now}"
+    },
+    "04246": {
+      "context": "message",
+      "tsv": "You heard it too?{pause_20_skippable}\\n{actor_name:5}? It can't be...{end_wait}",
+      "effective": "You heard it too?\\n{actor_name:5}? It can't be...{end_wait}"
+    },
+    "04247": {
+      "context": "message",
+      "tsv": "That's what I heard.\\n{actor_name:5}? It can't be...{end_wait}",
+      "effective": "Well, that's what I heard.\\n{actor_name:5}? It can't be...{end_wait}"
+    },
+    "04248": {
+      "context": "message",
+      "tsv": "The Boulder took him.\\nYou saw it too,\\ndidn't you?{end_now}",
+      "effective": "The boulder hit him\\nthat day. We both\\nsaw it, didn't we?{end_now}"
+    },
+    "04249": {
+      "context": "message",
+      "tsv": "You remember it too,\\n{actor_name:1}?{page_break}Then what kind of\\nguarantee is this?{end_wait}",
+      "effective": "So you remember\\nit too, {actor_name:1}.{page_break}Then what is he doing here?{end_wait}"
+    },
+    "04250": {
+      "context": "message",
+      "tsv": "We searched the river.\\nThere was no body.{end_wait}",
+      "effective": "We looked for weeks,\\nbut we never found him.{end_wait}"
+    },
+    "04252": {
+      "context": "message",
+      "tsv": "{actor_name:5}... that was your\\nbrother's name. Wasn't it?{end_wait}",
+      "effective": "{actor_name:5}... Wasn't that\\nyour brother's name?{end_wait}"
+    },
+    "04253": {
+      "context": "message",
+      "tsv": "But the accident...\\nMy brother, he...{end_wait}",
+      "effective": "But the accident...\\nMy brother was...{end_wait}"
+    },
+    "04255": {
+      "context": "message",
+      "tsv": "I'll{pause_20_skippable}.{pause_20_skippable}.{pause_20_skippable}.take off the mask.{end_wait}",
+      "effective": "I'll take off the mask.{end_wait}"
+    },
+    "04256": {
+      "context": "message",
+      "tsv": "{text_effect:4}N{pause_20_skippable}-No. It can't be...{reset_text_style}{end_wait}",
+      "effective": "{text_effect:4}N-no... It can't be...{reset_text_style}{end_wait}"
+    },
+    "04258": {
+      "context": "message",
+      "tsv": "I'm sorry, {actor_name:6}.\\nI know you thought\\nI was dead.{end_wait}",
+      "effective": "I'm sorry, {actor_name:6}. I know\\nwhat I put you through.{end_wait}"
+    },
+    "04259": {
+      "context": "message",
+      "tsv": "I nearly drowned\\nthat night.{end_wait}",
+      "effective": "I nearly drowned that day.{end_wait}"
+    },
+    "04260": {
+      "context": "message",
+      "tsv": "We found him in the river.\\nHe was barely breathing.{end_wait}",
+      "effective": "We're the ones\\nwho saved him.{end_wait}"
+    },
+    "04261": {
+      "context": "message",
+      "tsv": "We pulled him ashore.\\nHe would have drowned.{end_wait}",
+      "effective": "He was floating down the\\nriver when we found him.{end_wait}"
+    },
+    "04262": {
+      "context": "message",
+      "tsv": "I've stayed with them\\never since.{end_wait}",
+      "effective": "I've been with\\nthem ever since.{end_wait}"
+    },
+    "04263": {
+      "context": "message",
+      "tsv": "Why, though?{end_wait}",
+      "effective": "But why?{end_wait}"
+    },
+    "04264": {
+      "context": "message",
+      "tsv": "You were alive all this\\ntime. Why didn't you\\ncome home?{end_wait}",
+      "effective": "Why didn't you come\\nhome? I was all alone...{end_wait}"
+    },
+    "04265": {
+      "context": "message",
+      "tsv": "{actor_name:6}, I'm sorry...{end_wait}",
+      "effective": "{actor_name:6}...{end_wait}"
+    },
+    "04266": {
+      "context": "message",
+      "tsv": "All these years, I thought\\nI'd lost you for good.{end_wait}",
+      "effective": "You're my brother, and I\\nthought you were dead!{end_wait}"
+    },
+    "04267": {
+      "context": "message",
+      "tsv": "We don't have time\\nfor this.{end_wait}",
+      "effective": "You two can catch up later.{end_wait}"
+    },
+    "04268": {
+      "context": "message",
+      "tsv": "She's right. The Stars\\nstill matter.{end_wait}",
+      "effective": "He's right. We came here\\nfor the Elemental Stars.{end_wait}"
+    },
+    "04269": {
+      "context": "message",
+      "tsv": "Is that acceptable?{page_break}{actor_name:5} won't let us\\nhurt you, {actor_name:6}.\\nHe made that clear.{end_wait}",
+      "effective": "Is that good\\nenough for you?{page_break}{actor_name:5} would never let\\nus hurt you, {actor_name:6}.\\nYou're his sister.{end_wait}"
+    },
+    "04270": {
+      "context": "message",
+      "tsv": "{actor_name:5} is our guarantee.\\nNow give us the Elemental\\nStars.{end_wait}",
+      "effective": "There's your proof.\\nNow, give us the\\nElemental Stars!{end_wait}",
+      "removed_runtime_tokens": [
+        "{actor_name:5}"
+      ]
+    },
+    "04271": {
+      "context": "message",
+      "tsv": "Should we give them\\nthe Stars to save\\n{actor_name:6} and Kraden?{end_now}",
+      "effective": "We don't have a choice.\\nShould we give them the\\nElemental Stars?{end_now}",
+      "removed_runtime_tokens": [
+        "{actor_name:6}"
+      ]
+    },
+    "04272": {
+      "context": "MsgSolSanctumGuessTakeElemental",
+      "tsv": "I suppose I should carry\\nthe Elemental Stars to\\nthem.{end_wait}",
+      "effective": "I guess I'd better\\ntake them over there.{end_wait}"
+    },
+    "04276": {
+      "context": "MsgSolSanctumRightTake",
+      "tsv": "Fine. I'll take them.{end_wait}",
+      "effective": "All right, I'll take them.{end_wait}"
+    },
+    "04277": {
+      "context": "MsgSolSanctumWontLetGo",
+      "tsv": "They won't release\\n{actor_name:6} unless we hand\\nthem over!{end_wait}",
+      "effective": "If we don't hand them over,\\nthey won't let {actor_name:6} go!{end_wait}"
+    },
+    "04278": {
+      "context": "MsgSolSanctumPermitRelieveElemental",
+      "tsv": "Give them to me.{pause_20_skippable}\\nI'll take responsibility.{end_wait}",
+      "effective": "I'll take those, {actor_name:2}.{end_wait}",
+      "added_runtime_tokens": [
+        "{actor_name:2}"
+      ]
+    },
+    "04279": {
+      "context": "message",
+      "tsv": "{actor_name:5}. Take them.{end_wait}",
+      "effective": "Go ahead, {actor_name:5}.{end_wait}"
+    },
+    "04280": {
+      "context": "message",
+      "tsv": "Give {actor_name:5} the Stars.\\nKeep your hands where\\nI can see them.{end_wait}",
+      "effective": "Give them to {actor_name:5},\\nand don't try anything.{end_wait}"
+    },
+    "04281": {
+      "context": "message",
+      "tsv": "After everything\\nwe did to find them...{end_wait}",
+      "effective": "Great. After all the work\\nwe did to get them...{end_wait}"
+    },
+    "04283": {
+      "context": "message",
+      "tsv": "The Mars Star is missing.{end_wait}",
+      "effective": "I'm sorry, but there's\\none more thing.{end_wait}"
+    },
+    "04284": {
+      "context": "message",
+      "tsv": "You'll have to bring\\nit to us as well.{end_wait}",
+      "effective": "There are four Stars,\\nand this is only three.{end_wait}"
+    },
+    "04285": {
+      "context": "message",
+      "tsv": "Wait. Just a second!{end_wait}",
+      "effective": "Wait a second!{end_wait}"
+    },
+    "04286": {
+      "context": "message",
+      "tsv": "You want us to get\\nthe last one too?{end_wait}",
+      "effective": "You want us to get you\\nthe last one, too?{end_wait}"
+    },
+    "04287": {
+      "context": "message",
+      "tsv": "Yes. I need all four.{end_wait}",
+      "effective": "Yes. We need all\\nfour of them.{end_wait}"
+    },
+    "04289": {
+      "context": "message",
+      "tsv": "We said all four Stars.\\nNothing less.{end_wait}",
+      "effective": "I said all of the\\nElemental Stars!{end_wait}"
+    },
+    "04290": {
+      "context": "message",
+      "tsv": "Bring us the last one.\\nWill you do it?{end_now}",
+      "effective": "So stop whining and\\ngo get the last one!{end_now}"
+    },
+    "04291": {
+      "context": "MsgSolSanctumDontWantAnything",
+      "tsv": "You want {actor_name:6} and\\nKraden to live,\\ndon't you?{end_now}",
+      "effective": "You don't want\\nanything to happen to\\nyour friends, do you?{end_now}",
+      "removed_runtime_tokens": [
+        "{actor_name:6}"
+      ]
+    },
+    "04293": {
+      "context": "message",
+      "tsv": "We'll wait here\\nfor the last Star.{end_wait}",
+      "effective": "We'll wait right here.{end_wait}"
+    },
+    "04294": {
+      "context": "MsgSolSanctumDoubtHowFeel",
+      "tsv": "Think of {actor_name:6}\\nand Kraden.\\nI'll ask you again.{page_break}You don't want anything\\nto happen to them,\\ndo you?{end_now}",
+      "effective": "I don't think you\\nmean that. I'll ask\\nyou one more time.{page_break}You don't want\\nanything to happen to\\nyour friends, do you?{end_now}",
+      "removed_runtime_tokens": [
+        "{actor_name:6}"
+      ]
+    },
+    "04295": {
+      "context": "MsgSolSanctumMenardiBringTheFinalGem",
+      "tsv": "What are you waiting for?\\nBring us the final gem!{end_wait}",
+      "effective": "What are you doing?\\nBring us the last Star!{end_wait}"
+    },
+    "04297": {
+      "context": "MsgSolSanctumJennaMyBrotherIsAlive",
+      "tsv": "{actor_name:5} is alive.\\nWhy didn't he come home?{end_wait}",
+      "effective": "My brother's alive. So why\\ndidn't he ever tell me?{end_wait}",
+      "removed_runtime_tokens": [
+        "{actor_name:5}"
+      ]
+    },
+    "04298": {
+      "context": "MsgSolSanctumSaturosBringTheFinalStar",
+      "tsv": "If you want to save them,\\nbring us the final\\nElemental Star.{end_wait}",
+      "effective": "If you want to save\\nthem, bring us the\\nlast Elemental Star.{end_wait}"
+    },
+    "04299": {
+      "context": "MsgSolSanctumKradenIAmResponsible",
+      "tsv": "I brought us here.\\nI should never have\\nput you in this position.{end_wait}",
+      "effective": "I'm sorry, everyone.\\nThis is all my fault.{end_wait}"
+    },
+    "04300": {
+      "context": "MsgSolSanctumAlexOnlyOneLeft",
+      "tsv": "Only one remains. You're\\nalmost finished.{end_wait}",
+      "effective": "There's only one left.\\nYou're almost done.{end_wait}"
+    },
+    "04301": {
+      "context": "MsgSolSanctumJennaWhatHappened",
+      "tsv": "What's happening?{end_wait}",
+      "effective": "What's going on?{end_wait}"
+    },
+    "04302": {
+      "context": "message",
+      "tsv": "No. Not again.{end_wait}",
+      "effective": "Oh no! Not again!{end_wait}"
+    },
+    "04304": {
+      "context": "message",
+      "tsv": "The chamber is failing.\\nWe have to get out!{end_wait}",
+      "effective": "The Stars were holding\\nthis place together!\\nIt's going to collapse!{end_wait}"
+    },
+    "04305": {
+      "context": "message",
+      "tsv": "The Stars kept this\\nplace in balance.\\nNow it's coming apart!{end_wait}",
+      "effective": "The villagers always said\\nsomething terrible would\\nhappen if we came here...{page_break}No, this must\\nbe the Alchemy!{end_wait}"
+    },
+    "04306": {
+      "context": "message",
+      "tsv": "It's stopped...\\nWhat was that?{end_wait}",
+      "effective": "Whew! It stopped.\\nBut what was that?{end_wait}"
+    },
+    "04308": {
+      "context": "message",
+      "tsv": "No... stay back!{end_wait}",
+      "effective": "No!{end_wait}"
+    },
+    "04309": {
+      "context": "message",
+      "tsv": "That rock... it's\\nfloating... Do you know\\nwhat it is, {actor_name:1}?{end_now}",
+      "effective": "That rock is\\nfloating... Do you know\\nwhat it is, {actor_name:1}?{end_now}"
+    },
+    "04310": {
+      "context": "MsgSolSanctumIKnowItsARock",
+      "tsv": "Yeah, I can see it's a\\nrock. Thanks a lot.{end_wait}",
+      "effective": "Yeah, I can see\\nit's a rock!{end_wait}"
+    },
+    "04311": {
+      "context": "MsgSolSanctumSomeoneIsLiftingIt",
+      "tsv": "Me neither. But someone's\\nlifting it with Psynergy.\\nThat much I can tell.{end_wait}",
+      "effective": "Me neither. It looks\\nlike somebody's lifting\\nit with Psynergy.{end_wait}"
+    },
+    "04313": {
+      "context": "message",
+      "tsv": "That much power...\\nHow is it possible?{end_wait}",
+      "effective": "I've never felt\\nso much power...{end_wait}"
+    },
+    "04315": {
+      "context": "message",
+      "tsv": "Gods...{end_wait}",
+      "effective": "Whoa...{end_wait}"
+    },
+    "04316": {
+      "context": "message",
+      "tsv": "It's protecting\\nthe remaining Star.{end_wait}",
+      "effective": "It must be guarding\\nthe last Star!{end_wait}"
+    },
+    "04317": {
+      "context": "message",
+      "tsv": "We have to leave. Now.{end_wait}",
+      "effective": "I don't like this.\\nLet's get out of here\\nwhile we still can.{end_wait}"
+    },
+    "04318": {
+      "context": "message",
+      "tsv": "We still need the Mars\\nStar!{end_wait}",
+      "effective": "But we need the Mars Star.\\nWe can't leave without it!{end_wait}"
+    },
+    "04319": {
+      "context": "message",
+      "tsv": "{actor_name:5} is right. We can't\\nfight that thing.{end_wait}",
+      "effective": "{actor_name:5} is right. We\\ncan't fight that thing.{end_wait}"
+    },
+    "04320": {
+      "context": "message",
+      "tsv": "We can't take it now.\\nWe'll return.{end_wait}",
+      "effective": "The Mars Star will\\nhave to wait.{end_wait}"
+    },
+    "04321": {
+      "context": "message",
+      "tsv": "And {actor_name:1} and {actor_name:2}?\\nYou can't leave them\\nhere!{end_wait}",
+      "effective": "What about {actor_name:1} and\\n{actor_name:2}? You can't\\njust leave them here!{end_wait}"
+    },
+    "04322": {
+      "context": "message",
+      "tsv": "The chamber is falling\\napart. They won't\\nmake it out alive.{end_wait}",
+      "effective": "Forget about them. They'll\\nnever make it out alive.{end_wait}"
+    },
+    "04323": {
+      "context": "message",
+      "tsv": "They might survive.\\nWe can't know yet.{end_wait}",
+      "effective": "They still might, Saturos.{end_wait}"
+    },
+    "04324": {
+      "context": "message",
+      "tsv": "Then tell me\\nwhat you propose.{end_wait}",
+      "effective": "And if they do? What\\ndo you want us to do?{end_wait}"
+    },
+    "04325": {
+      "context": "message",
+      "tsv": "We take this \\\"{actor_name:6}\\\"\\nwith us. If they live,\\nthey'll want her back.{page_break}And if they want her back,\\nthey'll bring us the Star.{end_wait}",
+      "effective": "We take {actor_name:6} with\\nus. If they live,\\nthey'll want her back.{page_break}And if they want her\\nback, they'll have to\\nbring us the Star.{end_wait}"
+    },
+    "04326": {
+      "context": "message",
+      "tsv": "Kraden comes with us.\\nHe knows too much.{end_wait}",
+      "effective": "Kraden has to come,\\ntoo. He knows too\\nmuch about all this.{end_wait}"
+    },
+    "04327": {
+      "context": "message",
+      "tsv": "Saturos...{pause_20_skippable} are you\\nbreaking our promise?{end_wait}",
+      "effective": "Saturos! You promised\\nyou'd let them go!{end_wait}"
+    },
+    "04328": {
+      "context": "message",
+      "tsv": "The situation changed.\\nSo must our plans.{end_wait}",
+      "effective": "That was before\\nall this happened.{end_wait}"
+    },
+    "04329": {
+      "context": "message",
+      "tsv": "{actor_name:6} has no part in\\nthis. I won't let you\\nhurt her!{end_wait}",
+      "effective": "{actor_name:6} has nothing\\nto do with this.\\nDon't you hurt her!{end_wait}"
+    },
+    "04330": {
+      "context": "message",
+      "tsv": "Do what you want with\\nme. Just let {actor_name:6} go!{end_wait}",
+      "effective": "Do whatever you want with\\nme, but let {actor_name:6} go!{end_wait}"
+    },
+    "04331": {
+      "context": "message",
+      "tsv": "You cannot help\\n{actor_name:6} now.{end_wait}",
+      "effective": "You're a brave old man, but\\nyou can't help her now.{end_wait}",
+      "removed_runtime_tokens": [
+        "{actor_name:6}"
+      ]
+    },
+    "04332": {
+      "context": "message",
+      "tsv": "Leave {actor_name:6} here and she\\ndies. Is that what you\\nwant, {actor_name:5}?{end_wait}",
+      "effective": "If we leave {actor_name:6}\\nhere, she'll die. Is that\\nwhat you want, {actor_name:5}?{end_wait}"
+    },
+    "04333": {
+      "context": "message",
+      "tsv": "Let's go, {actor_name:5}.{end_wait}",
+      "effective": "We can talk about this\\nsomewhere else, {actor_name:5}.{end_wait}"
+    },
+    "04334": {
+      "context": "message",
+      "tsv": "{actor_name:5}... please.{end_wait}",
+      "effective": "{actor_name:5}...{end_wait}"
+    },
+    "04335": {
+      "context": "message",
+      "tsv": "Good. Then we're leaving.\\nNo more delays.{end_wait}",
+      "effective": "Can we please go now?{end_wait}"
+    },
+    "04336": {
+      "context": "message",
+      "tsv": "Move. Quickly!{end_wait}",
+      "effective": "Hurry up!{end_wait}"
+    },
+    "04337": {
+      "context": "message",
+      "tsv": "Don't you push my sister!{end_wait}",
+      "effective": "Hey! Don't push my sister!{end_wait}"
+    },
+    "04338": {
+      "context": "message",
+      "tsv": "Who do you think you're\\ntalking to? You owe us\\nyour life!{end_wait}",
+      "effective": "Who do you think\\nyou're talking to?\\nWe saved your life!{end_wait}"
+    },
+    "04339": {
+      "context": "message",
+      "tsv": "Menardi. Enough.{end_wait}",
+      "effective": "Menardi!{end_wait}"
+    },
+    "04340": {
+      "context": "message",
+      "tsv": "Master Kraden, you'll be\\njoining us. Naturally.{end_wait}",
+      "effective": "Master Kraden, you're\\ncoming with us, of course.{end_wait}"
+    },
+    "04341": {
+      "context": "message",
+      "tsv": "{actor_name:1}, {actor_name:2}!{pause_20_skippable}\\nDon't you die!{end_wait}",
+      "effective": "{actor_name:1}, {actor_name:2}!\\nDon't you die!{end_wait}"
+    },
+    "04342": {
+      "context": "message",
+      "tsv": "The Mars Star...\\nWe have to leave it.{end_wait}",
+      "effective": "The Mars Star...{end_wait}"
+    },
+    "04343": {
+      "context": "message",
+      "tsv": "For now. We may yet\\nrecover it.{end_wait}",
+      "effective": "We'll have to leave it,\\nbut I think we'll be\\nseeing it again soon.{end_wait}"
+    },
+    "04344": {
+      "context": "MsgSolSanctumWellTurnedBadly",
+      "tsv": "That went badly.\\nWe're lucky to be alive.\\nDon't you think?{end_now}",
+      "effective": "Well, that could have gone\\nbetter, don't you think?{end_now}"
+    },
+    "04345": {
+      "context": "message",
+      "tsv": "I know.\\nFor a moment, I thought\\nwe were finished.{end_wait}",
+      "effective": "I know. I can't believe\\nwe're still alive.{end_wait}"
+    },
+    "04346": {
+      "context": "message",
+      "tsv": "Don't tell me you're\\nnot scared. I know\\nI am.{end_wait}",
+      "effective": "How can you be so calm\\nat a time like this?{end_wait}"
+    },
+    "04347": {
+      "context": "MsgSolSanctumFriendsGone",
+      "tsv": "{actor_name:6}. Kraden. Both\\ngone!{end_wait}",
+      "effective": "{actor_name:6} and\\nKraden are gone!{end_wait}"
+    },
+    "04348": {
+      "context": "message",
+      "tsv": "They wouldn't hurt\\n{actor_name:6} or Kraden...\\nwould they?{end_now}",
+      "effective": "You don't think\\nthey'll hurt {actor_name:6}\\nand Kraden, do you?{end_now}"
+    },
+    "04349": {
+      "context": "MsgSolSanctumThanksALot",
+      "tsv": "Thanks for that.\\nBut they should be fine,\\n{actor_name:6} and Kraden.{page_break}{actor_name:5} is with them...{end_wait}",
+      "effective": "Thanks a lot! But really,\\nI think they'll be okay.{page_break}{actor_name:5} is with them...{end_wait}",
+      "removed_runtime_tokens": [
+        "{actor_name:6}"
+      ]
+    },
+    "04350": {
+      "context": "MsgSolSanctumTheyllBeSafe",
+      "tsv": "Yeah{pause_20_skippable}, they'll be safe.\\n{actor_name:5} is with them.{end_wait}",
+      "effective": "Yeah, they'll be okay.\\n{actor_name:5} is with them.{end_wait}"
+    },
+    "04351": {
+      "context": "MsgSolSanctumThisIsTerrible",
+      "tsv": "They've taken them.\\nWhat do we do now?{end_wait}",
+      "effective": "This is really bad...{end_wait}"
+    },
+    "04352": {
+      "context": "message",
+      "tsv": "First we get out alive.{end_wait}",
+      "effective": "And we still have to get\\nout of here ourselves.{end_wait}"
+    },
+    "04353": {
+      "context": "message",
+      "tsv": "We're trapped here...{end_now}",
+      "effective": "We're in big trouble...{end_now}"
+    },
+    "04354": {
+      "context": "message",
+      "tsv": "We have to move.{end_wait}",
+      "effective": "Come on, let's\\nget out of here.{end_wait}"
+    },
+    "04355": {
+      "context": "MsgSolSanctumQuitActingTough",
+      "tsv": "Stop pretending you're\\nnot afraid. Come on!{end_wait}",
+      "effective": "Quit acting so\\ntough and come on!{end_wait}"
+    },
+    "04356": {
+      "context": "MsgSolSanctumOverHere",
+      "tsv": "Hey, {actor_name:1}...{pause_20_skippable}\\n{actor_name:1}, I'm over here.{pause_20_skippable}\\nCome on, we have to go.{end_wait}",
+      "effective": "Hey, {actor_name:1}...\\n{actor_name:1}, over here.\\nCome on, we have to go.{end_wait}"
+    },
+    "04357": {
+      "context": "message",
+      "tsv": "Don't just stand there!{end_wait}",
+      "effective": "Why are you standing there?{end_wait}"
+    },
+    "04358": {
+      "context": "message",
+      "tsv": "This place is collapsing.{end_wait}",
+      "effective": "This place is not safe.{end_wait}"
+    },
+    "04359": {
+      "context": "message",
+      "tsv": "You brought this on us!{end_wait}",
+      "effective": "You're the one\\nwho's not safe!{end_wait}"
+    },
+    "04360": {
+      "context": "message",
+      "tsv": "The mountain will erupt.\\nI cannot delay it long.{end_wait}",
+      "effective": "The mountain is about\\nto erupt. I cannot\\nhold it back for long.{end_wait}"
+    },
+    "04361": {
+      "context": "message",
+      "tsv": "Leave. While you can.{end_wait}",
+      "effective": "You must leave this place.{end_wait}"
+    },
+    "04362": {
+      "context": "message",
+      "tsv": "The Elemental Djinn\\nhave returned.{end_wait}",
+      "effective": "The Elemental Djinn\\nhave come back...{end_wait}"
+    },
+    "04366": {
+      "context": "message",
+      "tsv": "The Stars are leaving\\ntheir resting place.{end_wait}",
+      "effective": "The Elemental Stars\\nare being taken\\naway from here...{end_wait}"
+    },
+    "04367": {
+      "context": "message",
+      "tsv": "Without the Stars,\\nthe magma will rise.{page_break}This chamber cannot\\ncontain it.{end_wait}",
+      "effective": "The Stars held back\\nthe magma. Without\\nthem, it will rise,{page_break}and this chamber will fall.{end_wait}"
+    },
+    "04368": {
+      "context": "message",
+      "tsv": "Soon there will be\\nnothing left to return to.{end_wait}",
+      "effective": "There will be nowhere\\nto bring them back to.{end_wait}"
+    },
+    "04369": {
+      "context": "message",
+      "tsv": "Alchemy's power may\\nsoon return to the world.{end_wait}",
+      "effective": "Alchemy could return and\\nthreaten the whole world.{end_wait}"
+    },
+    "04370": {
+      "context": "message",
+      "tsv": "A threat? Alchemy?{end_wait}",
+      "effective": "Alchemy? Why would\\nthat be a threat?{end_wait}"
+    },
+    "04371": {
+      "context": "message",
+      "tsv": "Power is dangerous\\nwhen wielded carelessly.{end_wait}",
+      "effective": "It is a great power, and a\\ngreat power can be misused.{end_wait}"
+    },
+    "04372": {
+      "context": "message",
+      "tsv": "Light all four beacons,\\nand Alchemy will return.{end_wait}",
+      "effective": "If someone uses the\\nStars to light the\\nfour lighthouses,{page_break}Alchemy will be set free.{end_wait}"
+    },
+    "04373": {
+      "context": "message",
+      "tsv": "Keep the beacons dark,\\nand it remains sealed.{end_wait}",
+      "effective": "As long as the\\nlighthouses stay dark,\\nit cannot return.{end_wait}"
+    },
+    "04374": {
+      "context": "message",
+      "tsv": "Mt. Aleph is erupting.\\nRun!{end_wait}",
+      "effective": "The mountain is erupting.\\nYou must go, now!{end_wait}"
+    },
+    "04375": {
+      "context": "message",
+      "tsv": "But how can we...{end_wait}",
+      "effective": "But how are we\\nsupposed to...{end_wait}"
+    },
+    "04376": {
+      "context": "message",
+      "tsv": "I will see you safely\\nout of the Sanctum.{end_wait}",
+      "effective": "I see. I will\\nhelp you get out.{end_wait}"
+    },
+    "04378": {
+      "context": "message",
+      "tsv": "Don't wait around.\\nLet's go!{end_wait}",
+      "effective": "Who cares? Let's\\nget out of here!{end_wait}"
+    },
+    "04380": {
+      "context": "MsgSolSanctumTooManyItems",
+      "tsv": "Your pack is full. Will\\nyou leave something\\nbehind?{end_wait}",
+      "effective": "You have too many\\nitems. Will you leave\\nsomething behind?{end_wait}"
+    },
+    "03759": {
+      "context": "message",
+      "tsv": "There. That's all I had.{page_break}I hope it was enough.{end_wait}",
+      "effective": "There!{page_break}Pretty good, huh?{end_wait}"
+    },
+    "03770": {
+      "context": "message",
+      "tsv": "Grandpa! {actor_name:6}!\\nThank gods you're alive!{end_wait}",
+      "effective": "Grandpa! {actor_name:6}!\\nYou're okay!{end_wait}"
+    },
+    "03780": {
+      "context": "message",
+      "tsv": "...Thank you, {actor_name:1}.\\nI won't forget this.{end_wait}",
+      "effective": "Thank you, {actor_name:1}.{end_wait}"
+    },
+    "03806": {
+      "context": "message",
+      "tsv": "{actor_name:1}! Wait! Don't!{end_wait}",
+      "effective": "{actor_name:1}! Wait!{end_wait}"
+    },
+    "03808": {
+      "context": "message",
+      "tsv": "{actor_name:1}... listen.{end_wait}",
+      "effective": "{actor_name:1}...{end_wait}"
+    },
+    "03834": {
+      "context": "message",
+      "tsv": "Fine. Forget I said\\nanything.{end_wait}",
+      "effective": "Fine, then.{end_wait}"
+    },
+    "03835": {
+      "context": "message",
+      "tsv": "{actor_name:6},{pause_20_skippable} are you angry\\nwith me?{end_wait}",
+      "effective": "{actor_name:6}, are\\nyou mad at me?{end_wait}"
+    },
+    "03836": {
+      "context": "message",
+      "tsv": "Not now. I can't talk\\nabout it.{end_wait}",
+      "effective": "I don't want to\\ntalk about it.{end_wait}"
+    },
+    "03837": {
+      "context": "message",
+      "tsv": "Come on! Move it!{end_wait}",
+      "effective": "Well, come on!{end_wait}"
+    },
+    "03838": {
+      "context": "message",
+      "tsv": "Huh?{pause_20_skippable} What?{end_wait}",
+      "effective": "Huh?{end_wait}"
+    },
+    "03839": {
+      "context": "message",
+      "tsv": "{actor_name:1}'s waiting for us.\\nWe shouldn't be late.{end_wait}",
+      "effective": "{actor_name:1} is waiting for us.{end_wait}"
+    },
+    "03844": {
+      "context": "message",
+      "tsv": "You patched it well.\\nKyle would've approved.{end_wait}",
+      "effective": "You can hardly tell\\nthere was a hole.{end_wait}"
+    },
+    "03845": {
+      "context": "message",
+      "tsv": "All right. That's the last\\nof it. Good work.{end_wait}",
+      "effective": "All right, that's\\nall of it.{end_wait}"
+    },
+    "03848": {
+      "context": "message",
+      "tsv": "I don't believe that for a\\nsecond.{end_wait}",
+      "effective": "You don't fool\\nme, you know.{end_wait}"
+    },
+    "03849": {
+      "context": "message",
+      "tsv": "I thought so... {actor_name:1}.\\nYou can't lie to me.{end_wait}",
+      "effective": "I thought so.{end_wait}",
+      "removed_runtime_tokens": [
+        "{actor_name:1}"
+      ]
+    },
+    "03852": {
+      "context": "message",
+      "tsv": "I thought as much.{end_wait}",
+      "effective": "I thought you might.{end_wait}"
+    },
+    "03853": {
+      "context": "message",
+      "tsv": "Hmm...{pause_20_skippable} I wonder.\\nI wonder about a lot.{end_wait}",
+      "effective": "Hmm... I don't know\\nif it would have.{end_wait}"
+    },
+    "03861": {
+      "context": "message",
+      "tsv": "Hello, {actor_name:6}. Did you\\nsleep at all?{end_wait}",
+      "effective": "Good morning, {actor_name:6}.{end_wait}"
+    },
+    "03862": {
+      "context": "message",
+      "tsv": "Morning, ma'am. I managed\\nan hour or two.{end_wait}",
+      "effective": "Good morning, ma'am!{end_wait}"
+    },
+    "03863": {
+      "context": "message",
+      "tsv": "Yes, yes... Good morning.\\nIf you can call it that.{end_wait}",
+      "effective": "Yes, yes, good morning.{end_wait}"
+    },
+    "03864": {
+      "context": "message",
+      "tsv": "And {actor_name:2}, too.\\nThe whole lot of you.{end_wait}",
+      "effective": "And you brought\\n{actor_name:2} with you!{end_wait}"
+    },
+    "03865": {
+      "context": "message",
+      "tsv": "Where are you all headed\\ntoday? Tell me honestly.{end_wait}",
+      "effective": "So where are you\\nall off to today?{end_wait}"
+    },
+    "03866": {
+      "context": "message",
+      "tsv": "Up Mt. Aleph, with Kraden.\\nIt's for our studies.{end_wait}",
+      "effective": "We're going up Mt.\\nAleph with Kraden.{end_wait}"
+    },
+    "03867": {
+      "context": "message",
+      "tsv": "Climbing that mountain.\\nWith Kraden, no less.{end_wait}",
+      "effective": "Climbing a mountain with\\nKraden? At his age?{end_wait}"
+    },
+    "03869": {
+      "context": "message",
+      "tsv": "No! It's for our studies.\\nHonest.{end_wait}",
+      "effective": "No, ma'am! It's\\nfor our lessons.{end_wait}"
+    },
+    "03870": {
+      "context": "message",
+      "tsv": "Ah. Alchemy. Of course.{end_wait}",
+      "effective": "Ah, yes. Alchemy.{end_wait}"
+    },
+    "03871": {
+      "context": "message",
+      "tsv": "Alchemy is where all\\nPsynergy began, they say.{end_wait}",
+      "effective": "He says that's where\\nPsynergy comes from.{end_wait}"
+    },
+    "03872": {
+      "context": "message",
+      "tsv": "And Mt. Aleph is where it's\\nstrongest. You know that.{end_wait}",
+      "effective": "And Mt. Aleph has more of\\nit than anywhere else.{end_wait}"
+    },
+    "03873": {
+      "context": "message",
+      "tsv": "They say Kraden's the best\\nteacher anywhere. Wisdom\\nhas its price.{end_wait}",
+      "effective": "Well, they do say Kraden is\\nthe best teacher around.{end_wait}"
+    },
+    "03883": {
+      "context": "message",
+      "tsv": "Oh! My heart nearly\\nstopped!{end_wait}",
+      "effective": "Oh! You scared me\\nhalf to death!{end_wait}"
+    },
+    "03890": {
+      "context": "message",
+      "tsv": "You'd better go now, before\\nI start thinking too hard\\nabout it.{end_wait}",
+      "effective": "You'd better get going now.{end_wait}"
+    },
+    "03892": {
+      "context": "message",
+      "tsv": "I'll tidy this. You needn't\\nstay and watch.{end_wait}",
+      "effective": "I'll clean this up. You\\ndon't have to stay.{end_wait}"
+    },
+    "03895": {
+      "context": "message",
+      "tsv": "We'll go now. Sorry again.{end_wait}",
+      "effective": "We'll get going,\\nthen. Sorry again!{end_wait}"
+    },
+    "03896": {
+      "context": "message",
+      "tsv": "Wait, {actor_name:2}...{pause_20_skippable}{pause_20_skippable}\\nPlease{pause_20_skippable} watch your step.{end_wait}",
+      "effective": "Wait, {actor_name:2}... Watch\\nyour step on the way out!{end_wait}"
+    },
+    "03939": {
+      "context": "MsgValeYouMakeMeSoMad",
+      "tsv": "{actor_name:2}, you drive me\\ncrazy sometimes!{end_wait}",
+      "effective": "{actor_name:2}, you\\nmake me so mad!{end_wait}"
+    },
+    "03941": {
+      "context": "message",
+      "tsv": "You're in trouble tonight.\\n{pause_20_skippable}Just {pause_20_skippable}wait {pause_20_skippable}and {pause_20_skippable}see.{end_wait}",
+      "effective": "You're going to get it\\ntonight. Just you wait!{end_wait}"
+    },
+    "03980": {
+      "context": "message",
+      "tsv": "You there.\\nWhat are you doing here?{end_wait}",
+      "effective": "You there! What\\nare you doing?{end_wait}"
+    },
+    "03981": {
+      "context": "message",
+      "tsv": "Us? We're just... walking.{end_wait}",
+      "effective": "Who, us?{end_wait}"
+    },
+    "03985": {
+      "context": "MsgValeYoureTheOnesSneakingAround",
+      "tsv": "You're the ones who were\\nsneaking around earlier!{end_wait}",
+      "effective": "Hey, you're the people who\\nwere sneaking around here!{end_wait}"
+    },
+    "03992": {
+      "context": "MsgValeSaturosGo",
+      "tsv": "Go. Quickly.{end_wait}",
+      "effective": "Go on.{end_wait}"
+    },
+    "03993": {
+      "context": "message",
+      "tsv": "You're... letting us go?{end_wait}",
+      "effective": "You're letting us go?{end_wait}"
+    },
+    "03996": {
+      "context": "message",
+      "tsv": "Let's... let's just go,\\n{actor_name:1}. Now.{end_wait}",
+      "effective": "L-let's go, {actor_name:1}.{end_wait}"
+    },
+    "04002": {
+      "context": "message",
+      "tsv": "And all that about the\\nelements... what was it?{end_wait}",
+      "effective": "And what was that\\nabout the elements?{end_wait}"
+    },
+    "04006": {
+      "context": "MsgValeKradenOhIsaac",
+      "tsv": "Oh, {protagonist_name}.\\nI'm glad you're here.{end_wait}",
+      "effective": "Oh! {protagonist_name}! I didn't\\nhear you come in.{end_wait}"
+    },
+    "04007": {
+      "context": "message",
+      "tsv": "You look troubled.\\nWhat is on your mind?{end_wait}",
+      "effective": "You look worried, Kraden.{end_wait}"
+    },
+    "04008": {
+      "context": "message",
+      "tsv": "Me? Ah... well, yes.\\nI suppose I am.{end_wait}",
+      "effective": "Me? Well, yes,\\nI suppose I am.{end_wait}"
+    },
+    "04020": {
+      "context": "message",
+      "tsv": "Wait, everyone. Think.{end_wait}",
+      "effective": "Now wait a moment.{end_wait}"
+    },
+    "04023": {
+      "context": "message",
+      "tsv": "Then what do we do?{end_wait}",
+      "effective": "So what do we do?{end_wait}"
+    },
+    "04026": {
+      "context": "message",
+      "tsv": "Isn't that impossible?\\nIt's forbidden.{end_wait}",
+      "effective": "We can't do that!{end_wait}"
+    },
+    "04027": {
+      "context": "message",
+      "tsv": "Why would it be? Because\\nthey say so?{end_wait}",
+      "effective": "Why not?{end_wait}"
+    },
+    "04032": {
+      "context": "message",
+      "tsv": "Right. We aren't doing\\nanything wrong up there.{end_wait}",
+      "effective": "Right. It's not like\\nwe're doing anything bad.{end_wait}"
+    },
+    "04036": {
+      "context": "message",
+      "tsv": "Then it's decided.{end_wait}",
+      "effective": "Then let's go!{end_wait}"
+    },
+    "04040": {
+      "context": "message",
+      "tsv": "You don't have to be so\\nharsh...{end_wait}",
+      "effective": "Hey, you didn't have\\nto say it like that.{end_wait}"
+    },
+    "04043": {
+      "context": "message",
+      "tsv": "There's no need to be\\ncruel...{end_wait}",
+      "effective": "You don't have\\nto be so mean...{end_wait}"
+    },
+    "04381": {
+      "context": "MsgValeItIsVeryDangerousToGo",
+      "tsv": "Don't go any further. Mt.\\nAleph still isn't calm.{page_break}Turn back. Now.{end_wait}",
+      "effective": "You can't go any\\nfarther. Mt. Aleph\\nis still dangerous!{page_break}Go back right now!{end_wait}"
+    },
+    "04382": {
+      "context": "MsgValeIAmAllAloneInThis",
+      "tsv": "I'm alone out here, in the\\nmiddle of all this.{page_break}Did the Great Healer\\nforget about me...?{end_wait}",
+      "effective": "I'm all alone out here,\\nand it's dangerous!{page_break}How could the Great\\nHealer do this to me?{end_wait}"
+    },
+    "04384": {
+      "context": "MsgValeSChestValuables",
+      "tsv": "It's {actor_name:2}'s chest of\\nvaluables. He nearly died\\nfor it.{end_wait}",
+      "effective": "It's {actor_name:2}'s chest\\nof valuables. He never\\ncould leave it behind.{end_wait}"
+    },
+    "04385": {
+      "context": "MsgValeRockCannotBeMoved",
+      "tsv": "A huge rock. {protagonist_name}\\ncan't budge it. Not\\nwith bare hands.{end_wait}",
+      "effective": "It's a huge rock.\\n{protagonist_name} isn't strong\\nenough to move it.{end_wait}"
+    },
+    "04386": {
+      "context": "MsgValeMtAlephWasInactive",
+      "tsv": "I thought Mt. Aleph had{pause_20_skippable}\\ngone quiet for good...{end_wait}",
+      "effective": "I thought Mt. Aleph would\\nnever erupt again...{end_wait}"
+    },
+    "04387": {
+      "context": "message",
+      "tsv": "My grandson... can {actor_name:2}\\nsurvive this? Can any\\nof them?{end_wait}",
+      "effective": "Oh, my grandson! Will\\n{actor_name:2} be all right?{end_wait}"
+    },
+    "04388": {
+      "context": "message",
+      "tsv": "Grandpa, we don't know he's\\nup there. Don't say that.{end_wait}",
+      "effective": "Grandpa, we don't even\\nknow if he's up there!{end_wait}"
+    },
+    "04389": {
+      "context": "message",
+      "tsv": "But, Sis,{pause_20_skippable} somebody saw\\nthem heading up the\\nmountain.{end_wait}",
+      "effective": "But, Sis, somebody saw them\\ngoing up the mountain.{end_wait}"
+    },
+    "04390": {
+      "context": "message",
+      "tsv": "They were loitering here\\nwhile I stood watch.\\nI let them be.{end_wait}",
+      "effective": "They were hanging around\\nhere when I was on guard.{end_wait}"
+    },
+    "04391": {
+      "context": "message",
+      "tsv": "{actor_name:1} and {actor_name:2} went\\nto Kraden's house. Like\\nalways.{end_wait}",
+      "effective": "{actor_name:1} and {actor_name:2}\\nwent to Kraden's house,\\nlike they always do.{end_wait}"
+    },
+    "04392": {
+      "context": "message",
+      "tsv": "Studying Alchemy, right?\\nThat's what they told us.{end_wait}",
+      "effective": "Didn't they say they\\nwere studying Alchemy?{end_wait}"
+    },
+    "04393": {
+      "context": "message",
+      "tsv": "Yes...{pause_20_skippable} but what does\\nthat have to do with\\nthe eruption?{end_wait}",
+      "effective": "Yes, but what does that\\nhave to do with this?{end_wait}"
+    },
+    "04394": {
+      "context": "message",
+      "tsv": "Oh no.{pause_20_skippable} It's Grandpa.\\nAnd the others.{end_wait}",
+      "effective": "Uh-oh. It's Grandpa, and\\nhe brought everybody.{end_wait}"
+    },
+    "04395": {
+      "context": "message",
+      "tsv": "What do we do,\\n{actor_name:1}? Go back up?{end_now}",
+      "effective": "What should we do,\\n{actor_name:1}? Do we go back up?{end_now}"
+    },
+    "04398": {
+      "context": "message",
+      "tsv": "You're alive! Thank the\\ngods!{end_wait}",
+      "effective": "You're all right!{end_wait}"
+    },
+    "04399": {
+      "context": "message",
+      "tsv": "Over here. Both of you.{end_wait}",
+      "effective": "Come over here,\\nboth of you!{end_wait}"
+    },
+    "04400": {
+      "context": "message",
+      "tsv": "Where were you?{end_wait}",
+      "effective": "Where have you been?{end_wait}"
+    },
+    "04403": {
+      "context": "message",
+      "tsv": "Taken? Taken by whom?{end_wait}",
+      "effective": "Somebody took them? Who?{end_wait}"
+    },
+    "04404": {
+      "context": "message",
+      "tsv": "What do you mean, taken?\\nSpeak plainly, boy.{end_wait}",
+      "effective": "What do you mean,\\nsomebody took them?{end_wait}"
+    },
+    "04405": {
+      "context": "message",
+      "tsv": "This is more tangled than\\nI feared.{end_wait}",
+      "effective": "There's a lot more to\\nthis than I thought.{end_wait}"
+    },
+    "04406": {
+      "context": "message",
+      "tsv": "Tell us everything that\\nhappened on the mountain.\\nLeave nothing out.{end_wait}",
+      "effective": "You need to tell\\nus everything that\\nhappened up there.{end_wait}"
+    },
+    "04407": {
+      "context": "message",
+      "tsv": "Come into the Sanctum.\\nBoth of you. Now.{end_wait}",
+      "effective": "Come into the\\nsanctum, both of you.{end_wait}"
+    },
+    "04408": {
+      "context": "MsgSanctumWeHadIdeaTrueSanctum",
+      "tsv": "We never knew... the true\\nSanctum was hidden all\\nthis time.{end_wait}",
+      "effective": "All this time, there was\\nanother sanctum behind\\nours, and we never knew.{end_wait}"
+    },
+    "04409": {
+      "context": "message",
+      "tsv": "And {actor_name:6} and Kraden...\\nthey're prisoners?{end_now}",
+      "effective": "And {actor_name:6} and\\nKraden are prisoners?{end_now}"
+    },
+    "04410": {
+      "context": "message",
+      "tsv": "Taken against their will.\\nGods, how cruel.{end_wait}",
+      "effective": "How awful! They\\nmust be so scared.{end_wait}"
+    },
+    "04411": {
+      "context": "message",
+      "tsv": "We can only hope they're\\nalive. And unharmed.{end_wait}",
+      "effective": "All we can do is hope\\nthey're all right.{end_wait}"
+    },
+    "04412": {
+      "context": "message",
+      "tsv": "Can they be saved? Truly?{end_now}",
+      "effective": "Do you think we\\ncan save them?{end_now}"
+    },
+    "04413": {
+      "context": "message",
+      "tsv": "{actor_name:5} will protect them.\\nHe's {actor_name:6}'s brother.\\nHe has to.{end_wait}",
+      "effective": "{actor_name:5} is her\\nbrother. He'll look\\nafter them, won't he?{end_wait}",
+      "removed_runtime_tokens": [
+        "{actor_name:6}"
+      ]
+    },
+    "04414": {
+      "context": "message",
+      "tsv": "Then our hope rests with\\n{actor_name:5}. May he be strong.\\n{end_wait}",
+      "effective": "Then we'll have to put\\nour trust in {actor_name:5}.{end_wait}"
+    },
+    "04415": {
+      "context": "message",
+      "tsv": "Great Healer, you've said\\nnothing. What troubles you?{end_wait}",
+      "effective": "What is it, Great Healer?\\nYou haven't said a word.{end_wait}"
+    },
+    "04416": {
+      "context": "message",
+      "tsv": "You seem a thousand miles\\naway.{end_wait}",
+      "effective": "You look like you're a\\nthousand miles away.{end_wait}"
+    },
+    "04417": {
+      "context": "message",
+      "tsv": "That floating stone that\\nappeared before {actor_name:1}...{end_wait}",
+      "effective": "That floating stone\\nthat {actor_name:1} saw...{end_wait}"
+    },
+    "04418": {
+      "context": "message",
+      "tsv": "What of it?{end_wait}",
+      "effective": "What about it?{end_wait}"
+    },
+    "04419": {
+      "context": "message",
+      "tsv": "I've seen it before.{pause_20_skippable}\\nIn dreams. For years.{end_wait}",
+      "effective": "I have seen it\\nbefore, in my dreams.{end_wait}"
+    },
+    "04420": {
+      "context": "message",
+      "tsv": "It came again just now.\\nBehind my eyes. And it\\nspoke to me.{end_wait}",
+      "effective": "I saw it again just now,\\nand it spoke to me.{end_wait}"
+    },
+    "03931": {
+      "context": "MsgValeHeyBoy",
+      "tsv": "Hey...{pause_20_skippable} Boy...\\nCome closer.{end_wait}",
+      "effective": "You there... Boy...{end_wait}"
+    },
+    "03932": {
+      "context": "message",
+      "tsv": "You have business with\\nme, or are you lost?{end_now}",
+      "effective": "Do you want\\nsomething from me?{end_now}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."

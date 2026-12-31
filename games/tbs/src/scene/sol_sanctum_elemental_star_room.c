@@ -119,8 +119,9 @@ enum StarRoomActorId {
   ACTOR_FELIX_MASKED,
   /// ★ Named from the game: "Felix" (MsgCharacterName)
   ACTOR_FELIX,
-  /// Retired Alex slot; retained to preserve the subsequent actor IDs.
-  ACTOR_ALEX,
+  /// A blank actor by the doorway: the masked man's voice before he comes in.
+  /// (It was Alex's slot; Alex is not in this scene in Ashfall.)
+  ACTOR_VOICE_OUTSIDE,
   /// The first of the ten lights that float about the room, all one sprite
   /// (SolSanctum_StartFloatingLights).
   /// ★ Named from what the player sees: small blue-green lights floating in
@@ -575,10 +576,10 @@ static void SolSanctumElementalStarRoom_DemandElementalStars(void) {
   SolSanctumElementalStarRoom_ShowMessageAndWait(ACTOR_KRADEN, 10);
   // The masked man is still outside: a voice from the doorway and no face, until
   // SolSanctumElementalStarRoom_FelixFloatsDown brings him in.
-  Actor_GetById(ACTOR_ALEX)->sprite->flags = 0;
-  Actor_SetPosition(ACTOR_ALEX, PIXELS(471), PIXELS(262));
+  Actor_GetById(ACTOR_VOICE_OUTSIDE)->sprite->flags = 0;
+  Actor_SetPosition(ACTOR_VOICE_OUTSIDE, PIXELS(471), PIXELS(262));
   Event_WaitFrames(1);
-  SolSanctumElementalStarRoom_ShowMessageAndWait(ACTOR_ALEX, 10);
+  SolSanctumElementalStarRoom_ShowMessageAndWait(ACTOR_VOICE_OUTSIDE, 10);
   Actor_ShowEmote(ACTOR_JENNA, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
   Actor_ShowEmote(ACTOR_KRADEN, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 30);
   Actor_FaceDirection(ACTOR_JENNA, FACING_NORTH, 0);
@@ -588,8 +589,8 @@ static void SolSanctumElementalStarRoom_DemandElementalStars(void) {
   // Let the second voice line play over the hostages, not a reveal shot.
   Event_WaitFrames(40);
   SolSanctumElementalStarRoom_ShowMessageAndWait(
-      ACTOR_ALEX, 20);
-  Actor_SetPosition(ACTOR_ALEX, 0, 0);
+      ACTOR_VOICE_OUTSIDE, 20);
+  Actor_SetPosition(ACTOR_VOICE_OUTSIDE, 0, 0);
   Actor_LinkPair(ACTOR_JENNA, ACTOR_KRADEN, 0);
   Event_WaitFrames(20);
   Actor_StartRepeatedMotion(ACTOR_JENNA, 2);
