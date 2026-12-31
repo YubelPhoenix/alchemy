@@ -789,7 +789,14 @@ void SunSide_WrenFirst(void) {
   Actor_ArmCallbackFar(V, FACING_SOUTH, 0);
   Actor_ArmCallbackFar(M, FACING_SOUTH, 0);
   Actor_ArmCallbackFar(I, FACING_SOUTH, 0);
-  Event_WaitFramesFar(150); /* nobody says anything */
+  Event_WaitFramesFar(60);
+  Actor_ArmCallbackFar(I, FACING_EAST, 0);
+  Actor_ArmCallbackFar(G, FACING_EAST, 0);
+  Actor_ArmCallbackFar(V, FACING_EAST, 0);
+  Actor_ArmCallbackFar(M, FACING_EAST, 30);
+  Obs_Look(664, 120); /* the sun, over the sea */
+  Event_WaitFramesFar(200); /* nobody says anything */
+  Obs_Look(320, 262);
   Event_SetMessageIdFar(MsgFarTwoDays);
   Event_ShowMessageAndWaitFar(-1, 0);
   Event_WaitFramesFar(20);

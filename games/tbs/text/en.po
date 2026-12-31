@@ -85982,3 +85982,23 @@ msgstr "They both went to\nsee the sun. They\nhad to share a cart.{end_wait}"
 msgctxt "MsgLaterVarethBanner"
 msgid "17057"
 msgstr "They want a new banner.\nI asked what goes on it.\nThey don't know yet.{end_wait}"
+
+msgctxt "MsgYardGuardDrill"
+msgid "17058"
+msgstr "We drill every day.\nI've never seen anyone\nattack this place.{end_wait}"
+
+msgctxt "MsgYardGuardTable"
+msgid "17059"
+msgstr "That's my supper on\nthe table. Hands off.{end_wait}"
+
+msgctxt "MsgYardGuardFire"
+msgid "17060"
+msgstr "The cells are on the top\nfloor. When it's quiet you\ncan hear them down here.{end_wait}"
+
+msgctxt "MsgRollsClerkCopy"
+msgid "17061"
+msgstr "I copy the names into\nthe rolls. Nobody tells\nme what they did.{end_wait}"
+
+msgctxt "MsgRollsClerkShelf"
+msgid "17062"
+msgstr "Every year they ask\nfor more shelves. The\nnames keep coming.{end_wait}"

@@ -193,7 +193,6 @@ static struct Trigger sNorthroadVeylanStorehouseTriggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 8, CONDITION_ALWAYS, EVENT(QuestVeylanRegister_MindReadKeeper) },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(Northroad_TalkVeylanRegionalLead) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgVeylanFirstKeeper) },
     { TRIGGERS_END },
 };
 
@@ -353,9 +352,6 @@ static struct Trigger sNorthroadEldermereTriggers[] = {
     { TRIGGER_EXIT, 7, CONDITION_ALWAYS, 7 },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgEldermereEldermereResidential0) },
     { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgEldermereEldermereResidential1) },
-    { TRIGGER_TALK, 10, CONDITION_ALWAYS, MSGNO(MsgEldermereEldermereCommercial2) },
-    { TRIGGER_TALK, 11, CONDITION_ALWAYS, MSGNO(MsgEldermereEldermereCommercial3) },
-    { TRIGGER_TALK, 12, CONDITION_ALWAYS, MSGNO(MsgEldermereEldermereMaritime4) },
     { TRIGGER_TALK, 13, CONDITION_ALWAYS, MSGNO(MsgEldermereEldermereMaritime5) },
     { TRIGGERS_END },
 };
@@ -628,9 +624,7 @@ static struct ActorTemplate sNorthroadCaerVarethIn03Actors[] = {
 };
 static struct Trigger sNorthroadCaerVarethIn03Triggers[] = {
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestCaerTestimony_TalkHome) },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVarethiaReturn_TalkMother) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethIn03) },
     { TRIGGERS_END },
 };
 
@@ -693,7 +687,6 @@ static struct Trigger sNorthroadCaerVarethIn06Triggers[] = {
     { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(QuestCaerRefuge_TalkResident) },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestCaerRefuge_TalkKeeper) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethIn06) },
     { TRIGGERS_END },
 };
 
@@ -741,14 +734,10 @@ static struct Trigger sNorthroadCaerVarethIn08Triggers[] = {
     { TRIGGER_EXIT, 2, IF_FLAG_SET(FLAG_OFFICE_OPEN), 2 },
     { EXAMINE_TRIGGER(EXAMINE_SILENT), 3, FLAG_OFFICE_OPEN, FIND_MESSAGE(MSGNO(MsgOfficeLocked)) },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestSepulcherRecord_TalkRegistrar) },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestCaerTestimony_TalkRegistrar) },
     { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(QuestCaerTestimony_TalkWitness) },
     { TRIGGER_TALK, 10, CONDITION_ALWAYS, MSGNO(MsgOrrinCourt) },
     { PSYNERGY_ON_ACTOR(ABILITY_MIND_READ), 10, CONDITION_ALWAYS, MSGNO(MsgOrrinCourtMind) },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVarethiaReturn_TalkRegistrar) },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVarethiaHearing_TalkRegistrar) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethIn08) },
     { TRIGGERS_END },
 };
 
@@ -769,7 +758,6 @@ static struct ActorTemplate sNorthroadCaerVarethIn09Actors[] = {
 static struct Trigger sNorthroadCaerVarethIn09Triggers[] = {
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestVarethiaHearing_TalkRollkeeper) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgCaerVarethCaerVarethIn09) },
     { TRIGGERS_END },
 };
 
@@ -828,11 +816,17 @@ SCENE_EXITS_END,
 };
 static struct ActorTemplate sNorthroadDunrathCitadelF1Actors[] = {
     { SPRITE_NERETH_GUARD, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(424), PIXELS(0), PIXELS(536), FACING_SOUTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_NERETH_GUARD, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(600), PIXELS(0), PIXELS(488), FACING_WEST, TALK_FACING_PARTY, 0 },
+    { SPRITE_NERETH_GUARD, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(504), PIXELS(0), PIXELS(552), FACING_NORTH, TALK_FACING_PARTY, 0 },
+    { SPRITE_NERETH_GUARD, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(280), PIXELS(0), PIXELS(344), FACING_SOUTH, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadDunrathCitadelF1Triggers[] = {
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestDunrathRecords_TalkGateGuard) },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
+    { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgYardGuardDrill) },
+    { TRIGGER_TALK, 10, CONDITION_ALWAYS, MSGNO(MsgYardGuardTable) },
+    { TRIGGER_TALK, 11, CONDITION_ALWAYS, MSGNO(MsgYardGuardFire) },
     { TRIGGERS_END },
 };
 
@@ -852,6 +846,8 @@ static struct ActorTemplate sNorthroadDunrathCitadelF2Actors[] = {
     { SPRITE_NERETH_LADY, CONDITION_ALWAYS, MOVEMENT_TYPE_WANDER_NEAR, PIXELS(184), PIXELS(0), PIXELS(200), FACING_WEST, TALK_FACING_PARTY, 0 },
     /* The statue guards the optional accounts annex; native Move works from either side. */
     { SPRITE_STONE_STATUE, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(296), PIXELS(0), PIXELS(328), FACING_SOUTH, TALK_FACING_KEEP, 0 },
+    { SPRITE_NERETH_CLERK, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(552), PIXELS(0), PIXELS(424), FACING_WEST, TALK_FACING_PARTY, 0 },
+    { SPRITE_NERETH_REGISTRAR, CONDITION_ALWAYS, MOVEMENT_TYPE_STAND, PIXELS(648), PIXELS(0), PIXELS(504), FACING_WEST, TALK_FACING_PARTY, 0 },
     { SCENE_TABLE_END, 0, 0, 0, 0, 0, 0, 0, 0 },
 };
 static struct Trigger sNorthroadDunrathCitadelF2Triggers[] = {
@@ -861,6 +857,8 @@ static struct Trigger sNorthroadDunrathCitadelF2Triggers[] = {
     { PSYNERGY_ON_ACTOR(ABILITY_MOVE), 9, CONDITION_ALWAYS, 0 },
     /* Reuse the previously shadowed local idle message; no new shared text row. */
     { EXAMINE_TRIGGER(EXAMINE_SHELF), 200, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgDunrathCitadelDunrathCitadelKeyIdle)) },
+    { TRIGGER_TALK, 10, CONDITION_ALWAYS, MSGNO(MsgRollsClerkCopy) },
+    { TRIGGER_TALK, 11, CONDITION_ALWAYS, MSGNO(MsgRollsClerkShelf) },
     { TRIGGERS_END },
 };
 
@@ -888,7 +886,6 @@ static struct Trigger sNorthroadDunrathCitadelF3Triggers[] = {
     { TRIGGER_TALK, 11, CONDITION_ALWAYS, EVENT(Northroad_DunrathTalkWarder) },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestDunrathRecords_TalkCaptain) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgDunrathCitadelDunrathCitadelBossIdle) },
     { TRIGGERS_END },
 };
 
@@ -920,8 +917,6 @@ static struct Trigger sNorthroadHollowCrownF1Triggers[] = {
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestHollowCrown_TalkCaretaker) },
     { PSYNERGY_ANYWHERE(ABILITY_REVEAL, PSYNERGY_PHASE_ACTS), 0, FLAG_HOLLOW_CROWN_SEAL_OPEN, EVENT(QuestHollowCrown_RevealBurialSeal) },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgHollowCrownHollowCrownEntryIdle) },
-    { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgHollowCrownHollowCrownKeyIdle) },
     { TRIGGERS_END },
 };
 
@@ -949,7 +944,6 @@ static struct Trigger sNorthroadHollowCrownF2Triggers[] = {
     { EXAMINE_TRIGGER(EXAMINE_STONE_COFFIN), 53, CONDITION_ALWAYS, FIND_MESSAGE(MSGNO(MsgCrownEpitaphWaiting)) },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestHollowCrown_TalkMemorial) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgHollowCrownHollowCrownBossIdle) },
     { PSYNERGY_ON_ACTOR(ABILITY_MOVE), 9, CONDITION_ALWAYS, 0 },
     { TRIGGERS_END },
 };
@@ -980,8 +974,6 @@ static struct Trigger sNorthroadSepulcherF1Triggers[] = {
     { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(QuestSepulcher_TalkWest) },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestSepulcher_TalkEast) },
     { TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgSepulcherSepulcherEntryIdle) },
-    { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgSepulcherSepulcherKeyIdle) },
     { TRIGGERS_END },
 };
 
@@ -1024,8 +1016,6 @@ static struct Trigger sNorthroadSepulcherF2Triggers[] = {
     { TRIGGER_TALK, 9, CONDITION_ALWAYS, EVENT(QuestSepulcher_TalkRam) },
     { TRIGGER_TALK, 8, CONDITION_ALWAYS, EVENT(QuestSepulcher_TalkMemorial) },
     { TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
-    { TRIGGER_TALK, 8, CONDITION_ALWAYS, MSGNO(MsgSepulcherSepulcherBossIdle) },
-    { TRIGGER_TALK, 9, CONDITION_ALWAYS, MSGNO(MsgSepulcherSepulcherRamIdle) },
     { PSYNERGY_ON_ACTOR(ABILITY_MOVE), SEPULCHER_WEST_STATUE, FLAG_SEPULCHER_WEST_SOCKET, EVENT(QuestSepulcher_WestSocket) },
     { PSYNERGY_ON_ACTOR(ABILITY_MOVE), SEPULCHER_EAST_STATUE, FLAG_SEPULCHER_EAST_SOCKET, EVENT(QuestSepulcher_EastSocket) },
     { TRIGGER_TALK, SEPULCHER_WEST_STATUE, CONDITION_ALWAYS, EVENT(QuestSepulcher_TalkOffering) },

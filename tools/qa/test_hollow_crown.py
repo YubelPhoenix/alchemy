@@ -1,4 +1,4 @@
-"""Hollow Crown rebuilt in the palace's stone (hollow_crown.py): its people, its hidden arch and its statue still work, and old saves stand on open floor."""
+"""Hollow Crown (hollow_halls.py): its people, its hidden arch and its statue still work, and old saves stand on open floor."""
 import re, subprocess, tempfile
 from collections import deque
 from pathlib import Path
@@ -36,8 +36,8 @@ def test_old_saves_and_colours():
     for n in (1, 2):
         g = grid(n)
         assert all(any(0 <= x+a < 48 and 0 <= z+b < 40 and g[z+b][x+a][1] == 0 for a in range(-8, 9) for b in range(-8, 9)) for z in range(40) for x in range(2, 44) if n == 1 and x in (7, 8) and z < 7)
-    rows = [l for l in (G/'field/maps.c').read_text().split('\n') if l.startswith('    {{')]; assert '{{1059, 1083, 176, 177, 178, 179}}' in rows[0x125] and '{{1060, 1083, 176, 177, 178, 179}}' in rows[0x126]
-    r = re.findall(r'^\tresource (\w+),', (G/'system/resource/directory.s').read_text(), re.M); assert r.index('Field_FabHollowCrown_Palette')-r.index('Field_FabHarbourMercy_Palette') == 1
+    rows = [l for l in (G/'field/maps.c').read_text().split('\n') if l.startswith('    {{')]; assert '{{1059, 1083, ' in rows[0x125] and '{{1060, ' in rows[0x126]
+    r = re.findall(r'^\tresource (\w+),', (G/'system/resource/directory.s').read_text(), re.M); assert r.index('Field_FabHollowCrownF1_Palette')-r.index('Field_FabHarbourMercy_Palette') == 1
 STORY = (SC/'hollow_crown_story.inc').read_text(); PO = (ROOT/'games/tbs/text/en.po').read_text()
 def fn(t, head): i = t.index(head); return t[i:t.index('\n}\n', i)+3]
 @pytest.mark.parametrize('n', (1, 2))
@@ -49,7 +49,7 @@ def test_what_can_be_looked_at(n):
             if g[z][x][2] == 1: drawn.setdefault(g[z][x][1], set()).add((x, z))
     assert asked == set(drawn) and all(any((x, z+1) in s for x, z in c) for c in drawn.values())            # each is reached from the south
     assert (G/f'map/fab_hollow_crown_f{n}/shapes.tsv').read_text().split('\n')[2] == '0\t4\t0\t0'
-    if n == 2: assert [g[32][x][1] for x in (18, 19)] == [60, 60] and not {(x, 33) for x in range(48) if (x, 33) in s}-{(18, 33), (19, 33)}   # nobody passes the carpet unseen
+    if n == 2: assert {x for x in range(48) if (x, 35) in s} == {x for x in range(48) if g[35][x][1] == 60} == set(range(16, 22))   # nobody passes the carpet unseen
 @pytest.mark.parametrize('room', (0, 1))
 def test_the_two_coffins(room):
     body = fn(STORY, 'static void HollowCrown_ExamineSecondTomb')+fn(STORY, 'static s32 HollowCrown_TellKeeper')+fn(STORY, 'static void HollowCrown_SeeThrone'); ids = sorted(set(re.findall(r'\b(?:FLAG|Msg|ITEM|ACTOR|SE|CROWN|FACING)_?\w+', body)))

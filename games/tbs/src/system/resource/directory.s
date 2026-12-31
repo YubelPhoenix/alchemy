@@ -719,7 +719,7 @@ Resource_DirectoryTable:
 	resource JezeraSprites, Monster_JezeraSprites
 	resource Field_FabHarbourMercy, Field_FabHarbourMercy
 	resource Field_FabHarbourMercy_Palette, Field_FabHarbourMercy_Palette
-	resource Field_FabHollowCrown_Palette, Field_FabHollowCrown_Palette
+	resource Field_FabHollowCrownF1_Palette, Field_FabHollowCrownF1_Palette
 	resource Field_FabSepulcherF1_Palette, Field_FabSepulcherF1_Palette
 	resource Field_FabSepulcherF2_Palette, Field_FabSepulcherF2_Palette
 	resource Field_FabCaerVarethRooms_Palette, Field_FabCourtRooms_Palette @ no room uses it now; it keeps its number
@@ -1164,6 +1164,38 @@ Resource_DirectoryTable:
 	resource Field_FabSunSide_TilesB, Field_FabSunSide_TilesB
 	resource Field_FabSunSide_TilesC, Field_FabSunSide_TilesC
 	resource Field_FabSunSide_TilesD, Field_FabSunSide_TilesD
+	resource Field_FabDunrathCitadelF1_Palette, Field_FabDunrathCitadelF1_Palette
+	resource Field_FabDunrathCitadelF1_TilesA, Field_FabDunrathCitadelF1_TilesA
+	resource Field_FabDunrathCitadelF1_TilesB, Field_FabDunrathCitadelF1_TilesB
+	resource Field_FabDunrathCitadelF1_TilesC, Field_FabDunrathCitadelF1_TilesC
+	resource Field_FabDunrathCitadelF1_TilesD, Field_FabDunrathCitadelF1_TilesD
+	resource Field_FabDunrathCitadelF2_Palette, Field_FabDunrathCitadelF2_Palette
+	resource Field_FabDunrathCitadelF2_TilesA, Field_FabDunrathCitadelF2_TilesA
+	resource Field_FabDunrathCitadelF2_TilesB, Field_FabDunrathCitadelF2_TilesB
+	resource Field_FabDunrathCitadelF2_TilesC, Field_FabDunrathCitadelF2_TilesC
+	resource Field_FabDunrathCitadelF2_TilesD, Field_FabDunrathCitadelF2_TilesD
+	resource Field_FabDunrathCitadelF3_Palette, Field_FabDunrathCitadelF3_Palette
+	resource Field_FabDunrathCitadelF3_TilesA, Field_FabDunrathCitadelF3_TilesA
+	resource Field_FabDunrathCitadelF3_TilesB, Field_FabDunrathCitadelF3_TilesB
+	resource Field_FabDunrathCitadelF3_TilesC, Field_FabDunrathCitadelF3_TilesC
+	resource Field_FabDunrathCitadelF3_TilesD, Field_FabDunrathCitadelF3_TilesD
+	resource Field_FabHollowCrownF1_TilesA, Field_FabHollowCrownF1_TilesA
+	resource Field_FabHollowCrownF1_TilesB, Field_FabHollowCrownF1_TilesB
+	resource Field_FabHollowCrownF1_TilesC, Field_FabHollowCrownF1_TilesC
+	resource Field_FabHollowCrownF1_TilesD, Field_FabHollowCrownF1_TilesD
+	resource Field_FabHollowCrownF2_Palette, Field_FabHollowCrownF2_Palette
+	resource Field_FabHollowCrownF2_TilesA, Field_FabHollowCrownF2_TilesA
+	resource Field_FabHollowCrownF2_TilesB, Field_FabHollowCrownF2_TilesB
+	resource Field_FabHollowCrownF2_TilesC, Field_FabHollowCrownF2_TilesC
+	resource Field_FabHollowCrownF2_TilesD, Field_FabHollowCrownF2_TilesD
+	resource Field_FabSepulcherF1_TilesA, Field_FabSepulcherF1_TilesA
+	resource Field_FabSepulcherF1_TilesB, Field_FabSepulcherF1_TilesB
+	resource Field_FabSepulcherF1_TilesC, Field_FabSepulcherF1_TilesC
+	resource Field_FabSepulcherF1_TilesD, Field_FabSepulcherF1_TilesD
+	resource Field_FabSepulcherF2_TilesA, Field_FabSepulcherF2_TilesA
+	resource Field_FabSepulcherF2_TilesB, Field_FabSepulcherF2_TilesB
+	resource Field_FabSepulcherF2_TilesC, Field_FabSepulcherF2_TilesC
+	resource Field_FabSepulcherF2_TilesD, Field_FabSepulcherF2_TilesD
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp
