@@ -539,6 +539,8 @@ s32 Portrait_GetForSpeaker(u32 value) {
   if (value == SPRITE_ALDERWATCH_AJA)
     return 128 + 56;
 
+  if (value == SPRITE_LETHE_DOWN) value = SPRITE_LETHE; /* on the floor, still herself */
+
   /* The people of Nereth, icons 74 on (tools/ashfall_devkit/sprites/portraits/
    * install_sheet.py). The two at the laid table are not to be known yet. */
   {
@@ -563,6 +565,9 @@ s32 Portrait_GetForSpeaker(u32 value) {
     return 128 + 50;
   // Ash Jenna's mugshot is icon 67, numbered 128 + 51 here.
   if (GameFlag_GetFar(FLAG_DARK_ASH_JENNA_SPEAKING) != 0)
+    return 128 + 51;
+  // Her own sprite brings it too, so no scene can forget the flag.
+  if (value == SPRITE_ASH_JENNA)
     return 128 + 51;
   // Sarah's mugshot is icon 68, numbered 128 + 52 here.
   if (GameFlag_GetFar(FLAG_DARK_SARAH_SPEAKING) != 0)
