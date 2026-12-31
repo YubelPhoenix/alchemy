@@ -2,6 +2,7 @@
 /// The party's units and their stats, a new game, the prologue, HP and PP.
 // Part of game.c.
 
+#include "ashfall_demo.h"
 #include "heart_campaign.h"
 #include "../game_internal.h"
 

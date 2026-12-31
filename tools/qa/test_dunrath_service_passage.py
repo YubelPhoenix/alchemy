@@ -82,7 +82,7 @@ static int GameFlag_Get(int id){return (mask>>id)&1;}
 static void Actor_SetPositionAndReset(int id,int x,int z){}
 static void Actor_ReleaseById(int id){assert(id==10);released++;}
 static void MapGrid_CopyCells(int sx,int sy,int w,int h,int dx,int dy){
-    if(dx==35)cell++;else passage++;
+    if(w==3)cell++;else passage++;
 }
 '''+body+'''
 int main(void){

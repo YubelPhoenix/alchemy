@@ -1270,6 +1270,8 @@ main	rom_tail_02	games/tbs/src/map/fab_lava_altar/map
 main	rom_tail_02	games/tbs/src/map/fab_warning_galleries/map
 main	rom_tail_02	games/tbs/src/map/fab_the_seal/map
 main	rom_tail_02	games/tbs/src/map/fab_sun_side/map
+main	rom_tail_02	games/tbs/src/map/fab_survey_chamber/map
+main	rom_tail_02	games/tbs/src/map/fab_survey_sanctuary/map
 main	rom_tail_02	games/tbs/src/map/fab_solace/map
 main	rom_tail_02	games/tbs/src/map/fab_solace_hut/map
 main	rom_tail_02	games/tbs/src/map/fab_canyon/map

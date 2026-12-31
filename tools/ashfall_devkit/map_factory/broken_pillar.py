@@ -11,10 +11,11 @@ from scipy.ndimage import gaussian_filter
 import deepberth as D
 import glass_cave as V
 import last_quays as L
-from cinderpost import ROCK, basalt, art, recolour, over, glass
+from cinderpost import ROCK, basalt, art, recolour, over, glass, far
+import mine_things as T
 
 W, H = 40, 64
-ROOMS = ((5, 8, 35, 19, 3), (17, 17, 23, 26, 1.5), (9, 24, 31, 39, 3), (17, 37, 23, 46, 1.5), (13, 44, 27, 58, 2.5), (17, 56, 23, 66, 1.5), (29, 33.5, 37, 38.5, 2))
+ROOMS = ((3, 8, 37, 20, 3), (16, 17, 24, 26, 1.5), (6, 24, 31, 39, 3), (17, 37, 23, 46, 1.5), (9, 44, 31, 59, 3.5), (17, 56, 23, 66, 1.5), (29, 33.5, 37, 38.5, 2))
 WAYS = (((20.5, 66), (20, 58), (19.5, 52)), ((20.5, 47), (20.6, 42), (19.6, 38), (19.5, 33)), ((18.5, 27), (20, 23), (20, 18), (14, 14), (9.5, 11), (9.5, 8)), ((20, 18), (26, 15), (31, 12), (31, 8)), ((21, 36.6), (28, 36.4), (34, 36)))
 # '#' crust that breaks, '.' fire. Each field stands with its left top square at `at`; the way on and the way off are rock that carries, above and below it
 FIELDS = (dict(at=(18, 48), rows=('##E#', '##.#', '####', '#S..')), dict(at=(17, 28), rows=('#E##..', '#.##..', '######', '####.#', '##S###')))
@@ -59,11 +60,16 @@ def bars():
 
 
 def compose():
-    noise = V.noises(W, H, 44); m = V.rooms(W, H, ROOMS, noise); Z, X = np.mgrid[:H * 16, :W * 16] / 16 + 1 / 32; lava = np.zeros(m.shape, bool)
+    V.FEW = True; noise = V.noises(W, H, 44); m = V.rooms(W, H, ROOMS, noise); Z, X = np.mgrid[:H * 16, :W * 16] / 16 + 1 / 32; lava = np.zeros(m.shape, bool)
     for f, (a, b) in zip(FIELDS, ((47, 53), (27, 34))): e = noise(9) * .12; lava |= (Z > a + e) & (Z < b + e) & (X < 31.2)
-    lava |= np.hypot((X - 6) / 3.6, (Z - 17.6) / 2.2) + noise(8) * .05 < 1; lava |= np.hypot((X - 33.6) / 2.6, (Z - 17.4) / 2.4) + noise(8) * .05 < 1
+    lava |= np.hypot((X - 5) / 4.4, (Z - 17.8) / 2.6) + noise(8) * .05 < 1; lava |= np.hypot((X - 34.8) / 3.6, (Z - 17.8) / 2.8) + noise(8) * .05 < 1; lava |= far(X, Z, (((5.5, 7), (5.5, 17)), ((35.5, 7), (35.5, 17)))) + .07 * np.sin(Z * np.pi) < .85
     keep = V.rooms(W, H, ((13, 46, 27, 54, 0.1), (9, 26, 31, 35, .1)), noise, 0); low, up = V.cave(W, H, m, lava, WAYS, noise); lava &= m; low = V.light(low, lava); high = np.zeros_like(low)
     ev = np.where((up | lava).reshape(H, 16, W, 16).mean((1, 3)) > .42, 255, 0)
+    for x in (5, 35):
+        f = max(int(np.argmin(up[7 * 16 - 40:14 * 16, x * 16 + q])) + 7 * 16 - 40 for q in (4, 12)); T.spout(low, x - .5, f + 4, lambda h, l, s: glass(h, l * .92, s))
+    for x, w_, z in ((12, 3, 9), (26, 3, 9), (7, 4, 25), (25, 4, 25), (10, 3, 45), (25, 3, 45)):
+        f = min(int(np.argmin(up[z * 16 - 60:z * 16 + 90, x * 16 + q])) + z * 16 - 60 for q in range(2, w_ * 16, 8)); T.shoring(low, x, f + 1, w_)
+    T.rails(low, ('v', 21, 59, 63), ('v', 21, 54, 58), ('v', 21, 36, 45), ('h', 36, 23, 30), ('v', 21, 16, 25)); T.rails(low, ('h', 36, 22, 22))
     a = V.light(stone_full(), np.zeros((H * 16, W * 16), bool)); over(low, a[PILLAR[1] * 16:PILLAR[3] * 16, PILLAR[0] * 16:PILLAR[2] * 16], PILLAR[0] * 16, PILLAR[1] * 16); ev[8:PILLAR[3], PILLAR[0] + 1:PILLAR[2] - 1] = 255
     for x, z in (GATE, UP):
         foot = max(int(np.argmin(up[z * 16 - 60:z * 16 + 60, x * 16 + q])) + z * 16 - 60 for q in (4, 16, 28)); foot = (foot + 15) // 16 * 16; V.mouth(low, x, foot); f = foot // 16; ev[f - 4:f, x - 1:x + 3] = 255; ev[f, x:x + 2] = 0; ev[f - 1, x:x + 2] = 2 if (x, z) == GATE else 3; print('mouth', x, f - 1)
@@ -75,8 +81,17 @@ def compose():
             if x != s[0] and ev[s[1] + 1, x] == 0: ev[s[1] + 1, x] = 255
             if ev[e[1] - 1, x] == 0: ev[e[1] - 1, x] = 255
     todo = []; stuff = {'barrel': L.item(L.BARREL), 'crate': L.item(D.CRATE), 'crates': L.item(D.CRATES), 'wood': L.item(L.WOODPILE)}
+    for x, z in ((16, 14), (27, 13), (9, 26), (29, 26), (16, 41), (12, 47), (27, 47), (12, 56), (28, 56), (8, 37), (33, 35)):
+        if ev[z, x] == 0: todo.append((z + 1, x - .5, z + 1 - 44 / 16, T.bowl())); ev[z, x] = 255
+        else: print('no fire', x, z)
+    for i, (x, z) in enumerate(((10, 14), (29, 15), (24, 13), (11, 38), (7, 35), (28, 38), (10, 54), (28, 54), (13, 58), (25, 25))):
+        a = T.boulder(); a = a[:, ::-1] if i % 2 else a
+        if (ev[z, x:x + 2] == 0).all(): todo.append((z + 1, x, z + 1 - a.shape[0] / 16, a)); ev[z, x:x + 2] = 255
+        else: print('no boulder', x, z)
+    # the scaffold they dug it out from: ladders against the stone, and what fell
+    for x, z in ((17, 9), (22, 9)): over(high, V.light(T.ladder(), np.zeros((T.ladder().shape[0], 16), bool)), x * 16, z * 16 - 34)
     for k, x, z in (('crates', 12, 12), ('barrel', 14, 11), ('barrel', 26, 11), ('wood', 28, 10), ('crate', 15, 55), ('wood', 24, 55), ('barrel', 25, 55), ('crates', 11, 36), ('barrel', 14, 37), ('wood', 30, 34), ('crate', 25, 45), ('barrel', 15, 45), ('crate', 28, 25), ('wood', 12, 25)):
-        a = recolour(stuff[k], lambda h, l, s: (h, l * .74, s * .8)); w = (a.shape[1] + 15) // 16
+        a = T.pile() if k == 'crates' else recolour(stuff[k], lambda h, l, s: (h, l * .74, s * .8)); w = (a.shape[1] + 15) // 16
         if (ev[z, x:x + w] == 0).all(): todo.append((z + 1, x, z + 1 - a.shape[0] / 16, a)); ev[z, x:x + w] = 255
         else: print('no room for', k, x, z)
     for k, x, z in (('one', 17, 12), ('stack', 24, 12), ('two', 11, 16), ('one', 28, 14), ('two', 26, 17), ('stack', 14, 17), ('one', 26, 37), ('stack', 13, 35), ('one', 10, 25), ('two', 26, 25), ('one', 16, 46), ('stack', 26, 45), ('two', 17, 57), ('one', 32, 34), ('one', 22, 15), ('two', 15, 10), ('stack', 18, 10), ('one', 22, 10), ('stack', 24, 10)):

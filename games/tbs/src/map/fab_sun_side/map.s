@@ -4,9 +4,9 @@
 @ Our own place, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/sun_side.py
 	.global Field_FabSunSide
 Field_FabSunSide:
-	map_header 0, 0, 80, 84, 2, 1, 3, 1, 2, 2, 0, 0
+	map_header 0, 0, 112, 84, 2, 1, 3, 1, 2, 2, 0, 0
 	map_layer 0, 0, 16, 16, 0, 0, 255, 255
-	map_layer 80, 0, 16, 16, 0, 0, 255, 255
+	map_layer 112, 0, 16, 16, 0, 0, 255, 255
 	map_layer 0, 84, 16, 16, 0, 0, 255, 255
 	map_offset Field_FabSunSide, .LField_FabSunSide_METATILES
 	map_offset Field_FabSunSide, .LField_FabSunSide_SHAPES

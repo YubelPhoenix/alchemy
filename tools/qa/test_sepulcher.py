@@ -1,10 +1,10 @@
-"""The Sepulcher of Kings rebuilt (sepulcher.py): both rites still open its gates, every open square is reached, and Orrin and Nell play through."""
+"""The Sepulcher of Kings (kings_hall.py, first_kings.py): both rites still open its gates, every open square is reached, and Orrin and Nell play through."""
 import re
 from collections import deque
 from pathlib import Path
 import pytest
 ROOT = Path(__file__).resolve().parents[2]; G = ROOT/'games/tbs/src'; SC = G/'scene'
-T = (SC/'northroad_scene_tables.inc').read_text(); Q = (SC/'quest_sepulcher.inc').read_text(); S = (G/'field/story_scenes.c').read_text(); GATES = (SC/'sepulcher_gates.inc').read_text(); SIZE = {1: 48, 2: 64}
+T = (SC/'northroad_scene_tables.inc').read_text(); Q = (SC/'quest_sepulcher.inc').read_text(); S = (G/'field/story_scenes.c').read_text(); GATES = ''.join((SC/f'sepulcher_{k}.inc').read_text() for k in ('descent', 'inner')); SIZE = {1: 48, 2: 64}
 def grid(n): return [[tuple(int(v, 16) for v in q.split(':')) for q in r.split()] for r in (G/f'map/fab_sepulcher_f{n}/map.txt').read_text().split('\n')[1:] if r]
 def firm(c): return c[1] == 255 or c[2] == 1
 def opened(n, *gates):
@@ -37,7 +37,7 @@ def test_every_marked_tomb_answers(n):
     assert marks == {int(v) for v in re.findall(r'EXAMINE_STONE_COFFIN\), (\d+)', t)}
 def test_wiring():
     assert Q.count('Sepulcher_OpenDescent();') == 1 and Q.count('Sepulcher_OpenBurial();') == Q.count('Sepulcher_OpenGallery();') == 1 and 'MapGrid_CopyCells' not in Q
-    r = re.findall(r'^\tresource (\w+),', (G/'system/resource/directory.s').read_text(), re.M); a = r.index('Field_FabHollowCrown_Palette'); m = (G/'field/maps.c').read_text()
+    r = re.findall(r'^\tresource (\w+),', (G/'system/resource/directory.s').read_text(), re.M); a = r.index('Field_FabHollowCrownF1_Palette'); m = (G/'field/maps.c').read_text()
     assert r[a+1:a+3] == ['Field_FabSepulcherF1_Palette', 'Field_FabSepulcherF2_Palette'] and '{{1061, 1084, ' in m and '{{1062, 1085, ' in m
 def body(name): return S.split('void %s(void) {' % name)[1].split('\n}\n')[0]
 def test_orrin_and_nell():

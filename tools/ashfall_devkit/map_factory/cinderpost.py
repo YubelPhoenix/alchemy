@@ -16,9 +16,14 @@ HUT = (4, 12, 9, 17)                                                 # on map 10
 HUTS = ((5, 16), (31, 13), (35, 19), (4, 27), (12, 13))                         # left, top; the first is the cookhouse
 WAYS = (((21.5, 40), (20.4, 35), (22.6, 30), (22.4, 26), (19.6, 21), (20.4, 16.5), (22, 13), (21.9, 9)), ((20.4, 22), (15, 22.4), (10, 21.6), (7.4, 21.4)), ((19.8, 19), (25, 20.4), (29, 19.6), (33.5, 18.4)), ((29, 19.8), (32.6, 24.2), (37.4, 24.8)), ((21.6, 31), (16, 33.4), (10, 32.4), (6.6, 32.6)), ((14.4, 18.4), (15, 20), (17, 21.6)))
 LAKE = ((37, 37, 9.5, 7.6), (43, 31, 4.5, 6), (30.4, 39, 4.6, 4.2), (1, 38.5, 5.2, 3))
+RIVERS = (((2.5, 11.4), (2.5, 38)), ((41.5, 11.2), (41.5, 28)))      # fire out of the cliff, down either side of the camp
+SPOUTS = (1.5, 40.5)                                                      # where it comes out, two squares wide
+RAILS = (('v', 22, 9, 23), ('NE', 22, 24), ('h', 25, 24, 29))
+FIRES = ((19, 12), (26, 18), (18, 24), (25, 33), (11, 26), (35, 26))
+BOULDERS = ((30, 26), (28, 27), (31, 24), (9, 14), (27, 12), (17, 36), (36, 13))
 CLIFF = 9.4                                                           # the foot of the cliff at the back
-THINGS = (('crates', 14, 11), ('barrel', 17, 11), ('crate', 27, 11), ('crates', 25, 12), ('barrel', 12, 22), ('barrel', 13, 21), ('wood', 3, 23), ('wood', 11, 20), ('crate', 40, 21), ('barrel', 10, 19), ('barrel', 3, 32), ('wood', 30, 17), ('crates', 24, 36), ('barrel', 39, 25), ('crates', 11, 28), ('crate', 26, 28), ('wood', 14, 33))
-ROCKS = (('stack', 28, 30), ('one', 17, 14), ('one', 26, 15), ('two', 16, 27), ('one', 24, 35), ('two', 15, 37), ('stack', 9, 36), ('one', 29, 24), ('two', 39, 17), ('one', 3, 19), ('stack', 18, 20), ('one', 25, 25), ('two', 12, 15), ('one', 31, 29))
+THINGS = (('crates', 14, 11), ('barrel', 17, 11), ('crates', 25, 11), ('barrel', 12, 22), ('barrel', 13, 21), ('wood', 5, 23), ('wood', 11, 20), ('crate', 30, 20), ('barrel', 10, 19), ('barrel', 4, 33), ('wood', 30, 17), ('crates', 24, 36), ('barrel', 39, 26), ('crates', 11, 28), ('crate', 24, 27), ('wood', 14, 33))
+ROCKS = (('stack', 28, 30), ('one', 17, 14), ('one', 28, 14), ('two', 16, 27), ('one', 24, 35), ('two', 15, 37), ('stack', 9, 36), ('one', 29, 24), ('two', 38, 17), ('one', 5, 22), ('stack', 18, 20), ('two', 12, 15), ('one', 31, 29))
 ROCK = {'one': (21, 14), 'two': (20, 13), 'stack': (19, 13)}         # one square each on map 213
 
 
@@ -52,22 +57,24 @@ def hut(seed):
 
 
 def compose():
-    n = np.random.default_rng(31); Z, X = np.mgrid[:H * 16, :W * 16] / 16 + 1 / 32; noise = lambda q: (lambda a: a / a.std())(gaussian_filter(n.standard_normal(X.shape), q)); quick, fine, slow = noise(8), noise(1.8), noise(26)
+    n = np.random.default_rng(31); Z, X = np.mgrid[:H * 16, :W * 16] / 16 + 1 / 32; noise = lambda q: (lambda a: a / a.std())(gaussian_filter(n.standard_normal(X.shape), q)); quick, fine, slow = noise(8), noise(1.8), noise(26); fine = np.tile(fine[:32, :32], (H // 2, W // 2))      # small roughness repeats, so that its tiles do
     t = lambda a: np.tile(a, (H * 16 // a.shape[0] + 1, W * 16 // a.shape[1] + 1, 1))[:H * 16, :W * 16]
     low = t(recolour(art(143, (12, 14, 16, 16)), ash)); trod = t(recolour(art(143, (12, 14, 16, 16)), lambda h, l, s: (.06, min(.7, l * 1.55 + .10), .16)))
-    m = far(X, Z, WAYS) + quick * .34 + fine * .12 < 1.05; low[m] = trod[m]; edge = m & (distance_transform_edt(m) < 2.5); low[edge, :3] = (low[edge, :3] * .82).astype(np.uint8) & 248
-    cinder = (slow > 1.0) & ~m; low[cinder, :3] = (low[cinder, :3] * .74).astype(np.uint8) & 248
+    m = far(X, Z, WAYS) + quick * .30 + fine * .05 < 1.05; low[m] = trod[m]; edge = m & (distance_transform_edt(m) < 2.5); low[edge, :3] = (low[edge, :3] * .82).astype(np.uint8) & 248
     # the lake: fire, a crust of dark along its shore, and its light on the ground beside it
-    d = np.min([np.hypot((X - a) / c, (Z - b) / e) for a, b, c, e in LAKE], 0) + quick * .045 + slow * .05; lava = d < 1; fire = t(art(213, (12, 5, 14, 7))); shore = distance_transform_edt(~lava); inside = distance_transform_edt(lava)
-    for k, f in ((26, (1.10, .92, .80)), (17, (1.28, .94, .72)), (9, (1.56, .98, .66))): q = ~lava & (shore + fine * 2 < k); low[q, :3] = np.clip(low[q, :3] * np.array(f) ** (.5 if k > 17 else .62), 0, 248).astype(np.uint8) & 248
+    d = np.min([np.hypot((X - a) / c, (Z - b) / e) for a, b, c, e in LAKE], 0) + quick * .045 + slow * .05; lava = (d < 1) | (far(X, Z, RIVERS) + .07 * np.sin(Z * np.pi) + .05 * np.sin(Z * np.pi * 2 + X) < .85); fire = t(art(213, (12, 5, 14, 7))); shore = distance_transform_edt(~lava); inside = distance_transform_edt(lava)
+    for k, f in ((15, (1.28, .94, .72)), (8, (1.56, .98, .66))): q = ~lava & (shore + fine * 2 < k); low[q, :3] = np.clip(low[q, :3] * np.array(f) ** (.5 if k > 17 else .62), 0, 248).astype(np.uint8) & 248
     low[~lava & (shore < 5), :3] = (40, 24, 32); low[~lava & (shore < 2.2), :3] = (88, 40, 32); low[lava] = fire[lava]; low[lava & (inside < 2.2), :3] = (120, 24, 16); low[lava & (inside >= 2.2) & (inside < 4.2), :3] = (248, 216, 96)
-    crust = lava & (inside > 12) & (noise(5) > 1.35); low[crust, :3] = (104, 32, 24); low[crust & (distance_transform_edt(crust) > 2.2), :3] = (56, 24, 32)
+    skin = gaussian_filter(np.random.default_rng(12).standard_normal((64, 96)), (4, 7), mode='wrap'); skin = np.tile(skin / skin.std(), (H // 4 + 1, W // 6 + 1))[:H * 16, :W * 16]; crust = (X > 24) & lava & (inside > 12) & (skin > 1.5); low[crust, :3] = (104, 32, 24); low[crust & (distance_transform_edt(crust) > 2.2), :3] = (56, 24, 32)
     # the cliff at the back, and what stands on either side of the camp
     foot = CLIFF + np.interp(X[0], (0, 6, 12, 18, 24, 30, 36, 44), (3.4, 1.8, .8, .0, .0, .7, 1.8, 3.2)); foot = np.round((foot + gaussian_filter(n.standard_normal(W * 16), 22) * 3.2) * 16).astype(int); wall = cliff(W * 16, H * 16); high = np.zeros_like(low); up = np.zeros(X.shape, bool)
     for x in range(W * 16):
         up[:foot[x], x] = True; top = foot[x] - 66
         step = (foot[x] + 4) // 8 * 8; rows = np.arange(max(0, top), foot[x]); low[rows, x] = wall[(rows - step) % 64, x]; low[:max(0, top), x] = wall[:max(0, top), x]
-    side = np.minimum(X + .9 * np.sin(Z * .8) * .5 + quick * .10, W - X + .9 * np.sin(Z * .7 + 2) * .5 + quick * .10); flank = (side < 1.7) & ~lava & ~up; up |= flank; low[flank] = wall[flank]
+    import mine_things as T
+    for x in SPOUTS: T.spout(low, x, int(foot[int(x * 16) + 16]) + 3, glass)
+    for x, w_ in ((14, 5), (24, 5), (31, 4)): T.shoring(low, x, int(min(foot[x * 16 + 8], foot[(x + w_) * 16 - 8])) + 1, w_)
+    side = np.minimum(X + .9 * np.sin(Z * .8) * .5 + quick * .10, W - X + .9 * np.sin(Z * .7 + 2) * .5 + quick * .10); flank = (side < 1.2) & ~lava & ~up; up |= flank; low[flank] = wall[flank]
     base = up & ~np.roll(up, -1, 0); below = np.zeros(X.shape); 
     for y in range(1, H * 16): below[y] = np.where(up[y], 0, np.where(up[y - 1], 1, np.where(below[y - 1] > 0, below[y - 1] + 1, 0)))
     s = (below > 0) & (below < 9) & ~lava; low[s, :3] = (low[s, :3] * .55).astype(np.uint8) & 248; rim = up & (distance_transform_edt(up) < 2.4) & ~(np.arange(H * 16)[:, None] < 3); low[rim, :3] = (24, 16, 32)
@@ -83,8 +90,15 @@ def compose():
         a = hut(i); a = a[:, ::-1] if i % 2 else a; todo.append((z + 4.8, x, z, a)); f = (a[..., 3] > 0).reshape(5, 16, 5, 16).mean((1, 3)); q = ev[z:z + 5, x:x + 5]; q[f > .16] = 255; doors.append((x + 2, z + 4))
     ev[doors[4][1], doors[4][0]] = 41; ev[doors[0][1], doors[0][0]] = 42                 # somebody asleep; the cookhouse
     stuff = {'barrel': L.item(L.BARREL), 'crate': L.item(D.CRATE), 'crates': L.item(D.CRATES), 'wood': L.item(L.WOODPILE)}
+    T.rails(low, *RAILS); stuff['crates'] = None
+    for x, z in FIRES:
+        assert ev[z, x] == 0, ('fire', x, z); todo.append((z + 1, x - .5, z + 1 - 44 / 16, T.bowl())); ev[z, x] = 255
+    for i, (x, z) in enumerate(BOULDERS):
+        a = T.boulder(); a = a[:, ::-1] if i % 2 else a
+        if (ev[z, x:x + 2] == 0).all(): todo.append((z + 1, x, z + 1 - a.shape[0] / 16, a)); ev[z, x:x + 2] = 255
+        else: print('no room for a boulder', x, z)
     for k, x, z in THINGS:
-        a = recolour(stuff[k], lambda h, l, s: (h, l * .74, s * .8)); w = (a.shape[1] + 15) // 16
+        a = T.pile() if k == 'crates' else recolour(stuff[k], lambda h, l, s: (h, l * .74, s * .8)); w = (a.shape[1] + 15) // 16
         if (ev[z, x:x + w] == 0).all(): todo.append((z + 1, x, z + 1 - a.shape[0] / 16, a)); ev[z, x:x + w] = 255
         else: print('no room for', k, x, z)
     for k, x, z in ROCKS:
@@ -105,7 +119,8 @@ def compose():
 
 def light(im, lava):
     """no moon in here: what light there is comes off the lake"""
-    k = np.clip(gaussian_filter(lava.astype(float), 62) * 2.6, 0, 1); k = np.maximum(np.ceil(k * 4) / 4, .25); f = np.array([.88, .84, 1.02]) + np.array([.30, .10, -.16]) * k[..., None]; f[lava] = 1; out = im.copy(); out[..., :3] = np.clip(im[..., :3] * f, 0, 248).astype(np.uint8) & 248; return out
+    k = np.clip(gaussian_filter(lava.astype(float), 62) * 2.6, 0, 1); k = np.full_like(k, .5)      # the same everywhere: rings of light would cost more tiles than everything that stands here
+    f = np.array([.88, .84, 1.02]) + np.array([.30, .10, -.16]) * k[..., None]; f[lava] = 1; out = im.copy(); out[..., :3] = np.clip(im[..., :3] * f, 0, 248).astype(np.uint8) & 248; return out
 
 
 if __name__ == '__main__':
@@ -113,6 +128,6 @@ if __name__ == '__main__':
     D.W, D.H = W, H; L.W, L.H = W, H
     p = argparse.ArgumentParser(description=__doc__); p.add_argument('--png'); p.add_argument('--draft', action='store_true'); p.add_argument('--write', action='store_true'); a = p.parse_args(); low, high, ev, lava = compose(); low, high = light(low, lava), light(high, lava); high[high[..., 3] == 0] = 0
     if a.draft: im = low.copy(); over(im, high, 0, 0); im = im[..., :3]; Image.fromarray(im).resize((W * 32, H * 32), 0).save(a.png); D.overlay(im, ev, a.png.replace('.png', '_walk.png'), 1); raise SystemExit
-    D.sink(low, high, ev); low, high = D.balance(low, high, 1498); c = Canvas(W, H); c.event = ev; c.tiles = D.tiles(low, high, 13)
+    D.sink(low, high, ev); low, high = D.balance(low, high, 1498, keep={low[y:y + 8, x:x + 8].tobytes() for y in range(23 * 16, 26 * 16, 8) for x in range(22 * 16, 31 * 16, 8)}); c = Canvas(W, H); c.event = ev; c.tiles = D.tiles(low, high, 13)
     if a.png: im = D.picture(c, np.zeros((H * 16, W * 16, 3), np.uint8)); Image.fromarray(im).resize((W * 32, H * 32), 0).save(a.png); D.overlay(im, ev, a.png.replace('.png', '_walk.png'), 1)
     if a.write: print(pack(c, 'fab_cinderpost', 'Field_FabCinderpost', 'Our own place, from pieces of the Lost Age: tools/ashfall_devkit/map_factory/cinderpost.py', (D.Mixed, D.source(91)), recolour=lambda key, n, v: list(v), split=True))

@@ -10,7 +10,7 @@
 
 **The Crucible is out now · The full campaign is in development**
 
-[The Crucible](#the-crucible) · [Download](#download) · [Roadmap](#roadmap) · [FAQ](#faq)
+[The Crucible](#the-crucible) · [Cathedral demo](#the-cathedral-demo) · [Download](#download) · [Roadmap](#roadmap) · [FAQ](#faq)
 
 **[▶ Teaser · 0:26](https://raw.githubusercontent.com/YubelPhoenix/alchemy/main/docs/Ashfall-Teaser.mp4)** · [Gameplay · 6:19](#extended-gameplay) · [Screenshots](#screenshots-and-animations)
 
@@ -36,6 +36,21 @@ It's a separate game from the campaign, and it will grow as new characters are a
 **Want to fight someone who isn't here?** Boss requests are open. Tell us who you'd like to see and what would make the fight memorable.
 
 **Found a bug?** You may run into some. Please [report it](#report-a-problem) so it can be fixed.
+
+## The Cathedral demo
+
+<div align="center"><img src="docs/cathedral-demo.png" alt="Isaac's party faces Lethe and Nemesis in the Cathedral demo" width="640" /></div>
+
+The demo is one level from late in Ashfall: the Cathedral of the Unsetting Flame, in Namaris. The city outside is freezing, and something in the cathedral is taking its heat. Turn the mirrors to light the lamps, find the room behind them, and fight Lethe and Nemesis together.
+
+Choose New Game and you start at the cathedral door with Isaac, Garet, Ivan and Mia at level 36, with their gear and 28 Djinn. The fight is meant to be hard.
+
+**[Get the demo from the releases page](https://github.com/YubelPhoenix/alchemy/releases)** · [How to install it](#installation)
+
+> [!NOTE]
+> The demo gives away part of the story, including the scene after the fight.
+
+**Found a bug?** Please [report it](#report-a-problem).
 
 ## Return to Weyard
 
@@ -282,7 +297,7 @@ The Crucible will gain new fights as characters are added, along with bosses pla
 ## Download
 
 > [!IMPORTANT]
-> **[The Crucible](https://github.com/YubelPhoenix/alchemy/releases/tag/boss-arena-1)** is available now. The full Ashfall campaign has no public patch yet.
+> **[The Crucible](https://github.com/YubelPhoenix/alchemy/releases/tag/boss-arena-1)** is available now. The [Cathedral demo](#the-cathedral-demo) goes up on the releases page below. The full Ashfall campaign has no public patch yet.
 
 ### [Official releases page →](https://github.com/YubelPhoenix/alchemy/releases)
 
@@ -290,13 +305,13 @@ Each release has a patch in BPS format and its own notes. See the [release notes
 
 ## Installation
 
-The Crucible and Ashfall are both made for the original **English Golden Sun (The Broken Seal)** on Game Boy Advance, not Golden Sun: The Lost Age.
+The Crucible, the Cathedral demo and Ashfall are all made for the original **English Golden Sun (The Broken Seal)** on Game Boy Advance, not Golden Sun: The Lost Age.
 
 1. Obtain a clean, lawfully sourced dump of your original game cartridge.
 2. Verify that its SHA-1 matches the supported base ROM below.
 3. Download the patch from the Releases page and unzip it.
 4. Apply the `.bps` file to a copy of your clean ROM with [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/) or [Flips](https://github.com/Alcaro/Flips). If the tool says the file doesn't match, your copy is a different version.
-5. Give the patched game its own file name, so The Crucible and the campaign never share a save.
+5. Give the patched game its own file name, so The Crucible, the demo and the campaign never share a save.
 6. Open the patched ROM in a compatible GBA emulator or on compatible hardware.
 
 **Supported base ROM SHA-1**

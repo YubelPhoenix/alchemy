@@ -113,10 +113,11 @@
   ]
  },
  "BrokenPillar": {
-  "map_sha256": "19f07510c64e272c5bc4548ba7502cdc4c74229928de1f821da8fc25b4b5f701",
-  "reason": "13,24 is the foot of the cliff, 8,8 the prop beside the gate",
+  "map_sha256": "222597195a705cdd2b41a6eddaff37d5feb904d252b80994a61643251ec0eea1",
+  "reason": "crates, boulders, torch posts and rubble stand on these squares; each is drawn and each stops you",
   "reviewed": [
-   "phantom 13,24",
+   "phantom 29,8",
+   "phantom 32,8",
    "phantom 8,8"
   ]
  },
@@ -134,20 +135,9 @@
   "reviewed": []
  },
  "Cinderpost": {
-  "map_sha256": "af8a092cc4323d60389107def8c99eb824d1073b3b5e5d23bf236af67e2138eb",
-  "reason": "each is a loose shard of black glass standing on its square; seen in the picture",
-  "reviewed": [
-   "phantom 15,37",
-   "phantom 16,27",
-   "phantom 17,14",
-   "phantom 18,20",
-   "phantom 25,25",
-   "phantom 26,15",
-   "phantom 28,30",
-   "phantom 29,24",
-   "phantom 3,19",
-   "phantom 9,36"
-  ]
+  "map_sha256": "a090dcedab21ddc7f7bf9f64016d843eb3b4eccfe2abcbd1440dedbf429e42d8",
+  "reason": "crates, boulders, torch posts and rubble stand on these squares; each is drawn and each stops you",
+  "reviewed": []
  },
  "Duskwatch": {
   "map_sha256": "a12068d594b171b537f4889a3ea9de29aeb5c2ff4c9d2dd4dfab5b87ba44aa92",
@@ -862,9 +852,14 @@
   ]
  },
  "NorthroadDunrathCitadelF1": {
-  "map_sha256": "52b046f82482616ac93d90fd018c3f94789194e0cbc0256533bb367ac4d2d71c",
-  "reason": "R664 palace rebuild: overlay read by eye; prisoner's bed moved clear of the passage",
-  "reviewed": []
+  "map_sha256": "01d063d2625dd6e025a4e5a40515f84fe6fe8bcefc85fa7de92a1023f2bee71c",
+  "reason": "Walked in the build: the blocked squares are column feet, the shut gate and the map's last row, where walking on leaves for the world map",
+  "reviewed": [
+   "phantom 24,43",
+   "phantom 25,43",
+   "phantom 26,43",
+   "phantom 27,43"
+  ]
  },
  "NorthroadDunrathCitadelF2": {
   "map_sha256": "679e4486b86d8ac265812d626eee22f4c076466f86986ff2a23e8c55f6133154",
@@ -1075,6 +1070,21 @@
   "reason": "Black beyond the walls is closed; furniture is solid; stair treads keep the heights they had. Every room was walked in the emulator.",
   "reviewed": []
  },
+ "NorthroadHollowCrownF1": {
+  "map_sha256": "02c595b12cebf9e1000ae4b9f90e9a32b3630815de3099f2773f5d77b1f4315f",
+  "reason": "Walked in the build: the blocked squares are column feet, the shut gate and the map's last row, where walking on leaves for the world map",
+  "reviewed": [
+   "phantom 36,39",
+   "phantom 37,39",
+   "phantom 38,39",
+   "phantom 39,39"
+  ]
+ },
+ "NorthroadHollowCrownF2": {
+  "map_sha256": "1bcbfb1a029e0e52eee1005d635c3e4c35a4211eb149ef49885784b5286cc284",
+  "reason": "Walked in the build: the blocked squares are column feet, the shut gate and the map's last row, where walking on leaves for the world map",
+  "reviewed": []
+ },
  "NorthroadNytheraAccess": {
   "map_sha256": "3028655f764bd1005aa7ca233df5801508a70dce8a1f78c8b8686b552a575400",
   "reason": "R664 gallery puzzle: floor open, pipes and running water solid, read by eye",
@@ -1195,6 +1205,22 @@
    "walk_off_edge 6,41",
    "walk_off_edge 7,41",
    "walk_off_edge 9,41"
+  ]
+ },
+ "NorthroadSepulcherF1": {
+  "map_sha256": "7225eb8eca0cd3308f4d510f72d83ac982425e791bad994eb7299067b96a012c",
+  "reason": "Walked in the build: the blocked squares are column feet, the shut gate and the map's last row, where walking on leaves for the world map",
+  "reviewed": [
+   "phantom 36,39",
+   "phantom 37,39",
+   "phantom 38,39"
+  ]
+ },
+ "NorthroadSepulcherF2": {
+  "map_sha256": "08b7bface10364c9fabcfb497a837093687ae37d29c70f986ccec327ddc97ae2",
+  "reason": "Walked in the build: the blocked squares are column feet, the shut gate and the map's last row, where walking on leaves for the world map",
+  "reviewed": [
+   "phantom 19,39"
   ]
  },
  "NorthroadVeylanLodging": {
@@ -1439,10 +1465,48 @@
   ]
  },
  "SunSide": {
-  "map_sha256": "7826006aa494a005e2da2ef385db80343f59986f181cd8cd15b34acbd4e8a81c",
-  "reason": "the last of the meadow between the edge trees, and the path that goes on",
+  "map_sha256": "cf8dc1cd0520593a0e030b7dc29332e7adeba7f5debc160189f12625d2588eaa",
+  "reason": "The blocked squares along the sides and the bottom are the feet of the trees that close the meadow; every other square was walked in the build",
   "reviewed": [
-   "phantom 37,39"
+   "phantom 1,16",
+   "phantom 1,19",
+   "phantom 1,22",
+   "phantom 1,23",
+   "phantom 1,26",
+   "phantom 1,27",
+   "phantom 1,31",
+   "phantom 1,34",
+   "phantom 1,35",
+   "phantom 1,38",
+   "phantom 11,39",
+   "phantom 13,39",
+   "phantom 15,39",
+   "phantom 17,39",
+   "phantom 23,39",
+   "phantom 25,39",
+   "phantom 27,39",
+   "phantom 29,39",
+   "phantom 3,39",
+   "phantom 31,39",
+   "phantom 33,39",
+   "phantom 35,39",
+   "phantom 37,39",
+   "phantom 39,39",
+   "phantom 41,39",
+   "phantom 43,39",
+   "phantom 45,39",
+   "phantom 47,39",
+   "phantom 49,39",
+   "phantom 5,39",
+   "phantom 51,39",
+   "phantom 53,39",
+   "phantom 54,16",
+   "phantom 54,17",
+   "phantom 54,21",
+   "phantom 54,25",
+   "phantom 54,37",
+   "phantom 7,39",
+   "phantom 9,39"
   ]
  },
  "TheSeal": {
