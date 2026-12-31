@@ -996,3 +996,29 @@ void Court_SheStays(void) {
   Event_SetExitRequestFar(4);
   Event_EndFar();
 }
+
+/* The last scene of the game: they came through before the gate shut. Venus Lighthouse is behind them. */
+void Cliff_WhoLitIt(void) {
+  Event_StartFar();
+  Event_StartScreenTransitionFar();
+  Event_WaitTransitionFramesFar();
+  Obs_Look(205, 118);
+  Event_WaitFramesFar(100);
+  Obs_Look(205, 156);
+  Event_WaitFramesFar(30);
+  Story_Speak(ACTOR_CLIFF_ACHLYS, MsgCliffAchlysHere, 0);
+  Actor_SetAngleTowardFar(ACTOR_CLIFF_VAELEN, ACTOR_CLIFF_ACHLYS, 40);
+  Actor_SetAngleTowardFar(ACTOR_CLIFF_LETHE, ACTOR_CLIFF_VAELEN, 0);
+  Story_Speak(ACTOR_CLIFF_LETHE, MsgCliffLethePeople, 0);
+  Actor_SetAngleTowardFar(ACTOR_CLIFF_VAELEN, ACTOR_CLIFF_LETHE, 30);
+  Story_Speak(ACTOR_CLIFF_VAELEN, MsgCliffVaelenCount, 0);
+  Actor_ArmCallbackFar(ACTOR_CLIFF_NEMESIS, FACING_NORTHWEST, 40);
+  Story_Speak(ACTOR_CLIFF_NEMESIS, MsgCliffNemesisLight, 0);
+  Actor_ArmCallbackFar(ACTOR_CLIFF_ACHLYS, FACING_NORTHWEST, 0);
+  Actor_ArmCallbackFar(ACTOR_CLIFF_LETHE, FACING_WEST, 0);
+  Actor_ArmCallbackFar(ACTOR_CLIFF_VAELEN, FACING_WEST, 90);
+  Story_Speak(ACTOR_CLIFF_VAELEN, MsgCliffVaelenWho, 0);
+  Actor_ArmCallbackFar(ACTOR_CLIFF_VAELEN, FACING_NORTHWEST, 150);
+  Event_SetDestinationFar((s32)&SceneId_Title, TITLE_FROM_WORLD_MAP);
+  Event_EndFar();
+}

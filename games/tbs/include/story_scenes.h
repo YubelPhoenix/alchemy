@@ -297,6 +297,9 @@ void After_OneMoreLook(void);
 void After_TheGateIsShut(void);
 void After_SarahGoesToLook(void);
 void After_ItLooksTheSame(void);
+/* The last of all, after Jenna's island (the author's yes, 31 December 2026). */
+enum { ACTOR_CLIFF_VAELEN = ACTOR_FIRST_PLACED, ACTOR_CLIFF_ACHLYS, ACTOR_CLIFF_LETHE, ACTOR_CLIFF_NEMESIS };
+void Cliff_WhoLitIt(void);
 /* What a townsperson says by now, for the line he always had (field/story_later.inc). */
 s32 Story_WhatTheySay(s32 message);
 enum { COATS_BOTH_WET = 0, COATS_DRY = 3, COATS_ONE = 4 };

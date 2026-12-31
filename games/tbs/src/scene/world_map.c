@@ -2618,7 +2618,8 @@ static void WorldMap_MiaRejoinsParty(void) {
 
 /// The ending, on the island Jenna and Kraden are adrift on: they talk of the
 /// lit Venus beacon and of Felix and Isaac until Alex comes and leads them to
-/// Felix and Sheba, and the Title returns (TITLE_FROM_WORLD_MAP).
+/// Felix and Sheba, and the Title returns (TITLE_FROM_WORLD_MAP), in Ashfall
+/// after one more scene (SceneId_CliffDawn, scene/obsidian.c).
 /// Called by WorldMap_Initialize at WORLD_MAP_JENNA_AND_KRADEN_ADRIFT.
 static void WorldMap_ShowEndingEvent(void) {
   WindowColor_Apply(gSaveBlock.windowColor[0], gSaveBlock.windowColor[1]);
@@ -2737,7 +2738,8 @@ static void WorldMap_ShowEndingEvent(void) {
   PaletteFade_ApplyTarget(RGB(0, 0, 0), PALETTES_ALL);
   PaletteFade_StartInterpolation(120);
   WaitFrames(120);
-  Event_SetDestination((s32)&SceneId_Title, TITLE_FROM_WORLD_MAP);
+  GameFlag_Clear(FLAG_KEEP_PARTY_POSITION);
+  Event_SetDestination((s32)&SceneId_CliffDawn, 1); /* Ashfall: one more scene, which goes on to the Title */
 }
 
 /// The look back before Sheba's fall: the view settles on Venus Lighthouse,

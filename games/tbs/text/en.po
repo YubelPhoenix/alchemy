@@ -86026,3 +86026,23 @@ msgstr "This was one level from\nlate in the story. The\nfull game begins in Val
 msgctxt "MsgDemoReddit"
 msgid "17068"
 msgstr "Send bugs and requests to\nu/EagleZeroOne on Reddit.{end_wait}"
+
+msgctxt "MsgCliffAchlysHere"
+msgid "17069"
+msgstr "You said you'd\nbring us here.{end_wait}"
+
+msgctxt "MsgCliffLethePeople"
+msgid "17070"
+msgstr "Are there people?{end_wait}"
+
+msgctxt "MsgCliffVaelenCount"
+msgid "17071"
+msgstr "More than you\ncould count.{end_wait}"
+
+msgctxt "MsgCliffNemesisLight"
+msgid "17072"
+msgstr "What's that light?{end_wait}"
+
+msgctxt "MsgCliffVaelenWho"
+msgid "17073"
+msgstr "I don't know. Find\nout who lit it.{end_wait}"

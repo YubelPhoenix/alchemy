@@ -126,7 +126,7 @@ int AshfallWorlds_Music(int scene) {
   if (SCENES(BrokenPillar, WarningGalleries)) return MUS_NERETH_SEALS;
   if (scene == (s32)&SceneId_SunSide || scene == (s32)&SceneId_CourtDay) return MUS_NERETH_BREAD;
   if (scene == (s32)&SceneId_TheSeal) return MUS_NERETH_VAELEN;
-  if (scene == (s32)&SceneId_LaidTable) return MUS_NERETH_VAELEN;
+  if (scene == (s32)&SceneId_LaidTable || scene == (s32)&SceneId_CliffDawn) return MUS_NERETH_VAELEN;
   if (SCENES(Bleakwatch, Weighhouse)) return GameFlag_GetFar(FLAG_BLEAK_SAME_HAND) ? MUS_NERETH_LEVY : MUS_NERETH_LAMP;
   if (SCENES(NorthroadCaerVareth, NorthroadCaerVarethIn09) || scene == (s32)&SceneId_NorthroadCaerVarethIn10 || scene == (s32)&SceneId_NorthroadCaerVarethForge) return MUS_NERETH_SEALS;
   return 0;

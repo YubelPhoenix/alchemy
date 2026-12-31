@@ -42,7 +42,7 @@
 #define AFTER_FIRST_FIGHT 5
 #define AFTER_SECOND_FIGHT 6
 enum { CINDER_EAT = 90, CINDER_KAELEN, PILLAR_KAELEN, PILLAR_GATE_FALLS, PILLAR_UP, PILLAR_AFTER_BEAST, PILLAR_STUCK, ALTAR_BEAST, ALTAR_AFTER_BEAST, ALTAR_ATROPOS, ALTAR_AFTER_ATROPOS,
-       GALLERY_WRAITH, GALLERY_GUARDS, GALLERY_AFTER, SEAL_VAELEN, SEAL_AFTER, SUN_WREN, COURT_SITS, AFTER_GATE, AFTER_SARAH, AFTER_KALAY };
+       GALLERY_WRAITH, GALLERY_GUARDS, GALLERY_AFTER, SEAL_VAELEN, SEAL_AFTER, SUN_WREN, COURT_SITS, AFTER_GATE, AFTER_SARAH, AFTER_KALAY, CLIFF_DAWN };
 
 /* A scene that ends in a fight: its talk, the fight, and where they stand afterwards. The scene's own function begins the event. */
 static void Obsidian_Fight(void (*talk)(void), s32 formation, s32 backdrop, s32 music, s32 pending, s32 scene, s32 entrance) {
@@ -93,6 +93,7 @@ TELLS(Court_Sits, Court_SheStays)
 TELLS(After_Gate, After_TheGateIsShut)
 TELLS(After_Sarah, After_SarahGoesToLook)
 TELLS(After_Kalay, After_ItLooksTheSame)
+TELLS(Cliff_Dawn, Cliff_WhoLitIt)
 
 /* ---- the streams ---- */
 static u8 sBroken[5], sCount, sStuck;
@@ -223,6 +224,8 @@ static void Obsidian_Task(void) {
     raise = AFTER_SARAH;
   } else if (HERE(KalayDay)) {
     raise = AFTER_KALAY;
+  } else if (HERE(CliffDawn)) {
+    raise = CLIFF_DAWN;
   } else {
     if (GameFlag_Get(FLAG_VAELEN_PENDING)) raise = SEAL_AFTER;
     else if (!GameFlag_Get(FLAG_VAELEN_WON) && z < 420) raise = SEAL_VAELEN;
@@ -267,7 +270,7 @@ s32 Obsidian_Initialize(void) {
     Obsidian_Settle(FLAG_SEAL_GUARDS_PENDING, AFTER_FIRST_FIGHT);
     if (GameFlag_Get(FLAG_WRAITH_JOINS) || !GameFlag_Get(FLAG_DARK_RIFT_KARIS_BEATEN) || !GameFlag_Get(FLAG_INFIRM_WRAITH)) Obsidian_Away(ACTOR_GALLERY_WRAITH);
     if (GameFlag_Get(FLAG_SEAL_GUARDS_WON) && !GameFlag_Get(FLAG_VAELEN_WON)) Actor_SetPosition(ACTOR_GALLERY_NEMESIS, PIXELS(756), PIXELS(204));
-  } else if (HERE(CourtDay)) {
+  } else if (HERE(CourtDay) || HERE(CliffDawn)) {
     Actor_SetPosition(gSaveBlock.leaderActorId, PIXELS(8), PIXELS(8)); /* it goes on without them */
   } else if (HERE(GateDay) || HERE(ShoreDay) || HERE(KalayDay)) {
     /* back up in Weyard; everything happens in field/story_obsidian.inc */
@@ -350,6 +353,12 @@ static const struct ActorTemplate sShoreActors[] = {
 static const struct ActorTemplate sKalayActors[] = {
     KEEPS_FACING(SPRITE_WRAITH_UNHOODED, 232, 142, FACING_NORTH), STANDS(SPRITE_BOY_WITH_FAIR_HAIR, 312, 128, FACING_NORTH), FRIENDS, {SCENE_TABLE_END},
 };
+static const struct ActorTemplate sCliffActors[] = {
+    KEEPS_FACING(SPRITE_VAELEN, 236, 162, FACING_NORTH), KEEPS_FACING(SPRITE_ACHLYS, 208, 186, FACING_NORTHEAST), KEEPS_FACING(SPRITE_LETHE, 280, 172, FACING_NORTH), KEEPS_FACING(SPRITE_NEMESIS, 256, 198, FACING_NORTH), FRIENDS, {SCENE_TABLE_END},
+};
+static const struct SceneEntrance sCliffEntrances[] = {IN(1, 236, 180, FACING_NORTH), {SCENE_TABLE_END}};
+static const u32 sCliffExits[] = {SCENE_EXITS(CliffDawn), SCENE_EXITS_END};
+static const struct Trigger sCliffTriggers[] = {{TRIGGER_RAISED, CLIFF_DAWN, CONDITION_ALWAYS, EVENT(Cliff_Dawn)}, {TRIGGERS_END}};
 static const struct Trigger sGateTriggers[] = {{TRIGGER_RAISED, AFTER_GATE, CONDITION_ALWAYS, EVENT(After_Gate)}, {TRIGGERS_END}};
 static const struct Trigger sShoreTriggers[] = {{TRIGGER_RAISED, AFTER_SARAH, CONDITION_ALWAYS, EVENT(After_Sarah)}, {TRIGGERS_END}};
 static const struct Trigger sKalayTriggers[] = {{TRIGGER_RAISED, AFTER_KALAY, CONDITION_ALWAYS, EVENT(After_Kalay)}, {TRIGGERS_END}};
@@ -392,7 +401,7 @@ static const struct Trigger sSideTriggers[] = {
     TALK(ACTOR_SUN_SIDE_ELIN, CONDITION_ALWAYS, MSGNO(MsgFarElin)), TALK(ACTOR_SUN_SIDE_CASSIAN, CONDITION_ALWAYS, MSGNO(MsgFarCassian)), TALK(ACTOR_SUN_SIDE_BRAM, CONDITION_ALWAYS, MSGNO(MsgFarBram)), TALK(ACTOR_SUN_SIDE_PIM, CONDITION_ALWAYS, MSGNO(MsgFarPim)), TALK(ACTOR_SUN_SIDE_COOK, CONDITION_ALWAYS, MSGNO(MsgFarCook)), TALK(ACTOR_SUN_SIDE_KAELEN, CONDITION_ALWAYS, MSGNO(MsgFarKaelenHome)), TALK(ACTOR_SUN_SIDE_EBBA, CONDITION_ALWAYS, MSGNO(MsgFarEbba)),
     {EXAMINE_TRIGGER(EXAMINE_SILENT), 41, CONDITION_ALWAYS, MSGNO(MsgFarBedroll)}, {EXAMINE_TRIGGER(EXAMINE_SILENT), 43, CONDITION_ALWAYS, MSGNO(MsgFarSky)}, {TRIGGERS_END},
 };
-#define TABLE(what) (HERE(Cinderpost) ? sCinder##what : HERE(BrokenPillar) ? sPillar##what : HERE(LavaAltar) ? sAltar##what : HERE(WarningGalleries) ? sGallery##what : HERE(SunSide) ? sSide##what : HERE(CourtDay) ? sCourt##what : HERE(GateDay) ? sGate##what : HERE(ShoreDay) ? sShore##what : HERE(KalayDay) ? sKalay##what : sSeal##what)
+#define TABLE(what) (HERE(Cinderpost) ? sCinder##what : HERE(BrokenPillar) ? sPillar##what : HERE(LavaAltar) ? sAltar##what : HERE(WarningGalleries) ? sGallery##what : HERE(SunSide) ? sSide##what : HERE(CourtDay) ? sCourt##what : HERE(GateDay) ? sGate##what : HERE(ShoreDay) ? sShore##what : HERE(KalayDay) ? sKalay##what : HERE(CliffDawn) ? sCliff##what : sSeal##what)
 const struct SceneEntrance *Scene_GetEntrances(void) { return TABLE(Entrances); }
 const u32 *Scene_GetExits(void) { return TABLE(Exits); }
 const struct ActorTemplate *Scene_GetActorTemplates(void) { return TABLE(Actors); }

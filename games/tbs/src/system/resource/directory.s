@@ -1208,6 +1208,12 @@ Resource_DirectoryTable:
 	resource Field_FabSurveySanctuary_TilesB, Field_FabSurveySanctuary_TilesB
 	resource Field_FabSurveySanctuary_TilesC, Field_FabSurveySanctuary_TilesC
 	resource Field_FabSurveySanctuary_TilesD, Field_FabSurveySanctuary_TilesD
+	resource Field_FabLighthouseCliff, Field_FabLighthouseCliff
+	resource Field_FabLighthouseCliff_Palette, Field_FabLighthouseCliff_Palette
+	resource Field_FabLighthouseCliff_TilesA, Field_FabLighthouseCliff_TilesA
+	resource Field_FabLighthouseCliff_TilesB, Field_FabLighthouseCliff_TilesB
+	resource Field_FabLighthouseCliff_TilesC, Field_FabLighthouseCliff_TilesC
+	resource Field_FabLighthouseCliff_TilesD, Field_FabLighthouseCliff_TilesD
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

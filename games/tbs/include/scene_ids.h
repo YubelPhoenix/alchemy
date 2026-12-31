@@ -687,6 +687,7 @@ extern char SceneId_CourtDay; ///< the court of Caer Vareth, seen without the pa
 extern char SceneId_GateDay; ///< the Tunnel Ruins, once the way to Nereth has shut
 extern char SceneId_ShoreDay; ///< Lalivero, before they sail: Sarah
 extern char SceneId_KalayDay; ///< Kalay, before they sail: the Wraith
+extern char SceneId_CliffDawn; ///< the last scene: Vaelen and her guard in Weyard
 extern char SceneId_Bleakwatch;
 extern char SceneId_BleakwatchRooms;
 extern char SceneId_Weighhouse;
