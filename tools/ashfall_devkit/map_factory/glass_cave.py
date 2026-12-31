@@ -8,8 +8,14 @@ from cinderpost import art, recolour, over, ash, glass, far
 FACE = 52                                                             # how much of a wall is seen, in dots
 
 
+FEW = False                                                           # small roughness repeats every two squares, for a map that needs its tiles for other things
+
+
 def noises(W, H, seed):
-    n = np.random.default_rng(seed); return lambda q: (lambda a: a / a.std())(gaussian_filter(n.standard_normal((H * 16, W * 16)), q))
+    n = np.random.default_rng(seed)
+    def noise(q):
+        a = gaussian_filter(n.standard_normal((H * 16, W * 16)), q); a /= a.std(); return np.tile(a[:32, :32], (H // 2 + 1, W // 2 + 1))[:H * 16, :W * 16] if FEW and q < 3 else a
+    return noise
 
 
 def rooms(W, H, boxes, noise, rough=.30):
@@ -62,7 +68,7 @@ def plate(x, z, whole=False):
 
 
 def light(im, lava, reach=62):
-    k = np.clip(gaussian_filter(lava.astype(float), reach) * 2.6, 0, 1); k = np.maximum(np.ceil(k * 2) / 2, .5); f = np.array([.86, .82, 1.0]) + np.array([.32, .12, -.14]) * k[..., None]; f[lava] = 1; out = im.copy(); out[..., :3] = np.clip(im[..., :3] * f, 0, 248).astype(np.uint8) & 248; return out
+    k = np.clip(gaussian_filter(lava.astype(float), reach) * 2.6, 0, 1); k = np.full_like(k, .6) if FEW else np.maximum(np.ceil(k * 2) / 2, .5); f = np.array([.86, .82, 1.0]) + np.array([.32, .12, -.14]) * k[..., None]; f[lava] = 1; out = im.copy(); out[..., :3] = np.clip(im[..., :3] * f, 0, 248).astype(np.uint8) & 248; return out
 
 
 def reach(ev, start):

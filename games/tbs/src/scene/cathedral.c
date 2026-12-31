@@ -6,6 +6,7 @@
 /// map_factory/cathedral.py, which keeps four pictures of it on the map; a cell
 /// of three squares is copied from one of them as the light changes.
 /// cathedral_plan.py walks through every way there is.
+#include "ashfall_demo.h"
 #include "event_layer.h"
 #include "actor.h"
 #include "scene_tables.h"
@@ -40,7 +41,12 @@ struct GrottoFall { u8 left, top, floor, floorRows, foot; u16 stays; };
 #define LAMPS 3
 #define ICES (sizeof(sIce) / sizeof(sIce[0]))
 #define ACTOR_NAVE_LAMP ACTOR_FIRST_PLACED
+#if ASHFALL_DEMO
+enum { SUN_MEET = 90, SUN_WON, SUN_RING, DEMO_BEGIN };
+#define FLAG_DEMO_BEGUN 0xe07
+#else
 enum { SUN_MEET = 90, SUN_WON, SUN_RING };
+#endif
 /* The four pictures: dark, lit from west to east, lit from north to south, and the last, which is whatever is left over. */
 enum { PICTURE_DARK, PICTURE_ACROSS, PICTURE_DOWN, PICTURE_OTHER };
 static s8 sShown[NAVE_H][NAVE_W];
@@ -153,7 +159,35 @@ static void Sun_Ring(void) {
   MapGrid_SetScreenShake(0, 0, 0);
   STORY_CALL(Sun_GoodFire, (void))() STORY_CALL_END;
 }
+#if ASHFALL_DEMO
+static void Sun_After(void) {
+  STORY_CALL(Sun_HisName, (void))() STORY_CALL_END;
+  /* the end of the demo */
+  Event_Start();
+  Event_WaitFrames(50);
+  Sound_PlaySong(MUS_NERETH_BREAD);
+  Event_WaitFrames(60);
+  FieldMessage_ShowCentered(MsgDemoThanks, 1, 0);
+  FieldMessage_ShowCentered(MsgDemoMore, 1, 0);
+  FieldMessage_ShowCentered(MsgDemoReddit, 1, 0);
+  Event_SetDestination((s32)&SceneId_Title, TITLE_FROM_WORLD_MAP);
+  Event_End();
+}
+static void Demo_Begin(void) {
+  Event_Start();
+  GameFlag_Set(FLAG_DEMO_BEGUN);
+  Event_WaitFrames(40);
+  FieldMessage_ShowCentered(MsgDemoWhere, 1, 0);
+  FieldMessage_ShowCentered(MsgDemoWhy, 1, 0);
+  FieldMessage_ShowCentered(MsgDemoMirrors, 1, 0);
+  Event_End();
+}
+static void Demo_Task(void) {
+  if (!GameFlag_Get(FLAG_DEMO_BEGUN) && !GameFlag_Get(FLAG_FIELD_HANDLING_REQUESTS) && !gFieldWork->raisedTrigger) gFieldWork->raisedTrigger = DEMO_BEGIN;
+}
+#else
 static void Sun_After(void) { STORY_CALL(Sun_HisName, (void))() STORY_CALL_END; }
+#endif
 static void Sun_Fight(void) {
   s16 oldSpecial = gSaveBlock.special, oldMusic = gSaveBlock.battleMusic;
   STORY_CALL(Sun_OnceMore, (void))() STORY_CALL_END;
@@ -187,6 +221,9 @@ s32 Cathedral_Initialize(void) {
     for (i = 0; i < NAVE_W * NAVE_H; i++) sShown[0][i] = -1;
     Nave_Follow();
     Nave_Draw();
+#if ASHFALL_DEMO
+    if (!GameFlag_Get(FLAG_DEMO_BEGUN)) Task_Add(Demo_Task, TASK_PASS_FRAME - 10);
+#endif
     return 0;
   }
   if (gSaveBlock.entrance != SUN_FROM_FIGHT || gSaveBlock.sequenceResult <= 0 || gSaveBlock.sequenceResult >= 99) GameFlag_Clear(FLAG_SUN_PENDING); /* the result counts the beaten */
@@ -203,7 +240,11 @@ s32 Cathedral_Initialize(void) {
 
 static const struct SceneEntrance sNaveEntrances[] = {IN(1, 312, 504, FACING_NORTH), IN(2, 312, 60, FACING_SOUTH), {SCENE_TABLE_END}};
 static const struct SceneEntrance sSunEntrances[] = {IN(1, 168, 296, FACING_NORTH), IN(SUN_FROM_FIGHT, 168, 190, FACING_SOUTH), {SCENE_TABLE_END}};
+#if ASHFALL_DEMO
+static const u32 sNaveExits[] = {SCENE_EXITS(Cathedral), SCENE_EXIT(1, Cathedral, 1), SCENE_EXIT(2, SunRoom, 1), SCENE_EXITS_END};
+#else
 static const u32 sNaveExits[] = {SCENE_EXITS(Cathedral), SCENE_EXIT(1, Canyon, 2), SCENE_EXIT(2, SunRoom, 1), SCENE_EXITS_END};
+#endif
 static const u32 sSunExits[] = {SCENE_EXITS(SunRoom), SCENE_EXIT(1, Cathedral, 2), SCENE_EXITS_END};
 static const struct ActorTemplate sNaveActors[] = {
     KEEPS_FACING(SPRITE_TORCH, 72, 126, FACING_SOUTH),
@@ -217,7 +258,11 @@ static const struct ActorTemplate sSunActors[] = {
 };
 #define TURNS(n) {EXAMINE_TRIGGER(EXAMINE_SILENT), MIRROR_FOOT + n, CONDITION_ALWAYS, EVENT(Nave_Turn##n)}
 static const struct Trigger sNaveTriggers[] = {
+#if ASHFALL_DEMO
+    {TRIGGER_RAISED, DEMO_BEGIN, CONDITION_ALWAYS, EVENT(Demo_Begin)}, {TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2}, TURNS(0), TURNS(1), TURNS(2), TURNS(3), TURNS(4), TURNS(5), TURNS(6),
+#else
     {TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1}, {TRIGGER_EXIT, 2, CONDITION_ALWAYS, 2}, TURNS(0), TURNS(1), TURNS(2), TURNS(3), TURNS(4), TURNS(5), TURNS(6),
+#endif
     {EXAMINE_TRIGGER(EXAMINE_CHEST), 100, FLAG_NAVE_CHEST, FIND_ITEM(ITEM_PSY_CRYSTAL)}, {TRIGGERS_END},
 };
 static const struct Trigger sSunTriggers[] = {

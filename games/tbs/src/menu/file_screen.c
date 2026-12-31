@@ -1,3 +1,4 @@
+#include "ashfall_demo.h"
 #include "ashfall_lower_world.h"
 /// @file
 /// The File Screen overlay: the Golden Sun logo, the start menu (new game,
@@ -598,8 +599,13 @@ menu_top:;
     Party_StartChildhood();
     // Ashfall: the playable prologue first. It ends at the title, which hands
     // over to Isaac's bedroom with this same new game.
+#if ASHFALL_DEMO
+    gSaveBlock.sceneId = (s32)&SceneId_Cathedral; /* the demo */
+    gSaveBlock.entrance = 1;
+#else
     gSaveBlock.sceneId = (s32)&SceneId_AnotherVale;
     gSaveBlock.entrance = ANOTHER_VALE_FROM_FILE_SCREEN;
+#endif
     goto leave;
   }
   // Continue a file where it was saved, except: a file from another build of

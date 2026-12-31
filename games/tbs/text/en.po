@@ -86002,3 +86002,27 @@ msgstr "I copy the names into\nthe rolls. Nobody tells\nme what they did.{end_wa
 msgctxt "MsgRollsClerkShelf"
 msgid "17062"
 msgstr "Every year they ask\nfor more shelves. The\nnames keep coming.{end_wait}"
+
+msgctxt "MsgDemoWhere"
+msgid "17063"
+msgstr "Namaris, in Nereth.\nThe Cathedral of the\nUnsetting Flame.{end_wait}"
+
+msgctxt "MsgDemoWhy"
+msgid "17064"
+msgstr "The city outside is\nfreezing. Something in\nhere is taking its heat.{end_wait}"
+
+msgctxt "MsgDemoMirrors"
+msgid "17065"
+msgstr "Look at the foot of\na mirror to turn it.{end_wait}"
+
+msgctxt "MsgDemoThanks"
+msgid "17066"
+msgstr "Thank you for playing the\nGolden Sun: Ashfall demo!{end_wait}"
+
+msgctxt "MsgDemoMore"
+msgid "17067"
+msgstr "This was one level from\nlate in the story. The\nfull game begins in Vale.{end_wait}"
+
+msgctxt "MsgDemoReddit"
+msgid "17068"
+msgstr "Send bugs and requests to\nu/EagleZeroOne on Reddit.{end_wait}"

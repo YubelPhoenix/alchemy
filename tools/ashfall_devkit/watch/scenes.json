@@ -4072,5 +4072,68 @@
     2
    ]
   ]
+ },
+ "namaris-sun-after": {
+  "about": "Nemesis walks out, and Lethe stays on the floor",
+  "scene": "SunRoom",
+  "entrance": 5,
+  "at": [
+   168,
+   190
+  ],
+  "on": [
+   "FLAG_TALK_BOOTS",
+   "FLAG_TALK_COLOSSO",
+   "FLAG_TALK_HEART",
+   "FLAG_TALK_HEAT",
+   "FLAG_TALK_HUTS",
+   "FLAG_TALK_IMIL",
+   "FLAG_TALK_LINNA",
+   "FLAG_TALK_MAP",
+   "FLAG_TALK_READ",
+   "FLAG_TALK_ROAD",
+   "FLAG_TALK_SHOE",
+   "FLAG_TALK_SIXTY",
+   "FLAG_TALK_SNOW",
+   "FLAG_TALK_LAMP",
+   "FLAG_TALK_MIA",
+   "FLAG_TALK_SUN",
+   "FLAG_TALK_TREES",
+   "FLAG_LOWER_WORLD_PARTY_BELOW",
+   "FLAG_REACH_DRAINED",
+   "FLAG_MELINOE_MET",
+   "FLAG_HAVEN_STEWARD_GONE",
+   "FLAG_HAVEN_DONE",
+   "FLAG_DUSK_GATE",
+   "FLAG_DUSK_COAT",
+   "FLAG_DUSK_WON",
+   "FLAG_DUSK_PIM",
+   "FLAG_VIOLET_COUNTING",
+   "FLAG_VIOLET_WON",
+   "FLAG_SOLACE_READ",
+   "FLAG_SOLACE_BLANKETS",
+   "FLAG_SOLACE_WON",
+   "FLAG_SOLACE_TOLD",
+   "FLAG_CANYON_WON",
+   "FLAG_SUN_PENDING"
+  ],
+  "off": [
+   "FLAG_SUN_WON",
+   "FLAG_FOUNDRY_WON",
+   "FLAG_FIRE_BACK"
+  ],
+  "keys": [
+   [
+    "wait",
+    0.1
+   ]
+  ],
+  "allow": {
+   "away": [
+    "8"
+   ]
+  },
+  "why_allowed": "Ash Jenna does not turn round for them",
+  "result": 2
  }
 }

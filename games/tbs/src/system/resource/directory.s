@@ -1196,6 +1196,18 @@ Resource_DirectoryTable:
 	resource Field_FabSepulcherF2_TilesB, Field_FabSepulcherF2_TilesB
 	resource Field_FabSepulcherF2_TilesC, Field_FabSepulcherF2_TilesC
 	resource Field_FabSepulcherF2_TilesD, Field_FabSepulcherF2_TilesD
+	resource Field_FabSurveyChamber, Field_FabSurveyChamber
+	resource Field_FabSurveyChamber_Palette, Field_FabSurveyChamber_Palette
+	resource Field_FabSurveyChamber_TilesA, Field_FabSurveyChamber_TilesA
+	resource Field_FabSurveyChamber_TilesB, Field_FabSurveyChamber_TilesB
+	resource Field_FabSurveyChamber_TilesC, Field_FabSurveyChamber_TilesC
+	resource Field_FabSurveyChamber_TilesD, Field_FabSurveyChamber_TilesD
+	resource Field_FabSurveySanctuary, Field_FabSurveySanctuary
+	resource Field_FabSurveySanctuary_Palette, Field_FabSurveySanctuary_Palette
+	resource Field_FabSurveySanctuary_TilesA, Field_FabSurveySanctuary_TilesA
+	resource Field_FabSurveySanctuary_TilesB, Field_FabSurveySanctuary_TilesB
+	resource Field_FabSurveySanctuary_TilesC, Field_FabSurveySanctuary_TilesC
+	resource Field_FabSurveySanctuary_TilesD, Field_FabSurveySanctuary_TilesD
 @ New resources go here, never in the middle: field/maps.c names a map by its number.
 @ Build timestamp: year, month, day, hour, minute and second, two digits each
 	.global Resource_BuildStamp

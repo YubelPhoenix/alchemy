@@ -2,6 +2,11 @@ name: "Golden Sun: Ashfall — Official Build"
 
 on:
   workflow_dispatch:
+    inputs:
+      demo:
+        description: "Also build the public demo (the Cathedral level)"
+        type: boolean
+        default: false
   push:
     branches: [main, nereth-phase1, dark-story-rewrite, ash-vale-aftermath, fight-together, integration-fight-together-review, umbral-rift, umbral-rift-narrative-2026-11-21, umbral-rift-opera-house-music-test, ashfall-narrative-cohesion-20261124, umbral-rift-palace-prototype, stabilization/20261125]
     paths:
@@ -341,6 +346,36 @@ jobs:
           cmp "$RUNNER_TEMP/patched.gba" out/tbs-en/tbs-en.gba
           rm -f "$RUNNER_TEMP/patched.gba"
           ls -l "$PATCH"
+
+      - name: Build the public demo and its patch
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.demo }}
+        run: |
+          # The same source with one switch turned on; see games/tbs/include/ashfall_demo.h.
+          cp out/tbs-en/tbs-en.gba "$RUNNER_TEMP/full.gba"
+          sed -i 's/^#define ASHFALL_DEMO 0$/#define ASHFALL_DEMO 1/' games/tbs/include/ashfall_demo.h
+          grep -q '^#define ASHFALL_DEMO 1$' games/tbs/include/ashfall_demo.h
+          make -j"$(nproc)" tbs-en CARGO=false \
+            XGCC="ccache $PWD/tools/out/compilers/xgcc -B$PWD/tools/out/compilers/"
+          if cmp -s out/tbs-en/tbs-en.gba "$RUNNER_TEMP/full.gba"; then echo "The demo came out the same as the full game" >&2; exit 1; fi
+          BASE="$RUNNER_TEMP/alchemy-base/out/tbs-en/tbs-en.gba"
+          python3 tools/ci/check_resource_alignment.py "$BASE" out/tbs-en/tbs-en.gba
+          mkdir -p "$RUNNER_TEMP/demo"
+          PATCH="$RUNNER_TEMP/demo/Golden-Sun-Ashfall-Cathedral-Demo.bps"
+          "$RUNNER_TEMP/flips/flips-cli" --create --bps-delta "$BASE" out/tbs-en/tbs-en.gba "$PATCH"
+          "$RUNNER_TEMP/flips/flips-cli" --apply "$PATCH" "$BASE" "$RUNNER_TEMP/patched.gba"
+          cmp "$RUNNER_TEMP/patched.gba" out/tbs-en/tbs-en.gba
+          rm -f "$RUNNER_TEMP/patched.gba" "$RUNNER_TEMP/full.gba"
+          cp docs/demo-readme.txt "$RUNNER_TEMP/demo/README.txt"
+          ls -l "$RUNNER_TEMP/demo"
+
+      - name: Upload the demo patch
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.demo }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Cathedral-Demo-patch
+          path: ${{ runner.temp }}/demo/
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Record source version of this patch
         run: |
