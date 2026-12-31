@@ -409,7 +409,7 @@ void PaletteFade_SetTarget(s32 mode, s32 half) {
     PaletteFade_Build(mode, work->palette, work->target, half);
 #if ASHFALL_DAY_NIGHT
     if (mode == PALETTE_TINT_NONE && half != PALETTES_OBJECTS)
-      AshfallTown_ApplyAmbient(work, work->target);
+      AshfallTown_ApplyAmbient(work, work->target, half == PALETTES_ALL);
 #endif
   }
 }
@@ -424,7 +424,7 @@ void PaletteFade_SetSource(s32 mode, s32 half) {
     PaletteFade_Build(mode, work->palette, work->current, half);
 #if ASHFALL_DAY_NIGHT
     if (mode == PALETTE_TINT_NONE && half != PALETTES_OBJECTS)
-      AshfallTown_ApplyAmbient(work, work->current);
+      AshfallTown_ApplyAmbient(work, work->current, half == PALETTES_ALL);
 #endif
   }
 }

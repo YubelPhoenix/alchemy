@@ -244,7 +244,7 @@ struct PaletteFade;
 unsigned AshfallLighting_Level(void);
 unsigned AshfallTown_PrepBytes(void);
 void AshfallLighting_Tick(int world, unsigned *lastLevel);
-void AshfallTown_ApplyAmbient(struct PaletteFade *work, unsigned short *dst);
+void AshfallTown_ApplyAmbient(struct PaletteFade *work, unsigned short *dst, int includeObjects);
 void AshfallBattle_ApplyNightPalette(int resourceId, unsigned short *palette);
 struct BattleWork;
 struct BattleBackgroundWork;

@@ -99,6 +99,11 @@ static unsigned AshfallBelow_Color(unsigned c, unsigned policy, unsigned i, unsi
 /* Experimental exterior policy: settlement exteriors and exposed dungeon maps.
  * Enclosed chambers and protected story arenas retain their own lighting.
  * The permanently dark moonlit village is not registered yet. */
+/* The barricade's movable section uses the shared 8-bit field sprite
+ * palette. Match it to the fixed timbers, keeping both UI banks intact. */
+static unsigned AshfallTown_ColorCount(void) {
+  return gSaveBlock.sceneId == (s32)&SceneId_BilibinBarricade ? 2 * COLOR_HALF : COLOR_HALF;
+}
 static unsigned AshfallTown_Policy(void) {
   /* Bleakwatch's maps are painted without a sun already. */
   if (gSaveBlock.sceneId >= (s32)&SceneId_Bleakwatch && gSaveBlock.sceneId <= (s32)&SceneId_FoundryHeart) return 0;
@@ -132,10 +137,10 @@ static unsigned AshfallTown_PaletteEntry(struct PaletteFade *work,
 }
 
 static void AshfallTown_BuildAmbient(struct PaletteFade *work, u16 *dst,
-                                     unsigned level, unsigned policy) {
+                                     unsigned level, unsigned policy, unsigned count) {
   unsigned i, c, weight = AfPaletteWeight(level);
   if (!policy) return;
-  for (i = 0; i < COLOR_HALF; ++i) {
+  for (i = 0; i < count; ++i) {
     c = AshfallTown_PaletteEntry(work, i, level, policy, weight);
     dst[3*i] = c & 0x7c00;
     dst[3*i+1] = (c & 0x3e0) << 5;
@@ -149,11 +154,12 @@ static void AshfallTown_BuildAmbient(struct PaletteFade *work, u16 *dst,
  * Revalidate both source and previous target at commit so script/weather
  * changes while a batch was prepared cannot be overwritten. */
 struct AshfallPalettePrep {
-  u16 source[COLOR_HALF], before[COLOR_HALF], after[COLOR_HALF];
   unsigned grade, cursor, policy;
+  u16 colors[1]; /* source, before, after, each AshfallTown_ColorCount() entries */
 };
 unsigned AshfallTown_PrepBytes(void) {
-  return AshfallTown_Policy() ? sizeof(struct AshfallPalettePrep) : 0;
+  return AshfallTown_Policy() ? sizeof(struct AshfallPalettePrep) +
+      3 * AshfallTown_ColorCount() * sizeof(u16) : 0;
 }
 static void AshfallTown_RefreshPalette(unsigned *lastLevel) {
   struct PaletteFade *work = gPaletteFadeWork;
@@ -161,22 +167,24 @@ static void AshfallTown_RefreshPalette(unsigned *lastLevel) {
   unsigned policy = AshfallTown_Policy();
   unsigned level = AshfallBattle_Grade(gSaveBlock.ashfallDayClock);
   unsigned i, j, c, weight, oldWeight, end;
-  u16 *target, *current, *delta;
+  u16 *target, *current, *delta, *source, *before, *after;
+  unsigned count = AshfallTown_ColorCount();
   if (!policy || policy >= BELOW_OPEN || !work) return;
   prep = (struct AshfallPalettePrep *)(work+1);
+  source=prep->colors; before=source+count; after=before+count;
   if (*lastLevel == level || work->duration) { prep->cursor=0; return; }
   if (prep->cursor && (prep->grade != level || prep->policy != policy)) prep->cursor=0;
   if (!prep->cursor) { prep->grade=level; prep->policy=policy; }
   i=prep->cursor;
   /* Give the final preparation batch its own tick too. The next tick
    * rechecks grade, policy, duration and ownership before atomic commit. */
-  if(i<COLOR_HALF) {
-    end=i+32; if(end>COLOR_HALF) end=COLOR_HALF;
+  if(i<count) {
+    end=i+32; if(end>count) end=count;
     weight=AfPaletteWeight(level); oldWeight=AfPaletteWeight(*lastLevel);
     for (;i<end;++i) {
-      prep->source[i]=work->palette[i];
-      prep->before[i]=AshfallTown_PaletteEntry(work,i,*lastLevel,policy,oldWeight);
-      prep->after[i]=AshfallTown_PaletteEntry(work,i,level,policy,weight);
+      source[i]=work->palette[i];
+      before[i]=AshfallTown_PaletteEntry(work,i,*lastLevel,policy,oldWeight);
+      after[i]=AshfallTown_PaletteEntry(work,i,level,policy,weight);
     }
     prep->cursor=i;
     return;
@@ -184,35 +192,37 @@ static void AshfallTown_RefreshPalette(unsigned *lastLevel) {
   prep->cursor=0;
   /* Source changes restart preparation; target changes yield to script tint
    * exactly as the previous ambient ownership test did. */
-  for(i=0;i<COLOR_HALF;++i) if(prep->source[i]!=work->palette[i]) return;
-  for(i=1;i<COLOR_HALF;++i) {
-    c=prep->before[i]; j=i*3;
+  for(i=0;i<count;++i) if(source[i]!=work->palette[i]) return;
+  for(i=1;i<count;++i) {
+    c=before[i]; j=i*3;
     if(work->target[j]!=(c&0x7c00) || work->target[j+1]!=((c&0x3e0)<<5) ||
        work->target[j+2]!=((c&31)<<10)) { *lastLevel=level; return; }
   }
   /* All source and target checks passed. Commit atomically within one tick,
    * preserving the original 16-frame fade and full BG + OBJ delta semantics. */
   target=work->target; current=work->current; delta=work->delta;
-  for(i=0;i<COLOR_HALF;++i) {
-    c=prep->after[i];
+  for(i=0;i<count;++i) {
+    c=after[i];
     /* Fuse target writes with exact channel steps. No second BG pass. */
     j=c&0x7c00; *target++=j; *delta++=AfPaletteStep16((s16)j-(s16)*current++);
     j=(c&0x3e0)<<5; *target++=j; *delta++=AfPaletteStep16((s16)j-(s16)*current++);
     j=(c&31)<<10; *target++=j; *delta++=AfPaletteStep16((s16)j-(s16)*current++);
   }
-  /* OBJ is ordinarily settled. Compare all channels before taking the
-   * zero-step shortcut; otherwise preserve the complete original steps. */
-  for(i=0;i<COLOR_HALF*3;++i) if(target[i]!=current[i]) break;
-  if(i==COLOR_HALF*3) Iwram_ClearWords(delta,COLOR_HALF*3*sizeof(u16));
-  else for(i=0;i<COLOR_HALF*3;++i)
-    delta[i]=AfPaletteStep16((s16)target[i]-(s16)current[i]);
+  if (count == COLOR_HALF) {
+    /* OBJ is ordinarily settled. Compare all channels before taking the
+     * zero-step shortcut; otherwise preserve the complete original steps. */
+    for(i=0;i<COLOR_HALF*3;++i) if(target[i]!=current[i]) break;
+    if(i==COLOR_HALF*3) Iwram_ClearWords(delta,COLOR_HALF*3*sizeof(u16));
+    else for(i=0;i<COLOR_HALF*3;++i)
+      delta[i]=AfPaletteStep16((s16)target[i]-(s16)current[i]);
+  }
   work->duration=16; work->step=0;
   *lastLevel=level;
 }
 
-void AshfallTown_ApplyAmbient(struct PaletteFade *work, u16 *dst) {
+void AshfallTown_ApplyAmbient(struct PaletteFade *work, u16 *dst, int includeObjects) {
   AshfallTown_BuildAmbient(work, dst, AshfallBattle_Grade(gSaveBlock.ashfallDayClock),
-                           AshfallTown_Policy());
+                           AshfallTown_Policy(), includeObjects ? AshfallTown_ColorCount() : COLOR_HALF);
 }
 
 unsigned AshfallLighting_Level(void) {

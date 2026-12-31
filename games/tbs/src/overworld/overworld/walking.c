@@ -300,7 +300,28 @@ void Field_UpdateWalking(s32 layer, s32 x, s32 y, s32 z) {
          (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadNytheraAccess ||
          (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadNytheraReflection ||
          (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadNytheraSpillway ||
-         (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadNytheraReceiver)) {
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadNytheraReceiver ||
+         // These dungeons also use the town header to block Retreat.
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadDunrathCitadelF1 ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadDunrathCitadelF2 ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadDunrathCitadelF3 ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadHollowCrownF1 ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadHollowCrownF2 ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadSepulcherF1 ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadSepulcherF2 ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_SaltVein ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_Lockworks ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_RiftScarTrench ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_UndertowCisterns ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_CascadeGrotto ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_VioletForest ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_Canyon ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_Cathedral ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_Foundry ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_FoundryHeart ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_BrokenPillar ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_LavaAltar ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_WarningGalleries)) {
       accumulatedDistance = work->walkingDistance + leader->speedLimit;
       if (accumulatedDistance >= 96 * Q16_ONE) {
         accumulatedDistance -= 96 * Q16_ONE;

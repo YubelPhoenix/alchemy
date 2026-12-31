@@ -228,6 +228,14 @@ s32 SceneManager_Run(s32 entrance) {
     // Fade in, show the area name and give what was left pending.
     if (Field_CountRequests() == 0) {
       if (work->transitionActive == 0) {
+#if ASHFALL_DAY_NIGHT
+        // Window wipes never start a palette fade. Commit the graded target
+        // during the closed first frame, after the curse has chosen its colours.
+        if ((work->transition >> 8 & 0xff) == TRANSITION_WINDOW &&
+            ASHFALL_OUTDOOR_DUNGEON(gSaveBlock.sceneId) &&
+            gPaletteFadeWork != NULL && gPaletteFadeWork->duration == 0)
+          PaletteFade_StartInterpolation(1);
+#endif
         ScreenTransition_Start(work->transition, work->transitionFrames);
         work->transitionActive = 1;
         PLTT_BACKDROP = 0;

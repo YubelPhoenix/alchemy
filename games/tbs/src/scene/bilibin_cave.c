@@ -248,7 +248,12 @@ static void BilibinCave_MeetAshJenna(void) {
     Event_WaitTransitionFrames();
     BilibinCave_AshSay(MsgAshBilibinAfter);
     {
-      static const struct EventforgeWalk path[] = { {ACTOR_WEYARD_ASH_CAVE, 1, 0, 0, 240, 424} };
+      static const struct EventforgeWalk path[] = {
+        {ACTOR_WEYARD_ASH_CAVE, 1, 1, 0, 152, 424},
+        {ACTOR_WEYARD_ASH_CAVE, 1, 1, 0, 184, 400},
+        {ACTOR_WEYARD_ASH_CAVE, 1, 1, 0, 216, 424},
+        {ACTOR_WEYARD_ASH_CAVE, 1, 0, 0, 264, 424}
+      };
       EVENTFORGE_WALK(path);
     }
     Actor_SetPosition(ACTOR_WEYARD_ASH_CAVE, PIXELS(-64), PIXELS(-64));
@@ -256,6 +261,13 @@ static void BilibinCave_MeetAshJenna(void) {
     Event_ShowMessageThenWait(ACTOR_GARET | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 14);
     Event_SetMessageId(MsgAshBilibinIsaacAfter);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 14);
+    {
+      static const struct EventforgeWalk join[] = {
+        {ACTOR_GARET, 1, 0, 0, 99, 447},
+        {ACTOR_IVAN, 1, 0, 0, 99, 447}
+      };
+      EVENTFORGE_WALK(join);
+    }
     Actor_SetPosition(ACTOR_GARET, 0, 0);
     Actor_SetPosition(ACTOR_IVAN, 0, 0);
     GameFlag_Set(FLAG_WEYARD_ASH_EARLY);
@@ -270,7 +282,12 @@ static void BilibinCave_MeetAshJenna(void) {
   Event_WaitTransitionFrames();
   Event_WaitFrames(12);
   {
-    static const struct EventforgeWalk path[] = { {ACTOR_WEYARD_ASH_CAVE, 1, 0, 0, 104, 424} };
+    static const struct EventforgeWalk path[] = {
+      {ACTOR_WEYARD_ASH_CAVE, 1, 1, 0, 216, 424},
+      {ACTOR_WEYARD_ASH_CAVE, 1, 1, 0, 184, 400},
+      {ACTOR_WEYARD_ASH_CAVE, 1, 1, 0, 152, 424},
+      {ACTOR_WEYARD_ASH_CAVE, 1, 0, 0, 104, 424}
+    };
     EVENTFORGE_WALK(path);
   }
   Actor_FaceActor(ACTOR_WEYARD_ASH_CAVE, ACTOR_PARTY_LEADER, 0);
