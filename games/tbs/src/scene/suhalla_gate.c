@@ -60,6 +60,7 @@
 #include "djinn_ids.h"
 #include "types.h"
 #include "event_layer.h"
+#include "eventforge_walk.h"
 #include "ash_warp.h"
 #include "scene_ids.h"
 #include "text/msg_ids.h"
@@ -140,6 +141,88 @@ static void SuhallaGate_AshJennaSays(void) {
 /// she waits to be fought again.
 static void SuhallaGate_IodemQuestionsGuards(void);
 
+// The three actors face Ash on the same 128-pixel-high passage. Garet's
+// former (176,440) position was down the slope, across a height jump.
+static void SuhallaGate_ParkCompanions(void) {
+  if (Actor_GetById(ACTOR_MIA)) Actor_SetPosition(ACTOR_MIA, 0, 0);
+  if (Actor_GetById(ACTOR_GARET)) Actor_SetPosition(ACTOR_GARET, 0, 0);
+}
+
+static s32 SuhallaGate_StageParty(void) {
+  static const struct EventforgeWalk lead[] = {
+    {ACTOR_PARTY_LEADER, 1, 0, 0, 152, 424},
+  };
+  static const struct EventforgeWalk leadSouth[] = {
+    {ACTOR_PARTY_LEADER, 1, 1, 0, 120, 438},
+    {ACTOR_PARTY_LEADER, 1, 0, 0, 152, 424},
+  };
+  struct EventforgeWalk leadNorth[] = {
+    {ACTOR_PARTY_LEADER, 1, 1, 0, 0, 424},
+    {ACTOR_PARTY_LEADER, 1, 0, 0, 152, 424},
+  };
+  static const struct EventforgeWalk splitMia[] = {
+    {ACTOR_MIA, 1, 0, 0, 132, 424},
+  };
+  static const struct EventforgeWalk splitGaret[] = {
+    {ACTOR_GARET, 1, 1, 0, 152, 400},
+    {ACTOR_GARET, 1, 0, 0, 176, 408},
+  };
+  static s32 (*const walk)(const struct EventforgeWalk *, s32) = Eventforge_WalkRoutes;
+  const struct Actor *leader;
+  s32 x, z, arrived;
+  leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (!leader) return 0;
+  x = leader->x.part.pixel;
+  z = leader->z.part.pixel;
+  // Step trigger 10 spans both sides of the slope. On a retry, reach the
+  // passage along its same-height ledge rather than cutting across the lip.
+  if (x == 152 && z == 424) {
+    arrived = 1;
+  } else if (x >= 112 && x < 160 && z >= 432 && z < 448 &&
+             (x != 120 || z != 438)) {
+    arrived = walk(leadSouth, sizeof(leadSouth) / sizeof(leadSouth[0]));
+  } else if (x >= 112 && x < 160 && z >= 416 && z < 432 && z != 424) {
+    leadNorth[0].x = x;
+    arrived = walk(leadNorth, sizeof(leadNorth) / sizeof(leadNorth[0]));
+  } else {
+    arrived = walk(lead, sizeof(lead) / sizeof(lead[0]));
+  }
+  if (!arrived) return 0;
+  leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (!leader || leader->x.part.pixel != 152 || leader->z.part.pixel != 424) return 0;
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTHEAST, 0);
+  // Emerge one at a time; the only intentional overlap is the party split.
+  if (Actor_GetById(ACTOR_MIA)) {
+    Actor_SetPosition(ACTOR_MIA, PIXELS(152), PIXELS(424));
+    if (!walk(splitMia, sizeof(splitMia) / sizeof(splitMia[0]))) return 0;
+    Actor_FaceDirection(ACTOR_MIA, FACING_NORTHEAST, 0);
+  }
+  if (Actor_GetById(ACTOR_GARET)) {
+    Actor_SetPosition(ACTOR_GARET, PIXELS(152), PIXELS(424));
+    if (!walk(splitGaret, sizeof(splitGaret) / sizeof(splitGaret[0]))) return 0;
+    Actor_FaceDirection(ACTOR_GARET, FACING_NORTHEAST, 0);
+  }
+  return 1;
+}
+
+static void SuhallaGate_RejoinCompanions(void) {
+  static const struct EventforgeWalk joinMia[] = {
+    {ACTOR_MIA, 1, 0, 0, 152, 424},
+  };
+  static const struct EventforgeWalk joinGaret[] = {
+    {ACTOR_GARET, 1, 1, 0, 152, 400},
+    {ACTOR_GARET, 1, 0, 0, 152, 424},
+  };
+  if (Actor_GetById(ACTOR_MIA)) {
+    EVENTFORGE_WALK(joinMia);
+    Actor_SetPosition(ACTOR_MIA, 0, 0);
+  }
+  if (Actor_GetById(ACTOR_GARET)) {
+    EVENTFORGE_WALK(joinGaret);
+    Actor_SetPosition(ACTOR_GARET, 0, 0);
+  }
+}
+
 static void SuhallaGate_TalkToAshJenna(void) {
   s16 oldSpecial, oldMusic;
   if (GameFlag_Get(FLAG_DARK_ASH_GATE_PENDING) ||
@@ -154,19 +237,12 @@ static void SuhallaGate_TalkToAshJenna(void) {
     return;
   }
   Event_Start();
-  if (GameFlag_Get(FLAG_ASH_GATE_REQUIRED)) {
-    Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 152, 424);
-    Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTHEAST, 0);
-    // Companions emerge from the leader at the standard party split point.
-    Actor_SetPosition(ACTOR_MIA, PIXELS(152), PIXELS(424));
-    Actor_SetSpeed(ACTOR_MIA, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_MIA, 132, 424);
-    Actor_FaceDirection(ACTOR_MIA, FACING_NORTH, 0);
-    Actor_SetPosition(ACTOR_GARET, PIXELS(152), PIXELS(424));
-    Actor_SetSpeed(ACTOR_GARET, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_GARET, 176, 440);
-    Actor_FaceDirection(ACTOR_GARET, FACING_NORTHWEST, 0);
+  if (GameFlag_Get(FLAG_ASH_GATE_REQUIRED) && !SuhallaGate_StageParty()) {
+    // A refused route cannot consume the encounter or strand a split party.
+    SuhallaGate_ParkCompanions();
+    FieldCamera_MoveTo(-1, -1, -1, 0);
+    Event_End();
+    return;
   }
   // Eventforge: keep both actors above the bottom dialogue band.
   FieldCamera_MoveWithinMapBounds(PIXELS(176), -1, PIXELS(428), 1);
@@ -228,6 +304,8 @@ static void SuhallaGate_TalkToAshJenna(void) {
     gFieldWork->encounter = 0;
     gSaveBlock.special = oldSpecial;
     gSaveBlock.battleMusic = oldMusic;
+    if (GameFlag_Get(FLAG_ASH_GATE_REQUIRED)) SuhallaGate_RejoinCompanions();
+    FieldCamera_MoveTo(-1, -1, -1, 0);
   }
   Event_End();
 }
@@ -236,18 +314,21 @@ static void SuhallaGate_TalkToAshJenna(void) {
 /// words and goes; after a defeat she waits.
 static void SuhallaGate_AshJennaAftermath(void) {
   GameFlag_Clear(FLAG_DARK_ASH_GATE_PENDING);
+  if (gSaveBlock.entrance != 0 ||
+      GameFlag_Get(FLAG_KEEP_PARTY_POSITION) || gSaveBlock.sequenceResult != 1)
+    return;
   Event_Start();
   // The party comes back where it stood to face her, not at the gate's
   // south entrance.
   Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(152), PIXELS(424));
   if (GameFlag_Get(FLAG_ASH_GATE_REQUIRED)) {
-    Actor_SetPosition(ACTOR_GARET, PIXELS(176), PIXELS(440));
+    Actor_SetPosition(ACTOR_GARET, PIXELS(176), PIXELS(408));
     Actor_SetPosition(ACTOR_MIA, PIXELS(132), PIXELS(424));
   }
-  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
-  Actor_FaceDirection(ACTOR_GARET, FACING_NORTH, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_ASH_JENNA, 0);
+  if (Actor_GetById(ACTOR_GARET)) Actor_FaceActor(ACTOR_GARET, ACTOR_ASH_JENNA, 0);
   Actor_FaceDirection(ACTOR_IVAN, FACING_NORTH, 0);
-  Actor_FaceDirection(ACTOR_MIA, FACING_NORTH, 0);
+  if (Actor_GetById(ACTOR_MIA)) Actor_FaceActor(ACTOR_MIA, ACTOR_ASH_JENNA, 0);
   MapGrid_CenterOnFollowedPoint();
   WaitFrames(1);
   Event_StartScreenTransition();
@@ -255,11 +336,6 @@ static void SuhallaGate_AshJennaAftermath(void) {
   // Release the fixed camera now: while it is held, the bottom rows of the
   // map stay scrambled from the battle until it lets go.
   FieldCamera_MoveTo(-1, -1, -1, 0);
-  if (gSaveBlock.entrance != 0 ||
-      GameFlag_Get(FLAG_KEEP_PARTY_POSITION) || gSaveBlock.sequenceResult != 1) {
-    Event_End();
-    return;
-  }
   FieldCamera_MoveWithinMapBounds(PIXELS(168), -1, PIXELS(448), 1);
   FieldCamera_WaitForArrival();
   Event_SetMessageId(MsgDarkAshGateBeaten);
@@ -288,12 +364,7 @@ static void SuhallaGate_AshJennaAftermath(void) {
     Event_ShowMessageAndWait(ACTOR_MIA, 0);
     Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTHEAST, 0);
     Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_NOD);
-    Actor_SetSpeed(ACTOR_MIA, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_MIA, 152, 424);
-    Actor_SetPosition(ACTOR_MIA, 0, 0);
-    Actor_SetSpeed(ACTOR_GARET, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_GARET, 152, 424);
-    Actor_SetPosition(ACTOR_GARET, 0, 0);
+    SuhallaGate_RejoinCompanions();
   }
   // Release the fixed camera before player control returns.
   FieldCamera_MoveTo(-1, -1, -1, 0);

@@ -446,6 +446,99 @@ def test_sarah_later_victory_departures():
     assert aftermath.index('leave;')<aftermath.index('GameFlag_Set(foughtFlag)')<aftermath.index('Event_End();')
 
 
+def test_suhalla_kegare_live_departures():
+    src=(SCENE/'suhalla.c').read_text()
+    a='ACTOR_WEYARD_KEGARE'
+    templates=src.split('struct ActorTemplate gSuhallaActorTemplatesLater[] = {',1)[1].split('};',1)[0]
+    rows=re.findall(r'\{\s*(\w+),[^{}]*?PIXELS\((-?\d+)\),\s*0,\s*PIXELS\((-?\d+)\)',templates)
+    assert ('SPRITE_KEGARE','216','184') in rows
+    pos={name+str(i):(int(x),int(z)) for i,(name,x,z) in enumerate(rows)
+         if name!='SPRITE_KEGARE' and int(x)>0 and int(z)>0}
+    assert 'Actor_SetPosition(ACTOR_WEYARD_HEART, PIXELS(144), PIXELS(184));' in src
+    pos.update({a:(216,184),'Heart':(144,184)})
+    m=core.Map(str(ROOT),154)
+    assert 'Suhalla' in m.P.scenes[m.row]
+    body=src.split('static void Suhalla_KegareRoadExchange(void) {',1)[1].split('\n}',1)[0]
+    assert body.count('FieldCamera_MoveWithinMapBounds(PIXELS(216), -1, PIXELS(196), 1);')==2
+    for side,leader,goal in [('East',(200,184),(348,184)),('West',(232,184),(72,168))]:
+        p=check_route(m,arrays(body,'approach'+side)[0],{**pos,L:leader},clearance=12)
+        assert check_route(m,arrays(body,'leave'+side)[0],p,clearance=12)[a]==goal
+        assert abs(goal[0]-216)>=132
+        assert 'walk(approach'+side+',' in body
+        assert 'EVENTFORGE_WALK(leave'+side+');' in body
+    try:
+        check_route(m,[(a,1,0,200,184),(a,1,0,72,184)],{**pos,L:(232,184)},clearance=12)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError('old west departure crosses resident and Heart')
+    assert body.rindex('EVENTFORGE_WALK(leaveWest);')<body.index('GameFlag_Set(FLAG_KEGARE_SUHALLA_MET)')
+    assert body.index('GameFlag_Set(FLAG_KEGARE_SUHALLA_MET)')<body.index('Actor_ReleaseById(ACTOR_WEYARD_KEGARE)')
+
+
+def test_suhalla_gate_ash_battle_staging_and_return():
+    src=(SCENE/'suhalla_gate.c').read_text()
+    m=core.Map(str(ROOT),156)
+    assert 'SuhallaGateCheckpoint' in m.P.scenes[m.row]
+    assert 'Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 120, 438);' in src
+    a='ACTOR_ASH_JENNA'
+    p={L:(120,438),a:(184,388),'west guard':(136,408),'east guard':(168,424),'burgundy':(104,392)}
+    for x,z in p.values():
+        assert f'PIXELS({x}), 0, PIXELS({z})' in src or (x,z)==p[L]
+    stage=src.split('static s32 SuhallaGate_StageParty(void) {',1)[1].split('\n}',1)[0]
+    rejoin=src.split('static void SuhallaGate_RejoinCompanions(void) {',1)[1].split('\n}',1)[0]
+    talk=src.split('static void SuhallaGate_TalkToAshJenna(void) {',1)[1].split('\n}',1)[0]
+    after=src.split('static void SuhallaGate_AshJennaAftermath(void) {',1)[1].split('\n}',1)[0]
+    # Retry may enter any behavior-10 tile, rather than Iodem's fixed anchor.
+    # Exclude starts already within the nominal radius of a stationary actor.
+    assert 'leadNorth[0].x = x;' in stage
+    assert 'x >= 112 && x < 160 && z >= 432 && z < 448' in stage
+    assert 'x >= 112 && x < 160 && z >= 416 && z < 432 && z != 424' in stage
+    tested=0
+    for z in range(416,448):
+        for x in range(112,160):
+            if m.cell(*m.actor_cell(x,z))['behavior'] != 10:
+                continue
+            if any(math.dist((x,z),q)<12 for actor,q in p.items() if actor!=L):
+                continue
+            if (x,z)==(152,424):
+                tested+=1
+                continue
+            if z>=432 and (x,z)!=(120,438):
+                route=arrays(stage,'leadSouth')[0]
+            elif z<432 and z!=424:
+                route=arrays(stage,'leadNorth')[0]
+                route[0]=(*route[0][:3],x,route[0][4])
+            else:
+                route=arrays(stage,'lead')[0]
+            assert check_route(m,route,{**p,L:(x,z)},clearance=12)[L]==(152,424)
+            tested+=1
+    assert tested==1227
+    p=check_route(m,arrays(stage,'lead')[0],p,clearance=12)
+    assert p[L]==(152,424)
+    p[MIA]=p[L]
+    p=check_route(m,arrays(stage,'splitMia')[0],p,clearance=12,merge=MIA)
+    p[G]=p[L]
+    assert t_height_jump(m,p[G],(176,440))>8*65536
+    p=check_route(m,arrays(stage,'splitGaret')[0],p,clearance=12,merge=G)
+    assert p[MIA]==(132,424) and p[G]==(176,408)
+    for actor in (L,MIA,G):
+        x,z=p[actor]
+        assert f'Actor_SetPosition({actor}, PIXELS({x}), PIXELS({z}));' in after
+    assert stage.index('walk(lead,')<stage.index('walk(splitMia,')<stage.index('walk(splitGaret,')
+    assert 'leader->x.part.pixel != 152 || leader->z.part.pixel != 424' in stage
+    p=check_route(m,arrays(rejoin,'joinMia')[0],p,clearance=12,merge=MIA)
+    assert p[MIA]==p[L]
+    del p[MIA]
+    p=check_route(m,arrays(rejoin,'joinGaret')[0],p,clearance=12,merge=G)
+    assert p[G]==p[L]
+    assert rejoin.index('EVENTFORGE_WALK(joinMia);')<rejoin.index('Actor_SetPosition(ACTOR_MIA, 0, 0);')<rejoin.index('EVENTFORGE_WALK(joinGaret);')
+    assert talk.index('!SuhallaGate_StageParty()')<talk.index('SuhallaGate_ParkCompanions();')<talk.index('Field_RequestBattleFromEncounterTable(')
+    assert talk.index('SuhallaGate_RejoinCompanions();')>talk.index('gSaveBlock.battleMusic = oldMusic;')
+    assert after.index('GameFlag_Clear(FLAG_DARK_ASH_GATE_PENDING);')<after.index('gSaveBlock.sequenceResult != 1')<after.index('Event_Start();')<after.index('Actor_SetPosition(ACTOR_PARTY_LEADER')
+    assert after.index('AshWarp_Out(ACTOR_ASH_JENNA);')<after.index('GameFlag_Set(FLAG_DARK_ASH_GATE_FOUGHT);')<after.index('GameFlag_Clear(FLAG_ASH_GATE_REQUIRED);')<after.index('SuhallaGate_RejoinCompanions();')
+
+
 if __name__ == '__main__':
     test_bilibin_live_approach_and_departure_routes()
     test_cave_live_approach_and_retreat_routes()
@@ -463,4 +556,6 @@ if __name__ == '__main__':
     test_lamakan_ash_sighting_safe_offsets()
     test_nythera_vigil_and_bilibin_continuity()
     test_sarah_later_victory_departures()
-    print('16 live route and progression regressions passed (STATIC; native pending)')
+    test_suhalla_kegare_live_departures()
+    test_suhalla_gate_ash_battle_staging_and_return()
+    print('18 live route and progression regressions passed (STATIC; native pending)')

@@ -249,3 +249,42 @@ blocker. Further priority: Altin Peak, Kalay, Tolbi, and the later Weyard spine.
   samples. Native playbacks of the post-battle returns, moving NPC
   interactions and camera clipping remain open. No map or Nereth
   content changes; no acceptance status changed.
+
+### Follow-up: Suhalla road and Suhalla Gate staging
+
+Incoming main `0adf2a78ae0b92c5dbdb4dbb6977dab5cc43b647`: official
+build #511 and playthrough checker #77 both completed successfully.
+
+- Suhalla: Kegare's westward departure crossed the road resident at
+  (104,184) and optional Heart at (144,184). The eastward departure
+  ended at (240,184), visibly inside the fixed camera, before release.
+  Both approach branches now use Eventforge, and both departures continue
+  beyond the frame: east to (348,184), west via (200,168) to (72,168).
+  An approach refusal restores camera/control before dialogue or flag
+  completion. The existing once-witnessed cleanup still completes if a
+  departure is refused; dynamic NPC movement and that fallback's visual
+  presentation remain native-review items.
+- Suhalla Gate: the old Garet split/join went from the elevated passage at
+  (152,424) to the slope at (176,440), with a 32-pixel height difference
+  between endpoints and an unsafe intermediate height step. The new route
+  uses (152,400), (176,408) on the same passage, clear of the two wounded
+  guards, Ash Jenna and the optional visitor. Mia and Garet split and join
+  sequentially; the victory reuses those exact staging positions.
+  Step-trigger retries use the original passage via the south ledge or a
+  north-side vertical approach, tested from all 1,227 pixel starts on
+  behavior-10 cells outside the nominal 12-pixel radius of resident
+  actors (53 already-near starts are excluded).
+  A refused route parks any split companions and returns the camera and
+  player control, without consuming the required battle. A rejected
+  encounter request reunites the split party and releases the camera.
+  A non-victory or mismatched entrance now exits the aftermath before
+  placing the party or fading in a second time, preserving ordinary
+  entrance/retreat behavior.
+- Two new source-bound tests passed in the partial current checkout,
+  from actual map rows 154 and 156, bringing the official suite to 18
+  regressions. They compare the original unsafe routes, new routes,
+  template anchors, intentional party splits/merges, encounter gates and
+  state ordering. Full CI and native replay still required, particularly
+  arbitrary legacy talk approaches and moving residents.
+- No dialogue, map geometry, battle balance, Nereth content, ending or
+  tracker acceptance changed. No new map approval waiver.

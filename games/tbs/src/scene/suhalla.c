@@ -38,6 +38,7 @@
 #include "system.h"
 #include "types.h"
 #include "event_layer.h"
+#include "eventforge_walk.h"
 #include "text/msg_ids.h"
 #include "ability_ids.h"
 #include "scene_tables.h"
@@ -252,6 +253,22 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
 }
 
 static void Suhalla_KegareRoadExchange(void) {
+  static const struct EventforgeWalk approachEast[] = {
+    {ACTOR_WEYARD_KEGARE, 1, 0, 0, 232, 184},
+  };
+  static const struct EventforgeWalk approachWest[] = {
+    {ACTOR_WEYARD_KEGARE, 1, 0, 0, 200, 184},
+  };
+  // Walk beyond the fixed frame (center X=216), not out of existence in it.
+  static const struct EventforgeWalk leaveEast[] = {
+    {ACTOR_WEYARD_KEGARE, 1, 0, 0, 348, 184},
+  };
+  // The north side of the road clears Heart and the resident at (104,184).
+  static const struct EventforgeWalk leaveWest[] = {
+    {ACTOR_WEYARD_KEGARE, 1, 1, 0, 200, 168},
+    {ACTOR_WEYARD_KEGARE, 1, 0, 0, 72, 168},
+  };
+  static s32 (*const walk)(const struct EventforgeWalk *, s32) = Eventforge_WalkRoutes;
   if (!GameFlag_Get(FLAG_BABI_SPOKE_AFTER_COLOSSO) ||
       !GameFlag_Get(FLAG_COLOSSO_OVER) ||
       !GameFlag_Get(FLAG_WEYARD_KEGARE_EARLY) ||
@@ -269,8 +286,11 @@ static void Suhalla_KegareRoadExchange(void) {
     FieldCamera_MoveWithinMapBounds(PIXELS(216), -1, PIXELS(196), 1);
     FieldCamera_WaitForArrival();
     Actor_FaceDirection(ACTOR_WEYARD_KEGARE, FACING_EAST, 8);
-    Actor_SetSpeed(ACTOR_WEYARD_KEGARE, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE, 232, 184);
+    if (!walk(approachEast, sizeof(approachEast) / sizeof(approachEast[0]))) {
+      FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+      Event_End();
+      return;
+    }
     Event_WaitFrames(6);
     Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_PARTY_LEADER, 8);
     Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_PARTY_LEADER, 8);
@@ -299,16 +319,18 @@ static void Suhalla_KegareRoadExchange(void) {
     Portrait_CloseWindow(0);
     Portrait_CloseWindow(1);
     Actor_FaceDirection(ACTOR_WEYARD_KEGARE, FACING_EAST, 12);
-    Actor_SetSpeed(ACTOR_WEYARD_KEGARE, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE, 240, 184);
+    EVENTFORGE_WALK(leaveEast);
     Event_WaitFrames(10);
     FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
   } else {
     FieldCamera_MoveWithinMapBounds(PIXELS(216), -1, PIXELS(196), 1);
     FieldCamera_WaitForArrival();
     Actor_FaceDirection(ACTOR_WEYARD_KEGARE, FACING_WEST, 8);
-    Actor_SetSpeed(ACTOR_WEYARD_KEGARE, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE, 200, 184);
+    if (!walk(approachWest, sizeof(approachWest) / sizeof(approachWest[0]))) {
+      FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+      Event_End();
+      return;
+    }
     Event_WaitFrames(6);
     Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_PARTY_LEADER, 8);
     Actor_FaceActor(ACTOR_WEYARD_KEGARE, ACTOR_PARTY_LEADER, 8);
@@ -337,8 +359,7 @@ static void Suhalla_KegareRoadExchange(void) {
     Portrait_CloseWindow(0);
     Portrait_CloseWindow(1);
     Actor_FaceDirection(ACTOR_WEYARD_KEGARE, FACING_WEST, 12);
-    Actor_SetSpeed(ACTOR_WEYARD_KEGARE, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE, 72, 184);
+    EVENTFORGE_WALK(leaveWest);
     Event_WaitFrames(10);
   }
   GameFlag_Set(FLAG_KEGARE_SUHALLA_MET);
