@@ -19,6 +19,40 @@ Feature freeze. No new scenes, places, enemies or story. Only repairs.
 - Not used by the story any more, so do not spend time on them: Imil entrances 20 to 22, Aerie entrances 20 to 22.
 - Nobody has played the whole route from Vale to Mercury since the repairs. Nothing on the list is accepted until the author says so.
 
+## Four-day plan, Friday 1 to Monday 4 January
+The feature freeze still holds. One push a day at most, each with a short report. Finish a day's work before starting the next. If a day runs over, drop the later jobs and do not rush the earlier ones.
+
+**Friday: Nythera and the Waystation.** Jobs 1 to 4 below. Before and after pictures of every map that changes.
+
+**Saturday: every line from Vale to Mercury Lighthouse.** Job 5, then the same reading for the other places on that road: Vale, Sol Sanctum, Vault, Alderwatch, Nythera, Goma, Bilibin, the Barricade, Kolima, Tret, Bilibin Cave, Imil and the lighthouse.
+- Look for: more than three lines on a page, sayings and riddles, chopped two-word sentences, odd gaps, a name used before the person is met, and someone knowing what they could not know.
+- Change wording only. Write the old and new line side by side in `docs/weyard-lines-vale-to-mercury.md` so the author can read them.
+
+**Sunday: every line and event from Mercury Lighthouse to Venus Lighthouse.** Places are in job 9.
+- Read the lines the same way, in `docs/weyard-lines-mercury-to-venus.md`.
+- For each event added for Ashfall, write one row in `docs/weyard-event-table.md`: place, what starts it, the flags it needs, the flags it sets, who is on screen, where each one stands, and who speaks.
+- From that table, look for these faults, which are what the author kept finding:
+  - a speaker who is not on screen, or is parked at (8, 8)
+  - two people placed on the same spot or closer than 16 pixels
+  - a speaker or listener facing the wrong way
+  - someone walking through another person, a wall or a well
+  - an event that can start twice, too early, or after its reason is gone
+  - an event that never gives control back, or that leaves a person behind afterwards
+  - a fight with no place set for losing
+  - night colours inside a cave, house or lighthouse, or daylight in a night scene
+- Fix what is certain from the source. List what needs a look in the game.
+
+**Monday: get the next round of playing ready.**
+- Write a scene spec for every event in the table, in the style of `tools/ashfall_devkit/watch/scenes.json`, with `"fresh": true` and the right entrance, party and flags. Put them in `tools/ashfall_devkit/watch/scenes_weyard_todo.json`, not in `scenes.json`, until each one has been seen to play. This saves the most time on Tuesday.
+- Check every shop, inn, chest and door from Vale to Lalivero against the original game: right goods, right prices, right exit, nothing that cannot be reached.
+- Compare Garet and Ivan's damage with the original's numbers from level 1 to 15 (#33 and #34) and write the table down.
+- List all source that the story no longer uses, such as Imil entrances 20 to 22 and Aerie entrances 20 to 22. Do not delete it.
+- Update the status list in `docs/weyard-prerelease-emergency-audit.md` with three words only: **seen in the game**, **changed, not seen**, **open**.
+
+**If there is time left:** the same line reading for Nereth. Wording only, and nothing for Heart, ??? or the Wraith without asking the author.
+
+**Do not:** add scenes, places, enemies, items or music, redraw maps that are not on the list, rebalance Nereth, make a release, or call anything finished that was not seen in the game.
+
 ## To do, in this order
 1. **Nythera facility, #20.** The side pools in the Spillway run straight into the outer wall with no rim. Draw a stone rim. Do not touch the puzzle, heights or walking.
 2. **Nythera, #14 and #18.** Find what is drawn above Isaac and the trees in the wrong layer. Walk every tree with the game running.
