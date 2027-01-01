@@ -123,10 +123,15 @@ void Scene_ReturnFromSequence(s32 result) {
     if (GameFlag_GetFar(FLAG_CHILDHOOD) && result == 1)
       GameFlag_SetFar(FLAG_VALE_STORM_SECOND_MONSTER_FOUGHT);
   }
-  // The party must be whole BEFORE any destination scene starts creating its
-  // followers. Only a one-enemy victory keeps the fight flag for
+  // Restore the usual party order BEFORE the destination creates followers.
+  // The battle rejoins Mia, Garet, then Ivan; simply appending the missing
+  // members leaves a different order after a loss or an early victory.
+  // Only a one-enemy victory keeps the fight flag for
   // VenusLighthouse_MysteryLeaderAftermath; all other results allow retry.
   if (GameFlag_GetFar(FLAG_DARK_MYSTERY_PENDING) != 0) {
+    Party_RemoveMember(GARET);
+    Party_RemoveMember(IVAN);
+    Party_RemoveMember(MIA);
     Party_AddMember(GARET);
     Party_AddMember(IVAN);
     Party_AddMember(MIA);

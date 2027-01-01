@@ -352,3 +352,19 @@ build #511 and playthrough checker #77 both completed successfully.
   The encounter-table coverage test also passes. The official suite now
   contains 20 source-bound regressions. Full target build and native
   integration verification are distinct from these local host tests.
+
+### Follow-up: optional Venus commander battle return
+
+- The duel temporarily removes Isaac's three companions, then adds them
+  during the battle in the order Mia, Garet, Ivan. The common sequence
+  return previously appended only missing companions, leaving the roster
+  in a different order on a loss/escape and until the victory event ran.
+  Restore the usual four-person party order before the destination scene
+  creates its followers, retaining the existing victory-only pending flag
+  and non-victory retry semantics. The cutscene, encounter, and established
+  victory aftermath are otherwise unchanged.
+- A host regression compiles the actual Party_CountMembers,
+  Party_AddMember, Party_RemoveMember and sequence-return block. It
+  reproduces the old ordering failure, then passes all four join stages
+  at each of three return results and verifies unrelated battles do not
+  reorder the party. Native battle/return playback remains pending.

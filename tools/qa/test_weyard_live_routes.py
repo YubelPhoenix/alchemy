@@ -372,6 +372,75 @@ int main(void) {
         subprocess.run([str(path/'walking')],check=True)
 
 
+def test_mystery_return_restores_party_order():
+    # Compile actual Party_* membership functions with the sequence-return
+    # branch, checking the possible join stages before destination entry.
+    party=(ROOT/'games/tbs/src/game/game/party.c').read_text()
+    sequence=(ROOT/'games/tbs/src/overworld/overworld/sequence_manager.c').read_text()
+    functions=[]
+    for name in ('Party_CountMembers','Party_AddMember','Party_RemoveMember'):
+        start=party.index('s32 '+name+'(')
+        end=party.index('\n}',start)+2
+        functions.append(party[start:end])
+    start=sequence.index('  if (GameFlag_GetFar(FLAG_DARK_MYSTERY_PENDING) != 0) {')
+    end=sequence.index('  if (result == -1) {',start)
+    restore=sequence[start:end]
+    harness=r"""
+#include <assert.h>
+typedef int s32;
+enum { ISAAC, GARET, IVAN, MIA, FELIX, JENNA, SHEBA, PIERS,
+       FLAG_DARK_MYSTERY_PENDING=8 };
+#define FLAG_IN_PARTY(unit) (unit)
+static struct { int party[8]; } gSaveBlock;
+static int flags[9];
+static int GameFlag_Get(int flag) { return flags[flag]; }
+static void GameFlag_Set(int flag) { flags[flag]=1; }
+static void GameFlag_Clear(int flag) { flags[flag]=0; }
+#define GameFlag_GetFar GameFlag_Get
+#define GameFlag_ClearFar GameFlag_Clear
+PARTY_FUNCTIONS
+static void restore(int result) {
+    RESTORE_BLOCK
+}
+static void check(int joined, int result) {
+    int i;
+    for (i=0;i<9;++i) flags[i]=0;
+    Party_AddMember(ISAAC);
+    if (joined>=1) Party_AddMember(MIA);
+    if (joined>=2) Party_AddMember(GARET);
+    if (joined>=3) Party_AddMember(IVAN);
+    GameFlag_Set(FLAG_DARK_MYSTERY_PENDING);
+    restore(result);
+    assert(Party_CountMembers()==4);
+    assert(gSaveBlock.party[0]==ISAAC);
+    assert(gSaveBlock.party[1]==GARET);
+    assert(gSaveBlock.party[2]==IVAN);
+    assert(gSaveBlock.party[3]==MIA);
+    assert(GameFlag_Get(FLAG_DARK_MYSTERY_PENDING)==(result==1));
+}
+int main(void) {
+    int n, result;
+    for (n=0;n<=3;++n)
+        for (result=-1;result<=1;++result) check(n,result);
+    /* Unrelated battles may not silently sort the player's roster. */
+    GameFlag_Clear(FLAG_DARK_MYSTERY_PENDING);
+    Party_RemoveMember(GARET);
+    Party_AddMember(GARET);
+    restore(-1);
+    assert(gSaveBlock.party[3]==GARET);
+    return 0;
+}
+"""
+    harness=harness.replace('PARTY_FUNCTIONS','\n'.join(functions))
+    harness=harness.replace('RESTORE_BLOCK',restore)
+    with tempfile.TemporaryDirectory() as tmp:
+        path=Path(tmp)
+        (path/'return.c').write_text(harness)
+        subprocess.run(['cc','-std=gnu89','-Wall','-Wextra','-Werror',
+                        str(path/'return.c'),'-o',str(path/'return')],check=True)
+        subprocess.run([str(path/'return')],check=True,cwd=tmp)
+
+
 def test_alderwatch_aja_well_departure():
     s=(SCENE/'alderwatch_events.inc').read_text()
     templates=(SCENE/'alderwatch_actor_tables.inc').read_text()
@@ -716,6 +785,7 @@ if __name__ == '__main__':
     test_altin_early_pair_arrival_geometry()
     test_no_encounter_bearing_town_loses_walking_pp()
     test_town_coded_dungeon_walking_effects()
+    test_mystery_return_restores_party_order()
     test_alderwatch_aja_well_departure()
     test_imil_sarah_escort_approach_positions()
     test_xian_ash_west_elevation_bypass()
@@ -725,4 +795,4 @@ if __name__ == '__main__':
     test_suhalla_kegare_live_departures()
     test_suhalla_gate_ash_battle_staging_and_return()
     test_lalivero_aja_gateway_staging()
-    print('20 live route and progression regressions passed (STATIC; native pending)')
+    print('21 live route and progression regressions passed (STATIC; native pending)')
