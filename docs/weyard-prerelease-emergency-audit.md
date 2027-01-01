@@ -84,3 +84,27 @@ with the tested ROM and input route. An unknown or missing receipt is open.
    event's native evidence and reconcile the canonical tracker only when
    supported. Continue the author's playthrough only when those blockers are
    resolved and the next build is ready for review.
+
+
+## 31 December 2026 — subsequent map stabilization
+
+The map findings in the historical section above were triage counts before the
+repairs below. The master tracker remains the only acceptance ledger.
+
+- [Alderwatch](qa/alderwatch-emergency-review.md): all nine scene collision
+  gates pass after author-reviewed three roof cells; official build #505
+  passed at fabceef2f2c786b8f23068dc2604ad5f699f607f.
+- [Nythera](qa/nythera-emergency-review.md): all ten collision gates pass
+  after author-reviewed 27 tree/bridge cells; facility puzzle topology and
+  actor layering have source regressions; e90a4cee9dd09c97ccd764589fe94c893deb1e2a
+  submitted for official build #506. Water-under-wall/shoreline visual
+  defects still require native identification and correction.
+- [Northern Waystation](qa/northern-waystation-emergency-review.md): all four
+  collision gates and source layer regression pass without new waivers.
+  Exterior refuge broadened with warm windows; architectural and native
+  traversal acceptance still pending.
+
+No location has been approved for a fresh full prerelease playthrough on
+the strength of the static checks. Native route, narrative, PP-recovery,
+animation, lighting and combat verification remains open. Do not interpret
+a build passing as a whole-Weyard audit pass.

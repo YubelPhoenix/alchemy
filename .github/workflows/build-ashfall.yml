@@ -41,6 +41,7 @@ on:
       - 'tools/qa/test_weyard_live_routes.py'
       - 'tools/qa/test_alderwatch_emergency_collision.py'
       - 'tools/qa/test_nythera_emergency_collision.py'
+      - 'tools/qa/test_northern_waystation_collision.py'
       - 'tools/qa/collision/**'
       - 'tools/qa/map_graphics/**'
       - 'tools/ashfall_devkit/scene/eventforge.py'
@@ -277,6 +278,11 @@ jobs:
         run: |
           python3 tools/qa/test_nythera_emergency_collision.py
           python3 tools/qa/collision/approve.py NorthroadMoonlightVillage NorthroadMoonlightKeeperHome NorthroadMoonlightInn NorthroadMoonlightWesternHome NorthroadMoonlightEasternHome NorthroadMoonlightMeetingHouse NorthroadNytheraAccess NorthroadNytheraReflection NorthroadNytheraSpillway NorthroadNytheraReceiver
+
+      - name: Verify Northern Waystation collision and actor layering
+        run: |
+          python3 tools/qa/test_northern_waystation_collision.py
+          python3 tools/qa/collision/approve.py NorthroadWaystation NorthroadRefuge NorthroadStorehouse NorthroadHome
 
       - name: Restore Heart battle artwork without distortion
         run: |
