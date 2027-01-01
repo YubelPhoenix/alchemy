@@ -91,6 +91,7 @@
 #include "text/msg_ids.h"
 #include "ability_ids.h"
 #include "actor_script.h"
+#include "eventforge_walk.h"
 #include "scene.h"
 #include "fixed_math.h"
 #include "vector3.h"
@@ -479,13 +480,26 @@ static s32 MogallForest_ShouldMeetKegare(void) {
 }
 
 static void MogallForest_FinishKegare(void) {
+  static const struct EventforgeWalk mogallMiaRejoin[] = {
+      { ACTOR_MIA, 1, 0, 0, 136, 64 }
+  };
+
   Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_HIDDEN);
   Actor_SetPosition(ACTOR_WEYARD_KEGARE_FOREST, PIXELS(-64), PIXELS(-64));
+  // At the victory entrance Isaac is on the road directly north of Mia.
+  EVENTFORGE_WALK(mogallMiaRejoin);
   Actor_ConfigureSpriteColor(ACTOR_MIA, SPRITE_COLOR_HIDDEN);
   Actor_SetPosition(ACTOR_MIA, PIXELS(-64), PIXELS(-64));
 }
 
 static void MogallForest_MeetKegare(void) {
+  static const struct EventforgeWalk mogallKegareApproach[] = {
+      { ACTOR_WEYARD_KEGARE_FOREST, 1, 0, 0, 160, 72 }
+  };
+  static const struct EventforgeWalk mogallKegareDepart[] = {
+      { ACTOR_WEYARD_KEGARE_FOREST, 1, 0, 0, 216, 72 }
+  };
+
   if (!MogallForest_ShouldMeetKegare()) return;
   Event_Start();
   if (gSaveBlock.entrance == MOGALL_FOREST_SIGN_AFTER_KEGARE &&
@@ -503,7 +517,7 @@ static void MogallForest_MeetKegare(void) {
     Event_ShowMessageAndWait(ACTOR_WEYARD_KEGARE_FOREST | SPEAKER_WINDOW_ABOVE, 0);
     Event_SetMessageId(MsgKegareMogallMiaAfter);
     Event_ShowMessageAndWait(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
-    Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE_FOREST, 216, 72);
+    EVENTFORGE_WALK(mogallKegareDepart);
     Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_BLACK);
     Event_WaitFrames(12);
     Event_SetMessageId(MsgKegareMogallIsaacAfter);
@@ -523,7 +537,7 @@ static void MogallForest_MeetKegare(void) {
   Actor_FaceActor(ACTOR_WEYARD_KEGARE_FOREST, ACTOR_MIA, 0);
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
-  Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE_FOREST, 160, 72);
+  EVENTFORGE_WALK(mogallKegareApproach);
   Actor_FaceActor(ACTOR_WEYARD_KEGARE_FOREST, ACTOR_MIA, 0);
   /* Conceal her true form. The player sees her assume Mia's appearance
    * before the first spoken line; the voice and gesture are copied next. */

@@ -132,3 +132,46 @@ a build passing as a whole-Weyard audit pass.
   routes, Fuchin arrival). These run in the official build. No emulator or
   complete compiler checkout was available locally. Tracker: no acceptance
   change; natural progression and author review are still pending.
+
+### Follow-up — active Mercury road route, Mogall, and walking PP policy
+
+The ordinary Saturos victory route exits to `WORLD_MAP_MIA_MENARDI`, not
+the older all-Aerie reunion. The road confrontation and victory return
+now place Menardi's group before fading in; the warning uses Kraden's
+actor and explicit message context rather than Jenna. The road reunion
+also places the companions before fade-in; the common opener turns the
+party leader, not Mia when Isaac is leading. No story or fight branch
+was changed. A source-order regression binds these checks to the active
+world-map route; the world map is not supported by the static terrain viewer.
+
+Mogall's Kegare approach and departure now use Eventforge; Mia walks the
+16 pixels back to Isaac at the actual victory entrance before being
+parked. Both the ordinary and post-ape arrival starts, the victory return
+and the intentional Mia merge pass ground and actor clearance checks.
+Altin's fallback pair encounter passes nominal arrival route geometry.
+Fuchin and Altin runtime movement, portraits and dynamic actors are not
+certified by those checks.
+
+The town-coded dungeon PP allowlist missed Kolima Tunnel and Silent
+Threshold. Both have actual random encounter rules and their town
+scene type zeros the ordinary recovery accumulator. They now use the
+same 96-pixel/one-PP path as Nythera. A source-bound check enumerates all
+town-typed scenes with random encounter rules and fails if any lacks
+the recovery policy; all ten host regressions pass. This is a targeted
+engine correction, not a rebalance or redesign of Nereth.
+
+Review of the current Nythera source renders located stepped square
+shoreline transitions along the central pool, especially around tiles
+(16–20, 26–29). The four facility room renders were also inspected;
+the reported water-under-wall location remains ambiguous. Do not replace
+an intentional waterfall or puzzle water channel speculatively. Preserve
+the exact author-approved collision cells. These visual findings are still
+open pending targeted visual work and review.
+
+The larger Weyard worklist remains open. A literal-distance scan of 19
+major scene sources found two apparent >181-pixel direct walk candidates;
+both were mutually exclusive alternatives (Kalay tourist exit and
+Kalay/Tolbi dock doors), not actual long walks. That scan does not establish
+route clearance, dynamic actor safety, speaker correctness or story
+continuity. The next priority is Xian, Altin Peak, Lamakan, Kalay/Tolbi,
+Suhalla/Lalivero and all remaining approaches to the Nereth gate.

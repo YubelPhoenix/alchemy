@@ -2343,7 +2343,8 @@ enum WorldMapMiaThievesActorId {
 static void WorldMap_MiaThievesOpen(void) {
   WindowColor_Apply(gSaveBlock.windowColor[0], gSaveBlock.windowColor[1]);
   Event_Start();
-  Actor_FaceDirection(ACTOR_MIA, FACING_NORTH, 0);
+  // Mia leads the solo events; Isaac leads the reunion.
+  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
   FieldEffect_ScheduleRatioTransition(3 * Q16_ONE / 2, 16);
   gFieldWork->transition = SCENE_TRANSITION(TRANSITION_BACKDROP_FADE, 0);
   gFieldWork->transitionFrames = 16;
@@ -2514,14 +2515,16 @@ static void WorldMap_PlaceMenardisGroup(void) {
 /// Menardi refuses, and the two fight; winning brings Mia back at
 /// WORLD_MAP_MIA_MENARDI_WON, while losing replays this.
 static void WorldMap_MiaFacesMenardi(void) {
-  WorldMap_MiaThievesOpen();
+  // Stage the captives before the fade so they are present on arrival.
   WorldMap_PlaceMenardisGroup();
+  WorldMap_MiaThievesOpen();
   Event_WaitFrames(40);
   Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 60);
   Event_SetMessageId(MsgDarkAerieMiaJenna);
   WorldMap_MiaSay(ACTOR_MIA, 20);
   WorldMap_MiaSay(ACTOR_WM_MENARDI, 20);
-  WorldMap_MiaSay(ACTOR_WM_JENNA, 30);
+  Event_SetMessageId(MsgDarkAerieKradenWarn);
+  WorldMap_MiaSay(ACTOR_WM_KRADEN, 30);
   Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_NOD);
   Event_WaitFrames(20);
   WorldMap_MiaSay(ACTOR_MIA, 20);
@@ -2542,8 +2545,9 @@ static void WorldMap_MiaFacesMenardi(void) {
 /// flash. The party is put back together and the world map loads again at
 /// WORLD_MAP_MIA_REUNITES.
 static void WorldMap_MiaBeatsMenardi(void) {
-  WorldMap_MiaThievesOpen();
+  // Stage the captives before the fade so they are present on arrival.
   WorldMap_PlaceMenardisGroup();
+  WorldMap_MiaThievesOpen();
   Event_WaitFrames(40);
   Event_SetMessageId(MsgDarkAerieMenardiRetreat);
   WorldMap_MiaSay(ACTOR_WM_MENARDI, 20);
@@ -2581,7 +2585,6 @@ static void WorldMap_MiaBeatsMenardi(void) {
 /// agrees to follow together. Sets FLAG_MERCURY_LIGHTHOUSE_AERIE_ALEX_APPEARED
 /// and FLAG_SATUROS_BEATEN_AT_MERCURY, as the Aerie's old ending did.
 static void WorldMap_MiaRejoinsParty(void) {
-  WorldMap_MiaThievesOpen();
   // The leader stays where the entrance put him: that spot is known to be
   // walkable. The others stand around it, on the road Mia's thieves used.
   Actor_SetPosition(ACTOR_MIA, PIXELS(5928), PIXELS(272));
@@ -2591,6 +2594,7 @@ static void WorldMap_MiaRejoinsParty(void) {
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
   Actor_FaceDirection(ACTOR_GARET, FACING_NORTH, 0);
   Actor_FaceDirection(ACTOR_IVAN, FACING_NORTH, 0);
+  WorldMap_MiaThievesOpen();
   Event_WaitFrames(40);
   Event_SetMessageId(MsgDarkAerieGaretHurt);
   WorldMap_MiaSay(ACTOR_GARET, 20);

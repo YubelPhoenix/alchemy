@@ -167,6 +167,90 @@ def test_fuchin_pair_arrival_geometry():
             del p[w]
 
 
+def test_active_world_map_mercury_story_staging():
+    s = (SCENE/'world_map.c').read_text()
+    aerie = (SCENE/'mercury_lighthouse_aerie.c').read_text()
+    active = aerie.split('static void MercuryLighthouseAerie_SaturosFallsAndMiaRuns(void) {',1)[1].split('\n}',1)[0]
+    assert 'MERCURY_LIGHTHOUSE_AERIE_TO_WORLD_MAP_MIA_MENARDI' in active
+    for name in ('MiaFacesMenardi', 'MiaBeatsMenardi'):
+        body=s.split(f'static void WorldMap_{name}(void) {{',1)[1].split('\n}',1)[0]
+        assert body.index('WorldMap_PlaceMenardisGroup();') < body.index('WorldMap_MiaThievesOpen();')
+    fight=s.split('static void WorldMap_MiaFacesMenardi(void) {',1)[1].split('\n}',1)[0]
+    assert re.search(r'Event_SetMessageId\(MsgDarkAerieKradenWarn\);\s*WorldMap_MiaSay\(ACTOR_WM_KRADEN, 30\);',fight)
+    assert 'WORLD_MAP_MIA_MENARDI_WON' in fight and 'WORLD_MAP_MIA_MENARDI' in fight
+    reunion=s.split('static void WorldMap_MiaRejoinsParty(void) {',1)[1].split('\n}',1)[0]
+    for a in (MIA,G,I):
+        assert reunion.index(f'Actor_SetPosition({a},') < reunion.index('WorldMap_MiaThievesOpen();')
+    assert reunion.index('WorldMap_MiaThievesOpen();') < reunion.index('Event_SetMessageId(MsgDarkAerieGaretHurt)')
+    assert reunion.index('WorldMap_Unfreeze();') < reunion.index('GameFlag_Set(FLAG_DARK_MIA_REUNITED);')
+    # The shared opener must not turn Mia away from Isaac during the fade.
+    opener=s.split('static void WorldMap_MiaThievesOpen(void) {',1)[1].split('\n}',1)[0]
+    assert 'Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);' in opener
+
+
+def test_mogall_kegare_live_routes():
+    s=(SCENE/'mogall_forest.c').read_text()
+    m=core.Map(str(ROOT),0x46)
+    assert 'MogallForestSign' in m.P.scenes[m.row]
+    assert re.search(r'MOGALL_FOREST_SIGN_FROM_WORLD_MAP, CONDITION_ALWAYS, 136, 0, 24,',s)
+    assert re.search(r'MOGALL_FOREST_SIGN_AFTER_KEGARE, CONDITION_ALWAYS, 136, 0, 64,',s)
+    assert 'Actor_ResetAndSetPositionInMode2(ACTOR_PARTY_LEADER, 136, 64);' in s
+    k='ACTOR_WEYARD_KEGARE_FOREST'
+    scene=s.split('static void MogallForest_MeetKegare(void) {',1)[1].split('\n}',1)[0]
+    for a,x,z in [(k,216,72),(k,160,72),(MIA,136,80)]:
+        assert f'Actor_SetPosition({a}, PIXELS({x}), PIXELS({z}));' in scene
+    for z in (24,64):
+        p={L:(136,z),MIA:(136,80),k:(216,72),'ape':(136,120)}
+        assert check_route(m,arrays(s,'mogallKegareApproach')[0],p,clearance=12)[k]==(160,72)
+    p={L:(136,64),MIA:(136,80),k:(160,72),'ape':(136,120)}
+    p=check_route(m,arrays(s,'mogallKegareDepart')[0],p,clearance=12)
+    assert p[k]==(216,72)
+    del p[k]
+    assert check_route(m,arrays(s,'mogallMiaRejoin')[0],p,clearance=12,merge=MIA)[MIA]==p[L]
+    assert re.search(r'EVENTFORGE_WALK\(mogallMiaRejoin\);\s*Actor_ConfigureSpriteColor\(ACTOR_MIA, SPRITE_COLOR_HIDDEN\);',s)
+    assert scene.index('EVENTFORGE_WALK(mogallKegareDepart);') < scene.index('MogallForest_FinishKegare();')
+
+
+def test_altin_early_pair_arrival_geometry():
+    s=(SCENE/'altin.c').read_text()
+    m=core.Map(str(ROOT),0x4d)
+    assert 'Altin' in m.P.scenes[m.row]
+    assert re.search(r'ALTIN_FROM_WORLD_MAP, CONDITION_ALWAYS, 488, 0, 184,',s)
+    body=s.split('static void Altin_MeetEarlyPair(void) {',1)[1].split('\n}',1)[0]
+    h,w='ACTOR_WEYARD_HEART_ALTIN','ACTOR_WEYARD_MYSTERY_ALTIN'
+    p={L:(488,184),h:(376,184),w:(360,184),'man':(440,200),'strongman':(408,216),
+       'woman':(422,208),'crate':(452,216),'statue':(344,168)}
+    for a in (h,w):
+        x,z=p[a]
+        assert f'Actor_SetPosition({a}, PIXELS({x}), PIXELS({z}));' in body
+    steps=re.findall(r'Actor_WalkToAndWait\((ACTOR_\w+), (\d+), (\d+)\);',body)
+    assert len(steps)==6
+    for i,(a,x,z) in enumerate(steps):
+        p=check_route(m,[(a,1,0,x,z)],p,clearance=12)
+        if i==4:
+            assert f'Actor_ConfigureSpriteColor({w}, SPRITE_COLOR_HIDDEN);' in body
+            del p[w]
+
+
+def test_no_encounter_bearing_town_loses_walking_pp():
+    # Town headers deliberately block Retreat and also zero the ordinary
+    # walking accumulator. Every room with a random encounter rule must
+    # therefore be covered by the explicit town-coded dungeon PP policy.
+    scenes=(ROOT/'games/tbs/src/field/scenes.s').read_text()
+    rules=(ROOT/'games/tbs/src/overworld/encounter_rules.s').read_text()
+    walking=(ROOT/'games/tbs/src/overworld/overworld/walking.c').read_text()
+    towns=set(re.findall(r'^\s*scene\s+(\w+),\s*[^,]+,\s*[^,]+,\s*2,',scenes,re.M))
+    encounter_scenes=set(re.findall(r'^\s*encounter_rule\s+(\w+),',rules,re.M))
+    policy=walking.split('if (gSaveBlock.sceneType == SCENE_TYPE_TOWN &&',1)[1].split('accumulatedDistance = work->walkingDistance + leader->speedLimit;',1)[0]
+    pp=set(re.findall(r'&SceneId_(\w+)',policy))
+    assert towns & encounter_scenes, 'no encounter-bearing towns parsed'
+    assert (towns & encounter_scenes) <= pp, sorted((towns & encounter_scenes)-pp)
+    assert {'NorthroadMoonlightVillage','NorthroadNytheraAccess','NorthroadNytheraReflection',
+            'NorthroadNytheraSpillway','NorthroadNytheraReceiver'} <= pp
+    assert 'accumulatedDistance >= 96 * Q16_ONE' in walking
+    assert 'Party_AddPp(1, 0);' in walking
+
+
 if __name__ == '__main__':
     test_bilibin_live_approach_and_departure_routes()
     test_cave_live_approach_and_retreat_routes()
@@ -174,4 +258,8 @@ if __name__ == '__main__':
     test_mercury_aerie_live_reunion()
     test_mercury_aerie_live_mia_departure()
     test_fuchin_pair_arrival_geometry()
-    print('6 live Weyard route regressions passed (STATIC; native pending)')
+    test_active_world_map_mercury_story_staging()
+    test_mogall_kegare_live_routes()
+    test_altin_early_pair_arrival_geometry()
+    test_no_encounter_bearing_town_loses_walking_pp()
+    print('10 live route and progression regressions passed (STATIC; native pending)')

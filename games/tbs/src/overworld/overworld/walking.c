@@ -301,7 +301,9 @@ void Field_UpdateWalking(s32 layer, s32 x, s32 y, s32 z) {
          (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadNytheraReflection ||
          (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadNytheraSpillway ||
          (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadNytheraReceiver ||
-         // These dungeons also use the town header to block Retreat.
+         // These encounter-bearing dungeons also use town headers.
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_KolimaTunnel ||
+         (s16)gSaveBlock.sceneId == (s32)&SceneId_SilentThreshold ||
          (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadDunrathCitadelF1 ||
          (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadDunrathCitadelF2 ||
          (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadDunrathCitadelF3 ||
