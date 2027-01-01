@@ -288,3 +288,40 @@ build #511 and playthrough checker #77 both completed successfully.
   arbitrary legacy talk approaches and moving residents.
 - No dialogue, map geometry, battle balance, Nereth content, ending or
   tracker acceptance changed. No new map approval waiver.
+
+### Follow-up: Lalivero gateway and Altin rejected encounter
+
+- Lalivero's Aja downfall placed Aja and the speaking villager on the
+  32-pixel-high wall while the soldiers stood on the ground. Iodem's old
+  approach intersects blocked wall terrain; the eastern guard and Isaac
+  also approach within 12 pixels of Garet and Iodem respectively. Aja's
+  old departure passes within the nominal clearance radius of the villager
+  and a soldier. The actual source-map rendering confirms the wall and
+  gate, rather than an invisible elevation-only artifact.
+- Stage all eleven participants on the ground-level gateway road under a
+  screen transition, bring Iodem forward before the guards, and route the
+  confrontation and Aja's westward departure with Eventforge. The departure
+  ends at (112,440), outside the fixed camera centered at X=248; a runtime
+  refusal uses a screen transition to hide cleanup. Restore the existing
+  farewell leader and actor anchors under a transition, preserving the
+  caller's story flag flow. The original execution's party was at the
+  extreme map edge; bring its three companions five pixels north, with Mia
+  beside the road, and route her approach to the wounded captain.
+- Actual map row 164 passes all new stage anchors, parallel route lanes,
+  swept height and 12-pixel nominal clearance; 464 admissible samples of
+  the two farewell trigger cells pass the existing initial approach
+  (48 edge-probe samples excluded). The old Iodem route fails. Compared the
+  complete message-ID, speaker and flag-setting sequence for both events
+  against their base source: unchanged.
+- Altin Peak: both west-exit challenges' existing upper-passage route
+  passed a terrain-only check from all 256 pixels of the shared behavior-4
+  trigger tile, with the supply crate present at its nominal position.
+  The reversed route also passed. The Kegare challenge's rejected-battle
+  branch parked her without returning camera control; it now follows the
+  leader, matching the supply challenge's existing cleanup.
+- New source-bound regression passed locally (19 total in the official
+  suite). Native review of camera framing, transitions, moving residents,
+  sprite gait and the full two-scene handoff is still required. A build
+  and static checks cannot establish visual acceptance.
+- No map geometry, storyline, encounter balance, canonical tracker
+  acceptance or Nereth content changed.

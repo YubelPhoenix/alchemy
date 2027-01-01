@@ -539,6 +539,64 @@ def test_suhalla_gate_ash_battle_staging_and_return():
     assert after.index('AshWarp_Out(ACTOR_ASH_JENNA);')<after.index('GameFlag_Set(FLAG_DARK_ASH_GATE_FOUGHT);')<after.index('GameFlag_Clear(FLAG_ASH_GATE_REQUIRED);')<after.index('SuhallaGate_RejoinCompanions();')
 
 
+def test_lalivero_aja_gateway_staging():
+    src=(SCENE/'lalivero.c').read_text()
+    m=core.Map(str(ROOT),164)
+    assert 'Lalivero' in m.P.scenes[m.row]
+    execution=src.split('static void Lalivero_WitnessAjaExecution(void) {',1)[1].split('\n}',1)[0]
+    templates=src.split('static struct ActorTemplate sLaliveroCaptainActors[] = {',1)[1].split('};',1)[0]
+    for actor,x,z in [(G,286,440),(I,262,440),(MIA,216,440)]:
+        assert re.search(r'\{\s*'+actor+r',[^{}]*PIXELS\('+str(x)+r'\), 0, PIXELS\('+str(z)+r'\)',templates)
+    p={L:(278,424),G:(286,440),I:(262,440),MIA:(216,440),
+       'Aja':(208,424),'captain':(244,424),'gate W':(206,388),'gate E':(284,386),
+       'guard W':(236,402),'guard E':(262,422)}
+    for actor,q in p.items():
+        check_route(m,[(actor,1,0,*q)],p,clearance=12)
+    assert check_route(m,arrays(execution,'miaMedic')[0],p,clearance=12)[MIA]==(234,440)
+    assert 'EVENTFORGE_WALK(miaMedic);' in execution
+
+    stage=src.split('static void Lalivero_AjaDownfall(void) {',1)[1].split('\n}',1)[0]
+    setup=stage.split('Event_StartScreenTransition();',1)[0]
+    p={actor:(int(x),int(z)) for actor,x,z in re.findall(r'Actor_SetPosition\((ACTOR_\w+), PIXELS\((\d+)\), PIXELS\((\d+)\)\);',setup)}
+    assert len(p)==11
+    a='ACTOR_AJA_DOWNFALL'
+    assert t_height_jump(m,(184,368),(216,368))==32*65536
+    # The event starts from either trigger-50 tile, before its scene transition.
+    tested=0
+    for z in range(368,400):
+        for x in range(96,112):
+            if m.cell(*m.actor_cell(x,z))['behavior']!=50:
+                continue
+            if any(m.kind(m.cell(*m.actor_cell(x+dx,z+dz)))=='blocked'
+                   for dx,dz in [(0,0),(-3,0),(3,0),(0,-3),(0,3)]):
+                continue
+            check_route(m,[(L,1,0,104,376)],{L:(x,z)},clearance=12)
+            tested+=1
+    assert tested==464
+    assert 'Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 104, 376);' in stage
+    try:
+        check_route(m,[('ACTOR_IODEM',1,0,152,368)],{'ACTOR_IODEM':(88,368)},clearance=12)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError('old Iodem route crosses the blocked wall')
+    for actor,q in p.items():
+        assert sim.ground_at(m,*q)==0
+        check_route(m,[(actor,1,0,*q)],p,clearance=12)
+    order=['iodemApproach','councilGuards','isaacApproach','residentsApproach','ajaDeparture']
+    for route in order:
+        p=check_route(m,arrays(stage,route)[0],p,clearance=12)
+    assert p[a]==(112,440)
+    assert 248-p[a][0]>=132
+    assert stage.index('Event_FinishScreenTransition();')<stage.index('Actor_SetPosition(ACTOR_AJA_DOWNFALL')<stage.index('Event_StartScreenTransition();')
+    assert stage.index('EVENTFORGE_WALK(iodemApproach);')<stage.index('EVENTFORGE_WALK(councilGuards);')<stage.index('EVENTFORGE_WALK(isaacApproach);')<stage.index('EVENTFORGE_WALK(residentsApproach);')<stage.index('!walk(ajaDeparture,')
+    assert stage.rindex('Event_FinishScreenTransition();')<stage.index('Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(104), PIXELS(376));')<stage.rindex('Event_StartScreenTransition();')<stage.rindex('Event_End();')
+    # Rejecting a scripted battle must clear its fixed camera in Altin.
+    altin=(SCENE/'altin_peak.c').read_text()
+    challenge=altin.split('static void AltinPeak_ChallengeKegare(void) {',1)[1].split('\n}',1)[0]
+    assert challenge.index('AltinPeak_StageKegare(0);')<challenge.index('FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);')<challenge.index('Event_End();')
+
+
 if __name__ == '__main__':
     test_bilibin_live_approach_and_departure_routes()
     test_cave_live_approach_and_retreat_routes()
@@ -558,4 +616,5 @@ if __name__ == '__main__':
     test_sarah_later_victory_departures()
     test_suhalla_kegare_live_departures()
     test_suhalla_gate_ash_battle_staging_and_return()
-    print('18 live route and progression regressions passed (STATIC; native pending)')
+    test_lalivero_aja_gateway_staging()
+    print('19 live route and progression regressions passed (STATIC; native pending)')

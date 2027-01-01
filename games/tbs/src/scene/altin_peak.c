@@ -290,6 +290,7 @@ static void AltinPeak_ChallengeKegare(void) {
     gSaveBlock.special = oldSpecial;
     gSaveBlock.battleMusic = oldMusic;
     AltinPeak_StageKegare(0);
+    FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
   }
   Event_End();
 }
