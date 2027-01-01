@@ -1,4 +1,13 @@
 {
+ "Alderwatch": {
+  "map_sha256": "c2f4e66442bec0fa53e207c187a5212224e81f5e6056b35d20e4366195520bde",
+  "reason": "Author confirmed on 2026-12-31 that the three visually inspected roof cells (7,23), (21,32), (31,21) should remain blocked; docs/qa/alderwatch-roof-review.png. Native traversal not yet confirmed.",
+  "reviewed": [
+   "phantom 21,32",
+   "phantom 31,21",
+   "phantom 7,23"
+  ]
+ },
  "Blackmere": {
   "map_sha256": "2e5861944503c2eeb414f84f7f18282bd48c613aac2b4b7e2331bed81aa6b888",
   "reason": "looked at in the game and on the drawn map, 29 December: squares beside walls, counters, beds and door posts, each with something standing on it",

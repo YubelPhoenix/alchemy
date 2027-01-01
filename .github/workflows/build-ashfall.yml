@@ -39,6 +39,9 @@ on:
       - 'assets/ash_jenna/**'
       - 'tools/dark_story/check_story_contract.py'
       - 'tools/qa/test_weyard_live_routes.py'
+      - 'tools/qa/test_alderwatch_emergency_collision.py'
+      - 'tools/qa/collision/**'
+      - 'tools/qa/map_graphics/**'
       - 'tools/ashfall_devkit/scene/eventforge.py'
       - 'tools/ashfall_devkit/scene/test_production_staging.py'
       - '.github/workflows/build-ashfall.yml'
@@ -263,6 +266,11 @@ jobs:
         run: |
           python3 tools/qa/test_weyard_live_routes.py
           python3 tools/ashfall_devkit/scene/test_production_staging.py
+
+      - name: Verify Alderwatch collision and all interior entrances
+        run: |
+          python3 tools/qa/test_alderwatch_emergency_collision.py
+          python3 tools/qa/collision/approve.py Alderwatch AlderwatchInn AlderwatchItemShop AlderwatchHall AlderwatchWestHome AlderwatchWeaponShop AlderwatchEastHome AlderwatchSouthHome AlderwatchRidgeHome
 
       - name: Restore Heart battle artwork without distortion
         run: |
