@@ -3,6 +3,8 @@
 The author played from Vale to Mercury Lighthouse and stopped. His list has 41 defects (`docs/weyard-prerelease-emergency-audit.md`).
 His point: the checking tools were used on Nereth and not on Weyard. That was true. Of 65 watched scenes, 64 were in Nereth.
 
+**Read `docs/author-notes-vale-to-mia.md` first.** It is the author's own notes, in his words, and it decides over the audit's short titles. Check every item there against the source now, and write next to each one which part is done and which part is missing.
+
 Feature freeze. No new scenes, places, enemies or story. Only repairs.
 
 ## What was done today
