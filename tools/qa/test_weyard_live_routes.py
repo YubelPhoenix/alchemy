@@ -402,6 +402,50 @@ def test_nythera_vigil_and_bilibin_continuity():
     assert 'I followed her here' in msg('MsgMoonlightBilibinVisitor')
 
 
+def test_sarah_later_victory_departures():
+    # Test the authored tables against current map geometry and every placed
+    # actor template, including nearby optional actors. Moving NPC positions
+    # and camera visibility still require native playback.
+    cases = (
+        ('kalay', 95, 'gKalay_TownActorTemplates', 'ACTOR_SARAH',
+         (300,318), (300,342), [(412,318)], {}, (432,328)),
+        ('tolbi', 122, 'gTolbiActorTemplates', 'ACTOR_TOLBI_SARAH',
+         (232,296), (232,320), [(248,296),(248,440)],
+         {'ash':(232,256), 'spring visitor':(316,328), 'older brother':(352,352),
+          'younger sister':(368,320), 'burgundy alternate':(264,296)}, (264,440)),
+        ('lalivero', 164, 'gLaliveroActorTemplatesAfterLighthouse',
+         'ACTOR_LALIVERO_SARAH', (176,216), (176,240), [(320,216)],
+         {'ash':(160,240), 'west guard':(56,184), 'east soldier':(280,312)}, (176,160)),
+    )
+    for scene,row,table,actor,start,leader,old,extra,goal in cases:
+        src=(SCENE/(scene+'.c')).read_text()
+        templates=src.split('struct ActorTemplate '+table+'[] = {',1)[1].split('};',1)[0]
+        rows=re.findall(r'\{\s*(\w+),[^{}]*?PIXELS\((-?\d+)\),\s*0,\s*PIXELS\((-?\d+)\)',templates)
+        assert len(rows)>=20
+        assert ('SPRITE_SARAH',str(start[0]),str(start[1])) in rows
+        pos={name+str(i):(int(x),int(z)) for i,(name,x,z) in enumerate(rows)
+             if name!='SPRITE_SARAH' and int(x)>0 and int(z)>0}
+        pos.update(extra)
+        pos.update({actor:start,L:leader})
+        assert re.search(fr'SARAH_AFTERMATH_BY\({actor}, {leader[0]}, {leader[1]},',src)
+        m=core.Map(str(ROOT),row)
+        assert scene.capitalize() in m.P.scenes[row]
+        try:
+            check_route(m,[(actor,1,0,x,z) for x,z in old],pos,clearance=12)
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError((scene,'old unsafe route unexpectedly passes'))
+        route=arrays(src,'sarahDeparture')[0]
+        assert check_route(m,route,pos,clearance=12)[actor]==goal
+        assert f'SARAH_ROUTED_DEPARTURE({actor}, sarahDeparture)' in src
+    shared=(ROOT/'games/tbs/include/sarah_fight.h').read_text()
+    assert 'EVENTFORGE_WALK(route);' in shared
+    assert 'Actor_ConfigureSpriteColor((actorId), SPRITE_COLOR_HIDDEN);' in shared
+    aftermath=shared.split('#define SARAH_AFTERMATH_BY',1)[1]
+    assert aftermath.index('leave;')<aftermath.index('GameFlag_Set(foughtFlag)')<aftermath.index('Event_End();')
+
+
 if __name__ == '__main__':
     test_bilibin_live_approach_and_departure_routes()
     test_cave_live_approach_and_retreat_routes()
@@ -418,4 +462,5 @@ if __name__ == '__main__':
     test_xian_ash_west_elevation_bypass()
     test_lamakan_ash_sighting_safe_offsets()
     test_nythera_vigil_and_bilibin_continuity()
-    print('15 live route and progression regressions passed (STATIC; native pending)')
+    test_sarah_later_victory_departures()
+    print('16 live route and progression regressions passed (STATIC; native pending)')

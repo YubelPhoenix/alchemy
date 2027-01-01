@@ -668,8 +668,14 @@ static void Kalay_TalkToSarah(void) {
 /// Back from Sarah's battle: after a win she says her last words and goes;
 /// after a defeat she waits.
 static void Kalay_SarahAftermath(void) {
+  // Use the south edge of the street, avoiding the raised strip and old man.
+  static const struct EventforgeWalk sarahDeparture[] = {
+    {ACTOR_SARAH, 1, 1, 0, 300, 328},
+    {ACTOR_SARAH, 1, 0, 0, 432, 328},
+  };
   SARAH_AFTERMATH_BY(ACTOR_SARAH, 300, 342, MsgDarkSarahBeaten,
-                     FLAG_DARK_SARAH_FOUGHT, SARAH_WALK_AWAY(ACTOR_SARAH));
+                     FLAG_DARK_SARAH_FOUGHT,
+                     SARAH_ROUTED_DEPARTURE(ACTOR_SARAH, sarahDeparture));
 }
 
 // A witness mistakes Mia for someone who has been asking about her party.

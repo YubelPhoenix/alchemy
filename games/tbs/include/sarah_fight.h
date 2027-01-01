@@ -8,6 +8,7 @@
 
 #include "flags.h"
 #include "ash_warp.h"
+#include "eventforge_walk.h"
 
 /* Only scenes opting in use staged framing; Vault and Lalivero retain their
  * existing layout. Frame again after the battle transition. */
@@ -96,6 +97,14 @@
     Actor_FaceDirection((actorId), FACING_SOUTH, 6);                           \
     Actor_WalkByAndWait((actorId), 0, (dz));                                   \
     Actor_ConfigureSpriteColor((actorId), SPRITE_COLOR_HIDDEN);                \
+  } while (0)
+
+/// Use a scene-specific route verified on its own map. A refused walk must
+/// not undo a won battle or leave the player locked in the aftermath.
+#define SARAH_ROUTED_DEPARTURE(actorId, route) \
+  do { \
+    EVENTFORGE_WALK(route); \
+    Actor_ConfigureSpriteColor((actorId), SPRITE_COLOR_HIDDEN); \
   } while (0)
 
 /// Back from her battle, in the scene she was fought in: the party stands

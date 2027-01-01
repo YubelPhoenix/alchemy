@@ -2343,13 +2343,16 @@ s32 Lalivero_Initialize(void) {
       Actor_ConfigureSpriteColor(ACTOR_LALIVERO_ASH_JENNA,
                                  SPRITE_COLOR_NORMAL);
     }
-    // Back from Sarah's battle: she walks east along the open street by the
-    // wharf, off the screen.
+    // Leave north through the open lane rather than east through the garden.
+    // The exit point is beyond the staged camera, not the closed north gate.
     if (SARAH_PENDING_AT(3)) {
+      static const struct EventforgeWalk sarahDeparture[] = {
+        {ACTOR_LALIVERO_SARAH, 1, 0, 0, 176, 160},
+      };
       SARAH_AFTERMATH_BY(ACTOR_LALIVERO_SARAH, 176, 240,
                          MsgDarkSarahLaliveroBeaten,
                          FLAG_DARK_SARAH_LALIVERO_FOUGHT,
-                         SARAH_WALK_EAST(ACTOR_LALIVERO_SARAH, 144));
+                         SARAH_ROUTED_DEPARTURE(ACTOR_LALIVERO_SARAH, sarahDeparture));
     }
   } else {
     // The first visit: the two soldiers lie on the ground, drawn under the

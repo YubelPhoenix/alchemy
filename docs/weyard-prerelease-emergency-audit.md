@@ -226,3 +226,26 @@ Incoming main `78288973e913185d524c1184b2b0a10be37b5f60`: official build
 No Nereth content, battle balance, new location, flag assignment, or canonical
 acceptance status changed in this batch. Native playback remains the release
 blocker. Further priority: Altin Peak, Kalay, Tolbi, and the later Weyard spine.
+
+### Follow-up: Sarah's later victory departures
+
+- Kalay: replaced the straight east walk from (300,318), which crossed a
+  16-pixel rise and came within four pixels of the standing old man, with
+  the open south lane (300,328) to (432,328).
+- Tolbi: the former descent from (248,296) to (248,440) crossed blocked
+  terrain at (248,352). The Eventforge route turns along the open lane
+  through (248,336) and (264,336) before continuing to (264,440).
+- Lalivero: the old eastward walk crosses the blocked garden beginning
+  around (192,216). Sarah now leaves north along (176,160), keeping clear
+  of Isaac, the garden and Ash Jenna's optional position.
+- All three remain ordinary walking departures, preserve dialogue and
+  defeat/victory state, and use the shared routed-departure helper.
+  A refused movement cannot replay a won duel or lock the player; the
+  existing hide/park cleanup is preserved. This is not proof that the
+  actor never disappears visibly on a runtime refusal.
+- The sixteenth host regression reads all three live route tables and
+  scene actor templates, tests the previous unsafe routes and checks the
+  replacements with 12-pixel nominal actor clearance and swept terrain
+  samples. Native playbacks of the post-battle returns, moving NPC
+  interactions and camera clipping remain open. No map or Nereth
+  content changes; no acceptance status changed.
