@@ -40,6 +40,7 @@ on:
       - 'tools/dark_story/check_story_contract.py'
       - 'tools/qa/test_weyard_live_routes.py'
       - 'tools/qa/test_alderwatch_emergency_collision.py'
+      - 'tools/qa/test_nythera_emergency_collision.py'
       - 'tools/qa/collision/**'
       - 'tools/qa/map_graphics/**'
       - 'tools/ashfall_devkit/scene/eventforge.py'
@@ -271,6 +272,11 @@ jobs:
         run: |
           python3 tools/qa/test_alderwatch_emergency_collision.py
           python3 tools/qa/collision/approve.py Alderwatch AlderwatchInn AlderwatchItemShop AlderwatchHall AlderwatchWestHome AlderwatchWeaponShop AlderwatchEastHome AlderwatchSouthHome AlderwatchRidgeHome
+
+      - name: Verify Nythera collision, actor layering and puzzle states
+        run: |
+          python3 tools/qa/test_nythera_emergency_collision.py
+          python3 tools/qa/collision/approve.py NorthroadMoonlightVillage NorthroadMoonlightKeeperHome NorthroadMoonlightInn NorthroadMoonlightWesternHome NorthroadMoonlightEasternHome NorthroadMoonlightMeetingHouse NorthroadNytheraAccess NorthroadNytheraReflection NorthroadNytheraSpillway NorthroadNytheraReceiver
 
       - name: Restore Heart battle artwork without distortion
         run: |

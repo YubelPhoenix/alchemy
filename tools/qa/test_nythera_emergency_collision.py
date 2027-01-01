@@ -1,6 +1,6 @@
 """Source regressions: Nythera collision, covered actor cells, puzzle topology.
 
-The exterior still needs an author review of the exact remaining scan candidates.
+The author has reviewed the exact remaining exterior scan candidates; approve.py enforces the recorded map digest.
 This test does not grant an approval or replace native traversal.
 """
 import json
