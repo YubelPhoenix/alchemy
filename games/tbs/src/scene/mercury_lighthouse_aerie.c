@@ -1086,7 +1086,7 @@ static void MercuryLighthouseAerie_PlaceForConfrontation(s32 miaHere) {
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTHWEST, 0);
   Actor_FaceDirection(ACTOR_GARET, FACING_NORTH, 0);
   Actor_FaceDirection(ACTOR_IVAN, FACING_NORTH, 0);
-  Actor_SetPosition(ACTOR_SATUROS, PIXELS(336), PIXELS(216));
+  Actor_SetPosition(ACTOR_SATUROS, PIXELS(352), PIXELS(192));
   Actor_FaceDirection(ACTOR_SATUROS, FACING_SOUTH, 0);
   FieldCamera_GetActor()->motionFlags = 0;
   FieldCamera_MoveTo(PIXELS(336), -1, PIXELS(224), 0);

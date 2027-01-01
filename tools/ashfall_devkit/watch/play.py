@@ -21,7 +21,7 @@ class Person:
         s.layer = raw[0x22]; s.sprite, = struct.unpack_from('<I', raw, 0x50); s.seen = bool(raw[0x54] & 15) and 0x02000000 <= s.sprite < 0x04000000; s.solid = raw[0x59] & 1; s.look = None
     cell = property(lambda s: (int(s.x)//16, int(s.z)//16))
 class Game(HeadlessSession):
-    def __init__(s, scene, entrance, at, on=(), off=(), party=(0, 1, 2, 3), rom=None, edit=None):
+    def __init__(s, scene, entrance, at, on=(), off=(), party=(0, 1, 2, 3), rom=None, edit=None, fresh=False):
         rom = rom or ROM; data = Path(rom).read_bytes(); stamp = re.search(rb'(?<!\d)2[4-9][01]\d[0-3]\d{7}\n', data).start()+0x08000000
         save = sp.Sav(Path(SAVE).read_bytes()); b = save.buffer(0)
         for k, v in (('sceneId', SCENES.index(scene)), ('entrance', entrance), ('x', at[0] << 16), ('y', 0), ('z', at[1] << 16), ('layer', 0)): sp.sb_put(b, k, v)
@@ -30,14 +30,26 @@ class Game(HeadlessSession):
         i = sp.bidx(SNAPSHOT); b[i:i+32] = b'\xff'*32
         for n in range(8): sp.flag_put(b, n, n in party)
         o = sp.SAVEBLOCK_OFF; b[o+504:o+512] = bytes([*party, 0, 0, 0, 0, 0, 0, 0, 0])[:8]
+        b[o+0x1f4:o+0x1f8] = struct.pack('<I', party[0])                        # whoever comes first leads, and is the one drawn on the map
         if edit: edit(b)
         sp.stamp_diagnostic_buffer(b, sp.rom_build_stamp(data, stamp)); save.store(0, b); s.tmp = tempfile.TemporaryDirectory(); p = Path(s.tmp.name)/'start.sav'; p.write_bytes(save.d)
         super().__init__(rom, Path(s.tmp.name)/'run', p); s.start(); s.advance(6)
         for k in ('START', 'START'): s.press(k, 1.5)
+        if fresh: s.walk_in(scene); return
         for _ in range(8):
             s.press('A', 1.2)
             if s.scene() not in ('Title', 'FileScreen'): break
         s.advance(3)
+    def walk_in(s, scene):
+        """A loaded game keeps the party where it was saved (FLAG_KEEP_PARTY_POSITION), and the scenes Weyard came with do not start then. So the flag is taken off again, frame by frame,
+        while the place is being loaded: the party comes in by the entrance, as it does in play. (1 January 2027: this is why only Nereth's scenes were ever watched.)"""
+        n = flag('FLAG_KEEP_PARTY_POSITION'); a = FLAGBITS+(n >> 3); done = 0
+        for k in range(1500):
+            if k % 72 < 4 and s.scene() in ('Title', 'FileScreen'): s.hold(['A'], 1)
+            else: s.run(1)
+            v = s.rd(a, 1)[0]
+            if v >> (n & 7) & 1: s._cmd(f'write {a:#x} {v & ~(1 << (n & 7)):02x}'); done = k
+            if done and k > done+50 and s.scene() not in ('Title', 'FileScreen') and s.field() and s.person(0): break
     def stop(s): super().stop(); s.tmp.cleanup()
     def rd(s, a, n): return bytes.fromhex(s._cmd(f'read {a:#x} {n}'))
     def word(s, a): return struct.unpack('<I', s.rd(a, 4))[0]

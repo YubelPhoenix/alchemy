@@ -4135,5 +4135,166 @@
   },
   "why_allowed": "Ash Jenna does not turn round for them",
   "result": 2
+ },
+ "weyard-wm-mia81": {
+  "fresh": true,
+  "about": "Mia alone on the road: three hired thieves stop her",
+  "scene": "WorldMap",
+  "entrance": 81,
+  "at": [
+   6088,
+   3168
+  ],
+  "party": [
+   3
+  ],
+  "on": [
+   "FLAG_DARK_MIA_SOLO"
+  ]
+ },
+ "weyard-wm-mia82": {
+  "fresh": true,
+  "about": "Mia alone: the chief and one more",
+  "scene": "WorldMap",
+  "entrance": 82,
+  "at": [
+   6088,
+   3168
+  ],
+  "party": [
+   3
+  ],
+  "on": [
+   "FLAG_DARK_MIA_SOLO"
+  ],
+  "result": 1
+ },
+ "weyard-wm-mia83": {
+  "fresh": true,
+  "about": "Mia alone: she questions the chief",
+  "scene": "WorldMap",
+  "entrance": 83,
+  "at": [
+   6088,
+   3168
+  ],
+  "party": [
+   3
+  ],
+  "on": [
+   "FLAG_DARK_MIA_SOLO"
+  ],
+  "result": 1
+ },
+ "weyard-wm-mia84": {
+  "fresh": true,
+  "about": "Mia alone faces Menardi",
+  "scene": "WorldMap",
+  "entrance": 84,
+  "at": [
+   6088,
+   3168
+  ],
+  "party": [
+   3
+  ],
+  "on": [
+   "FLAG_DARK_MIA_SOLO"
+  ]
+ },
+ "weyard-wm-mia85": {
+  "fresh": true,
+  "about": "Mia has beaten Menardi",
+  "scene": "WorldMap",
+  "entrance": 85,
+  "at": [
+   6088,
+   3168
+  ],
+  "party": [
+   3
+  ],
+  "on": [
+   "FLAG_DARK_MIA_SOLO"
+  ],
+  "result": 1
+ },
+ "weyard-wm-mia86": {
+  "fresh": true,
+  "about": "The party meets Mia again on the road",
+  "scene": "WorldMap",
+  "entrance": 86,
+  "at": [
+   6088,
+   3168
+  ],
+  "party": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "on": []
+ },
+ "weyard-cave-ash": {
+  "fresh": true,
+  "about": "Ash Jenna in Bilibin Cave, before the fight",
+  "scene": "BilibinCaveEntrance",
+  "entrance": 1,
+  "at": [
+   99,
+   447
+  ],
+  "party": [
+   0,
+   1,
+   2
+  ],
+  "off": [
+   "FLAG_ASH_JENNA_BILIBIN_WON"
+  ]
+ },
+ "weyard-cave-ash-after": {
+  "fresh": true,
+  "about": "Ash Jenna in Bilibin Cave, after the fight",
+  "scene": "BilibinCaveEntrance",
+  "entrance": 4,
+  "at": [
+   99,
+   447
+  ],
+  "party": [
+   0,
+   1,
+   2
+  ],
+  "result": 1
+ },
+ "weyard-tret-after": {
+  "fresh": true,
+  "about": "Tret after the fight",
+  "scene": "TreeRooms",
+  "entrance": 19,
+  "at": [
+   200,
+   200
+  ],
+  "party": [
+   0,
+   1,
+   2
+  ],
+  "result": 1
+ },
+ "weyard-aerie27": {
+  "fresh": true,
+  "about": "Mercury Lighthouse roof: Mia goes ahead",
+  "scene": "MercuryLighthouseAerie",
+  "entrance": 27,
+  "at": [
+   312,
+   216
+  ],
+  "result": 1
  }
 }

@@ -1095,16 +1095,18 @@
   "reviewed": []
  },
  "NorthroadMoonlightVillage": {
-  "map_sha256": "5897962dc686b1477a53dc6cb916fbca22bc21f986eed46847c02ca45600ec37",
-  "reason": "Author confirmed on 2026-12-31 that exactly the 27 highlighted tree/root/canopy and bridge rail cells in docs/qa/nythera-collision-review.png are to remain blocked. Native traversal remains pending.",
+  "map_sha256": "e93f718b67deda13a3bf83b72df7d385f3c00aa4357bc13780621ea9fc4221ee",
+  "reason": "Walking unchanged; only the pool's shoreline pictures changed (1 January 2027). Same cells the author confirmed on 31 December.",
   "reviewed": [
    "phantom 14,24",
    "phantom 15,13",
    "phantom 16,21",
    "phantom 16,22",
+   "phantom 16,28",
    "phantom 17,43",
    "phantom 18,12",
    "phantom 18,14",
+   "phantom 18,29",
    "phantom 18,33",
    "phantom 18,35",
    "phantom 18,51",

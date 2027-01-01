@@ -82,9 +82,10 @@ def play(spec, frames=None, limit=240):
     """start one scene and sample it to its end: talk on whenever a box has been up long enough to look at"""
     from play import Game, sp
     after = (lambda b: sp.sb_put(b, 'sequenceResult', spec['result'])) if 'result' in spec else None      # a scene after a fight: how many were beaten
-    g = Game(spec['scene'], spec['entrance'], spec['at'], on=spec.get('on', ()), off=[0x160, *spec.get('off', ())], party=spec.get('party', (0, 1, 2, 3)), edit=after); out = []
+    g = Game(spec['scene'], spec['entrance'], spec['at'], on=spec.get('on', ()), off=[0x160, *spec.get('off', ())], party=spec.get('party', (0, 1, 2, 3)), edit=after, fresh=spec.get('fresh', False)); out = []
     try:
-        g.advance(1); out.append(look(g, 0))
+        if not spec.get('fresh'): g.advance(1)
+        out.append(look(g, 0))
         for k, n in spec.get('keys', ()): g.press('A', .3) if k == 'A' else g.advance(n) if k == 'wait' else g.hold([k], n)
         up = calm = 0; began = g.busy()
         for i in range(int(spec.get('limit', limit)*60/STEP)):
