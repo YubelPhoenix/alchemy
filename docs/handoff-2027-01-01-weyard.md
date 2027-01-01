@@ -5,6 +5,8 @@ His point: the checking tools were used on Nereth and not on Weyard. That was tr
 
 **Read `docs/author-notes-vale-to-mia.md` first.** It is the author's own notes, in his words, and it decides over the audit's short titles. Check every item there against the source now, and write next to each one which part is done and which part is missing.
 
+The full checklist for every area is `docs/tuesday-5-january.md`. Fill in **open**, **changed** or **seen** there as you go.
+
 Feature freeze. No new scenes, places, enemies or story. Only repairs.
 
 ## What was done today
