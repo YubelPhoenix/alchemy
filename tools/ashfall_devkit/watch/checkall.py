@@ -4,7 +4,7 @@ The ones which play the game need ASHFALL_ROM, ASHFALL_SAVE and ASHFALL_MGBA_HOS
 import os, subprocess, sys, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[2]; sys.path.insert(0, str(HERE)); import play
-RUN = [('what the author found', [sys.executable, '-m', 'pytest', '-q', '-p', 'no:cacheprovider', 'tools/qa/test_author_found.py', 'tools/qa/test_story_people.py', 'tools/qa/test_weyard_map_art.py', 'tools/qa/test_moving_water.py', 'tools/qa/test_nereth_music.py']),
+RUN = [('what the author found', [sys.executable, '-m', 'pytest', '-q', '-p', 'no:cacheprovider', 'tools/qa/test_author_found.py', 'tools/qa/test_story_people.py', 'tools/qa/test_scenewatch_visibility.py', 'tools/qa/test_weyard_map_art.py', 'tools/qa/test_moving_water.py', 'tools/qa/test_nereth_music.py']),
        ('places on the maps', [sys.executable, str(HERE/'places.py'), '--known']), ('doubles', [sys.executable, str(HERE/'copycats.py')]), ('cut pictures', [sys.executable, str(HERE/'cutpictures.py')]), ('battle pictures', [sys.executable, str(HERE/'battlepictures.py')]), ('walking everywhere', [sys.executable, str(HERE/'walktest.py')]),
        ('music', [sys.executable, str(HERE/'musiccheck.py')]), ('enemies everywhere', [sys.executable, str(HERE/'encounters.py')]), ('the Monsterpedia', [sys.executable, str(HERE/'monsterpedia.py')]), ('who knows whom', [sys.executable, str(HERE/'whoknows.py')]), ('balance', [sys.executable, str(HERE/'balance.py')])]
 bad = 0

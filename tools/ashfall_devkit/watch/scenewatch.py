@@ -20,6 +20,16 @@ STEP = 12                                            # game frames between two l
 FEET = 96                                            # a person at the camera's z has the feet on this line of the screen
 turn = lambda a, b: abs((a-b+0x8000 & 0xffff)-0x8000)*360/65536
 def bearing(a, b): return int(math.atan2(b['z']-a['z'], b['x']-a['x'])/math.tau*65536) & 0xffff
+def in_camera(p, camera):
+    """Conservative field-screen bounds; a missing camera must not hide findings."""
+    if camera is None:
+        return True
+    x = p['x']-camera[0]+120
+    y = p['z']-p['y']-camera[1]+FEET
+    # Include edge sprites and their heads. This is only a visual pair filter,
+    # not a terrain or movement waiver.
+    return -16 <= x <= 256 and -16 <= y <= 200
+
 def judge(samples, allow=None):
     """samples: [{t, busy, windows, box, speaker, camera, people: [{id, x, y, z, facing, seen, wall}]}]; returns [(kind, t, text)], one line for each thing"""
     allow = allow or {}; found = {}; runs = {}; prev = {}; far = {}; start = {}; talks = set()
@@ -33,19 +43,22 @@ def judge(samples, allow=None):
             if abs(o[0]-p['x'])+abs(o[1]-p['z']) > 8: far[i] = True
         if s['busy']:
             if s['box']: talks.add(s['speaker'])
-            live = [i for i in still if far.get(i) or i < 8]; on = set(); close = set()
+            visible_still = {i for i in still if in_camera(now[i], s['camera'])}
+            live = [i for i in visible_still if far.get(i) or i < 8]; on = set(); close = set()
             for i in live:
-                for j in still:
+                for j in visible_still:
                     a, b = now[i], now[j]
                     if i == j or (j in live and j < i): continue
                     if abs(a['x']-b['x']) < 11 and abs(a['z']-b['z']) < 8 and abs(a['y']-b['y']) < 12 and not (i < 8 and j < 8 and a['x'] == b['x'] and a['z'] == b['z']): on.add(f'{min(i, j)} {max(i, j)}')
-            for a in still:
-                for b in still:
+            for a in visible_still:
+                for b in visible_still:
                     p, q = now[a], now[b]
                     if 0 < a < b and (b < 8 or a < 8 or far.get(a) or far.get(b) or a in talks or b in talks) and abs(p['x']-q['x']) <= 16 and abs(p['z']-q['z']) <= 8 and abs(p['y']-q['y']) < 12 and not (b < 8 and p['x'] == q['x'] and p['z'] == q['z']): close.add((a, b))
             for k in close:
                 k = ('c', *k); runs[k] = runs.get(k, 0)+1
                 if runs[k] >= 35: say('crowded', f'{k[1]} {k[2]}', s['t'], f'people {k[1]} and {k[2]} are drawn half over each other for seven seconds')
+            for k in [k for k in runs if isinstance(k, tuple) and k[0] == 'c' and k[1:] not in close]:
+                runs[k] = 0
             for i, p in now.items():
                 if i in prev and not p.get('climbs') and not prev[i].get('climbs') and p['y']-prev[i]['y'] > 12 and abs(p['x']-prev[i]['x'])+abs(p['z']-prev[i]['z']) > 2: say('climbs', str(i), s['t'], f'person {i} rises {p["y"]-prev[i]["y"]:.0f} in one step, at ({p["x"]:.0f}, {p["z"]:.0f})')
             for k in on:
@@ -67,6 +80,10 @@ def judge(samples, allow=None):
                     k = ('b', q['id'], p['id'])
                     if q['id'] < 8 and turn(q['facing'], bearing(q, p)) > 125 and not any(o in talks and o != q['id'] and turn(q['facing'], bearing(q, w)) < 60 and math.hypot(q['x']-w['x'], q['z']-w['z']) < 88 for o, w in now.items()): runs[k] = runs.get(k, 0)+1; runs[k] >= 8 and say('away', str(q['id']), s['t'], f'person {q["id"]} has the back to person {p["id"]}, who is speaking')
                     else: runs[k] = 0
+        else:
+            for k in list(runs):
+                if isinstance(k, str) or isinstance(k, tuple) and k[0] == 'c':
+                    runs[k] = 0
         prev = now
     tail = [s for s in samples if not s['busy']][-3:]
     if samples and samples[-1]['busy'] and samples[-1].get('scene') == samples[0].get('scene'): say('no end', 'end', samples[-1]['t'], 'the scene never gives control back')
@@ -76,7 +93,7 @@ def look(g, t):
     people = []
     for p in g.people():
         x, z = p.cell; c = g.cell(x, z) if 0 <= x < 128 and 0 <= z < 128 else b'\0\0\xff\0'
-        people.append(dict(id=p.id, x=p.x, y=p.y, z=p.z, facing=p.facing, seen=p.seen and p.scale > .1 and p.x > 0 and p.z > 0, wall=c[2] == 255, climbs=253 in (c[2], g.cell(x, z+1)[2] if z < 127 else 0, g.cell(x, z-1)[2] if 0 < z < 128 else 0)))
+        people.append(dict(id=p.id, x=p.x, y=p.y, z=p.z, facing=p.facing, seen=p.seen and not getattr(p, 'transparent', False) and p.scale > .1 and p.x > 0 and p.z > 0, wall=c[2] == 255, climbs=253 in (c[2], g.cell(x, z+1)[2] if z < 127 else 0, g.cell(x, z-1)[2] if 0 < z < 128 else 0)))
     return dict(t=round(t, 1), scene=g.scene(), busy=bool(g.busy()), windows=g.windows(), box=g.box(), speaker=g.speaker(), camera=g.camera(), people=people)
 def play(spec, frames=None, limit=240):
     """start one scene and sample it to its end: talk on whenever a box has been up long enough to look at"""

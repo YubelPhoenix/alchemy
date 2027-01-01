@@ -18,8 +18,21 @@ class Person:
     """an actor on the map: id, place in pixels, facing in 1/65536 turns (0 east, 0x4000 south, 0x8000 west, 0xc000 north)"""
     def __init__(s, i, raw):
         s.id = i; s.facing, = struct.unpack_from('<H', raw, 6); s.x, s.y, s.z = (v/65536 for v in struct.unpack_from('<3i', raw, 8)); s.scale = struct.unpack_from('<i', raw, 0x18)[0]/65536
-        s.layer = raw[0x22]; s.sprite, = struct.unpack_from('<I', raw, 0x50); s.seen = bool(raw[0x54] & 15) and 0x02000000 <= s.sprite < 0x04000000; s.solid = raw[0x59] & 1; s.look = None
+        s.layer = raw[0x22]; s.sprite_kind = raw[0x54] & 15; s.transparent = False; s.sprite, = struct.unpack_from('<I', raw, 0x50); s.seen = bool(raw[0x54] & 15) and 0x02000000 <= s.sprite < 0x04000000; s.solid = raw[0x59] & 1; s.look = None
     cell = property(lambda s: (int(s.x)//16, int(s.z)//16))
+def fully_transparent_sprite(read, sprite):
+    """Only classify a single Sprite as hidden when every declared anim is transparent.
+
+    Sprite.count + entries and SpriteAnim.colorMode are defined by field/animspr.h.
+    Unknown or incomplete sprite metadata is not evidence of invisibility.
+    """
+    raw = read(sprite+0x27, 17)
+    count = raw[0]
+    if not 1 <= count <= 4:
+        return False
+    entries = struct.unpack_from('<4I', raw, 1)[:count]
+    return all(0x02000000 <= e < 0x04000000 and read(e+5, 1)[0] == 15 for e in entries)
+
 class Game(HeadlessSession):
     def __init__(s, scene, entrance, at, on=(), off=(), party=(0, 1, 2, 3), rom=None, edit=None, fresh=False):
         rom = rom or ROM; data = Path(rom).read_bytes(); stamp = re.search(rb'(?<!\d)2[4-9][01]\d[0-3]\d{7}\n', data).start()+0x08000000
@@ -64,6 +77,8 @@ class Game(HeadlessSession):
         if not f: return []
         out = [Person(i, s.rd(p, 0x5c)) for i, p in enumerate(struct.unpack('<66I', s.rd(f+0x14, 264))) if 0x02000000 <= p < 0x04000000]
         for q in out:
+            if q.seen and q.sprite_kind == 1:
+                q.transparent = fully_transparent_sprite(s.rd, q.sprite)
             if q.seen and 0x02000000 <= (e := s.word(q.sprite+0x28)) < 0x04000000: q.look, = struct.unpack('<h', s.rd(e, 2))
         return out
     def _window(s, at):
