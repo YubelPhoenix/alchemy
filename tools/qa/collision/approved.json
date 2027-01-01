@@ -1094,9 +1094,14 @@
   "reason": "Walked in the build: the blocked squares are column feet, the shut gate and the map's last row, where walking on leaves for the world map",
   "reviewed": []
  },
+ "NorthroadMoonlightMeetingHouse": {
+  "map_sha256": "cd3ded762c5b8ba7c34d8e0912892da475f3ab2fd53f62b60d5aa98c4697da0e",
+  "reason": "Existing visual art corrected, zero current scan findings; no new collision waivers. Full source collision and puzzle regression passed. Native traversal pending.",
+  "reviewed": []
+ },
  "NorthroadMoonlightVillage": {
   "map_sha256": "2b02704d008f36fd3de0151c65be27a15c80236d688d3529148d31a9fb9354bb",
-  "reason": "Carry forward the author\u2019s exact 27 reviewed tree/root/canopy and bridge rail cells from 2026-12-31. Two additional false walls at (16,28), (18,29) introduced by shoreline art have been opened; isolated current-source terrain scan restores the exact 27. Full approval command and native traversal remain pending.",
+  "reason": "The author reviewed exactly these 27 tree/root/canopy and bridge rail cells on 2026-12-31. The two additional shore false walls have been opened. Full source collision command passes; native traversal pending.",
   "reviewed": [
    "phantom 14,24",
    "phantom 15,13",
@@ -1149,18 +1154,9 @@
   "reviewed": []
  },
  "NorthroadNytheraSpillway": {
-  "map_sha256": "9045febde43fc4745e9867a7425b6f058fad1ab1f876a45bb19b7bfe52c01b86",
-  "reason": "looked at in the game, 29 December: the squares under and beside the turning orb, which is solid",
-  "reviewed": [
-   "phantom 13,10",
-   "phantom 13,11",
-   "phantom 13,9",
-   "phantom 14,10",
-   "phantom 14,9",
-   "phantom 15,10",
-   "phantom 15,11",
-   "phantom 15,9"
-  ]
+  "map_sha256": "9ee29c46d05f7e7085a92b25dd7516da709fe135f4d195e893c9e07323e2b3bb",
+  "reason": "Existing visual art corrected, zero current scan findings; no new collision waivers. Full source collision and puzzle regression passed. Native traversal pending.",
+  "reviewed": []
  },
  "NorthroadPortVeylan": {
   "map_sha256": "096f85c19039d8c9365609a3b86c56cf3923a9666f9ca8de8f4f358337e91cb1",
@@ -1313,6 +1309,11 @@
  "NorthroadVeylanStorehouse": {
   "map_sha256": "62fbd7955cb47fcf6c1820c7bd8830bbd5fc5e14d602d6f667ac5b930820b694",
   "reason": "Black beyond the walls is closed; furniture is solid; stair treads keep the heights they had. Every room was walked in the emulator.",
+  "reviewed": []
+ },
+ "NorthroadWaystation": {
+  "map_sha256": "c8f496395bfc8b0e1ef5e5f6b652ca58558f64eeeb37d9856ce768cf3d7f67d8",
+  "reason": "Source-rendered wider refuge and stepped western cliff faces; zero findings, no obstruction waivers. All four scene source regressions passed. Native traversal pending.",
   "reviewed": []
  },
  "ObservatorySummit": {

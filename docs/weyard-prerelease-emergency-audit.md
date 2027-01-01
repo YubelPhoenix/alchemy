@@ -364,3 +364,18 @@ build #511 and playthrough checker #77 both completed successfully.
 See [candidate evidence](qa/nythera-shore-and-meeting-candidate.md) and
 [native runtime blocker](weyard-run-the-game.md). No accepted or native-verified
 status is implied by source renders or the isolated terrain check.
+
+### Follow-up: complete map-source gates
+
+- #20 Spillway water at wall: **changed, not seen** (stone rims, no behavior/height/priority or puzzle changes).
+- #16 meeting-house appearance: **changed, not seen**
+- #19 Nythera collision: **changed, not seen**
+- #39 Northern Waystation: **changed, not seen** (wider refuge, lit windows, warm timber door and chimney, western snowy ledges instead of detached fence fragments).
+- #14/#18 Nythera stray foreground and trees: **open**
+
+All ten Nythera and four Northern Waystation area collision approval commands and
+their complete current-source regression scripts passed. The 27 reviewed Nythera
+exterior cells are unchanged, and there are no added waivers. The Reflection
+puzzle topology still passes. See the [Nythera candidate report](qa/nythera-shore-and-meeting-candidate.md)
+and [Waystation review](qa/northern-waystation-emergency-review.md).
+Source pictures and terrain tests are not evidence of playback.

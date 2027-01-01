@@ -25,3 +25,17 @@ The earlier author review covered exactly 27 tree/root/canopy and bridge rail ob
 ## Release gate
 
 Run full collision approve externally from a complete candidate checkout; the approval record only carries forward the exact 27 previously reviewed obstructions. Run all six handoff source suites, official CI, and native traversal before promoting. No branch/main movement until those gates pass. Northern Waystation and native tree review remain open.
+
+## Follow-up: full source checks restored
+
+The exact current map table, resource declaration, scene entrances and remaining
+interior inputs were retrieved and verified by blob SHA. Combining this candidate
+with the prior Spillway rim change (`862f0ed1`), the unmodified production
+`test_nythera_emergency_collision.py` logic plus both targeted regressions passed.
+All ten `approve.py` scene commands passed, retaining exactly the 27
+author-reviewed exterior cells and zero current interior phantom findings.
+The correct Reflection gate topology was also verified (initially locked, reachable
+after its scene copies). The Receiver's inherited historical review hash is
+stale but no current findings need it; no new waiver was recorded for it.
+The changed Meeting House and Spillway now have zero-finding source review entries.
+Native playback and complete pre-push checks remain outstanding.

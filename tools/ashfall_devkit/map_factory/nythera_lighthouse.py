@@ -144,6 +144,31 @@ def reflection(K):
     m.jet('leak1', 7, 17, 3, False); m.jet('leak2', 17, 20, 3, False); m.jet('leak3', 20, 4, 7, True)
     m.gate('reflection', 21, 0, 3, 3, (0, 1)); m.take(21, 0, PIPES, (8, 9, 10), (6, 7, 8)); m.B[2, 22] = 255
     m.nearside(); return m
+def spillway_rim(K, m):
+    """Finish the two lower basin edges, copying only art on blocked water."""
+    left = K.mt[int(m.L[0, 12, 17])]
+    right = K.mt[int(m.L[0, 12, 11])]
+    north = K.mt[int(m.L[0, 11, 6])]
+    for z in range(12, 20):
+        for x in (*range(6, 11), *range(18, 23)):
+            rim = {}
+            if z == 19:
+                rim.update({2: north[2] ^ 2048, 3: north[3] ^ 2048})
+            if x == 6:
+                rim.update({0: left[1], 2: left[3]})
+            elif x == 22:
+                rim.update({1: right[0], 3: right[2]})
+            if not rim:
+                continue
+            assert m.B[z, x] == 255
+            ground = list(K.mt[int(m.L[0, z, x])])
+            overlay = list(K.mt[int(m.L[1, z, x])])
+            for i, word in rim.items():
+                ground[i] = word
+                overlay[i] = 0
+            m.L[0, z, x] = K.add(tuple(ground))
+            m.L[1, z, x] = K.add(tuple(overlay))
+
 def spillway(K):
     """three falls over a grating, two pools below them, and the control between; it stops the fall beside the door, the others run on"""
     m = Room(K, 29, 24); rows = [48, 49, 50, 51, 52, 53, 54, 55, 56, 57]; m.take(4, 0, HALL, range(4, 25), rows); m.light(6, 9, 22, 9); m.floor(6, 10, 22, 11); m.open(6, 6, 22, 9)
@@ -156,7 +181,7 @@ def spillway(K):
         for i, sx in enumerate((7, 8, 8, 8, 8, 8, 9)): m.put(11+i, z, HALL, sx if sz < 18 else (6, 6, 7, 8, 9, 10, 10)[i], sz)
     for x in range(6, 23):
         if x < 11 or x > 17: m.put(x, 11, POOLS, 15, 21, (0,)); 
-    m.open(11, 12, 17, 19); m.light(6, 11, 22, 11); m.B[20, 14] = 1; m.B[5, 21] = 2; m.orb(14, 11); m.done()
+    m.open(11, 12, 17, 19); m.light(6, 11, 22, 11); m.B[20, 14] = 1; m.B[5, 21] = 2; m.orb(14, 11); m.done(); spillway_rim(K, m)
     m.L[0, 2:4, 5] = m.L[0, 2:4, 23] = 0; m.L[1, 2:4, 5], m.L[1, 2:4, 23] = m.L[1, 5:7, 5], m.L[1, 5:7, 23]; m.L[:, 1, [4, 5, 23, 24]] = m.L[:, 0, :1]                             # stubs of the next room's brick
     m.L[1, 5, 20] = 0; m.gate('door', 20, 3, 3, 3, (0, 1)); m.shut(21, 5); m.B[5, 21] = 255; keep = m.L[:, 1:7, 16:21].copy(), m.pri[1:7, 16:21].copy()
     m.take(17, 1, HALL, (6, 7, 8), (49, 50, 51, 52, 53)); m.put(16, 5, HALL, 9, 32, (0,))                        # the fall beside the door shut: the carved face it ran down, and none of its spray left behind

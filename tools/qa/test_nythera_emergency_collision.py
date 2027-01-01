@@ -74,6 +74,34 @@ def test_nythera_collision():
     m._art = None
     assert goals() == (True,True)
 
+def test_spillway_pool_rims():
+    """Rims are art-only on blocked pool cells, never on the puzzle route."""
+    room = ROOT / "games/tbs/src/map/fab_nythera_spillway"
+    rows = [[tuple(int(v, 16) for v in c.split(":")) for c in r.split()]
+            for r in (room / "map.txt").read_text().splitlines()[1:]]
+    mt = [tuple(int(v, 16) for v in r.split())
+          for r in (room / "metatiles.tsv").read_text().splitlines()[1:]]
+    def art(x, z, offset=0):
+        return mt[rows[z][x+offset][0] & 4095]
+    left = art(17, 12)
+    right = art(11, 12)
+    north = art(6, 11)
+    for z in range(12, 20):
+        for x in (*range(6, 11), *range(18, 23)):
+            expected = {}
+            if z == 19:
+                expected.update({2: north[2] ^ 2048, 3: north[3] ^ 2048})
+            if x == 6:
+                expected.update({0: left[1], 2: left[3]})
+            elif x == 22:
+                expected.update({1: right[0], 3: right[2]})
+            if expected:
+                assert rows[z][x][1] == 255, (x, z)
+                ground, overlay = art(x, z), art(x, z, 29)
+                for i, tile in expected.items():
+                    assert ground[i] == tile and overlay[i] == 0, (x, z, i)
+
 if __name__ == "__main__":
     test_nythera_collision()
+    test_spillway_pool_rims()
     print("Nythera source collision, actor layering and puzzle state regression passed.")

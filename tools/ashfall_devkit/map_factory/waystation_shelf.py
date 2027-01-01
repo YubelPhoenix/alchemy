@@ -3,6 +3,7 @@
 
     waystation_shelf.py --out DIR     preview.png, ground.png and plan.json (STATIC)
     waystation_shelf.py --install     also writes the map folder and the scene's entrance and actor rows
+    waystation_shelf.py --finish-current     polish the installed emergency-repair map (do not regenerate its terrain)
 
 The land is Imil's (map_051): its mountains, the two cliff runs with their steps, the lodge, the hillside door and the cabin keep their
 own cells, and the cliff keeps Imil's own collision. Imil's river is left out: the two runs meet at the same height, and a straight
@@ -293,9 +294,155 @@ def install(v, folder=FOLDER, tables=TABLES):
     t = re.sub(r'(sNorthroadWaystationActors\[\] = \{\n).*?(    \{ SCENE_TABLE_END)', lambda m: m[1] + '\n'.join(act) + '\n' + m[2], t, count=1, flags=re.S); tables.write_text(t)
 
 
+def finish_current(folder=FOLDER):
+    """Polish the installed December 31 map, not the old shelf generator.
+
+    The latest collision repair has altered this map since Yard.install().
+    This pass is pinned to that exact source so it cannot undo the new
+    terrain boundaries or silently write across a future manual map edit.
+    """
+    import hashlib
+    import io
+
+    p, t, pal_path = (folder / f for f in ('map.txt', 'metatiles.tsv', 'palette.png'))
+    sha = lambda b: hashlib.sha256(b).hexdigest()
+    incoming = (
+        '391211ba3506d2e1dda2a9420e6ad200c2baa5f6e4f74f509964d2058084a26c',
+        'be51b17723df071b4c21725f5aa1bfae879ff4df36a0c9e6cd1372d0de268633',
+        '8a84c33f31f477691f483ac0c57281744e083956bcf95b23c3e9c9ef047ff563',
+    )
+    finished = (
+        'c8f496395bfc8b0e1ef5e5f6b652ca58558f64eeeb37d9856ce768cf3d7f67d8',
+        '0130b7496587bbe89dfbb2f6c8a4a9563a6d45e8fdaa47b33ef4ae4886336668',
+        'd5e6e53390e13174029263ba13b794ac570d4a008e0d9cf88dc56244b6b0aaaf',
+    )
+    source = tuple(q.read_bytes() for q in (p, t, pal_path))
+    digest = tuple(sha(q) for q in source)
+    if digest == finished:
+        print('Waystation visual finish already installed.')
+        return
+    if digest != incoming:
+        raise ValueError('Waystation source changed; review the footprint and re-pin before finishing.')
+
+    lines = source[0].decode().splitlines()
+    cells = [r.split() for r in lines[1:]]
+    head, *raw = source[1].decode().splitlines()
+    mt = [tuple(int(v, 0) for v in l.split()) for l in raw if l.strip()]
+    ix = {v: i for i, v in enumerate(mt)}
+
+    def index(q):
+        if q not in ix:
+            ix[q] = len(mt)
+            mt.append(q)
+        return ix[q]
+
+    def mirror(m):
+        q = mt[m]
+        return index(tuple(q[i] ^ 0x400 if q[i] else 0 for i in (1, 0, 3, 2)))
+
+    def get(x, z):
+        return [int(v, 16) for v in cells[z][x].split(':')]
+
+    def put(x, z, a):
+        cells[z][x] = ':'.join(f'{n:x}' for n in a)
+
+    def mirror_picture(x, z, dx=0, dz=0):
+        p0, _, _ = get(32 - x + dx, z + dz)
+        p1, b, h = get(x + dx, z + dz)
+        put(x + dx, z + dz, [p1 & 0xf000 | mirror(p0 & 4095), b, h])
+
+    # Reflect the left wing around the unchanged doorway at x=16.
+    # This adds two columns, a second roof dormer and two lit windows.
+    for z in range(4, 9):
+        for x in range(17, 21):
+            mirror_picture(x, z, W, 0)
+            mirror_picture(x, z, 0, H)
+    for z in (7, 8):
+        for x in range(17, 21):
+            mirror_picture(x, z)
+
+    # Give the new right wall its actual solid footprint. Keep the
+    # neighbouring tree boundary and the existing slope at (20,10).
+    for z in range(6, 11):
+        for x in range(17, 21):
+            a, b = get(x, z), get(32 - x, z)
+            if a[2] != 1 or b[2] != 1 or (x, z) == (20, 7):
+                continue
+            assert a[1] in (0, 255) and b[1] in (0, 255)
+            a[1] = b[1]
+            put(x, z, a)
+
+    def paint_base(x, z, m):
+        old, b, h = get(x, z)
+        put(x, z, [old & 0xf000 | m, b, h])
+
+    def clear_fence(x, z):
+        old, b, h = get(x + W, z)
+        put(x + W, z, [old & 0xf000, b, h])
+
+    # Replace the two floating fence fragments with stepped snowy ledges
+    # made from the existing cliff lip/face. No west-side behavior changes.
+    top = mt[get(13, 11)[0] & 4095]
+    bottom = mt[get(13, 12)[0] & 4095]
+    low = index(top[:2] + bottom[2:])
+    lip = get(13, 10)[0] & 4095
+    for x in (2, 3):
+        clear_fence(x, 12)
+        paint_base(x, 12, low)
+        paint_base(x, 11, lip)
+    paint_base(4, 11, lip)
+    paint_base(4, 12, get(10, 13)[0] & 4095)
+    for x in (5, 6, 7):
+        clear_fence(x, 13)
+        paint_base(x, 12, lip)
+        paint_base(x, 13, low if x < 7 else get(13, 11)[0] & 4095)
+    q = mt[get(8, 13)[0] & 4095]
+    paint_base(8, 13, index((top[0], q[1], top[2], q[3])))
+
+    # Local warm timber/chimney palette. The hillside storehouse also
+    # uses bank 7, so leave it unchanged and reserve unused bank 10.
+    palette = Image.open(io.BytesIO(source[2]))
+    pal = palette.getpalette()
+    assert not any(pal[10 * 48:11 * 48])
+    assert not any(v >> 12 == 10 for m in mt for v in m)
+    warm = pal[7 * 48:8 * 48]
+    for i, rgb in {2: (56, 24, 16), 3: (88, 40, 24), 4: (136, 72, 40),
+                   5: (32, 16, 8), 6: (176, 104, 56), 7: (216, 160, 96)}.items():
+        warm[i * 3:i * 3 + 3] = rgb
+    pal[10 * 48:11 * 48] = warm
+    palette.putpalette(pal)
+    for z in range(3, 9):
+        for x in range(12, 21):
+            for dx, dz in ((W, 0), (0, H)):
+                m, b, h = get(x + dx, z + dz)
+                q = tuple(v & 0xfff | 0xa000 if v >> 12 == 7 else v for v in mt[m & 4095])
+                put(x + dx, z + dz, [m & 0xf000 | index(q), b, h])
+
+    png = io.BytesIO()
+    palette.save(png, format='PNG')
+    data = (
+        ('\n'.join([lines[0], *(' '.join(r) for r in cells)]) + '\n').encode(),
+        (head + '\n' + ''.join('\t'.join(f'0x{e:x}' for e in m) + '\n' for m in mt)).encode(),
+        png.getvalue(),
+    )
+    if tuple(sha(v) for v in data) != finished:
+        raise ValueError('Waystation visual finish differs from the reviewed source output.')
+    for path, contents in zip((p, t, pal_path), data):
+        path.write_bytes(contents)
+    print('Waystation visual finish installed.')
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--out', type=Path); ap.add_argument('--install', action='store_true'); a = ap.parse_args(argv); v = Yard(); print(v.comp.report())
+    ap.add_argument('--out', type=Path); ap.add_argument('--install', action='store_true')
+    ap.add_argument('--finish-current', action='store_true')
+    a = ap.parse_args(argv)
+    if a.finish_current:
+        if a.install or a.out:
+            ap.error('--finish-current cannot be combined with --install or --out')
+        finish_current()
+        return
+    v = Yard(); print(v.comp.report())
     if a.install: install(v)
     if a.out:
         a.out.mkdir(parents=True, exist_ok=True); im = render(v); im.save(a.out / 'preview.png'); d = ImageDraw.Draw(im, 'RGBA')
