@@ -61468,7 +61468,7 @@ msgstr "There was a path\nbeyond the gate to\nmy sister's house.{page_break}I wa
 
 msgctxt "MsgAlderwatchAjaApproved001"
 msgid "11316"
-msgstr "These people talk\nendlessly about going home.{page_break}They can't seem to accept\nthat their old lives are\nover.{end_wait}"
+msgstr "These people talk\nendlessly about\ngoing home.{page_break}They can't seem to\naccept that their old\nlives are over.{end_wait}"
 
 msgctxt "MsgAlderwatchAjaApproved002"
 msgid "11317"
@@ -61524,7 +61524,7 @@ msgstr "There's nothing left for\nme there.{page_break}I tried to overthrow the\
 
 msgctxt "MsgAlderwatchAjaApproved006"
 msgid "11330"
-msgstr "I've had plenty of time\nto see where I went wrong.{page_break}I won't fail again.{end_wait}"
+msgstr "I've had plenty of\ntime to see where I\nwent wrong.{page_break}I won't fail again.{end_wait}"
 
 msgctxt "MsgAlderwatchAjaApproved007"
 msgid "11331"
@@ -86006,7 +86006,7 @@ msgstr "Jezera? You followed us?\nWhat about the sunlight?{end_wait}"
 
 msgctxt "MsgBilibinJezeraAnswer"
 msgid "17081"
-msgstr "I traveled by night.{page_break}There's something you\nought to know.{end_wait}"
+msgstr "I traveled by night.\nMy cloak helps, but\nthe sunlight still hurts.{page_break}There's something you\nought to know.{end_wait}"
 
 msgctxt "MsgNytheraVigilOne"
 msgid "17082"

@@ -54,6 +54,7 @@
 #include "actor.h"
 #include "types.h"
 #include "event_layer.h"
+#include "eventforge_walk.h"
 #include "scene_tables.h"
 #include "map_effect_sequence.h"
 #include "iwram_call.h"
@@ -1668,6 +1669,12 @@ static void Xian_TalkAjaAfterBargain(void) {
 
 // Eventforge-generated direct clash after relief, independent of the earlier Xian events.
 static void Xian_AshKegareExchange(void) {
+  static const struct EventforgeWalk ashWestBypass[] = {
+    {ACTOR_WEYARD_ASH_XIAN, 1, 1, 0, 312, 392},
+    {ACTOR_WEYARD_ASH_XIAN, 1, 1, 0, 288, 392},
+    {ACTOR_WEYARD_ASH_XIAN, 1, 0, 0, 288, 408}
+  };
+  static s32 (*const walk)(const struct EventforgeWalk *, s32) = Eventforge_WalkRoutes;
   if (!Xian_AshKegareAvailable() || !Actor_GetById(ACTOR_WEYARD_ASH_XIAN) ||
       !Actor_GetById(ACTOR_WEYARD_KEGARE_XIAN)) return;
   Event_Start();
@@ -1677,9 +1684,14 @@ static void Xian_AshKegareExchange(void) {
     Actor_FaceDirection(ACTOR_WEYARD_KEGARE_XIAN, FACING_WEST, 6);
     Actor_SetSpeed(ACTOR_WEYARD_KEGARE_XIAN, PIXELS(1), PIXELS(1) / 2);
     Actor_WalkToAndWait(ACTOR_WEYARD_KEGARE_XIAN, 248, 392);
-    Actor_FaceDirection(ACTOR_WEYARD_ASH_XIAN, FACING_WEST, 6);
-    Actor_SetSpeed(ACTOR_WEYARD_ASH_XIAN, PIXELS(1), PIXELS(1) / 2);
-    Actor_WalkToAndWait(ACTOR_WEYARD_ASH_XIAN, 288, 408);
+    // The direct west walk crosses the raised strip at (304,408).
+    // Use the level north lane; if the caller blocks it, leave the optional
+    // encounter pending rather than delivering dialogue from a failed walk.
+    if (!walk(ashWestBypass, sizeof(ashWestBypass) / sizeof(ashWestBypass[0]))) {
+      FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
+      Event_End();
+      return;
+    }
     Actor_FaceActor(ACTOR_WEYARD_ASH_XIAN, ACTOR_WEYARD_KEGARE_XIAN, 8);
     Event_SetMessageId(MsgAshKegareXianQuestion);
     GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);

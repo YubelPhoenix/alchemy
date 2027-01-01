@@ -571,7 +571,23 @@ static void Imil_KegareGlimpse(void) {
 }
 
 static void Imil_SarahEscortTraveler(void) {
-  if (!Imil_SarahShelterAvailable() ||
+  static s32 (*const walk)(const struct EventforgeWalk *, s32) = Eventforge_WalkRoutes;
+  static const struct EventforgeWalk escortSarah[] = {
+    {ACTOR_WEYARD_SARAH, 1, 1, 0, 392, 400},
+    {ACTOR_WEYARD_SARAH, 1, 0, 0, 424, 400}
+  };
+  static const struct EventforgeWalk escortTraveler[] = {
+    {ACTOR_WEYARD_TRAVELER, 1, 0, 0, 424, 416}
+  };
+  struct EventforgeWalk clearLane[] = {
+    {ACTOR_PARTY_LEADER, 1, 1, 0, 408, 408},
+    {ACTOR_PARTY_LEADER, 1, 1, 0, 408, 408},
+    {ACTOR_PARTY_LEADER, 1, 0, 0, 408, 448}
+  };
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  struct Actor *boy = Actor_GetById(ACTOR_GREETING_BOY);
+  u8 boyPaused = boy ? boy->paused : 0;
+  if (!Imil_SarahShelterAvailable() || !leader ||
       !Actor_GetById(ACTOR_WEYARD_SARAH) ||
       !Actor_GetById(ACTOR_WEYARD_TRAVELER)) return;
   Event_Start();
@@ -584,13 +600,21 @@ static void Imil_SarahEscortTraveler(void) {
   Event_SetMessageId(MsgWeyardSarahImilTraveler);
   Event_ShowMessageAndWait(ACTOR_WEYARD_TRAVELER | SPEAKER_WINDOW_ABOVE, 0);
   SARAH_SAYS(ACTOR_WEYARD_SARAH | SPEAKER_WINDOW_ABOVE, MsgWeyardSarahImilAnswer);
-  // Keep the party clear of the eastern loading lane and frame the doorway.
+  // The player can talk from the north of either escort actor. Step down
+  // the free middle aisle first, rather than walking through the leader.
+  if (boy) boy->paused = 1;
   FieldCamera_MoveTo(PIXELS(416), 0, PIXELS(416), 1);
-  Actor_SetSpeed(ACTOR_WEYARD_SARAH, PIXELS(1), PIXELS(1)/4);
-  Actor_SetSpeed(ACTOR_WEYARD_TRAVELER, PIXELS(1), PIXELS(1)/4);
-  Actor_WalkToAndWait(ACTOR_WEYARD_SARAH, 408, 408);
-  Actor_WalkToAndWait(ACTOR_WEYARD_TRAVELER, 424, 408);
-  Actor_WalkToAndWait(ACTOR_WEYARD_SARAH, 424, 400);
+  if (leader->layer == 0 && leader->x.part.pixel >= 384 &&
+      leader->x.part.pixel < 432 && leader->z.part.pixel >= 384 &&
+      leader->z.part.pixel < 424) {
+    clearLane[0].x = leader->x.part.pixel;
+    if (!walk(clearLane, sizeof(clearLane) / sizeof(clearLane[0]))) goto escortInterrupted;
+  }
+  // Sarah crosses the clear northern strip before the traveler approaches.
+  // Leave a full tile between them until Sarah has entered the inn.
+  if (!walk(escortSarah, sizeof(escortSarah) / sizeof(escortSarah[0])) ||
+      !walk(escortTraveler, sizeof(escortTraveler) / sizeof(escortTraveler[0])))
+    goto escortInterrupted;
   // Exact native Imil inn door animation, followed by the original closed
   // 2x2 metatile image from (37,43), verified in map_051/map.txt.
   Sound_PlaySong(SE_DOOR_OPEN);
@@ -598,14 +622,16 @@ static void Imil_SarahEscortTraveler(void) {
   Actor_CenterAndWalk(ACTOR_WEYARD_SARAH, 3, -16);
   Event_WaitFrames(20);
   Actor_ReleaseById(ACTOR_WEYARD_SARAH);
-  Actor_CenterAndWalk(ACTOR_WEYARD_TRAVELER, 3, -24);
-  Event_WaitFrames(28);
+  Actor_CenterAndWalk(ACTOR_WEYARD_TRAVELER, 3, -32);
+  Event_WaitFrames(36);
   Actor_ReleaseById(ACTOR_WEYARD_TRAVELER);
   MapGrid_CopyCellsTo(37, 43, 57, 22, 2, 2);
   GameFlag_Set(FLAG_WEYARD_SARAH_IMIL_SHELTER);
   // Prevent an in-scene respawn from replaying the event before reentry.
   gImil_TownActorTemplates[10].condition = FLAG_WEYARD_SARAH_IMIL_SHELTER;
   gImil_TownActorTemplates[11].condition = FLAG_WEYARD_SARAH_IMIL_SHELTER;
+escortInterrupted:
+  if (boy && Actor_GetById(ACTOR_GREETING_BOY) == boy) boy->paused = boyPaused;
   FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);
   Event_End();
 }

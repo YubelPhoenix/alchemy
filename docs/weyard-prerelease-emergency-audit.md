@@ -175,3 +175,54 @@ Kalay/Tolbi dock doors), not actual long walks. That scan does not establish
 route clearance, dynamic actor safety, speaker correctness or story
 continuity. The next priority is Xian, Altin Peak, Lamakan, Kalay/Tolbi,
 Suhalla/Lalivero and all remaining approaches to the Nereth gate.
+
+## 1 January 2027 — follow-up escort, dialogue and desert staging
+
+Incoming main `78288973e913185d524c1184b2b0a10be37b5f60`: official build
+#509 and playthrough checker #75 passed, including patch packaging.
+
+- Alderwatch: the current Aja approach/departure runs on the mapped stair
+  lane. Source-bound regression checks the well keeper, child and the
+  outside resident's scripted range, with 12-pixel clearance at the tested
+  anchors. Reflowed crowded 11316/11330 pages without changing approved
+  story wording. No terrain or approved roof review changed. Native visual
+  overlap, trigger approach and message presentation still require review.
+- Imil: Sarah's previous greeting already explicitly acknowledges Isaac.
+  The escort was still open to the player's approach position. Clear the
+  middle aisle with Eventforge when the leader occupies it, pause the
+  nearby wandering boy temporarily, walk Sarah and then the traveler to
+  separate inn staging points, and preserve the door animation. Leave the
+  optional shelter flag unconsumed on a failed approach and restore camera
+  and NPC pause state. Source tests sample the interaction vicinity; native
+  dynamic NPC clearance, animated doorway and retry remain open.
+- Xian: the east-side interaction with Ash Jenna sent her straight west
+  across a 16-pixel height discontinuity at (304,408). Use the level north
+  bypass (312,392), (288,392), (288,408), with continuous Eventforge walking.
+  If the route fails, return control without consuming the optional encounter.
+  Both nominal departures and Kegare/Empyror terrain were reviewed; arbitrary
+  caller positions, the Aja exchange and the other actors need native review.
+- Lamakan: the optional Ash sighting used the player's position minus 32
+  pixels in Z without checking the terrain or nearby Manticore/pit. Both
+  the sand approach and Manticore fallback now choose among four nearby
+  warp anchors only on safe, near-level ground, with five foot probes and
+  actor clearance. If none is suitable, leave the optional glimpse pending
+  without interrupting each sand step; the mandatory aftermath is unchanged.
+  On the source map's eight-pixel sample grid, 146 sand approach starts failed
+  the new safety contract for the old north-only anchor, 130 of those had a
+  safe alternate, and 16 defer. This is a static sample, not a native count
+  of failures. Last two sighting messages now bind explicit message IDs.
+- Nythera/Bilibin: verified three always-present meeting-house women and
+  the vigil dialogue, as well as the lampkeeper's existing explanation of
+  Jezera's tolerance of sunlight. Jezera's Bilibin answer now explicitly
+  explains how her cloak helps but the sunlight hurts; her existing reason
+  for following the girl in red is retained. No village or facility map
+  changes, no approval waiver. Shoreline, trees, meeting-house appearance
+  and the reported wall water remain open until specific visual evidence.
+- The live-source route suite now has 15 host regressions, with strict
+  parsing of route lanes and source-bound checks against actual map rows.
+  All 15 passed in the partial source checkout. This does not certify runtime
+  gait, camera, doors, text display, branch input, combat or an entire campaign.
+
+No Nereth content, battle balance, new location, flag assignment, or canonical
+acceptance status changed in this batch. Native playback remains the release
+blocker. Further priority: Altin Peak, Kalay, Tolbi, and the later Weyard spine.

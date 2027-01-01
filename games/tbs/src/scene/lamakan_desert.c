@@ -642,6 +642,47 @@ static void LamakanDesert_AshJennaFinale(void) {
   Event_End();
 }
 
+// The player can approach the pass on several terraces. A relative warp
+// must not put Ash inside an adjacent cliff or on the hidden Manticore.
+static s32 LamakanDesert_FindAshSighting(struct Actor *leader, s32 *outX, s32 *outZ) {
+  static const s16 offsets[][2] = {{0, -32}, {32, 0}, {-32, 0}, {0, 32}};
+  static const s16 probes[][2] = {{0, 0}, {4, 0}, {-4, 0}, {0, 4}, {0, -4}};
+  struct Actor *manticore = Actor_GetById(ACTOR_MANTICORE);
+  struct Actor *pit = Actor_GetById(ACTOR_FIRST_PIT);
+  s32 i, j, x, z, h, ph, behavior;
+  if (!leader || leader->layer != 0 || !Actor_GetById(ACTOR_LAMAKAN_ASH_JENNA)) return 0;
+  h = MapGrid_GetTerrainHeight(0, leader->x.fixed, leader->z.fixed);
+  for (i = 0; i < (s32)(sizeof(offsets) / sizeof(offsets[0])); ++i) {
+    x = leader->x.fixed + PIXELS(offsets[i][0]);
+    z = leader->z.fixed + PIXELS(offsets[i][1]);
+    if (x < PIXELS(8) || z < PIXELS(8) || x >= PIXELS(1528) || z >= PIXELS(504)) continue;
+    if (manticore && x > manticore->x.fixed - PIXELS(24) &&
+        x < manticore->x.fixed + PIXELS(24) && z > manticore->z.fixed - PIXELS(24) &&
+        z < manticore->z.fixed + PIXELS(24)) continue;
+    if (pit && x > pit->x.fixed - PIXELS(24) && x < pit->x.fixed + PIXELS(24) &&
+        z > pit->z.fixed - PIXELS(24) && z < pit->z.fixed + PIXELS(24)) continue;
+    for (j = 0; j < (s32)(sizeof(probes) / sizeof(probes[0])); ++j) {
+      s32 px = x + PIXELS(probes[j][0]);
+      s32 pz = z + PIXELS(probes[j][1]);
+      behavior = MapGrid_GetMetatileBehaviorAt(0, px, pz);
+      ph = MapGrid_GetTerrainHeight(0, px, pz);
+      if ((behavior != 0 && behavior != MB_LAMAKAN_DESERT_SAND) ||
+          ph < h - PIXELS(4) || ph > h + PIXELS(4)) break;
+    }
+    if (j != (s32)(sizeof(probes) / sizeof(probes[0]))) continue;
+    *outX = x;
+    *outZ = z;
+    return 1;
+  }
+  return 0; // Leave the optional glimpse pending until a safe approach.
+}
+
+static void LamakanDesert_PlaceAshSighting(s32 x, s32 z) {
+  Actor_SetPosition(ACTOR_LAMAKAN_ASH_JENNA, x, z);
+  Actor_FaceActor(ACTOR_LAMAKAN_ASH_JENNA, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_LAMAKAN_ASH_JENNA, 0);
+}
+
 /// Ash Jenna's first sighting: her lines with the leader, then she flickers
 /// away. Played by LamakanDesert_MeetManticore as the leader stops before the
 /// Manticore, or by talking to her. Leaves FLAG_DARK_ASH_JENNA_LAMAKAN_MET set.
@@ -671,11 +712,13 @@ static void LamakanDesert_AshJennaWatches(void) {
   }
   Event_SetMessageId(MsgDarkLamakanJennaUndo);
   LamakanDesert_AshJennaSays();
+  Event_SetMessageId(MsgDarkLamakanJennaClimb);
   LamakanDesert_AshJennaSays();
   Actor_FaceDirection(ACTOR_LAMAKAN_ASH_JENNA, FACING_EAST, 0);
   Event_WaitFrames(20);
   AshWarp_Out(ACTOR_LAMAKAN_ASH_JENNA);
   Actor_SetPosition(ACTOR_LAMAKAN_ASH_JENNA, PIXELS(-9), PIXELS(488));
+  Event_SetMessageId(MsgDarkLamakanIsaacSilent);
   Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   GameFlag_Set(FLAG_DARK_ASH_JENNA_LAMAKAN_MET);
   GameFlag_Clear(FLAG_DARK_ASH_JENNA_LAMAKAN_HERE);
@@ -699,6 +742,7 @@ static void LamakanDesert_ApproachManticore(void) {
   struct Actor *leader;
   s32 dx;
   s32 dz;
+  s32 ashX, ashZ;
 
   HeatGauge_CountStep();
   if (gSaveBlock.sceneId != (s32)&SceneId_LamakanDesertManticore ||
@@ -709,6 +753,7 @@ static void LamakanDesert_ApproachManticore(void) {
     return;
   }
   leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  if (!leader) return;
   dx = leader->x.fixed - PIXELS(168);
   dz = leader->z.fixed - PIXELS(104);
   // Approach from the south; don't interrupt exploration across the map.
@@ -716,12 +761,10 @@ static void LamakanDesert_ApproachManticore(void) {
       dz < PIXELS(32) || dz > PIXELS(160)) {
     return;
   }
+  if (!LamakanDesert_FindAshSighting(leader, &ashX, &ashZ)) return;
   GameFlag_Set(FLAG_DESERT_EVENT_RUNNING);
   Event_Start();
-  Actor_SetPosition(ACTOR_LAMAKAN_ASH_JENNA, leader->x.fixed,
-                    leader->z.fixed - PIXELS(32));
-  Actor_FaceDirection(ACTOR_LAMAKAN_ASH_JENNA, FACING_SOUTH, 0);
-  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_LAMAKAN_ASH_JENNA, 0);
+  LamakanDesert_PlaceAshSighting(ashX, ashZ);
   AshWarp_In(ACTOR_LAMAKAN_ASH_JENNA);
   Event_WaitFrames(20);
   LamakanDesert_AshJennaWatches();
@@ -1372,6 +1415,7 @@ static void LamakanDesert_MeetManticore(void) {
   struct Actor *record;
   struct FieldPosition backwardOffset;
   s32 holdFrames;
+  s32 ashX, ashZ;
   u16 *revealFrames;
   u8 *eventBytes;
 
@@ -1400,12 +1444,9 @@ static void LamakanDesert_MeetManticore(void) {
       // Ash Jenna steps out of the haze just ahead of the leader, before the
       // Manticore rises (her first sighting, once Mercury is done).
       if (GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_HERE) != 0 &&
-          GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_MET) == 0) {
-        record = Actor_GetById(ACTOR_PARTY_LEADER);
-        Actor_SetPosition(ACTOR_LAMAKAN_ASH_JENNA, record->x.fixed,
-                          record->z.fixed - PIXELS(32));
-        Actor_FaceDirection(ACTOR_LAMAKAN_ASH_JENNA, FACING_SOUTH, 0);
-        Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_LAMAKAN_ASH_JENNA, 0);
+          GameFlag_Get(FLAG_DARK_ASH_JENNA_LAMAKAN_MET) == 0 &&
+          LamakanDesert_FindAshSighting(Actor_GetById(ACTOR_PARTY_LEADER), &ashX, &ashZ)) {
+        LamakanDesert_PlaceAshSighting(ashX, ashZ);
         AshWarp_In(ACTOR_LAMAKAN_ASH_JENNA);
         Event_WaitFrames(20);
         LamakanDesert_AshJennaWatches();

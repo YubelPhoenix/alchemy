@@ -21,7 +21,21 @@ ASH, CAVE, MIA = 'ACTOR_WEYARD_ASH_EARLY', 'ACTOR_WEYARD_ASH_CAVE', 'ACTOR_MIA'
 def arrays(src, name):
     found = re.findall(r'struct EventforgeWalk\s+' + name + r'\[\]\s*=\s*\{(.*?)\};', src, re.S)
     assert found, name
-    return [re.findall(r'\{\s*(ACTOR_\w+),\s*(\d+),\s*([01]),\s*0,\s*(\d+),\s*(\d+)\s*\}', f) for f in found]
+    result = []
+    for body in found:
+        row_pattern = r'\{\s*(ACTOR_\w+),\s*(\d+),\s*([01]),\s*0,\s*(\d+),\s*(\d+)\s*\}'
+        rows = re.findall(row_pattern, body)
+        assert rows and not re.sub(row_pattern, '', body).replace(',', '').strip(), name
+        lanes = set()
+        for i, (actor, speed, then, _, _) in enumerate(rows):
+            assert int(speed) > 0, name
+            if not i or rows[i-1][2] == '0':
+                assert actor not in lanes, (name, actor)
+                lanes.add(actor)
+            if then == '1':
+                assert i+1 < len(rows) and rows[i+1][0] == actor, (name, actor)
+        result.append(rows)
+    return result
 
 
 def samples(a, b):
@@ -251,6 +265,143 @@ def test_no_encounter_bearing_town_loses_walking_pp():
     assert 'Party_AddPp(1, 0);' in walking
 
 
+def test_alderwatch_aja_well_departure():
+    s=(SCENE/'alderwatch_events.inc').read_text()
+    templates=(SCENE/'alderwatch_actor_tables.inc').read_text()
+    m=core.Map(str(ROOT),0xc4)
+    a='ACTOR_ALDERWATCH_AJA'
+    assert 'Alderwatch' in m.P.scenes[m.row]
+    assert 'PIXELS(216), 0, PIXELS(440)' in templates # well keeper
+    assert 'PIXELS(232), 0, PIXELS(408)' in templates # outside resident
+    assert 'SC_MOVE(PIXELS(232), 0, PIXELS(392))' in templates
+    start={L:(264,392),a:(264,296),'well':(216,440),'child':(216,472)}
+    for resident_z in range(392,409,4):
+        for child_z in (472,488):
+            pos=dict(start, resident=(232,resident_z),child_one=(296,child_z))
+            for name in ('sAlderwatchApproach','sAlderwatchDeparture'):
+                body=s.split(name+'[] = {',1)[1].split('};',1)[0]
+                route=[(a,1,0,int(x)*16+8,int(z)*16+8) for x,z in re.findall(r'\{\s*(\d+),\s*(\d+)\s*\}',body)]
+                pos=check_route(m,route,pos,clearance=12)
+            assert pos[a]==(248,488)
+    # Aja's approved wording was retained; both crowded pages were reflowed.
+    po=(ROOT/'games/tbs/text/en.po').read_text()
+    for mid in (11316,11330):
+        msg=re.search(fr'msgid "{mid}"\nmsgstr "(.*?)"',po).group(1)
+        for page in msg.removesuffix('{end_wait}').split('{page_break}'):
+            lines=page.split(r'\n')
+            assert len(lines)<=3 and max(map(len,lines))<=23,(mid,lines)
+
+
+def test_imil_sarah_escort_approach_positions():
+    s=(SCENE/'imil.c').read_text()
+    body=s.split('static void Imil_SarahEscortTraveler(void) {',1)[1].split('\n}',1)[0]
+    m=core.Map(str(ROOT),0x35)
+    a,b='ACTOR_WEYARD_SARAH','ACTOR_WEYARD_TRAVELER'
+    assert 'Imil' in m.P.scenes[m.row]
+    assert re.search(r'SPRITE_SARAH, FLAG_WEYARD_SARAH_IMIL_SHELTER, MOVEMENT_TYPE_STAND,\s*PIXELS\(392\), 0, PIXELS\(424\)',s)
+    assert re.search(r'SPRITE_MAN_WITH_DARK_HAIR, FLAG_WEYARD_SARAH_IMIL_SHELTER, MOVEMENT_TYPE_STAND,\s*PIXELS\(424\), 0, PIXELS\(424\)',s)
+    assert body.index('MsgImilSarahGreetsIsaac') < body.index('MsgWeyardSarahImilRoom')
+    assert body.index('walk(clearLane,') < body.index('walk(escortSarah,') < body.index('walk(escortTraveler,') < body.index('Actor_ReleaseById(ACTOR_WEYARD_SARAH)')
+    assert 'clearLane[0].x = leader->x.part.pixel;' in body
+    assert 'leader->x.part.pixel >= 384' in body and 'leader->x.part.pixel < 432' in body
+    assert 'leader->z.part.pixel >= 384' in body and 'leader->z.part.pixel < 424' in body
+    anchors={a:(392,424),b:(424,424)}
+    # Sample reachable positions in the talk/escort vicinity, not just one
+    # approach. The moving boy is not modelled here; he is paused in source.
+    candidates=[(x,z) for x in range(372,440,4) for z in range(384,449,4)] + [(399,384),(424,408)]
+    n=0
+    for x,z in candidates:
+        if min(math.dist((x,z),p) for p in anchors.values())<8: continue
+        if any(m.kind(m.cell(*m.actor_cell(x+dx,z+dz)))=='blocked' for dx,dz in ((0,0),(3,0),(-3,0),(0,3),(0,-3))): continue
+        p=dict(anchors);p[L]=(x,z)
+        if 384<=x<432 and 384<=z<424:
+            route=arrays(body,'clearLane')[0]
+            first=route[0];route[0]=(*first[:3],x,first[4])
+            p=check_route(m,route,p)
+            n+=1
+        # Positions outside the talk range need not be staged: no event
+        # can be started there. Terrain and principal actor clearance only.
+        elif min(math.dist((x,z),q) for q in anchors.values())>32: continue
+        p=check_route(m,arrays(body,'escortSarah')[0],p)
+        p=check_route(m,arrays(body,'escortTraveler')[0],p)
+        assert p[a]==(424,400) and p[b]==(424,416)
+    assert n>=70
+    assert 'Actor_CenterAndWalk(ACTOR_WEYARD_TRAVELER, 3, -32);' in body
+    # The animated doorway cells are intentionally not certified by static ground.
+    assert body.index('goto escortInterrupted;') < body.index('GameFlag_Set(FLAG_WEYARD_SARAH_IMIL_SHELTER)')
+
+
+def test_xian_ash_west_elevation_bypass():
+    s=(SCENE/'xian.c').read_text()
+    m=core.Map(str(ROOT),0x4a)
+    a,k='ACTOR_WEYARD_ASH_XIAN','ACTOR_WEYARD_KEGARE_XIAN'
+    p={L:(336,408),a:(312,408),k:(248,392)}
+    assert t_height_jump(m,(312,408),(288,408)) > 8*65536
+    p=check_route(m,arrays(s,'ashWestBypass')[0],p,clearance=12)
+    assert p[a]==(288,408)
+    check_route(m,[(a,1,0,272,408)],p,clearance=12)
+    assert 'walk(ashWestBypass,' in s
+    assert 'Actor_WalkToAndWait(ACTOR_WEYARD_ASH_XIAN, 288, 408);' not in s
+
+
+def t_height_jump(m,a,b):
+    h=[sim.ground_at(m,*p) for p in samples(a,b)]
+    return max(abs(x-y) for x,y in zip(h,h[1:]))
+
+
+def test_lamakan_ash_sighting_safe_offsets():
+    s=(SCENE/'lamakan_desert.c').read_text()
+    m=core.Map(str(ROOT),0x5e)
+    assert 'LamakanDesertManticore' in m.P.scenes[m.row]
+    helper=s.split('static s32 LamakanDesert_FindAshSighting(',1)[1].split('\n}',1)[0]
+    def pairs(name):
+        block=helper.split(name+'[][2] = {',1)[1].split('};',1)[0]
+        return [(int(x),int(z)) for x,z in re.findall(r'\{(-?\d+), (-?\d+)\}',block)]
+    offsets,probes=pairs('offsets'),pairs('probes')
+    assert offsets[0]==(0,-32) and len(offsets)==4 and len(probes)==5
+    assert 'MapGrid_GetMetatileBehaviorAt(0, px, pz)' in helper
+    assert 'MapGrid_GetTerrainHeight(0, px, pz)' in helper
+    assert 'ph < h - PIXELS(4) || ph > h + PIXELS(4)' in helper
+    def good(x,z,h):
+        if not 8<=x<1528 or not 8<=z<504:return False
+        if any(abs(x-a)<24 and abs(z-b)<24 for a,b in ((168,104),(128,316))):return False
+        return all(m.cell(*m.actor_cell(x+dx,z+dz))['behavior'] in (0,21) and
+                   abs(sim.ground_at(m,x+dx,z+dz)-h)<=4*65536 for dx,dz in probes)
+    bad,rescued,defer=0,0,0
+    for z in range(136,265,8):
+        for x in range(56,281,8):
+            if m.cell(*m.actor_cell(x,z))['behavior'] != 21:continue
+            h=sim.ground_at(m,x,z)
+            if good(x,z-32,h):continue
+            bad+=1
+            if any(good(x+dx,z+dz,h) for dx,dz in offsets):rescued+=1
+            else:defer+=1
+    assert bad>0 and rescued>0 and defer>0 and rescued+defer==bad
+    approach=s.split('static void LamakanDesert_ApproachManticore(void) {',1)[1].split('\n}',1)[0]
+    assert approach.index('LamakanDesert_FindAshSighting(')<approach.index('Event_Start();')
+    assert 'LamakanDesert_PlaceAshSighting(ashX, ashZ);' in approach
+    assert 'LamakanDesert_FindAshSighting(Actor_GetById(ACTOR_PARTY_LEADER), &ashX, &ashZ)' in s
+    assert 'MsgDarkLamakanJennaClimb' in s and 'MsgDarkLamakanIsaacSilent' in s
+
+
+def test_nythera_vigil_and_bilibin_continuity():
+    s=(SCENE/'nythera_scene_tables.inc').read_text()
+    meeting=s.split('sNorthroadMoonlightMeetingHouseActors[] = {',1)[1].split('};',1)[0]
+    assert meeting.count('SPRITE_MOONLIGHT_VILLAGER, CONDITION_ALWAYS') == 3
+    triggers=s.split('sNorthroadMoonlightMeetingHouseTriggers[] = {',1)[1].split('};',1)[0]
+    assert 'MSGNO(MsgNytheraVigilOne)' in triggers and 'MSGNO(MsgNytheraVigilTwo)' in triggers
+    b=(SCENE/'bilibin.c').read_text()
+    warning=b.split('static void Bilibin_JezeraWarning(void) {',1)[1].split('\n}',1)[0]
+    for name in ('MsgBilibinJezeraQuestion','MsgBilibinJezeraAnswer','MsgMoonlightBilibinVisitor'):
+        assert name in warning
+    po=(ROOT/'games/tbs/text/en.po').read_text()
+    def msg(name):
+        return re.search(fr'msgctxt "{name}"\nmsgid "\d+"\nmsgstr "(.*?)"',po).group(1)
+    assert 'Few of us can endure' in msg('MsgNytheraStoryNight') and 'it hurts her' in msg('MsgNytheraStoryNight')
+    assert 'My cloak helps, but' in msg('MsgBilibinJezeraAnswer') and 'sunlight still hurts' in msg('MsgBilibinJezeraAnswer')
+    assert 'I followed her here' in msg('MsgMoonlightBilibinVisitor')
+
+
 if __name__ == '__main__':
     test_bilibin_live_approach_and_departure_routes()
     test_cave_live_approach_and_retreat_routes()
@@ -262,4 +413,9 @@ if __name__ == '__main__':
     test_mogall_kegare_live_routes()
     test_altin_early_pair_arrival_geometry()
     test_no_encounter_bearing_town_loses_walking_pp()
-    print('10 live route and progression regressions passed (STATIC; native pending)')
+    test_alderwatch_aja_well_departure()
+    test_imil_sarah_escort_approach_positions()
+    test_xian_ash_west_elevation_bypass()
+    test_lamakan_ash_sighting_safe_offsets()
+    test_nythera_vigil_and_bilibin_continuity()
+    print('15 live route and progression regressions passed (STATIC; native pending)')
