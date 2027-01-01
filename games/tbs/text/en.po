@@ -71443,7 +71443,11 @@ msgstr "Don't. I know who it was.{page_break}I knew when I saw the door.\nI want
 
 msgctxt "MsgWeyardMercuryReunionVow"
 msgid "13802"
-msgstr "I taught him our clan's\nvow. To keep this beacon\ndark.{page_break}He learned it faster\nthan anyone.{end_wait}"
+msgstr ""
+"We learned our clan's\n"
+"vow together. To keep\n"
+"this beacon dark.{page_break}He knew it by heart\n"
+"before I did.{end_wait}"
 
 msgctxt "MsgWeyardKalayAlexIvan"
 msgid "13803"

@@ -45,6 +45,7 @@ He stopped after Mia joined. These are his words, kept as written. Where the aud
 39. Northern Waystation isn’t done. It still has messed up areas. The Inn for example is smaller than it should be. Its bigger in the inside compared to the outside where it looks unfinished too. It’s a place of warmth from the cold but it doesn’t look like it.
 40. Mia runs right through garet in her introduction scene. Eventforge wasn’t used here. Alex isn’t Mia’s apprentice. They’re related and from the same clan. After the scene isaac garet and ivan move out of the way but mia’s long gone. Need immediate fixing.
 41. Mercury lighthouse is being affected by the day night cyle which it shouldn’t be.
+42. After Mia leaves the house in Imil, one of the old people says Alex was her apprentice and that she still leaves a cup out for him. (Told on 1 January.) In the source this line now says they are kin who grew up together. Needs a look in the game.
 
 ## What the audit's short titles leave out
 A line here is closed only when the whole of it is true in the game.
