@@ -174,6 +174,7 @@ static void MercuryLighthouseAerie_FlickerBeacon(void);
 
 #include "common/effect_spawn.h"
 #include "actor_script.h"
+#include "eventforge_walk.h"
 
 const struct SceneEntrance *MercuryLighthouseAerie_GetEntrances(void) {
   return gMercuryLighthouseAerieEntrances;
@@ -1350,18 +1351,38 @@ static void MercuryLighthouseAerie_MiaBeatsMenardi(void) {
 /// old event left it. Sets FLAG_MERCURY_LIGHTHOUSE_AERIE_ALEX_APPEARED and
 /// FLAG_SATUROS_BEATEN_AT_MERCURY.
 static void MercuryLighthouseAerie_MiaRejoinsParty(void) {
+  static const struct EventforgeWalk reunionLeader[] = {
+      { ACTOR_PARTY_LEADER, 1, 1, 0, 312, 208 },
+      { ACTOR_PARTY_LEADER, 1, 0, 0, 312, 216 }
+  };
+  static const struct EventforgeWalk reunionIvan[] = {
+      { ACTOR_IVAN, 1, 1, 0, 312, 192 },
+      { ACTOR_IVAN, 1, 0, 0, 312, 216 }
+  };
+  static const struct EventforgeWalk reunionGaret[] = {
+      { ACTOR_GARET, 1, 1, 0, 280, 208 },
+      { ACTOR_GARET, 1, 1, 0, 312, 208 },
+      { ACTOR_GARET, 1, 0, 0, 312, 216 }
+  };
+  static const struct EventforgeWalk reunionMia[] = {
+      { ACTOR_MIA, 1, 1, 0, 312, 208 },
+      { ACTOR_MIA, 1, 0, 0, 312, 216 }
+  };
+
   Event_Start();
   Actor_Get(ACTOR_LIFT_STATUE)->motionFlags = 0;
-  Import_ActorSetPosition(ACTOR_MIA, PIXELS(232), PIXELS(208));
-  Import_ActorSetPosition(ACTOR_PARTY_LEADER, PIXELS(256), PIXELS(208));
-  Import_ActorSetPosition(ACTOR_GARET, PIXELS(272), PIXELS(216));
-  Import_ActorSetPosition(ACTOR_IVAN, PIXELS(288), PIXELS(216));
-  Actor_FaceDirection(ACTOR_MIA, FACING_EAST, 0);
-  Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_WEST, 0);
-  Actor_FaceDirection(ACTOR_GARET, FACING_WEST, 0);
-  Actor_FaceDirection(ACTOR_IVAN, FACING_WEST, 0);
+  // The scene fades in with everyone on the upper landing. The old
+  // west-to-east shortcut crossed a 30-pixel rise beside the stairs.
+  Import_ActorSetPosition(ACTOR_MIA, PIXELS(264), PIXELS(208));
+  Import_ActorSetPosition(ACTOR_PARTY_LEADER, PIXELS(280), PIXELS(208));
+  Import_ActorSetPosition(ACTOR_GARET, PIXELS(280), PIXELS(192));
+  Import_ActorSetPosition(ACTOR_IVAN, PIXELS(296), PIXELS(192));
+  Actor_FaceActor(ACTOR_MIA, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MIA, 0);
+  Actor_FaceActor(ACTOR_GARET, ACTOR_MIA, 0);
+  Actor_FaceActor(ACTOR_IVAN, ACTOR_MIA, 0);
   FieldCamera_GetActor()->motionFlags = 0;
-  FieldCamera_MoveTo(PIXELS(264), -1, PIXELS(208), 0);
+  FieldCamera_MoveTo(PIXELS(288), -1, PIXELS(208), 0);
   WaitFrames(1);
   MapGrid_CenterOnFollowedPoint();
   WaitFrames(1);
@@ -1382,16 +1403,14 @@ static void MercuryLighthouseAerie_MiaRejoinsParty(void) {
   FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
   GameFlag_Set(FLAG_WEYARD_ALEX_DISCLOSED);
   FieldCamera_MoveTo(PIXELS(312), -1, PIXELS(216), 1);
-  Actor_WalkTo(ACTOR_PARTY_LEADER, 312, 216);
-  Actor_WalkTo(ACTOR_GARET, 312, 216);
-  Actor_WalkTo(ACTOR_IVAN, 312, 216);
-  Actor_WalkTo(ACTOR_MIA, 312, 216);
-  Actor_WaitForMoveById(ACTOR_PARTY_LEADER);
-  Actor_WaitForMoveById(ACTOR_GARET);
-  Actor_SetPosition(ACTOR_GARET, 0, 0);
-  Actor_WaitForMoveById(ACTOR_IVAN);
+  // The leader reaches the stair first; only one companion merges at a time.
+  // Ivan clears the northern lane before Garet and Mia use the landing.
+  EVENTFORGE_WALK(reunionLeader);
+  EVENTFORGE_WALK(reunionIvan);
   Actor_SetPosition(ACTOR_IVAN, 0, 0);
-  Actor_WaitForMoveById(ACTOR_MIA);
+  EVENTFORGE_WALK(reunionGaret);
+  Actor_SetPosition(ACTOR_GARET, 0, 0);
+  EVENTFORGE_WALK(reunionMia);
   Actor_SetPosition(ACTOR_MIA, 0, 0);
   {
     struct MapGridLayerScroll *lift =

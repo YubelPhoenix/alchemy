@@ -1,4 +1,4 @@
-"""Source-bound static route regressions for the three reported Weyard cutscenes.
+"""Source-bound static route regressions for reported and audited Weyard cutscenes.
 
 Read the route tables that actually compile, not a separate duplicate plan.
 A static pass is not native playback, gait, rendered occlusion or approval.
@@ -109,8 +109,69 @@ def test_imil_live_departure_after_party_clears_aisle():
     assert re.search(r'EVENTFORGE_WALK\(clearLeft\);\s*EVENTFORGE_WALK\(clearRight\);\s*EVENTFORGE_WALK\(miaOut\);',s)
 
 
+def test_mercury_aerie_live_reunion():
+    s = (SCENE/'mercury_lighthouse_aerie.c').read_text()
+    s = s.split('static void MercuryLighthouseAerie_MiaRejoinsParty(void) {',1)[1].split('\n}',1)[0]
+    m = core.Map(str(ROOT), 0x3d)
+    assert 'MercuryLighthouseAerie' in m.P.scenes[m.row]
+    p = {L:(280,208),G:(280,192),I:(296,192),MIA:(264,208)}
+    for a,(x,z) in p.items():
+        assert f'Import_ActorSetPosition({a}, PIXELS({x}), PIXELS({z}));' in s
+    p = check_route(m, arrays(s,'reunionLeader')[0], p, clearance=12)
+    assert p[L] == (312,216)
+    for a,name in [(I,'reunionIvan'),(G,'reunionGaret'),(MIA,'reunionMia')]:
+        p = check_route(m, arrays(s,name)[0], p, clearance=12, merge=a)
+        assert p[a] == p[L]
+        del p[a]
+    assert re.search(
+        r'EVENTFORGE_WALK\(reunionLeader\);\s*EVENTFORGE_WALK\(reunionIvan\);\s*'
+        r'Actor_SetPosition\(ACTOR_IVAN, 0, 0\);\s*EVENTFORGE_WALK\(reunionGaret\);\s*'
+        r'Actor_SetPosition\(ACTOR_GARET, 0, 0\);\s*EVENTFORGE_WALK\(reunionMia\);\s*'
+        r'Actor_SetPosition\(ACTOR_MIA, 0, 0\);',s)
+    assert s.index('EVENTFORGE_WALK(reunionMia)') < s.index('GameFlag_Set(FLAG_SATUROS_BEATEN_AT_MERCURY)')
+
+
+def test_mercury_aerie_live_mia_departure():
+    s = (SCENE/'mercury_lighthouse_aerie.c').read_text()
+    anchors = s.split('static void MercuryLighthouseAerie_PlaceForDeparture(s32 miaHere) {',1)[1].split('\n}',1)[0]
+    scene = s.split('static void MercuryLighthouseAerie_MiaYields(void) {',1)[1].split('\n}',1)[0]
+    m = core.Map(str(ROOT),0x3d)
+    p = {L:(328,216),G:(352,224),I:(360,248),MIA:(296,216),'ACTOR_SATUROS':(352,192)}
+    for a,(x,z) in p.items():
+        assert f'Actor_SetPosition({a}, PIXELS({x}), PIXELS({z}));' in anchors
+    route = [(a,1,0,x,z) for a,x,z in re.findall(r'Actor_WalkToAndWait\((ACTOR_\w+), (\d+), (\d+)\);',scene)]
+    assert route and all(a==MIA for a,*_ in route)
+    assert check_route(m,route,p,clearance=12)[MIA] == (272,240)
+
+
+def test_fuchin_pair_arrival_geometry():
+    s = (SCENE/'fuchin_temple.c').read_text()
+    body = s.split('static void FuchinTemple_EarlyPairScene(s32 arriving) {',1)[1].split('\n}',1)[0]
+    m = core.Map(str(ROOT),0x3e)
+    assert 'FuchinTempleGrounds' in m.P.scenes[m.row]
+    assert re.search(r'FUCHIN_TEMPLE_GROUNDS_FROM_WORLD_MAP, CONDITION_ALWAYS, 296, 0, 504,',s)
+    h, w = 'ACTOR_WEYARD_HEART_EARLY','ACTOR_WEYARD_MYSTERY_EARLY'
+    p = {L:(296,504),h:(312,408),w:(328,424),'young man':(296,440),'boy':(272,424),
+         'monk2':(392,392),'monk3':(312,328),'elder':(232,312),'falls monk':(168,360)}
+    for a in (h,w):
+        x,z=p[a]
+        assert f'Actor_SetPosition({a}, PIXELS({x}), PIXELS({z}));' in body
+    # Only the nominal arrival composition: the wandering NPC and interaction
+    # fallback with an arbitrary player position still require native review.
+    steps = re.findall(r'Actor_WalkToAndWait\((ACTOR_\w+), (\d+), (\d+)\);',body)
+    assert len(steps)==12
+    for i,(a,x,z) in enumerate(steps):
+        p=check_route(m,[(a,1,0,x,z)],p,clearance=12)
+        if i==8: # Mystery is hidden before Heart follows.
+            assert f'Actor_ConfigureSpriteColor({w}, SPRITE_COLOR_HIDDEN);' in body
+            del p[w]
+
+
 if __name__ == '__main__':
     test_bilibin_live_approach_and_departure_routes()
     test_cave_live_approach_and_retreat_routes()
     test_imil_live_departure_after_party_clears_aisle()
-    print('3 live Weyard route regressions passed (STATIC; native pending)')
+    test_mercury_aerie_live_reunion()
+    test_mercury_aerie_live_mia_departure()
+    test_fuchin_pair_arrival_geometry()
+    print('6 live Weyard route regressions passed (STATIC; native pending)')

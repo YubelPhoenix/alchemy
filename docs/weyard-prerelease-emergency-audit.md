@@ -108,3 +108,27 @@ No location has been approved for a fresh full prerelease playthrough on
 the strength of the static checks. Native route, narrative, PP-recovery,
 animation, lighting and combat verification remains open. Do not interpret
 a build passing as a whole-Weyard audit pass.
+
+## 1 January 2027 — Mercury Aerie and Fuchin staging audit
+
+- Official build #507 and playthrough checker #73 passed at
+  `5b800d3e521573bf7e98c6ec20b3244e6c120c15`. This is the incoming baseline,
+  not evidence for the changes below.
+- Mercury Aerie reunion: four simultaneous converging routes allowed party
+  overlap; the old Mia route also crossed a 30-pixel ground-height jump.
+  Stage everyone on the upper landing before the fade, preserving the
+  dialogue and final leader position (312,216), and use four sequential
+  Eventforge walks. Ivan, Garet, and Mia are parked only after their
+  respective merge. The actual map row 0x3d passed the swept route, height
+  and 12-pixel actor-clearance checks. No map data or story flags changed.
+- The preceding Mia departure route also passes the actual map and fixed
+  actor clearance checks. Fuchin's first-arrival Heart/Mystery scene passes
+  the same checks at the template NPC positions. Fuchin's wandering NPC,
+  arbitrary-position interaction fallback, pre-reunion Mercury confrontation,
+  the camera/portrait composition and movement runtime still require native
+  review; a static pass is not permission to leave them untested.
+- Six live-source route regressions pass locally against the pinned baseline
+  map files and changed reunion source (Bilibin, cave, Imil, both Mercury
+  routes, Fuchin arrival). These run in the official build. No emulator or
+  complete compiler checkout was available locally. Tracker: no acceptance
+  change; natural progression and author review are still pending.
