@@ -5,7 +5,9 @@ A static pass is not native playback, gait, rendered occlusion or approval.
 """
 import math
 import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -255,7 +257,7 @@ def test_no_encounter_bearing_town_loses_walking_pp():
     walking=(ROOT/'games/tbs/src/overworld/overworld/walking.c').read_text()
     towns=set(re.findall(r'^\s*scene\s+(\w+),\s*[^,]+,\s*[^,]+,\s*2,',scenes,re.M))
     encounter_scenes=set(re.findall(r'^\s*encounter_rule\s+(\w+),',rules,re.M))
-    policy=walking.split('if (gSaveBlock.sceneType == SCENE_TYPE_TOWN &&',1)[1].split('accumulatedDistance = work->walkingDistance + leader->speedLimit;',1)[0]
+    policy=walking.split('if (gSaveBlock.sceneType == SCENE_TYPE_TOWN &&',1)[1].split('townDungeon = (s16)',1)[0]
     pp=set(re.findall(r'&SceneId_(\w+)',policy))
     assert towns & encounter_scenes, 'no encounter-bearing towns parsed'
     assert (towns & encounter_scenes) <= pp, sorted((towns & encounter_scenes)-pp)
@@ -263,6 +265,111 @@ def test_no_encounter_bearing_town_loses_walking_pp():
             'NorthroadNytheraSpillway','NorthroadNytheraReceiver'} <= pp
     assert 'accumulatedDistance >= 96 * Q16_ONE' in walking
     assert 'Party_AddPp(1, 0);' in walking
+
+
+def test_town_coded_dungeon_walking_effects():
+    # Compile the actual walking-policy blocks with small host-engine stubs.
+    # Only linker scene symbols are replaced by distinct enum values.
+    source=(ROOT/'games/tbs/src/overworld/overworld/walking.c').read_text()
+    recovery=source.split('    townDungeon = 0;',1)[1].split('    // Hazardous ground:',1)[0]
+    recovery='    townDungeon = 0;'+recovery
+    avoid=source.split('    // Avoid wears off in the field,',1)[1].split('\n  }\n',1)[0]
+    avoid='    // Avoid wears off in the field,'+avoid
+    names=list(dict.fromkeys(re.findall(r'&SceneId_(\w+)',recovery)))
+    assert 'NorthroadMoonlightVillage' in names and len(names)>1
+    recovery=re.sub(r'\(s32\)&SceneId_(\w+)',r'SceneId_\1',recovery)
+    enums=', '.join('SceneId_'+name for name in names)
+    dungeons=', '.join('SceneId_'+name for name in names if name!='NorthroadMoonlightVillage')
+    harness=r"""
+#include <assert.h>
+#include <string.h>
+typedef short s16;
+typedef int s32;
+enum { Q16_ONE=65536, SCENE_TYPE_TOWN=2, SE_DJINNI_SET=3,
+       ACT_PACKED=16, ABILITY_AVOID=1 };
+enum { SCENE_ENUMS };
+static struct { s32 sceneType, sceneId, avoidDistance; } gSaveBlock;
+static struct { s32 walkingDistance, walkingDistanceScale, psynergy; } field;
+static struct { s32 speedLimit; } actor;
+static int pp, djinn, sound, clear, poison, recovered, hurt;
+static void Party_AddPp(int n, int unused) { assert(!unused); pp+=n; }
+static int DjinnRecovery_TickFar(void) { ++djinn; return recovered; }
+static void Sound_PlaySongFar(int n) { assert(n==SE_DJINNI_SET); ++sound; }
+static void Event_ClearInvalidPackedValues(void) { ++clear; }
+static int Party_ApplyPoisonDamage(void) { ++poison; return hurt; }
+static s32 Iwram_MulQ16(s32 a, s32 b) { return (long)a*b/Q16_ONE; }
+static int walk(int fullEncounterRate, int speed) {
+    typeof(field) *work=&field;
+    typeof(actor) *leader=&actor;
+    s32 townDungeon, accumulatedDistance, stepDistance, amount, partyHurt=0;
+    leader->speedLimit=speed;
+    RECOVERY_BLOCK
+    AVOID_BLOCK
+    return partyHurt;
+}
+static void reset(int type, int scene) {
+    memset(&field,0,sizeof field);
+    gSaveBlock.sceneType=type;
+    gSaveBlock.sceneId=scene;
+    gSaveBlock.avoidDistance=97*Q16_ONE;
+    field.walkingDistanceScale=type==SCENE_TYPE_TOWN ? 0 : 0x199;
+    pp=djinn=sound=clear=poison=0;
+    recovered=1;
+    hurt=1;
+}
+int main(void) {
+    static const int rooms[]={ DUNGEON_ENUMS };
+    unsigned int j;
+    int i;
+    for (j=0;j<sizeof rooms/sizeof rooms[0];++j) {
+        reset(SCENE_TYPE_TOWN,rooms[j]);
+        for (i=0;i<95;++i) assert(!walk(1,Q16_ONE));
+        assert(!pp && !djinn && !sound && !clear && !poison);
+        assert(gSaveBlock.avoidDistance==2*Q16_ONE);
+        assert(walk(1,Q16_ONE)==1);
+        assert(pp==1 && djinn==1 && sound==1 && clear==1 && poison==1);
+        assert(field.walkingDistance==0 && gSaveBlock.avoidDistance==Q16_ONE);
+        assert(!walk(1,Q16_ONE));
+        assert(gSaveBlock.avoidDistance==1 && field.psynergy==(ACT_PACKED|ABILITY_AVOID));
+        /* The expiry handler clears Avoid after handling the request. */
+        gSaveBlock.avoidDistance=0;
+        field.psynergy=0;
+        recovered=hurt=0;
+        for (i=0;i<95;++i) assert(!walk(0,Q16_ONE));
+        assert(pp==2 && djinn==2 && sound==1 && clear==2 && poison==2);
+        assert(!field.psynergy);
+    }
+    reset(SCENE_TYPE_TOWN,SceneId_NorthroadMoonlightVillage);
+    for (i=0;i<96;++i) assert(!walk(0,Q16_ONE));
+    assert(pp==1 && !djinn && !sound && !clear && !poison);
+    assert(gSaveBlock.avoidDistance==97*Q16_ONE && !field.psynergy);
+    reset(SCENE_TYPE_TOWN,999);
+    for (i=0;i<192;++i) assert(!walk(0,Q16_ONE));
+    assert(!pp && !djinn && !sound && !clear && !poison);
+    assert(gSaveBlock.avoidDistance==97*Q16_ONE && !field.psynergy);
+    reset(1,999);
+    gSaveBlock.avoidDistance=0;
+    for (i=0;i<160;++i) assert(!walk(1,Q16_ONE));
+    assert(!pp && !djinn && !poison);
+    assert(walk(1,Q16_ONE)==1);
+    assert(pp==1 && djinn==1 && poison==1 && clear==1 && sound==1);
+    reset(1,999);
+    gSaveBlock.avoidDistance=0;
+    for (i=0;i<321;++i) assert(!walk(0,Q16_ONE));
+    assert(!pp && !djinn && !poison);
+    assert(walk(0,Q16_ONE)==1);
+    assert(pp==1 && djinn==1 && poison==1 && clear==1 && sound==1);
+    return 0;
+}
+"""
+    harness=harness.replace('SCENE_ENUMS',enums).replace('DUNGEON_ENUMS',dungeons)
+    harness=harness.replace('RECOVERY_BLOCK',recovery).replace('AVOID_BLOCK',avoid)
+    with tempfile.TemporaryDirectory() as tmp:
+        path=Path(tmp)
+        (path/'walking.c').write_text(harness)
+        subprocess.run(['cc','-std=gnu89','-Wall','-Wextra','-Werror',
+                        str(path/'walking.c'),'-o',str(path/'walking')],check=True)
+        subprocess.run([str(path/'walking')],check=True)
 
 
 def test_alderwatch_aja_well_departure():
@@ -608,6 +715,7 @@ if __name__ == '__main__':
     test_mogall_kegare_live_routes()
     test_altin_early_pair_arrival_geometry()
     test_no_encounter_bearing_town_loses_walking_pp()
+    test_town_coded_dungeon_walking_effects()
     test_alderwatch_aja_well_departure()
     test_imil_sarah_escort_approach_positions()
     test_xian_ash_west_elevation_bypass()
@@ -617,4 +725,4 @@ if __name__ == '__main__':
     test_suhalla_kegare_live_departures()
     test_suhalla_gate_ash_battle_staging_and_return()
     test_lalivero_aja_gateway_staging()
-    print('19 live route and progression regressions passed (STATIC; native pending)')
+    print('20 live route and progression regressions passed (STATIC; native pending)')

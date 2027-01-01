@@ -325,3 +325,30 @@ build #511 and playthrough checker #77 both completed successfully.
   and static checks cannot establish visual acceptance.
 - No map geometry, storyline, encounter balance, canonical tracker
   acceptance or Nereth content changed.
+
+### Follow-up: shared walking recovery and Avoid duration
+
+- The submitted patched ROM's CRC32 matches the official successful
+  build #513 BPS target (0a74f3e1). The supplied save is preserved unchanged;
+  native replay from its Mia recruitment checkpoint is pending.
+- The 27 explicitly covered town-header scenes include all 19
+  encounter-bearing town-header scenes. The earlier six-tile PP recovery
+  correction only restored PP, leaving Djinn recovery and poison ticks
+  disabled. Avoid also suppressed encounters indefinitely in those
+  dungeons, because its distance timer excluded all town headers.
+- Preserve Nythera village's PP-only behavior and ordinary town behavior.
+  The remaining 26 listed dungeon rooms now use the existing 96-pixel
+  recovery interval for PP, Djinn, invalid packed value cleanup and poison,
+  and decrement Avoid while walking. Ordinary dungeon/world-map recovery
+  and Retreat restrictions are unchanged. This is a shared field-engine
+  correction and applies to the already-complete Nereth dungeon rooms too;
+  it does not modify their maps or story. The 96-pixel interval differs
+  from the ordinary encounter-zone recovery interval.
+- A new host-compiled regression executes the actual source walking-policy
+  blocks with stubbed engine effects and distinct linker scene IDs. It
+  passes all 26 rooms, the village, an ordinary town, and ordinary dungeon
+  ground at both encounter rates, including the six-tile threshold, a
+  second tick, poison result, Djinn recovery sound and Avoid expiration.
+  The encounter-table coverage test also passes. The official suite now
+  contains 20 source-bound regressions. Full target build and native
+  integration verification are distinct from these local host tests.

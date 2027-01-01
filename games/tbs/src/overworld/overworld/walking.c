@@ -226,6 +226,7 @@ void Field_UpdateWalking(s32 layer, s32 x, s32 y, s32 z) {
   s32 amount;
   s32 accumulatedDistance;
   s32 fullEncounterRate;
+  s32 townDungeon;
 
 #if ASHFALL_NAVAL_PILOT
   if (work != NULL && work->mode == ACTOR_SYSTEM_WORLD_MAP &&
@@ -293,8 +294,10 @@ void Field_UpdateWalking(s32 layer, s32 x, s32 y, s32 z) {
       work->encounter = Encounter_RollMapStep(0, encounterSpeed);
     }
 
-    // Nythera uses town headers even in the facility. Count six 16-pixel
-    // tiles in fixed-point pixels for PP alone. Scene entry resets the counter.
+    // These dungeons use town headers to disable Retreat. Count six
+    // 16-pixel tiles for walking recovery and poison; Nythera village
+    // receives PP alone. Scene entry resets the counter.
+    townDungeon = 0;
     if (gSaveBlock.sceneType == SCENE_TYPE_TOWN &&
         ((s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadMoonlightVillage ||
          (s16)gSaveBlock.sceneId == (s32)&SceneId_NorthroadNytheraAccess ||
@@ -324,10 +327,18 @@ void Field_UpdateWalking(s32 layer, s32 x, s32 y, s32 z) {
          (s16)gSaveBlock.sceneId == (s32)&SceneId_BrokenPillar ||
          (s16)gSaveBlock.sceneId == (s32)&SceneId_LavaAltar ||
          (s16)gSaveBlock.sceneId == (s32)&SceneId_WarningGalleries)) {
+      townDungeon = (s16)gSaveBlock.sceneId !=
+                    (s32)&SceneId_NorthroadMoonlightVillage;
       accumulatedDistance = work->walkingDistance + leader->speedLimit;
       if (accumulatedDistance >= 96 * Q16_ONE) {
         accumulatedDistance -= 96 * Q16_ONE;
         Party_AddPp(1, 0);
+        if (townDungeon) {
+          if (DjinnRecovery_TickFar())
+            Sound_PlaySongFar(SE_DJINNI_SET);
+          Event_ClearInvalidPackedValues();
+          partyHurt = Party_ApplyPoisonDamage();
+        }
       }
       work->walkingDistance = accumulatedDistance;
     } else {
@@ -362,9 +373,9 @@ void Field_UpdateWalking(s32 layer, s32 x, s32 y, s32 z) {
         gSaveBlock.hazardSteps = gSaveBlock.hazardLimit / 2;
     }
 
-    // Avoid wears off with distance, outside towns.
+    // Avoid wears off in the field, including town-coded dungeons.
     if (gSaveBlock.avoidDistance != 0 &&
-        gSaveBlock.sceneType != SCENE_TYPE_TOWN) {
+        (gSaveBlock.sceneType != SCENE_TYPE_TOWN || townDungeon)) {
       gSaveBlock.avoidDistance -= leader->speedLimit;
       if (gSaveBlock.avoidDistance <= 0) {
         gSaveBlock.avoidDistance = 1;
