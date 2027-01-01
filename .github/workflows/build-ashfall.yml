@@ -38,6 +38,9 @@ on:
       - 'tools/dark_story/build_ash_jenna_overworld.py'
       - 'assets/ash_jenna/**'
       - 'tools/dark_story/check_story_contract.py'
+      - 'tools/qa/test_weyard_live_routes.py'
+      - 'tools/ashfall_devkit/scene/eventforge.py'
+      - 'tools/ashfall_devkit/scene/test_production_staging.py'
       - '.github/workflows/build-ashfall.yml'
       - 'assets/heart/**'
       - 'assets/rear_battle/**'
@@ -255,6 +258,11 @@ jobs:
         run: |
           python3 -m pip install --break-system-packages Pillow numpy   # the contract reads pictures
           python3 tools/dark_story/check_story_contract.py
+
+      - name: Check Weyard live cutscene routes and Eventforge staging
+        run: |
+          python3 tools/qa/test_weyard_live_routes.py
+          python3 tools/ashfall_devkit/scene/test_production_staging.py
 
       - name: Restore Heart battle artwork without distortion
         run: |

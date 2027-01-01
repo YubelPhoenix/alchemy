@@ -262,14 +262,17 @@ static void BilibinCave_MeetAshJenna(void) {
     Event_SetMessageId(MsgAshBilibinIsaacAfter);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 14);
     {
-      static const struct EventforgeWalk join[] = {
-        {ACTOR_GARET, 1, 0, 0, 99, 447},
+      static const struct EventforgeWalk joinGaret[] = {
+        {ACTOR_GARET, 1, 0, 0, 99, 447}
+      };
+      static const struct EventforgeWalk joinIvan[] = {
         {ACTOR_IVAN, 1, 0, 0, 99, 447}
       };
-      EVENTFORGE_WALK(join);
+      EVENTFORGE_WALK(joinGaret);
+      Actor_SetPosition(ACTOR_GARET, 0, 0);
+      EVENTFORGE_WALK(joinIvan);
+      Actor_SetPosition(ACTOR_IVAN, 0, 0);
     }
-    Actor_SetPosition(ACTOR_GARET, 0, 0);
-    Actor_SetPosition(ACTOR_IVAN, 0, 0);
     GameFlag_Set(FLAG_WEYARD_ASH_EARLY);
     GameFlag_Set(FLAG_ASH_JENNA_BILIBIN_WON);
     Event_End();

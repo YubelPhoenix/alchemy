@@ -65,3 +65,19 @@ Give every new plan `"movement": "routed"`. Its scene file includes `eventforge_
 `eventforge.py flight-continuity --rom ROM --route R635_OR_LATER_COMBAT_SUMMARY --host MGBA_HOST --work EXTERNAL_WORK --output EXTERNAL_JSON --first FRAME --last FRAME [--grey]`
 
 This specialized read-only reviewer supplements ordinary field actor checks for the custom affine film renderer. The route must identify the exact ROM and contain the ordinary-controller Psynergy/Attack replay. It matches actual OAM against the published double buffer, identifies the exact authored camera frame from a ground scanline, and matches each visible candidate house's cells and affine scale against its stable world-space item ID across possible LODs. All camera frames must be present in order, and ambiguous identity, omitted/duplicated geometry or unexpectedly uniform frames are review findings. Only a native uniform framebuffer at the authored full-fade endpoint (including 31/32 black fade quantization) can explain an omitted cell. The receipt includes consecutive framebuffer hashes and RGB-change measurements using Visualforge's pixel metric; large RGB changes are inspection leads, not automatic artistic failures. Exit 0 means the sampled shot passed this scoped diagnostic; 1 means review findings; 2 means missing/ambiguous evidence. This does not prove actual opaque PPU visibility, hardware timing, narrative pacing, sound or overall artistic quality. Do not apply it to unrelated renderers. Preserve the exact source/assets and native build receipt with any evidence.
+
+### Emergency Weyard production staging admission
+
+Use `eventforge.py check PLAN --require-production-staging` (and the same
+option with `c`) for every new or reworked moving cutscene. The strict mode
+requires the actual scene/map binding, routed movement, an anchor for every
+declared actor, an explicit 8–32 pixel actor clearance, and the full staging
+check rather than endpoints alone. The staging model now checks both flag
+branches as well as choices; opaque event calls cannot silently establish a
+position. Include nearby stationary characters in the applicable cast.
+The official build also runs source-bound static regressions for the Bilibin
+town, Bilibin Cave and Imil departure routes, including clearance from map walls
+and other actors. This is a scoped early warning. An ordinary compiled event
+without a plan still needs an explicit source-bound or native review; no static
+check is a substitute for full native footage of approach, dialogue, departure,
+and the after-battle path. Do not advance native acceptance on compilation.

@@ -1381,20 +1381,24 @@ static void Imil_MeetMiaAtOldCouplesHouse(void) {
   Actor_Stop(ACTOR_IVAN);
   // Clear the aisle before Mia crosses Garet's old position.
   {
-    static const struct EventforgeWalk aside[] = {
+    static const struct EventforgeWalk clearLeft[] = {
       {ACTOR_PARTY_LEADER, 2, 0, 0, 132, 206},
-      {ACTOR_GARET, 2, 0, 0, 127, 222},
       {ACTOR_IVAN, 2, 0, 0, 114, 238}
     };
-    EVENTFORGE_WALK(aside);
+    static const struct EventforgeWalk clearRight[] = {
+      {ACTOR_GARET, 2, 0, 0, 127, 222}
+    };
+    static const struct EventforgeWalk miaOut[] = {
+      {ACTOR_MIA, 3, 1, 0, 165, 207},
+      {ACTOR_MIA, 3, 1, 0, 147, 252},
+      {ACTOR_MIA, 3, 0, 0, 150, 268}
+    };
+    EVENTFORGE_WALK(clearLeft);
+    EVENTFORGE_WALK(clearRight);
+    EVENTFORGE_WALK(miaOut);
+    Actor_SetPosition(ACTOR_MIA, 0, 0);
+    Actor_RefreshSelectorById(ACTOR_MIA);
   }
-  Actor_SetSpeed(ACTOR_MIA, PIXELS(3), PIXELS(3) / 2);
-  Actor_GetById(ACTOR_MIA)->timer = 0;
-  Actor_SetScript(ACTOR_MIA, gImil_MiaRunOutScript);
-  while (Actor_GetById(ACTOR_MIA)->timer == 0) {
-    WaitFrames(1);
-  }
-  Actor_RefreshSelectorById(ACTOR_MIA);
   Event_WaitFrames(38);
   // The old woman explains Alex before the party follows Mia.
   Actor_FaceActor(ACTOR_OLD_WOMAN, ACTOR_PARTY_LEADER, 10);
@@ -1404,7 +1408,7 @@ static void Imil_MeetMiaAtOldCouplesHouse(void) {
   Actor_SetSpeed(ACTOR_GARET, PIXELS(4) / 5, PIXELS(2) / 5);
   Actor_SetSpeed(ACTOR_IVAN, PIXELS(4) / 5, PIXELS(2) / 5);
   table = gImil_FollowMiaOutScript;
-  Actor_SetScript(ACTOR_GARET, table);
+  Actor_RunScriptAndWait(ACTOR_GARET, table);
   Actor_RunScriptAndWait(ACTOR_IVAN, table);
   Event_WaitFrames(20);
   work = gFieldWork;

@@ -332,8 +332,10 @@ static void Bilibin_EarlyAshJennaScene(s32 arriving) {
   if (arriving) {
     static const struct EventforgeWalk approach[] = {
       { ACTOR_WEYARD_ASH_EARLY, 1, 0, 0, 240, 448 },
-      { ACTOR_GARET, 1, 0, 0, 219, 474 },
-      { ACTOR_IVAN, 1, 0, 0, 261, 474 }
+      { ACTOR_GARET, 1, 1, 0, 228, 476 },
+      { ACTOR_GARET, 1, 0, 0, 216, 466 },
+      { ACTOR_IVAN, 1, 1, 0, 252, 476 },
+      { ACTOR_IVAN, 1, 0, 0, 264, 466 }
     };
     Actor_SetPosition(ACTOR_WEYARD_ASH_EARLY, PIXELS(240), PIXELS(400));
     Actor_SetPosition(ACTOR_GARET, PIXELS(232), PIXELS(491));
@@ -368,12 +370,16 @@ static void Bilibin_EarlyAshJennaScene(s32 arriving) {
     static const struct EventforgeWalk leave[] = {
       { ACTOR_WEYARD_ASH_EARLY, 1, 0, 0, 240, 384 }
     };
-    static const struct EventforgeWalk rejoin[] = {
-      { ACTOR_GARET, 1, 0, 0, 240, 472 }, { ACTOR_IVAN, 1, 0, 0, 240, 472 }
+    static const struct EventforgeWalk rejoinGaret[] = {
+      { ACTOR_GARET, 1, 0, 0, 240, 472 }
+    };
+    static const struct EventforgeWalk rejoinIvan[] = {
+      { ACTOR_IVAN, 1, 0, 0, 240, 472 }
     };
     EVENTFORGE_WALK(leave);
-    EVENTFORGE_WALK(rejoin);
+    EVENTFORGE_WALK(rejoinGaret);
     Actor_SetPosition(ACTOR_GARET, 0, 0);
+    EVENTFORGE_WALK(rejoinIvan);
     Actor_SetPosition(ACTOR_IVAN, 0, 0);
   }
   Actor_SetPosition(ACTOR_WEYARD_ASH_EARLY, PIXELS(-64), PIXELS(-64));

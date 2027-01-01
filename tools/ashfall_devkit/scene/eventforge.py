@@ -215,8 +215,8 @@ def walk_groups(ev):
         for b in beats:
             if 'together' in b:
                 yield b['together']
-            for k in ('yes', 'no'):
-                yield from run(b.get(k, [])) if 'ask' in b else ()
+            for k in ('yes', 'no') if 'ask' in b else ('then', 'else') if 'when' in b else ():
+                yield from run(b.get(k, []))
     return run(ev.get('beats', []))
 
 
@@ -378,8 +378,8 @@ def review_staging(ev, walkable=None):
                         unknown.append(f'{label}: missing speaker anchor or reviewed safe rectangle for {actor}')
                     elif not (r[0] <= p[0] < r[2] and r[1] <= p[1] < r[3]):
                         problems.append(f'{label}: speaker {actor} outside declared safe rectangle at {p}')
-                if 'ask' in b:
-                    for answer in ('yes','no'):
+                if 'ask' in b or 'when' in b:
+                    for answer in ('yes','no') if 'ask' in b else ('then','else'):
                         next_states.extend(run(b.get(answer,[]),[dict(pos)],label+'.'+answer+'.'))
                     continue
                 if 'walk' in b or 'together' in b:
@@ -405,6 +405,44 @@ def review_staging(ev, walkable=None):
     npaths=len(run(ev['beats'],[initial]))
     return dict(problems=sorted(set(problems)),unknown=sorted(set(unknown)),paths=npaths,
                 evidence='STATIC authored route/anchor/rectangle checks; native visual and movement review required')
+
+
+def production_staging_problems(ev):
+    """Fail-closed authoring admission for new or reworked moving cutscenes.
+
+    Existing receipts remain historical; this contract cannot certify native
+    playback or detect an undeclared character outside the authored cast.
+    """
+    problems = []
+    if not ev.get('scene') or not ev.get('map'):
+        problems.append('production staging requires scene and map binding')
+    def all_beats(beats):
+        for b in beats:
+            if not isinstance(b, dict):
+                continue
+            yield b
+            for k in ('yes', 'no', 'then', 'else', 'together'):
+                if isinstance(b.get(k), list):
+                    yield from all_beats(b[k])
+    beats = list(all_beats(ev.get('beats', [])))
+    if not any('walk' in b or 'together' in b for b in beats):
+        return problems
+    if not routed(ev):
+        problems.append('production movement requires routed walks')
+    cfg = ev.get('staging')
+    if not isinstance(cfg, dict):
+        return problems + ['production movement requires full-path staging']
+    positions = cfg.get('positions')
+    if not isinstance(positions, dict):
+        return problems + ['production movement requires actor anchors']
+    for a in sorted(set(ev.get('actors', [])) | {'ACTOR_PARTY_LEADER'}):
+        if a not in positions:
+            problems.append('production staging missing actor anchor: ' + a)
+    if type(cfg.get('clearance_px')) is not int or not 8 <= cfg['clearance_px'] <= 32:
+        problems.append('production staging requires explicit 8..32px actor clearance')
+    if any('call' in b for b in beats):
+        problems.append('production staging cannot prove positions across opaque calls; audit the called event separately')
+    return problems
 
 
 WINDOWS = {'auto': '', 'above': 'SPEAKER_WINDOW_ABOVE', 'below': 'SPEAKER_WINDOW_BELOW',
@@ -685,6 +723,7 @@ def main(argv=None):
     p.add_argument('--write', action='store_true', help='story: write src/field/story_<plan>.inc')
     p.add_argument('--scene',help='Explicit native SceneId binding for historical or production plans')
     p.add_argument('--require-scene-binding',action='store_true',help='Require a native scene and map for production staging')
+    p.add_argument('--require-production-staging',action='store_true',help='Require routed movement, all actor anchors and full path clearance for production cutscenes')
     args = p.parse_args(argv)
     ev = json.loads(Path(args.event).read_text())
     if args.scene:
@@ -693,6 +732,10 @@ def main(argv=None):
         ev['scene']=args.scene
     if args.require_scene_binding and not (ev.get('scene') and ev.get('map')):
         print('PROBLEM: production staging requires scene and map binding');return 1
+    if args.require_production_staging:
+        problems = production_staging_problems(ev)
+        if problems:
+            print('\n'.join('PROBLEM: ' + x for x in problems)); return 1
     walk = map_walkable(ev['map']) if ev.get('map') else None
     problems = check(ev, walkable=walk)
     if args.cmd == 'story':
