@@ -402,6 +402,7 @@ gScenes:
 	scene ShoreDay, 0x6fe, 0x37, 2, 0xa4
 	scene KalayDay, 0x6fe, 0x20, 2, 0x5f
 	scene CliffDawn, 0x6fe, 0x11, 2, 0x15f
+	scene AlderwatchRidgeHome, 0x424, 0x48, 2, 0xcb
 @ Ashfall: one past the last row. A save that names a row at or past it (a
 @ room a later build has removed) resumes at its restart point instead
 @ (menu/file_screen.c), as a save made mid-transition does.

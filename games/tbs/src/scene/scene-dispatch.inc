@@ -21,6 +21,7 @@ const struct SceneEntrance *Scene_GetEntrances(void) {
     if (ALDERWATCH_SCENE_IS(AlderwatchWeaponShop)) return sAlderwatchWeaponShopEntrances;
     if (ALDERWATCH_SCENE_IS(AlderwatchEastHome)) return sAlderwatchEastHomeEntrances;
     if (ALDERWATCH_SCENE_IS(AlderwatchSouthHome)) return sAlderwatchSouthHomeEntrances;
+    if (ALDERWATCH_SCENE_IS(AlderwatchRidgeHome)) return sAlderwatchRidgeHomeEntrances;
     return sAlderwatchFallbackEntrance;
 }
 const u32 *Scene_GetExits(void) {
@@ -32,6 +33,7 @@ const u32 *Scene_GetExits(void) {
     if (ALDERWATCH_SCENE_IS(AlderwatchWeaponShop)) return sAlderwatchWeaponShopExits;
     if (ALDERWATCH_SCENE_IS(AlderwatchEastHome)) return sAlderwatchEastHomeExits;
     if (ALDERWATCH_SCENE_IS(AlderwatchSouthHome)) return sAlderwatchSouthHomeExits;
+    if (ALDERWATCH_SCENE_IS(AlderwatchRidgeHome)) return sAlderwatchRidgeHomeExits;
     return sAlderwatchFallbackExits;
 }
 /* Empty fallback tables use their native, type-specific terminators. */
@@ -54,6 +56,7 @@ const struct ActorTemplate *Scene_GetActorTemplates(void) {
     if (ALDERWATCH_SCENE_IS(AlderwatchWeaponShop)) return sAlderwatchWeaponShopActors;
     if (ALDERWATCH_SCENE_IS(AlderwatchEastHome)) return sAlderwatchEastHomeActors;
     if (ALDERWATCH_SCENE_IS(AlderwatchSouthHome)) return sAlderwatchSouthHomeActors;
+    if (ALDERWATCH_SCENE_IS(AlderwatchRidgeHome)) return sAlderwatchNoActors;
     return sAlderwatchNoActors;
 }
 const struct Trigger *Scene_GetTriggers(void) {
@@ -65,6 +68,7 @@ const struct Trigger *Scene_GetTriggers(void) {
     if (ALDERWATCH_SCENE_IS(AlderwatchWeaponShop)) return sAlderwatchWeaponShopTriggers;
     if (ALDERWATCH_SCENE_IS(AlderwatchEastHome)) return sAlderwatchEastHomeTriggers;
     if (ALDERWATCH_SCENE_IS(AlderwatchSouthHome)) return sAlderwatchSouthHomeTriggers;
+    if (ALDERWATCH_SCENE_IS(AlderwatchRidgeHome)) return sAlderwatchRidgeHomeTriggers;
     return sAlderwatchNoTriggers;
 }
 const struct SceneExitRegion *Scene_GetExitRegions(void) { return NULL; }

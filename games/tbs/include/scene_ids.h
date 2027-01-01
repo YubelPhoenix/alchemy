@@ -585,6 +585,7 @@ extern char SceneId_AlderwatchWestHome;
 extern char SceneId_AlderwatchWeaponShop;
 extern char SceneId_AlderwatchEastHome;
 extern char SceneId_AlderwatchSouthHome;
+extern char SceneId_AlderwatchRidgeHome;
 extern char SceneId_KalaySurveyCavern;
 extern char SceneId_SurveyCavernEntrance;
 extern char SceneId_SurveyCavernFlooded;

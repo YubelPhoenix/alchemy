@@ -142,6 +142,23 @@ static struct Trigger sAlderwatchSouthHomeTriggers[] = {
 { TRIGGERS_END },
 };
 
+/* The upper ridge cottage has the same furnished floor plan as the south
+ * cottage, but a distinct saved scene and return doorway. No duplicate NPC. */
+enum { ALDERWATCH_RIDGE_HOME_DOOR = 11, ALDERWATCH_RIDGE_HOME_RETURN = 11 };
+static struct SceneEntrance sAlderwatchRidgeHomeEntrances[] = {
+{ 1, CONDITION_ALWAYS, 192, 0, 200, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
+{ SCENE_TABLE_END },
+};
+static u32 sAlderwatchRidgeHomeExits[] = {
+SCENE_EXITS(AlderwatchRidgeHome),
+SCENE_EXIT(1, Alderwatch, ALDERWATCH_RIDGE_HOME_RETURN),
+SCENE_EXITS_END,
+};
+static struct Trigger sAlderwatchRidgeHomeTriggers[] = {
+{ TRIGGER_EXIT, 1, CONDITION_ALWAYS, 1 },
+{ TRIGGERS_END },
+};
+
 /* Exterior: these table fragments require native door and Aja handlers. */
 static struct SceneEntrance sAlderwatchEntrances[] = {
 { ALDERWATCH_FROM_WORLD_MAP, CONDITION_ALWAYS, 184, 0, 648, FACING_NORTH, 0, -1, -1, -1, -1, 0 },
@@ -155,6 +172,7 @@ static struct SceneEntrance sAlderwatchEntrances[] = {
 { ALDERWATCH_WEAPON_SHOP_RETURN, CONDITION_ALWAYS, 472, 0, 568, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { ALDERWATCH_EAST_HOME_RETURN, CONDITION_ALWAYS, 504, 32, 424, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { ALDERWATCH_SOUTH_HOME_RETURN, CONDITION_ALWAYS, 424, 32, 376, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
+{ ALDERWATCH_RIDGE_HOME_RETURN, CONDITION_ALWAYS, 312, 64, 248, FACING_SOUTH, 0, -1, -1, -1, -1, 0 },
 { SCENE_TABLE_END },
 };
 static u32 sAlderwatchExits[] = {
@@ -168,6 +186,7 @@ SCENE_EXIT(ALDERWATCH_WEST_HOME_DOOR, AlderwatchWestHome, 1),
 SCENE_EXIT(ALDERWATCH_WEAPON_SHOP_DOOR, AlderwatchWeaponShop, 1),
 SCENE_EXIT(ALDERWATCH_EAST_HOME_DOOR, AlderwatchEastHome, 1),
 SCENE_EXIT(ALDERWATCH_SOUTH_HOME_DOOR, AlderwatchSouthHome, 1),
+SCENE_EXIT(ALDERWATCH_RIDGE_HOME_DOOR, AlderwatchRidgeHome, 1),
 SCENE_EXITS_END,
 };
 static struct Trigger sAlderwatchTriggers[] = {
@@ -182,6 +201,7 @@ static struct Trigger sAlderwatchTriggers[] = {
 { TRIGGER_EXIT, ALDERWATCH_WEAPON_SHOP_DOOR, CONDITION_ALWAYS, ALDERWATCH_WEAPON_SHOP_DOOR },
 { TRIGGER_EXIT, ALDERWATCH_EAST_HOME_DOOR, CONDITION_ALWAYS, ALDERWATCH_EAST_HOME_DOOR },
 { TRIGGER_EXIT, ALDERWATCH_SOUTH_HOME_DOOR, CONDITION_ALWAYS, ALDERWATCH_SOUTH_HOME_DOOR },
+{ TRIGGER_EXIT, ALDERWATCH_RIDGE_HOME_DOOR, CONDITION_ALWAYS, ALDERWATCH_RIDGE_HOME_DOOR },
     { TRIGGER_TALK, 8, IF_FLAG_SET(FLAG_SHOAL_SIGN_CARRIED), EVENT(Alderwatch_BringSign) },
     { TRIGGER_TALK, 8, IF_FLAG_SET(FLAG_ALDERWATCH_SIGN_HUNG), EVENT(Alderwatch_TalkSignWatch) },
     { TRIGGER_TALK, 19, CONDITION_ALWAYS, MSGNO(MsgAlderSignLook) },
