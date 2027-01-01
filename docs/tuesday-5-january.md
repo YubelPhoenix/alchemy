@@ -71,8 +71,8 @@ The same list, for that stretch:
 ## Vault
 - [ ] Sarah's lines make sense from first to last (3)
 - [ ] Isaac faces Sarah after the fight (4)
-- [ ] The thieves' lines (5)
-- [ ] The house where the thieves are (LogRoomsA): people on the same spot, boxes over speakers, and control that did not come back after four minutes. **Could stop the game, so do this first**
+- [ ] The thieves' lines, before and after the fight. **The author named these again on 1 January** (5)
+- [ ] The inn where the thieves are fought (LogRoomsA): the author won and played on normally, so it does not freeze. Still check people on the same spot and boxes over speakers
 
 ## Alderwatch
 - [ ] Blocked floor and false heights (6, 13)
@@ -157,8 +157,8 @@ For each place: play every added scene, read every line, walk every floor, and c
 
 # Part 5: Tuesday's order
 1. Read GPT's work. Build it and run every check. Take out anything against the rules.
-2. The Vault house that did not give control back.
-3. The rest of Part 3, in story order.
+2. Part 3, in story order.
+3. Play again every scene that was changed in step 2.
 4. Mercury Lighthouse to Altin from Part 4.
 5. Push to main. Send Raven Part 1 with the boxes that are true, and pictures.
 6. Lamakan and on, as far as the usage goes.
