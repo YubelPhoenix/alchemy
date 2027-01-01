@@ -19,16 +19,24 @@ Feature freeze. No new scenes, places, enemies or story. Only repairs.
 - Not used by the story any more, so do not spend time on them: Imil entrances 20 to 22, Aerie entrances 20 to 22.
 - Nobody has played the whole route from Vale to Mercury since the repairs. Nothing on the list is accepted until the author says so.
 
-## Four-day plan, Friday 1 to Monday 4 January
-The feature freeze still holds. One push a day at most, each with a short report. Finish a day's work before starting the next. If a day runs over, drop the later jobs and do not rush the earlier ones.
+## The work queue, until Tuesday 5 January
+There is no daily limit. Work down the blocks in order and go straight on to the next. Push after each finished block, with a short report. The feature freeze still holds: more time means deeper checking, not more content.
 
-**Friday: Nythera and the Waystation.** Jobs 1 to 4 below. Before and after pictures of every map that changes.
+**Several threads at once.** Give each thread one lane and its own branch from `claude/r664`. Merge one lane at a time and run every check after each merge. Only one thread at a time may change `messages`, `effective_catalogue.json` or the event table.
+- Lane A, maps: blocks 1 and 6
+- Lane B, lines: blocks 2, 3 and 7
+- Lane C, events: blocks 3, 4 and 8
+- Lane D, game data: blocks 5 and 9
 
-**Saturday: every line from Vale to Mercury Lighthouse.** Job 5, then the same reading for the other places on that road: Vale, Sol Sanctum, Vault, Alderwatch, Nythera, Goma, Bilibin, the Barricade, Kolima, Tret, Bilibin Cave, Imil and the lighthouse.
+**First, for every thread: try to get the game running.** Build it, build the emulator host from the devkit, and play one scene from `scenes.json`. If that works, do jobs 6 to 10 too, and check every change in the game. If it does not, write down the exact error in `docs/weyard-run-the-game.md`, with what was tried.
+
+**Block 1: Nythera and the Waystation.** Jobs 1 to 4 below. Before and after pictures of every map that changes.
+
+**Block 2: every line from Vale to Mercury Lighthouse.** Job 5, then the same reading for the other places on that road: Vale, Sol Sanctum, Vault, Alderwatch, Nythera, Goma, Bilibin, the Barricade, Kolima, Tret, Bilibin Cave, Imil and the lighthouse.
 - Look for: more than three lines on a page, sayings and riddles, chopped two-word sentences, odd gaps, a name used before the person is met, and someone knowing what they could not know.
 - Change wording only. Write the old and new line side by side in `docs/weyard-lines-vale-to-mercury.md` so the author can read them.
 
-**Sunday: every line and event from Mercury Lighthouse to Venus Lighthouse.** Places are in job 9.
+**Block 3: every line and event from Mercury Lighthouse to Venus Lighthouse.** Places are in job 9.
 - Read the lines the same way, in `docs/weyard-lines-mercury-to-venus.md`.
 - For each event added for Ashfall, write one row in `docs/weyard-event-table.md`: place, what starts it, the flags it needs, the flags it sets, who is on screen, where each one stands, and who speaks.
 - From that table, look for these faults, which are what the author kept finding:
@@ -42,14 +50,42 @@ The feature freeze still holds. One push a day at most, each with a short report
   - night colours inside a cave, house or lighthouse, or daylight in a night scene
 - Fix what is certain from the source. List what needs a look in the game.
 
-**Monday: get the next round of playing ready.**
+**Block 4: get the next round of playing ready.**
 - Write a scene spec for every event in the table, in the style of `tools/ashfall_devkit/watch/scenes.json`, with `"fresh": true` and the right entrance, party and flags. Put them in `tools/ashfall_devkit/watch/scenes_weyard_todo.json`, not in `scenes.json`, until each one has been seen to play. This saves the most time on Tuesday.
-- Check every shop, inn, chest and door from Vale to Lalivero against the original game: right goods, right prices, right exit, nothing that cannot be reached.
-- Compare Garet and Ivan's damage with the original's numbers from level 1 to 15 (#33 and #34) and write the table down.
 - List all source that the story no longer uses, such as Imil entrances 20 to 22 and Aerie entrances 20 to 22. Do not delete it.
 - Update the status list in `docs/weyard-prerelease-emergency-audit.md` with three words only: **seen in the game**, **changed, not seen**, **open**.
 
-**If there is time left:** the same line reading for Nereth. Wording only, and nothing for Heart, ??? or the Wraith without asking the author.
+**Block 5: game data.**
+- Check every shop, inn, chest and door from Vale to Lalivero against the original game: right goods, right prices, right exit, nothing that cannot be reached.
+- Compare Garet and Ivan's damage with the original's numbers from level 1 to 15 (#33 and #34) and write the table down.
+- Every fight added in Weyard: enemy level, HP, damage and reward next to the original fights around it. List the ones that stand out. Do not change numbers without a reason written beside them.
+- Every boss added in Weyard: does it use all its moves, and can one person be left alone against four?
+- Djinn, summons and key items: nothing can be missed for good because of an Ashfall event, and nothing can be taken twice.
+
+**Block 6: every Weyard map that Ashfall changed or added.**
+- Draw each one with `tools/ashfall_devkit/watch/mappicture.py` and put it next to the original map.
+- Look for: square shores and roads, cut treetops, seams, water under walls, doors that lead nowhere, floor that cannot be walked, walls that can, and things drawn above people that should be below.
+- Keep the pictures and findings in `docs/weyard-map-review.md`. Fix only what is clearly wrong.
+
+**Block 7: who knows what, in story order.**
+- One list from Vale to the Nereth gate: when each person is met, when each secret comes out, and who was there.
+- Check every line against it. Jezera, Kegare, Heart, Aja, Ash Jenna, Sarah and Alex matter most.
+- Check that townspeople's lines change after the big events, and that nobody speaks of something that has not happened.
+- Garet, Ivan and Mia should have about equal lines. Count them. Report a gap, do not fill it with new scenes.
+
+**Block 8: break the order.**
+- For each Ashfall event, work out what happens if the player leaves halfway, comes back later, loses the fight, saves and loads in the middle, or does the next place first.
+- Look for a flag that is set but never read, read but never set, or used for two different things.
+- Check that a save from before today still works: no flag, item or map number may have moved.
+
+**Block 9: tests, so that this does not happen again.**
+- Write a test for every fault type in block 3 that can be found from the source, and run it on all of Weyard and Nereth.
+- Each test must be shown to fail on a real old fault before it counts.
+- Go through the old failing tests. Sort them into real faults, out-of-date tests and tests nobody needs. Fix the real faults. Do not delete a test to make the list shorter.
+
+**Block 10: read the lines in Nereth** the same way as Weyard. Wording only, and nothing for Heart, ??? or the Wraith without asking the author.
+
+**When the queue is done, start at block 2 again as a second reader** and look for what the first reading missed. Do not invent new work.
 
 **Do not:** add scenes, places, enemies, items or music, redraw maps that are not on the list, rebalance Nereth, make a release, or call anything finished that was not seen in the game.
 
