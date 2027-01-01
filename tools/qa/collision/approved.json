@@ -1095,18 +1095,16 @@
   "reviewed": []
  },
  "NorthroadMoonlightVillage": {
-  "map_sha256": "e93f718b67deda13a3bf83b72df7d385f3c00aa4357bc13780621ea9fc4221ee",
-  "reason": "Walking unchanged; only the pool's shoreline pictures changed (1 January 2027). Same cells the author confirmed on 31 December.",
+  "map_sha256": "2b02704d008f36fd3de0151c65be27a15c80236d688d3529148d31a9fb9354bb",
+  "reason": "Carry forward the author\u2019s exact 27 reviewed tree/root/canopy and bridge rail cells from 2026-12-31. Two additional false walls at (16,28), (18,29) introduced by shoreline art have been opened; isolated current-source terrain scan restores the exact 27. Full approval command and native traversal remain pending.",
   "reviewed": [
    "phantom 14,24",
    "phantom 15,13",
    "phantom 16,21",
    "phantom 16,22",
-   "phantom 16,28",
    "phantom 17,43",
    "phantom 18,12",
    "phantom 18,14",
-   "phantom 18,29",
    "phantom 18,33",
    "phantom 18,35",
    "phantom 18,51",

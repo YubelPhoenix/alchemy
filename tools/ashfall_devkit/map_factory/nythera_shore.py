@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Nythera's pool and river, their square corners rounded (1 January 2027): grass comes out over the corners with a dark lip. Only pictures on the middle layer change; walking and heights stay.
+"""Nythera's pool and river, their square corners rounded (1 January 2027): grass comes out over the corners with a dark lip. Only pictures on the middle layer change, except two newly visible flat shore cells must also be walkable. Heights stay.
     nythera_shore.py [--write]      works on the map as it stands"""
 import sys; from pathlib import Path
 import numpy as np; from PIL import Image; from scipy.ndimage import binary_dilation, gaussian_filter
@@ -40,5 +40,13 @@ if '--write' in sys.argv:
             m = tuple(int(v) for v in m.ravel())
             if m not in at: at[m] = len(table); table.append(m)
             zz, xx = z+N.AT[1][1], x+N.AT[1][0]; c = grid[zz][xx].split(':'); v = int(c[0], 16); grid[zz][xx] = ':'.join([f'{v & ~4095 | at[m]:04x}', *c[1:]])
+    # These two former water cells are now visibly dry, flat shore. Keep
+    # the other collision and the author's 27 reviewed tree/rail cells intact.
+    for x, z in ((16, 28), (18, 29)):
+        c = grid[z][x].split(':')
+        if int(c[1], 16) not in (0, 255) or int(c[2], 16) != 3:
+            raise ValueError(f'Unexpected shoreline behavior/height at {(x,z)}')
+        c[1] = '0'
+        grid[z][x] = ':'.join(c)
     (F/'map.txt').write_text('\n'.join([rows[0], *(' '.join(r) for r in grid)])); head = (F/'metatiles.tsv').read_text().split('\n')[0]; (F/'metatiles.tsv').write_text(head+'\n'+''.join('\t'.join(f'0x{e:x}' for e in m)+'\n' for m in table))
     for c, q in zip('ab', sheets): o = Image.open(F/f'tiles_{c}.png').getpalette(); i = Image.fromarray(q, 'P'); i.putpalette(o); i.save(F/f'tiles_{c}.png')

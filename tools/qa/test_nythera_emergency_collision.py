@@ -35,6 +35,14 @@ def test_nythera_collision():
             assert not r["unreached_events"], r
     ext = core.Map(str(ROOT), "Field_FabMoonlightVillage")
     assert not hidden.scan(ext.d), "exterior actor layer regression"
+    # Rounded shoreline makes these two former water cells dry, flat
+    # ground. They are not part of the 27 author-approved tree/rail cells.
+    shoreline = ((16,28), (18,29))
+    for x,z in shoreline:
+        assert ext.cell(x,z)["behavior"] == 0, ("new dry shoreline blocks walking", x,z)
+    ext_report = next(r for r in results if r["scene"] == "NorthroadMoonlightVillage")
+    assert not set(shoreline) & {tuple(q["cell"]) for q in ext_report["phantom"]}
+
     src = (ROOT / "games/tbs/src/scene/nythera_scene_tables.inc").read_text()
     for r in results:
         if "Moonlight" not in r["scene"]: continue

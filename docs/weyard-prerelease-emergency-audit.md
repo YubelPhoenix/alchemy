@@ -352,3 +352,15 @@ build #511 and playthrough checker #77 both completed successfully.
   The encounter-table coverage test also passes. The official suite now
   contains 20 source-bound regressions. Full target build and native
   integration verification are distinct from these local host tests.
+
+### Nythera source-only candidate — 1 January 2027
+
+- #14 exterior stray foreground: **open**
+- #16 meeting-house appearance: **changed, not seen**
+- #18 incomplete/incorrectly layered trees: **open**
+- #19 collision: **changed, not seen** (two newly introduced shore false walls removed; earlier inn traversal still pending)
+- #39 Northern Waystation: **open**
+
+See [candidate evidence](qa/nythera-shore-and-meeting-candidate.md) and
+[native runtime blocker](weyard-run-the-game.md). No accepted or native-verified
+status is implied by source renders or the isolated terrain check.
