@@ -5,6 +5,8 @@ His point: the checking tools were used on Nereth and not on Weyard. That was tr
 
 **Read `docs/author-notes-vale-to-mia.md` first.** It is the author's own notes, in his words, and it decides over the audit's short titles. Check every item there against the source now, and write next to each one which part is done and which part is missing.
 
+The full checklist for every area is `docs/tuesday-5-january.md`. Fill in **open**, **changed** or **seen** there as you go.
+
 Feature freeze. No new scenes, places, enemies or story. Only repairs.
 
 ## What was done today
@@ -97,7 +99,7 @@ There is no daily limit. Work down the blocks in order and go straight on to the
 3. **Nythera meeting house, #16.** The carpet runs under benches and out through the front. It needs a carpet that stops, walls with a top, and a door that reads as a door.
 4. **Northern Waystation, #39.** Loose fence pieces outside. The inn is too small outside for its inside.
 5. **Kolima, #30.** Read every line and box. Plain words, three lines a page at most. Read `docs/story-rules.md` first.
-6. **Vault house, LogRoomsA entrance 17.** With the fight won (`"result": 1`) the watcher saw two pairs of people on the same spot (9 and 14, 16 and 18), boxes over the speakers, and no control back after 240 seconds. Find out whether it is a real hang or a yes/no question.
+6. **Vault house, LogRoomsA entrance 17.** With the fight won (`"result": 1`) the watcher saw two pairs of people on the same spot (9 and 14, 16 and 18), boxes over the speakers, and no control back after 240 seconds. The author fought them and played on normally, so it is not a hang. Check the positions and boxes, and the lines.
 7. **Aerie entrances 23 to 27.** Persons 3 and 24 end on the same spot. Check whether this shows on screen.
 8. **Play the repaired items, Vale to Mercury, in story order.** Items 1 to 13, 15, 17, 19, 21, 23 to 29 and 31 to 38, 40 and 41. For each one write what was seen, with a picture. "Changed in the source" is not "checked".
 9. **Then the rest of Weyard with the same method:** Fuchin, Mogall, Xian, Altin, Lamakan, Kalay and docks, the ship, Tolbi, Altmiller, Lunpa, Suhalla and the gate, Lalivero, Babi Lighthouse, Venus Lighthouse. Add every scene that works to `scenes.json`.

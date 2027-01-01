@@ -2034,7 +2034,7 @@
     "05311": {
       "context": "MsgKolimaThatsReliefIsaacThoughtYoud",
       "tsv": "Thank goodness,\\n{actor_name:1}.{pause_20_skippable} I thought you'd\\nabandoned Kolima.{end_wait}",
-      "effective": "Thank goodness, {actor_name:1}.{pause_20_skippable}\\nI thought you'd abandoned\\nKolima.{end_wait}"
+      "effective": "Thank goodness,\\n{actor_name:1}.{pause_20_skippable} I thought\\nyou'd abandoned Kolima.{end_wait}"
     },
     "07857": {
       "context": "MsgTolbiShipDeckIFeelSorryForTheOarsmen",
@@ -5862,6 +5862,56 @@
       "context": "message",
       "tsv": "You have business with\\nme, or are you lost?{end_now}",
       "effective": "Do you want\\nsomething from me?{end_now}"
+    },
+    "05243": {
+      "context": "MsgKolimaWhatIsIt",
+      "tsv": "What is it, {actor_name:3}? Did\\nyou see something?{end_wait}",
+      "effective": "What is it, {actor_name:3}?\\nDid you see something?{end_wait}"
+    },
+    "05244": {
+      "context": "MsgKolimaSparklyStuffOnGround",
+      "tsv": "That dust on the ground...\\nWhat is it?{end_wait}",
+      "effective": "What's that dust\\non the ground?{end_wait}"
+    },
+    "05283": {
+      "context": "message",
+      "tsv": "I felt the first axe\\nbite. Then another.{page_break}Let them stand rooted\\nas I did. Let them hear\\nthe axe coming.{end_wait}",
+      "effective": "I remember every cut.\\nThey didn't stop.{page_break}Let them feel what I did.\\nLet them hear an axe\\nand be unable to run.{end_wait}"
+    },
+    "05284": {
+      "context": "message",
+      "tsv": "Listen to his voice.\\nCan you hear how faint\\nit's grown?{end_wait}",
+      "effective": "Listen to Tret.\\nHis voice grows weaker\\nevery day.{end_wait}"
+    },
+    "05285": {
+      "context": "message",
+      "tsv": "When the last of his\\nroots wither, the forest\\nwill die with him.{end_wait}",
+      "effective": "When his roots die,\\nthe whole forest\\nwill die with him.{end_wait}"
+    },
+    "05288": {
+      "context": "message",
+      "tsv": "I've called to him since\\nthe stones fell. Only\\nhis anger answers me.{end_wait}",
+      "effective": "Since the stones fell,\\nhe won't listen to me.\\nAll I hear is his anger.{end_wait}"
+    },
+    "05289": {
+      "context": "message",
+      "tsv": "It reached all the way\\nto Kolima. Every man,\\nwoman and child...{end_wait}",
+      "effective": "His curse reached Kolima.\\nEven the children\\nbecame trees.{end_wait}"
+    },
+    "05290": {
+      "context": "message",
+      "tsv": "Somewhere inside him,\\nthe Tret I knew is still\\nalive.{end_wait}",
+      "effective": "I know the old Tret\\nis still there.{end_wait}"
+    },
+    "05292": {
+      "context": "message",
+      "tsv": "Go inside the tree.\\nFind the heart of him.{page_break}If he can hear you, he\\nmay yet lift the curse.{end_wait}",
+      "effective": "Go inside Tret's trunk.\\nFind his gentler side.{page_break}If he hears you, he\\nmay lift the curse.{end_wait}"
+    },
+    "05302": {
+      "context": "MsgKolimaYoureIsaacThereIsntMuch",
+      "tsv": "You're right,\\n{actor_name:1}. There's nothing\\nmore we can do.{end_wait}",
+      "effective": "You're right, {actor_name:1}.\\nThere's nothing more\\nwe can do.{end_wait}"
     }
   },
   "note": "Pass 233 reconciled the Djinn TSV to the existing materialized wording after reviewing its native effect. Do not shift IDs or reapply raw dialogue generators."
