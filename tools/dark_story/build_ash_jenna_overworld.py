@@ -15,9 +15,9 @@ animation steps and remap their logical frame references.
   assets/ash_jenna/overworld_3.png  back
   assets/ash_jenna/overworld_4.png  facing right
 
-Her walk uses six distinct poses with alternating planted and lifted boots,
-following the native Jenna walk cadence (spr_005 animation 2). The approved
-head, hair, outfit and palette remain the source of every frame.
+Her six-step walk uses full-body weight shifts, arm swing and alternating
+planted boots, with the same cadence as regular Jenna (spr_005 animation 2).
+The supplied Ash Jenna artwork and palette remain the source of her walk.
 """
 from pathlib import Path
 from collections import Counter
@@ -39,8 +39,8 @@ FOOT_ROW = 31  # the last row her feet may touch, as in SPR_042
 # opposite passing, opposite swing. Each tuple is (left dx, lift, right dx, lift).
 WALK = {30: (-1, 0, 1, 1), 15: (0, 0, 0, 2), 18: (0, 1, 0, 0),
         21: (1, 1, -1, 0), 24: (0, 2, 0, 0), 27: (0, 0, 0, 1)}
-SIDE_WALK = {30: (-2, 0, 2, 1), 15: (-1, 0, 1, 2), 18: (1, 1, -1, 0),
-             21: (2, 1, -2, 0), 24: (1, 2, -1, 0), 27: (-1, 1, 1, 0)}
+SIDE_WALK = {30: (-3, 0, 3, 1), 15: (-1, 0, 1, 2), 18: (2, 1, -2, 0),
+             21: (3, 1, -3, 0), 24: (1, 2, -1, 0), 27: (-2, 1, 2, 0)}
 
 palette = Image.open(SHARED_PALETTE).getpalette()[:224 * 3]
 colors = np.array(palette, dtype=np.float64).reshape(-1, 3)
@@ -166,6 +166,61 @@ for step in range(1, 5):
             plain[step * 4 + 3] = hers[:, ::-1]
 for direction, x, y in GLANCE:
     plain[4 * 4 + direction][y:y + 2, x] = (2, 48)
+# The generated boots alone were nearly invisible at native GBA size. Give
+# the supplied figure a passing pose (body rises) and a contact pose (body
+# settles), and swing the hands in opposition to the leading foot. Work on
+# the indexed Ash Jenna artwork so her colours and asymmetric eyes survive.
+# Only the six walking steps are changed; other animations keep their frames.
+def translate_pixels(src, dx, dy):
+    out = np.zeros_like(src)
+    x0, x1 = max(0, dx), min(FRAME, FRAME + dx)
+    y0, y1 = max(0, dy), min(FRAME, FRAME + dy)
+    out[y0:y1, x0:x1] = src[y0-dy:y1-dy, x0-dx:x1-dx]
+    return out
+
+
+def animate_weight_shift(frame, step, direction):
+    contact = step in (7, 10)
+    passing = step in (5, 8)
+    phase = 1 if step in (5, 6, 10) else -1
+    body = frame.copy()
+    if direction in (0, 2):
+        # Split at the edge of the torso, keeping the shoulders attached.
+        for x0, x1, swing in ((0, 12, phase), (20, FRAME, -phase)):
+            hand = np.zeros_like(body)
+            hand[21:27, x0:x1] = frame[21:27, x0:x1]
+            body[21:27, x0:x1] = 0
+            if passing:
+                swing = 0
+            # Hands pass the hips at mid-stride; one rises as the other falls.
+            hand = translate_pixels(hand, 0, swing * (2 if contact else 1))
+            body[hand != 0] = hand[hand != 0]
+    else:
+        # Profile steps previously differed only in the boots. Shift the
+        # visible shoulder and hand by one pixel over the moving hips.
+        hand = np.zeros_like(body)
+        hand[20:26, 20:FRAME] = frame[20:26, 20:FRAME]
+        body[20:26, 20:FRAME] = 0
+        hand = translate_pixels(hand, (phase if contact else 0), -1 if passing else 0)
+        body[hand != 0] = hand[hand != 0]
+    # Passing: lift the head/shoulder/hips together by one pixel. Stretch
+    # the planted leg by one pixel at its existing ankle line so its sole
+    # remains on the ground. No whole-sprite translation at contact.
+    if passing:
+        body = translate_pixels(body, 0, -1)
+        body[30:] = frame[30:]
+    return body
+
+
+for step in range(5, STEPS):
+    for direction in range(3):
+        plain[step * 4 + direction] = animate_weight_shift(
+            plain[step * 4 + direction], step, direction)
+    # Left has its own red eye. Mirror the motion of the right profile,
+    # preserving the independently coloured eye in the existing left art.
+    plain[step * 4 + 3] = animate_weight_shift(
+        plain[step * 4 + 3][:, ::-1], step, 1)[:, ::-1]
+
 indices = plain.reshape(-1, FRAME)
 visible = indices > 0
 indexed = Image.fromarray(indices, "P")
@@ -180,6 +235,14 @@ indexed.save(SPRITES / "spr_094.png", optimize=False)
 template = (SPRITES / "spr_042.tsv").read_text().rstrip()
 assert all(int(n) % 3 == 0 for n in re.findall(r"frame (\d+)", template))
 script = re.sub(r"frame (\d+)", lambda m: f"frame {int(m[1]) // 3 * 8}", template)
+# Match regular Jenna's six-frame walk cadence. The facing groups here
+# are eight pointers per step rather than her five, so translate the bases.
+walk = (SPRITES / "spr_005.tsv").read_text().splitlines()[2]
+assert all(int(n) % 5 == 0 and 5 <= int(n) // 5 <= 10
+           for n in re.findall(r"frame (\d+)", walk))
+scripts = script.splitlines()
+scripts[2] = re.sub(r"frame (\d+)", lambda m: f"frame {int(m[1]) // 5 * 8}", walk)
+script = "\n".join(scripts)
 facing = [step * 4 + direction for step in range(STEPS)
           for direction in (0, 1, 1, 1, 2, 3, 3, 3)]
 (SPRITES / "spr_094.tsv").write_text(script + "\nlist\t" + " ".join(map(str, facing)) + "\n")

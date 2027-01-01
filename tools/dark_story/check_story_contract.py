@@ -130,6 +130,37 @@ def check_visual_identity() -> None:
             "Kegare must not spawn in Vault")
 
 
+def check_ash_jenna_walk() -> None:
+    """The moving figure must use the same six-step timing as Jenna, and
+    visibly change above the boots in each of its four distinct views."""
+    from PIL import Image
+    sprite = ROOT / "games/tbs/src/graphics/sprite"
+    native = (sprite / "spr_005.tsv").read_text().splitlines()[2]
+    ash = (sprite / "spr_094.tsv").read_text().splitlines()
+    sequence = lambda script, stride: [(int(f) // stride, int(t))
+                                        for f, t in re.findall(r"frame (\d+) (\d+)", script)]
+    require(sequence(ash[2], 8) == sequence(native, 5) and ash[2].endswith("loop"),
+            "Ash Jenna's walking animation must match the regular six-step cadence")
+    expected = [step * 4 + facing for step in range(11)
+                for facing in (0, 1, 1, 1, 2, 3, 3, 3)]
+    require(list(map(int, ash[-1].split()[1:])) == expected,
+            "Ash Jenna's independent facing pointers must resolve all walk frames")
+    with Image.open(sprite / "spr_094.png") as art:
+        require(art.mode == "P" and art.size == (32, 44 * 32),
+                "Ash Jenna's 8-bit sheet must retain all 44 frames")
+        for facing in range(4):
+            frames = [art.crop((0, (step*4+facing)*32, 32,
+                                (step*4+facing+1)*32))
+                      for step in (10, 5, 6, 7, 8, 9)]
+            require(len({f.tobytes() for f in frames}) == 6,
+                    "Ash Jenna must have six distinct walk poses in every view")
+            require(all(any(f.crop((0, 30, 32, 32)).tobytes()) for f in frames),
+                    "Ash Jenna's walk must keep a foot at ground level")
+            upper = [f.crop((0, 0, 32, 25)).tobytes() for f in frames]
+            require(sum(sum(a != b for a, b in zip(x, y)) >= 100
+                        for x, y in zip(upper, upper[1:] + upper[:1])) >= 4,
+                    "Ash Jenna's shoulders and body must move through the walk cycle")
+
 
 def check_flags_and_quest_order() -> None:
     flags = read("games/tbs/include/flags.h")
@@ -694,8 +725,11 @@ def check_dormant_palette_cache_is_disabled() -> None:
                 "Dma_Fill32(0, work, bytes);" in init,
                 "Palette fade must allocate and clear the same scene-local size")
         lighting = read("games/tbs/src/game/ashfall_lighting.c")
-        require(re.search(r"unsigned\s+AshfallTown_PrepBytes\(void\)\s*\{\s*return AshfallTown_Policy\(\)\s*\?\s*sizeof\(struct AshfallPalettePrep\)\s*:\s*0;\s*\}", lighting) is not None,
+        require(re.search(r"unsigned\s+AshfallTown_PrepBytes\(void\)\s*\{\s*return AshfallTown_Policy\(\)\s*\?\s*sizeof\(struct AshfallPalettePrep\)(?:\s*\+\s*3\s*\*\s*AshfallTown_ColorCount\(\)\s*\*\s*sizeof\(u16\))?\s*:\s*0;\s*\}", lighting) is not None,
                 "Ineligible scenes must allocate zero staged palette scratch")
+        if "AshfallTown_ColorCount" in lighting:
+            require(re.search(r"static unsigned AshfallTown_ColorCount\(void\)\s*\{\s*return gSaveBlock.sceneId == \(s32\)&SceneId_BilibinBarricade \? 2 \* COLOR_HALF : COLOR_HALF;\s*\}", lighting) is not None,
+                    "Only the barricade may reserve scratch for the shared object palette")
     else:
         require("work = AllocHeapSlotEwram(HEAP_SLOT_PALETTE_FADE, sizeof(*work));" in init,
                 "Palette fade must use original heap allocation size when staged lighting is absent")
@@ -867,6 +901,7 @@ def main() -> None:
     check_mercury_lighthouse_chronology()
     check_dormant_palette_cache_is_disabled()
     check_visual_identity()
+    check_ash_jenna_walk()
     check_flags_and_quest_order()
     check_optional_battles()
     check_mystery_rescue_encounter()
