@@ -25416,15 +25416,11 @@ msgstr ""
 
 msgctxt "MsgKolimaWhatIsIt"
 msgid "05243"
-msgstr ""
-"What is it, {actor_name:3}? Did\n"
-"you see something?{end_wait}"
+msgstr "What is it, {actor_name:3}?\nDid you see something?{end_wait}"
 
 msgctxt "MsgKolimaSparklyStuffOnGround"
 msgid "05244"
-msgstr ""
-"That dust on the ground...\n"
-"What is it?{end_wait}"
+msgstr "What's that dust\non the ground?{end_wait}"
 
 msgctxt "message"
 msgid "05245"
@@ -25658,15 +25654,15 @@ msgstr ""
 
 msgctxt "message"
 msgid "05283"
-msgstr "I felt the first axe\nbite. Then another.{page_break}Let them stand rooted\nas I did. Let them hear\nthe axe coming.{end_wait}"
+msgstr "I remember every cut.\nThey didn't stop.{page_break}Let them feel what I did.\nLet them hear an axe\nand be unable to run.{end_wait}"
 
 msgctxt "message"
 msgid "05284"
-msgstr "Listen to his voice.\nCan you hear how faint\nit's grown?{end_wait}"
+msgstr "Listen to Tret.\nHis voice grows weaker\nevery day.{end_wait}"
 
 msgctxt "message"
 msgid "05285"
-msgstr "When the last of his\nroots wither, the forest\nwill die with him.{end_wait}"
+msgstr "When his roots die,\nthe whole forest\nwill die with him.{end_wait}"
 
 msgctxt "message"
 msgid "05286"
@@ -25678,15 +25674,15 @@ msgstr "He used to shelter their\nchildren in his branches.{end_wait}"
 
 msgctxt "message"
 msgid "05288"
-msgstr "I've called to him since\nthe stones fell. Only\nhis anger answers me.{end_wait}"
+msgstr "Since the stones fell,\nhe won't listen to me.\nAll I hear is his anger.{end_wait}"
 
 msgctxt "message"
 msgid "05289"
-msgstr "It reached all the way\nto Kolima. Every man,\nwoman and child...{end_wait}"
+msgstr "His curse reached Kolima.\nEven the children\nbecame trees.{end_wait}"
 
 msgctxt "message"
 msgid "05290"
-msgstr "Somewhere inside him,\nthe Tret I knew is still\nalive.{end_wait}"
+msgstr "I know the old Tret\nis still there.{end_wait}"
 
 msgctxt "message"
 msgid "05291"
@@ -25694,7 +25690,7 @@ msgstr "I sheltered them, Laurel!\nAnd they came back with\naxes!{end_wait}"
 
 msgctxt "message"
 msgid "05292"
-msgstr "Go inside the tree.\nFind the heart of him.{page_break}If he can hear you, he\nmay yet lift the curse.{end_wait}"
+msgstr "Go inside Tret's trunk.\nFind his gentler side.{page_break}If he hears you, he\nmay lift the curse.{end_wait}"
 
 msgctxt "message"
 msgid "05293"
@@ -25757,10 +25753,7 @@ msgstr ""
 
 msgctxt "MsgKolimaYoureIsaacThereIsntMuch"
 msgid "05302"
-msgstr ""
-"You're right,\n"
-"{actor_name:1}. There's nothing\n"
-"more we can do.{end_wait}"
+msgstr "You're right, {actor_name:1}.\nThere's nothing more\nwe can do.{end_wait}"
 
 msgctxt "message"
 msgid "05303"
@@ -25813,7 +25806,7 @@ msgstr ""
 
 msgctxt "MsgKolimaThatsReliefIsaacThoughtYoud"
 msgid "05311"
-msgstr "Thank goodness, {actor_name:1}.{pause_20_skippable}\nI thought you'd abandoned\nKolima.{end_wait}"
+msgstr "Thank goodness,\n{actor_name:1}.{pause_20_skippable} I thought\nyou'd abandoned Kolima.{end_wait}"
 
 msgctxt "message"
 msgid "05312"
