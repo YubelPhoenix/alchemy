@@ -101,7 +101,33 @@ def test_spillway_pool_rims():
                 for i, tile in expected.items():
                     assert ground[i] == tile and overlay[i] == 0, (x, z, i)
 
+def test_nythera_ground_detail_layers():
+    """Ground scuffs and the moon-pool bank must not cover a player's sprite."""
+    ext = core.Map(str(ROOT), "Field_FabMoonlightVillage")
+    d = ext.d
+    assert d["header"][4:7] == [3, 2, 1]
+    assert [l[:2] for l in d["layers"]] == [[0, 0], [84, 0], [0, 108]]
+
+    def words(layer, x, z):
+        ox, oz = d["layers"][layer][:2]
+        cell = d["cells"][(z + oz // 2) * 128 + x + ox // 2]
+        return tuple(d["mt"][cell[0] & 4095])
+
+    # These are flat ground decorations, not tree crowns or roof eaves.
+    for x, z in ((5, 4), (15, 10), (20, 10), (25, 10),
+                 (35, 11), (5, 13), (25, 42)):
+        assert words(2, x, z) == (0, 0, 0, 0), ("foreground scuff", x, z)
+        assert words(1, x, z) == (86, 87, 0, 0), ("missing ground scuff", x, z)
+
+    # The southeast corner of the moon-pool crop included a flat bank tile
+    # on BG1. Preserve the bank and underlying ground on BG2/BG3.
+    assert words(2, 10, 33) == (0, 0, 0, 0), "foreground moon-pool bank"
+    assert words(1, 10, 33) == (555, 556, 557, 575)
+    assert words(0, 10, 33) == (17, 40, 19, 9)
+
+
 if __name__ == "__main__":
     test_nythera_collision()
     test_spillway_pool_rims()
+    test_nythera_ground_detail_layers()
     print("Nythera source collision, actor layering and puzzle state regression passed.")
