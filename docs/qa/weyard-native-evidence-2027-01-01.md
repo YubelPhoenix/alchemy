@@ -42,7 +42,7 @@ Sources: [author's 42 notes](https://github.com/YubelPhoenix/alchemy/blob/9f7172
 | 7 | Open: no specific native receipt identified | Inspect armor shopkeeper/counter. |
 | 8, 9 | Source reflow and nominal well-clearance route reported | Read the boxes and watch the complete departure past the moving NPC. |
 | 11 | Source correction reported | Felix visible before first speech; inspect actual entrance timing. |
-| 14, 18 | #14: eight flat foreground details relocated in isolated source candidate `45365593`; #18 remains open | Inspect native traversal near moon pool and ground scuffs, and all incomplete/layered trees. No native acceptance. |
+| 14, 18 | Source candidate `9605770e`: eight flat foreground details relocated; six isolated copied tree fragments cleared from four foreground metatiles; permanent placement and live-map regressions | Inspect native traversal near moon pool, ground scuffs and tree fragments; whole-village tree/layering review remains open. No native acceptance. |
 | 15, 17 | Source: meeting-house resident count and sunlight explanation corrected | Inspect all residents and actual dialogue; verify continuity with Jezera's later appearances. |
 | 16, 19, 20 | Source visual/map repairs; ten Nythera collision gates passed | Inspect meeting house, inn traversal, and facility stone rims/water, without changing puzzle topology. |
 | 21 | Partial native proof: five Nythera lane probes demonstrated 96-pixel PP recovery and no idle regeneration | Every other new dungeon, actual route, Djinn recovery, shared-engine regression and author review remain open. |
@@ -93,3 +93,44 @@ five sampled animation states. Exterior terrain report unchanged at
 1,041 reachable and 27 author-reviewed blocked cells, with no new waiver.
 Native traversal and incomplete-tree review are still required.
 Main unchanged; no tracker acceptance promoted.
+
+### 2 January follow-up — contact geometry and tree fragments
+
+[Run #9](https://github.com/YubelPhoenix/alchemy/actions/runs/53253344817) on the
+approach-helper diagnostic passed ROM build, source gates and both controls.
+Both target actors were present, and each approach reached stable normal
+collision contact at 14.51 pixels (field busy 0, menu 0). All four targeted
+variants stopped before A because their 10/12-pixel threshold could not be
+reached. Native direction readback also shows eight held UP frames to turn
+from south (0x4000) to north (0xc000); four frames stopped at 0x0000.
+These are fixture/interaction failures, not established progression defects.
+No Altmiller or Suhalla gameplay script changed.
+
+QA branch [a444dea3](https://github.com/YubelPhoenix/alchemy/commit/a444dea3cfaa9877fe6dc1bc2b25ebd5b2992a3a)
+requires completed cardinal facing and aligned live target at contact within
+16 pixels before sending A; it rechecks after neutral settlement. All 19
+host regressions passed. Native actual conversation entry and completion
+remain to be demonstrated.
+
+Nythera isolated review [9605770e](https://github.com/YubelPhoenix/alchemy/commit/9605770e7a27020196935b9e894fd98b32c39efe)
+removes six isolated, pixel-matched neighboring-tree fragments copied by the
+woodland placement crop. Four grid words use existing clean metatiles at
+(1,6), (38,12), (38,40), (39,19); 174 foreground pixels removed (160
+visible composite pixels). No tree art, new asset, actor placement, shape,
+behavior or map topology replaced. All other composite pixels unchanged
+at initial and five sampled animation states. Reachability remains 1,041
+cells with exactly 27 reviewed obstructions; the exterior approval check
+and both live-map layer regressions pass. The generator now rejects
+ambiguous substantial crop-edge components and discards only small
+isolated clipped neighbors (tested on its actual four donors and
+synthetic cases). Full regeneration deliberately avoided. This is a
+source-level repair, not acceptance of every incomplete tree or layer.
+
+[Combined candidate d2b5bb7](https://github.com/YubelPhoenix/alchemy/commit/d2b5bb7e142443aae96933bf98960df95319c804)
+contains only the reviewed Nythera map, associated source/tests, watcher,
+native probe and diagnostic workflow changes relative to 9f7172f.
+[Native run #10](https://github.com/YubelPhoenix/alchemy/actions/runs/53254960764)
+queued: actual two talk interactions plus two passing controls, and nine
+Nythera diagnostic walk lanes with 21 live map-word readbacks before and
+after movement and native screenshots. Natural campaign progression
+and author acceptance remain open. Main and Nereth were not changed.
