@@ -356,10 +356,12 @@ static void SuhallaGate_AshJennaAftermath(void) {
     Actor_FaceDirection(ACTOR_MIA, FACING_EAST, 0);
     Event_SetMessageId(MsgAshGateIsaacAfter);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Actor_FaceActor(ACTOR_GARET, ACTOR_MIA, 0);
     Event_SetMessageId(MsgAshGateMiaAfter);
     Event_ShowMessageAndWait(ACTOR_MIA, 0);
     Event_SetMessageId(MsgAshGateIsaacHelp);
     Event_ShowMessageAndWait(ACTOR_PARTY_LEADER, 0);
+    Actor_FaceActor(ACTOR_GARET, ACTOR_MIA, 0);
     Event_SetMessageId(MsgAshGateMiaHelp);
     Event_ShowMessageAndWait(ACTOR_MIA, 0);
     Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTHEAST, 0);
