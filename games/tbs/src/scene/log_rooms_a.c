@@ -2513,13 +2513,13 @@ static void LogRoomsA_DefeatThieves(void) {
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_FIRST_THIEF, 0);
   Actor_FaceActor(ACTOR_GARET, ACTOR_FIRST_THIEF, 0);
   LogRoomsA_FaceActorAndWait(ACTOR_IVAN, ACTOR_FIRST_THIEF, 20);
-  LogRoomsA_ShowMessageAndWait(ACTOR_GARET, 20);
+  LogRoomsA_ShowMessageAndWait(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, 20);
   Actor_RunRepeatedMotion(ACTOR_SECOND_THIEF, 2);
   LogRoomsA_ShowMessageAndWait(ACTOR_SECOND_THIEF, 30);
   Actor_SetScript(ACTOR_SECOND_THIEF, actions);
   Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_ANGER_VEIN, 0);
   Event_WaitFrames(60);
-  LogRoomsA_ShowMessageAndWait(ACTOR_GARET, 30);
+  LogRoomsA_ShowMessageAndWait(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, 30);
   // Ivan will take the rod to Hammet in Lunpa, and asks what the two will do:
   // go after Saturos and the others.
   LogRoomsA_FaceActorAndWait(ACTOR_IVAN, ACTOR_PARTY_LEADER, 30);
@@ -2531,7 +2531,7 @@ static void LogRoomsA_DefeatThieves(void) {
   LogRoomsA_ShowMessageAndWait(ACTOR_IVAN, 20);
   Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
   Event_WaitFrames(60);
-  LogRoomsA_ShowMessageAndWait(ACTOR_GARET, 30);
+  LogRoomsA_ShowMessageAndWait(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, 30);
   Actor_ShowEmote(ACTOR_IVAN, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
   Event_WaitFrames(60);
   LogRoomsA_FaceEachOtherAndWait(ACTOR_PARTY_LEADER, ACTOR_GARET, 20);
@@ -2550,7 +2550,7 @@ static void LogRoomsA_DefeatThieves(void) {
                           ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
   Event_WaitFrames(60);
   LogRoomsA_FaceActorAndWait(ACTOR_PARTY_LEADER, ACTOR_GARET, 10);
-  Event_OpenMessage(ACTOR_GARET, 0);
+  Event_OpenMessage(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, 0);
   if (Event_AskYesNoWithActorAnimation(0, 0) == 0) {
     Event_WaitFrames(20);
     Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_IVAN, 0);
@@ -2559,12 +2559,12 @@ static void LogRoomsA_DefeatThieves(void) {
     Actor_StartRepeatedMotion(ACTOR_PARTY_LEADER, 1);
     Actor_RunRepeatedMotion(ACTOR_GARET, 1);
     Event_WaitFrames(20);
-    LogRoomsA_ShowMessageAndWait(ACTOR_GARET, 20);
+    LogRoomsA_ShowMessageAndWait(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, 20);
   } else {
     gFieldWork->message++;
     Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
     Event_WaitFrames(60);
-    LogRoomsA_ShowMessageAndWait(ACTOR_GARET, 20);
+    LogRoomsA_ShowMessageAndWait(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, 20);
     Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_IVAN, 0);
     LogRoomsA_FaceActorAndWait(ACTOR_GARET, ACTOR_IVAN, 20);
     LogRoomsA_EndMindRead();
@@ -2697,9 +2697,9 @@ static void LogRoomsA_ReturnStolenGoods(void) {
   Actor_MoveToAndWait(ACTOR_FIRST_CHEST, 872, 425);
   Actor_MoveToAndWait(ACTOR_SECOND_CHEST, 872, 409);
   Actor_MoveToAndWait(ACTOR_THIRD_CHEST, 872, 377);
-  Actor_SetPosition(ACTOR_FIRST_THIEF, PIXELS(776), PIXELS(392));
+  Actor_SetPosition(ACTOR_FIRST_THIEF, PIXELS(772), PIXELS(392));
   Actor_SetPosition(ACTOR_THIEF_LEADER, PIXELS(792), PIXELS(392));
-  Actor_SetPosition(ACTOR_SECOND_THIEF, PIXELS(808), PIXELS(392));
+  Actor_SetPosition(ACTOR_SECOND_THIEF, PIXELS(812), PIXELS(392));
   Import_ActorSetAnimation(ACTOR_THIEF_LEADER, 5);
   Import_ActorSetAnimation(ACTOR_FIRST_THIEF, 5);
   Import_ActorSetAnimation(ACTOR_SECOND_THIEF, 5);
@@ -2715,7 +2715,7 @@ static void LogRoomsA_ReturnStolenGoods(void) {
   Actor_SetPosition(ACTOR_LOFT_ESCORT, PIXELS(768), PIXELS(408));
   Actor_SetPosition(ACTOR_STRONGMAN_OPENING_THE_CHESTS, PIXELS(768),
                     PIXELS(424));
-  Actor_MoveToAndWait(ACTOR_LOFT_MAYOR, 784, 424);
+  Actor_MoveToAndWait(ACTOR_LOFT_MAYOR, 792, 424);
   Actor_SetPosition(ACTOR_TIED_UP_VILLAGER, PIXELS(808), PIXELS(408));
   Actor_FaceActor(ACTOR_LOFT_ESCORT, ACTOR_LOFT_MAYOR, 0);
   Actor_FaceActor(ACTOR_TIED_UP_VILLAGER, ACTOR_LOFT_MAYOR, 0);
@@ -2769,9 +2769,10 @@ static void LogRoomsA_ReturnStolenGoods(void) {
   Actor_SetSpeed(ACTOR_LOFT_MAYOR, PIXELS(4) / 5, PIXELS(2) / 5);
   Actor_SetSpeed(ACTOR_STRONGMAN_OPENING_THE_CHESTS, PIXELS(4) / 5,
                  PIXELS(2) / 5);
-  Actor_WalkToAndWait(ACTOR_LOFT_MAYOR, 784, 408);
+  // Keep the mayor south of the strongman's subsequent chest lane.
+  Actor_WalkToAndWait(ACTOR_LOFT_MAYOR, 784, 424);
   Actor_FaceActor(ACTOR_LOFT_MAYOR, ACTOR_PARTY_LEADER, 0);
-  Actor_WalkToAndWait(ACTOR_STRONGMAN_OPENING_THE_CHESTS, 768, 408);
+  Actor_WalkToAndWait(ACTOR_STRONGMAN_OPENING_THE_CHESTS, 764, 408);
   LogRoomsA_FaceActorAndWait(ACTOR_STRONGMAN_OPENING_THE_CHESTS,
                              ACTOR_PARTY_LEADER, 20);
   LogRoomsA_PlayAnimationAndWait(ACTOR_LOFT_MAYOR, ANIM_NOD, 20);
@@ -4170,3 +4171,4 @@ s32 *gLogRoomsA_ResponseScripts[] = {
 };
 
 u16 gLogRoomsA_StopTimer;
+

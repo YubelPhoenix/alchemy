@@ -428,3 +428,42 @@ routes against the exact map grid and map-header blobs at the baseline.
 No map, story wording, battle data, new content, canonical acceptance or
 Nereth content changed in this batch. Tracker: no acceptance change. Full
 suite/official build and repeated native playback still required.
+
+### 1 January — third native audit and next diagnostic batch
+
+The exact source candidate `fa7129fa47938bb9626b8df99c365876de3929a3`
+compiled, and the host story, collision and route checks passed in the
+[native run](https://github.com/YubelPhoenix/alchemy/actions/runs/53221373084).
+The native job was **not green**: ten of seventeen diagnostic scenes returned
+zero watcher findings, seven returned warnings. Its [evidence artifact](https://github.com/YubelPhoenix/alchemy/actions/runs/53221373084/artifacts/18434032254)
+contains actual screenshots and position records (two-day retention).
+All starts are diagnostic, not a naturally played campaign.
+
+- Bilibin: the four-frame samples show 30 moving samples, about 1 pixel/frame,
+  with visibly changing walking poses in both directions. The new lane clears
+  the tree. At 3.6s the bottom dialogue box really covers Isaac; use above
+  placement for his two scripted entrance lines, subject to native visual
+  review of the whole group. No gait claim for other scenes/directions.
+- Vault: returns control at about 247 seconds. Six warnings remain after the
+  previous changes (down from twenty). Widen the bound trio's 16px spacing to
+  20px, separate the mayor and strongman, and keep the mayor out of the initial
+  chest lane. Shift Garet's first-phase speaking windows above him. The
+  focused route regression passes the exact baseline loft map; the chest
+  scripts and both choices are retained. The urn/chest animation and system
+  item notification need precise native evidence; no watcher allowance added.
+- Imil introduction, Tret aftermath, six Mia road entrances and both Bilibin
+  Cave scenes: zero watcher findings. This is not a story-order replay or
+  author acceptance.
+- All five Aerie entrances still report abrupt height jumps. The contact
+  sheets show entrance/transition staging; they do not establish that each
+  exact warning is invisible. Do not waive these. The next native run records
+  the actual samples around warnings, including the frame immediately before
+  and after.
+- Next native diagnostic targets: Fuchin pair and Ape aftermath, Mogall
+  Kegare before/after, Xian bargain, Hama's Reveal lesson, Altin fallback pair,
+  Hydros victory, and Kegare's Altin exit. These are source-derived setups and
+  are not catalogue passes until they actually run and their evidence is read.
+
+No author-approved issue is newly closed. Main remains on its previously
+passing official build; no new story text, maps, music, combat or Nereth
+content introduced in this batch.

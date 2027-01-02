@@ -734,6 +734,21 @@ def test_vault_victory_serial_staging():
     assert first.index('EVENTFORGE_WALK(strongmanEnter)') < first.index('EVENTFORGE_WALK(escortEnter)')
     assert first.index('Actor_SetPosition(ACTOR_TIED_UP_VILLAGER, 0, 0);') < first.index('Actor_SetPosition(ACTOR_TIED_UP_VILLAGER, PIXELS(744), PIXELS(408));')
     assert re.search(r'Actor_WalkToAndWait\(ACTOR_LOFT_MAYOR, 744, 408\);\s*Actor_SetPosition\(ACTOR_LOFT_MAYOR, 0, 0\);\s*Actor_WalkToAndWait\(ACTOR_STRONGMAN_OPENING_THE_CHESTS, 744, 408\);\s*Actor_SetPosition\(ACTOR_STRONGMAN_OPENING_THE_CHESTS, 0, 0\);',second)
+    # Post-fade bound thieves are separated on the same flat floor. The mayor
+    # stays south of the strongman's first chest-script leg, not in its lane.
+    bound = {a: tuple(map(int, re.search(
+        r'Actor_SetPosition\(' + a + r', PIXELS\((\d+)\), PIXELS\((\d+)\)\)', second).groups()))
+        for a in ('ACTOR_FIRST_THIEF', 'ACTOR_THIEF_LEADER', 'ACTOR_SECOND_THIEF')}
+    assert min(math.dist(bound[a],bound[b]) for a in bound for b in bound if a!=b) >= 20
+    for a,(x,z) in bound.items():
+        assert check_route(m, [(a,1,0,776,408)], {a:(x,z)})[a] == (776,408)
+    assert 'Actor_MoveToAndWait(ACTOR_LOFT_MAYOR, 792, 424);' in second
+    assert 'Actor_WalkToAndWait(ACTOR_LOFT_MAYOR, 784, 424);' in second
+    assert 'Actor_WalkToAndWait(ACTOR_STRONGMAN_OPENING_THE_CHESTS, 764, 408);' in second
+    staged = {M:(792,424), H:(768,424)}
+    staged = check_route(m, [(M,1,0,784,424)], staged, clearance=12)
+    staged = check_route(m, [(H,1,0,764,408)], staged, clearance=12)
+    check_route(m, [(H,1,0,792,408)], staged, clearance=12)
     # Both choices still exist and the native-proven chest routes stay intact.
     assert first.count('Event_AskYesNoWithActorAnimation')==1
     assert second.count('Event_AskYesNoWithActorAnimation')==1
@@ -762,3 +777,4 @@ if __name__ == '__main__':
     test_lalivero_aja_gateway_staging()
     test_vault_victory_serial_staging()
     print('21 live route and progression regressions passed (STATIC; native pending)')
+
