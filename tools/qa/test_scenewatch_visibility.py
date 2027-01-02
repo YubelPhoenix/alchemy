@@ -187,3 +187,54 @@ def test_consecutive_terminal_windows_still_reported():
     samples = [sample(0, [], busy=True)]
     samples.extend(dict(sample(i, [], busy=False), windows=1) for i in range(1, 4))
     assert "left up" in kinds(samples)
+
+
+def test_field_menu_is_diagnostic_failure_not_event_wait():
+    class Game:
+        opened = False
+        def flag(self, name):
+            assert name == "FLAG_MENU_OPEN"
+            return self.opened
+        def frame(self): return ["menu"]
+    game = Game()
+    spec = {"scene": "Test", "talk_target": {"slot": 8}}
+    frames = []
+    watch.reject_field_menu(game, spec, frames)
+    game.opened = True
+    watch.reject_field_menu(game, {"scene": "IntentionalMenu"}, frames)
+    try:
+        watch.reject_field_menu(game, spec, frames, 1.2)
+    except RuntimeError as e:
+        assert "diagnostic talk missed" in str(e) and "not an event timeout" in str(e)
+        assert frames == [(1.2, ["menu"])]
+    else:
+        raise AssertionError("field menu treated as a talk event")
+
+
+def test_talk_approach_uses_live_actor_position_even_if_invisible():
+    from types import SimpleNamespace
+    class Game:
+        def __init__(self):
+            self.player = SimpleNamespace(x=232, y=0, z=176)
+            self.target = SimpleNamespace(x=232, y=0, z=160, seen=False)
+            self.steps = 0
+        def scene(self): return "Test"
+        def flag(self, name): return False
+        def busy(self): return False
+        def person(self, slot): return self.player if slot == 0 else self.target if slot == 8 else None
+        def hold(self, keys, frames):
+            assert keys == ["UP"] and frames == 1
+            self.player.z -= 0.5
+            self.steps += 1
+    game = Game()
+    spec = {"scene": "Test", "talk_target": {"slot": 8, "key": "UP", "within": 12}}
+    watch.approach_talk_target(game, spec)
+    assert game.steps == 8 and game.player.z == 172
+    game = Game()
+    game.target = None
+    try:
+        watch.approach_talk_target(game, spec)
+    except RuntimeError as e:
+        assert "unavailable" in str(e)
+    else:
+        raise AssertionError("absent talk actor was treated as a valid input")
