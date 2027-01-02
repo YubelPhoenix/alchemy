@@ -126,8 +126,52 @@ def test_nythera_ground_detail_layers():
     assert words(0, 10, 33) == (17, 40, 19, 9)
 
 
+def test_nythera_detached_wood_fragments():
+    """Copied edge slivers cannot leave floating fragments over the side walls."""
+    ext = core.Map(str(ROOT), "Field_FabMoonlightVillage")
+    d = ext.d
+    for x, z, expected in (
+        (1, 6, (0, 0, 0, 0)),
+        (38, 12, (0, 0x2bf, 0, 0x2ec)),
+        (38, 40, (0, 0, 0, 0)),
+        (39, 19, (0, 0, 0, 0)),
+    ):
+        cell = d["cells"][(z+54)*128+x]
+        assert tuple(d["mt"][cell[0]&4095]) == expected, ("detached tree fragment", x, z)
+
+
+def test_nythera_wood_crop_keeps_tree_and_interior_detail():
+    # Load only the pure helper so the source gate does not require the
+    # generator's optional SciPy/numpy installation or frozen map backup.
+    import ast
+    source = ROOT / "tools/ashfall_devkit/map_factory/nythera_ground.py"
+    tree = ast.parse(source.read_text())
+    node = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "detached_tree_edge_pixels")
+    env = {}
+    exec(compile(ast.Module(body=[node], type_ignores=[]), str(source), "exec"), env)
+    clipped = env["detached_tree_edge_pixels"]
+    crop = [[0]*12 for _ in range(10)]
+    # Main crown touches the top border, joins its trunk diagonally.
+    for y in range(5):
+        for x in range(4, 8):
+            crop[y][x] = 1
+    crop[5][6] = crop[6][5] = 1
+    crop[8][8] = 1          # disconnected but interior detail is retained
+    crop[1][0] = crop[2][0] = crop[9][11] = 1
+    assert clipped(crop) == {(0,1), (0,2), (11,9)}
+    ambiguous = [[1 if x in (0, 1, 7, 8) else 0 for x in range(9)] for _ in range(6)]
+    try:
+        clipped(ambiguous)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("ambiguous multi-tree crop silently accepted")
+
+
 if __name__ == "__main__":
     test_nythera_collision()
     test_spillway_pool_rims()
     test_nythera_ground_detail_layers()
+    test_nythera_detached_wood_fragments()
+    test_nythera_wood_crop_keeps_tree_and_interior_detail()
     print("Nythera source collision, actor layering and puzzle state regression passed.")
