@@ -10,7 +10,7 @@ What it finds:
   covered   the message box lying over the one who speaks
   away      the speaker turned away from everybody near, or somebody near turned away from the speaker and from everyone else in the talk
   left up   a box or a face still on the screen after the scene
-  no end    the scene never gives the player control back
+  no end    field control has not been observed by the final sample (not proof of a permanent softlock)
 A scene may excuse a finding with "allow": {"overlap": ["26 27"], "away": [26], ...} and a reason in "why".
 judge() works on plain samples, so its own tests need no game."""
 import json, math, sys
@@ -85,9 +85,16 @@ def judge(samples, allow=None):
                 if isinstance(k, str) or isinstance(k, tuple) and k[0] == 'c':
                     runs[k] = 0
         prev = now
-    tail = [s for s in samples if not s['busy']][-3:]
-    if samples and samples[-1]['busy'] and samples[-1].get('scene') == samples[0].get('scene'): say('no end', 'end', samples[-1]['t'], 'the scene never gives control back')
-    elif len(tail) == 3 and all(s['windows'] for s in tail) and tail[-1]['scene'] == samples[0]['scene']: say('left up', 'window', tail[-1]['t'], 'a box or a face is still on the screen after the scene')
+    # A field transition is not evidence of player control: the destination
+    # may still be busy. Battle sequences are an intentional separate exit;
+    # spec-specific transition and progression checks remain independent.
+    tail = samples[-3:]
+    if samples and samples[-1]['busy'] and not samples[-1].get('scene', '').startswith('sequence '):
+        last = samples[-1]
+        say('no end', 'end', last['t'],
+            f'field control not observed by final sample (scene={last.get("scene")}, windows={last["windows"]}); investigate input, timeout or event wait')
+    elif len(tail) == 3 and all(not s['busy'] and s['windows'] and s['scene'] == tail[-1]['scene'] for s in tail):
+        say('left up', 'window', tail[-1]['t'], 'a box or a face remains on the screen across the final three idle samples')
     return sorted(found.values(), key=lambda f: f[1])
 def look(g, t):
     people = []
@@ -168,4 +175,5 @@ def main(a):
         print(f'{n}: '+('nothing wrong' if not found else f'{len(found)} found')); [print(f'   {k:9s} at {t:5.1f} s  {x}') for k, t, x in found]; bad |= bool(found)
     return bad
 if __name__ == '__main__': sys.path.insert(0, str(HERE)); sys.exit(main(sys.argv[1:]))
+
 
