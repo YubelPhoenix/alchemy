@@ -686,34 +686,45 @@ static void LamakanDesert_PlaceAshSighting(s32 x, s32 z) {
 /// Ash Jenna's first sighting: her lines with the leader, then she flickers
 /// away. Played by LamakanDesert_MeetManticore as the leader stops before the
 /// Manticore, or by talking to her. Leaves FLAG_DARK_ASH_JENNA_LAMAKAN_MET set.
+static void LamakanDesert_AshSightingSays(void) {
+  struct Actor *ash = Actor_GetById(ACTOR_LAMAKAN_ASH_JENNA);
+  struct Actor *leader = Actor_GetById(ACTOR_PARTY_LEADER);
+  s32 window = 0;
+  if (ash && leader) {
+    window = ash->z.part.pixel < leader->z.part.pixel
+      ? SPEAKER_WINDOW_BOTTOM_BAND : SPEAKER_WINDOW_ABOVE;
+  }
+  GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
+  Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA | window, 0, 20);
+  GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+}
+
 static void LamakanDesert_AshJennaWatches(void) {
   Actor_ConfigureSpriteColor(ACTOR_LAMAKAN_ASH_JENNA, SPRITE_COLOR_NORMAL);
   if (GameFlag_Get(FLAG_WEYARD_ASH_EARLY)) {
     Event_SetMessageId(MsgAshLamakanEarlyRecall);
-    LamakanDesert_AshJennaSays();
+    LamakanDesert_AshSightingSays();
     Event_SetMessageId(MsgAshLamakanEarlyRecallIsaac);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   } else {
     Event_SetMessageId(MsgDarkLamakanJennaWatch);
-    LamakanDesert_AshJennaSays();
+    LamakanDesert_AshSightingSays();
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
   }
   if (GameFlag_Get(FLAG_ASH_JENNA_MOGALL_MET)) {
     Event_SetMessageId(MsgAshMogallRecall);
-    GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING);
-    Event_ShowMessageThenWait(ACTOR_LAMAKAN_ASH_JENNA, 0, 20);
-    GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING);
+    LamakanDesert_AshSightingSays();
   }
   if (GameFlag_Get(FLAG_ASH_HEART_ALTIN_MET)) {
     Event_SetMessageId(MsgAshHeartLamakanIsaac);
     Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
     Event_SetMessageId(MsgAshHeartLamakanAsh);
-    LamakanDesert_AshJennaSays();
+    LamakanDesert_AshSightingSays();
   }
   Event_SetMessageId(MsgDarkLamakanJennaUndo);
-  LamakanDesert_AshJennaSays();
+  LamakanDesert_AshSightingSays();
   Event_SetMessageId(MsgDarkLamakanJennaClimb);
-  LamakanDesert_AshJennaSays();
+  LamakanDesert_AshSightingSays();
   Actor_FaceDirection(ACTOR_LAMAKAN_ASH_JENNA, FACING_EAST, 0);
   Event_WaitFrames(20);
   AshWarp_Out(ACTOR_LAMAKAN_ASH_JENNA);
