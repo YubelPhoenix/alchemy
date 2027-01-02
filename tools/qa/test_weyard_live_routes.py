@@ -785,6 +785,22 @@ def test_vault_victory_serial_staging():
     assert second.count('Event_AskYesNoWithActorAnimation')==1
     assert 'gLogRoomsA_VaultScriptC' in second and 'gLogRoomsA_VaultScriptD' in second
 
+
+def test_altmiller_companion_message_windows():
+    # Native run #10 completed the Babi interaction, but the three
+    # companion speakers were covered in the fixed-camera cave formation.
+    # Check only this handler; do not move Babi's own messages or choices.
+    s = (SCENE/'altmiller_cave.c').read_text()
+    body = s.split('static void AltmillerCave_MeetInvisibleBabi(void) {',1)[1].split('\n}',1)[0]
+    companions = re.findall(
+        r'Event_ShowMessage(?:AndWait)?\((ACTOR_(?:GARET|IVAN|MIA))([^,]*), 0\);', body)
+    assert len(companions) == 22
+    assert {actor for actor,_ in companions} == {G, I, MIA}
+    assert all(flags.strip() == '| SPEAKER_WINDOW_ABOVE' for _,flags in companions)
+    assert body.count('Event_AskYesNoWithActorAnimation') == 1
+    assert 'GameFlag_Set(FLAG_MET_INVISIBLE_BABI);' in body
+    assert body.rstrip().endswith('Event_End();')
+
 if __name__ == '__main__':
     test_bilibin_live_approach_and_departure_routes()
     test_cave_live_approach_and_retreat_routes()
@@ -808,5 +824,6 @@ if __name__ == '__main__':
     test_suhalla_gate_ash_battle_staging_and_return()
     test_lalivero_aja_gateway_staging()
     test_vault_victory_serial_staging()
-    print('22 live route and progression regressions passed (STATIC; native pending)')
+    test_altmiller_companion_message_windows()
+    print('23 live route and progression regressions passed (STATIC; native pending)')
 
