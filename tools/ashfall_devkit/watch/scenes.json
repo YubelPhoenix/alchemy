@@ -4777,5 +4777,162 @@
    "FLAG_WEYARD_LAMAKAN_SURVEY_PENDING"
   ],
   "result": 1
+ },
+ "weyard-kalay-sarah-after": {
+  "about": "Sarah victory return in Kalay",
+  "scene": "Kalay",
+  "entrance": 93,
+  "at": [
+   300,
+   342
+  ],
+  "party": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "fresh": true,
+  "on": [
+   "FLAG_DARK_SARAH_PENDING",
+   "FLAG_DARK_SARAH_STAGE_BIT0",
+   "FLAG_SATUROS_BEATEN_AT_MERCURY",
+   "FLAG_LAMAKAN_MANTICORE_BEATEN",
+   "FLAG_KALAY_REACHED"
+  ],
+  "off": [
+   "FLAG_DARK_SARAH_FOUGHT",
+   "FLAG_DARK_SARAH_STAGE_BIT1"
+  ],
+  "expect_on": [
+   "FLAG_DARK_SARAH_FOUGHT"
+  ],
+  "result": 1,
+  "sarah_return": true
+ },
+ "weyard-ship-kraken-after": {
+  "about": "Crew thanks Isaac after Kraken",
+  "scene": "TolbiShipDeck",
+  "entrance": 16,
+  "at": [
+   216,
+   540
+  ],
+  "party": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "fresh": true,
+  "on": [
+   "FLAG_TOLBI_SHIP_FIRST_ATTACK_FOUGHT_OFF",
+   "FLAG_TOLBI_SHIP_ROWING"
+  ],
+  "off": [
+   "FLAG_TOLBI_SHIP_KRAKEN_DEFEATED",
+   "FLAG_TOLBI_SHIP_AT_ISLAND",
+   "FLAG_TOLBI_SHIP_REACHED_TOLBI"
+  ],
+  "expect_on": [
+   "FLAG_TOLBI_SHIP_KRAKEN_DEFEATED"
+  ],
+  "result": 1
+ },
+ "weyard-altmiller-babi-meeting-facing-target": {
+  "about": "First exchange with invisible Babi (complete the turn at normal contact before A)",
+  "scene": "AltmillerCaveBabi",
+  "entrance": 10,
+  "at": [
+   232,
+   176
+  ],
+  "party": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "on": [
+   "FLAG_TOLBI_SOLDIERS_ASKED_ABOUT_BABI"
+  ],
+  "off": [
+   "FLAG_MET_INVISIBLE_BABI",
+   "FLAG_BABI_SAVED",
+   "FLAG_ALTMILLER_CAVE_MYSTIC_DRAUGHT",
+   "FLAG_BABI_CALLED_PARTY_BACK",
+   "FLAG_COLOSSO_OVER"
+  ],
+  "expect_on": [
+   "FLAG_MET_INVISIBLE_BABI"
+  ],
+  "fresh": false,
+  "wait_ready": true,
+  "keys": [
+   [
+    "wait",
+    0.15
+   ],
+   [
+    "A",
+    1
+   ]
+  ],
+  "limit": 180,
+  "talk_target": {
+   "slot": 8,
+   "key": "UP",
+   "within": 16
+  }
+ },
+ "weyard-suhalla-kegare-road-facing-target": {
+  "about": "Kegare road exchange, approach from south (complete the turn at normal contact before A)",
+  "scene": "Suhalla",
+  "entrance": 0,
+  "at": [
+   216,
+   200
+  ],
+  "party": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "on": [
+   "FLAG_BABI_SPOKE_AFTER_COLOSSO",
+   "FLAG_COLOSSO_OVER",
+   "FLAG_WEYARD_KEGARE_EARLY"
+  ],
+  "off": [
+   "FLAG_SUHALLA_GATE_ATTACK_SEEN",
+   "FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN",
+   "FLAG_DARK_KEGARE_MET",
+   "FLAG_DARK_KEGARE_BEATEN",
+   "FLAG_DARK_KEGARE_PENDING",
+   "FLAG_DARK_KEGARE_WON",
+   "FLAG_KEGARE_SUHALLA_MET"
+  ],
+  "expect_on": [
+   "FLAG_KEGARE_SUHALLA_MET"
+  ],
+  "fresh": false,
+  "wait_ready": true,
+  "keys": [
+   [
+    "wait",
+    0.15
+   ],
+   [
+    "A",
+    1
+   ]
+  ],
+  "talk_target": {
+   "slot": 19,
+   "key": "UP",
+   "within": 16
+  },
+  "limit": 90
  }
 }
