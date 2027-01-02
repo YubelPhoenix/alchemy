@@ -801,6 +801,50 @@ def test_altmiller_companion_message_windows():
     assert 'GameFlag_Set(FLAG_MET_INVISIBLE_BABI);' in body
     assert body.rstrip().endswith('Event_End();')
 
+
+def test_lalivero_in_place_fade_and_farewell_windows():
+    src = (SCENE/'lalivero.c').read_text()
+    for handler, expected in (('Lalivero_WitnessAjaExecution', 1),
+                              ('Lalivero_AjaDownfall', 3)):
+        body = src.split('static void '+handler+'(void) {',1)[1].split('\n}',1)[0]
+        reopen = body.split('Event_FinishScreenTransition();')[1:]
+        assert len(reopen) == expected
+        for segment in reopen:
+            before = segment.split('Event_StartScreenTransition();',1)[0]
+            assert before.rstrip().endswith('PaletteFade_SetTarget(PALETTE_TINT_NONE, PALETTES_ALL);')
+    stage = src.split('static void Lalivero_AjaDownfall(void) {',1)[1].split('\n}',1)[0]
+    assert 'Actor_SetPosition(ACTOR_GARET, PIXELS(296), PIXELS(424));' in stage
+    assert 'Actor_SetPosition(ACTOR_IVAN, PIXELS(272), PIXELS(424));' in stage
+    assert 'Actor_SetPosition(ACTOR_DOWNFALL_GUARD_WEST, PIXELS(192), PIXELS(432));' in stage
+    assert '{ACTOR_DOWNFALL_GUARD_WEST, 1, 0, 0, 192, 416}' in stage
+    assert '{ACTOR_DOWNFALL_GUARD_EAST, 1, 0, 0, 216, 416}' in stage
+    body = src.split('static void Lalivero_IodemGivesBlackOrb(void) {',1)[1].split('\n}',1)[0]
+    assert 'Event_ShowMessage(ACTOR_IODEM, 0);' not in body
+    assert 'Event_ShowMessage(ACTOR_MIA, 0);' not in body
+    assert 'Event_ShowMessage(ACTOR_IODEM | SPEAKER_WINDOW_BOTTOM_BAND, 0);' in body
+    assert 'Event_ShowMessage(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);' in body
+    assert body.count('Event_AskYesNoWithActorAnimation') == 2
+    assert body.count('PartyInventory_GiveItem(ITEM_BLACK_ORB, 0);') == 1
+    assert 'Actor_SetPosition(ACTOR_BLACK_ORB, PIXELS(88), PIXELS(332));' in body
+    assert 'Actor_SetDestinationOffset(ACTOR_BLACK_ORB, 0, 16);' in body
+    assert 'GameFlag_Set(FLAG_IODEM_FAREWELL_SEEN);' in body
+
+
+def test_late_weyard_dialogue_presentation():
+    hama = (SCENE/'fuchin_temple.c').read_text().split('static void FuchinTemple_RunHamasRevealLesson(void) {',1)[1].split('\n}',1)[0]
+    north = hama.split('Actor_WalkToAndWait(ACTOR_HAMA, 472, 536);',1)[0]
+    assert 'FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);' not in north
+    assert 'Party_LearnAbility(IVAN, ABILITY_REVEAL);' in hama
+    sand = (SCENE/'lamakan_desert.c').read_text()
+    sight = sand.split('static void LamakanDesert_AshSightingSays(void) {',1)[1].split('\n}',1)[0]
+    assert 'ash->z.part.pixel < leader->z.part.pixel' in sight
+    assert 'SPEAKER_WINDOW_BOTTOM_BAND : SPEAKER_WINDOW_ABOVE' in sight
+    assert 'ACTOR_LAMAKAN_ASH_JENNA | window' in sight
+    assert sight.index('GameFlag_Set(FLAG_DARK_ASH_JENNA_SPEAKING)') < sight.index('Event_ShowMessageThenWait(') < sight.index('GameFlag_Clear(FLAG_DARK_ASH_JENNA_SPEAKING)')
+    gate = (SCENE/'suhalla_gate.c').read_text()
+    for msg in ('MsgAshGateMiaAfter', 'MsgAshGateMiaHelp'):
+        assert 'Actor_FaceActor(ACTOR_GARET, ACTOR_MIA, 0);\n    Event_SetMessageId('+msg+');' in gate
+
 if __name__ == '__main__':
     test_bilibin_live_approach_and_departure_routes()
     test_cave_live_approach_and_retreat_routes()
@@ -825,5 +869,7 @@ if __name__ == '__main__':
     test_lalivero_aja_gateway_staging()
     test_vault_victory_serial_staging()
     test_altmiller_companion_message_windows()
-    print('23 live route and progression regressions passed (STATIC; native pending)')
+    test_lalivero_in_place_fade_and_farewell_windows()
+    test_late_weyard_dialogue_presentation()
+    print('25 live route and progression regressions passed (STATIC; native pending)')
 
