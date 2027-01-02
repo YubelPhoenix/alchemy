@@ -42,7 +42,7 @@ Sources: [author's 42 notes](https://github.com/YubelPhoenix/alchemy/blob/9f7172
 | 7 | Open: no specific native receipt identified | Inspect armor shopkeeper/counter. |
 | 8, 9 | Source reflow and nominal well-clearance route reported | Read the boxes and watch the complete departure past the moving NPC. |
 | 11 | Source correction reported | Felix visible before first speech; inspect actual entrance timing. |
-| 14, 18 | Source candidate `9605770e`: eight flat foreground details relocated; six isolated copied tree fragments cleared from four foreground metatiles; permanent placement and live-map regressions | Inspect native traversal near moon pool, ground scuffs and tree fragments; whole-village tree/layering review remains open. No native acceptance. |
+| 14, 18 | Source candidate `9605770e`: eight flat details relocated, six isolated copied tree fragments cleared. Run #10: 9/9 scoped native walk lanes and all 21 installed map-word readbacks before/after each lane; screenshots reviewed | Whole-village tree/layering and remaining shoreline, inn and full route review remain open. No author acceptance. |
 | 15, 17 | Source: meeting-house resident count and sunlight explanation corrected | Inspect all residents and actual dialogue; verify continuity with Jezera's later appearances. |
 | 16, 19, 20 | Source visual/map repairs; ten Nythera collision gates passed | Inspect meeting house, inn traversal, and facility stone rims/water, without changing puzzle topology. |
 | 21 | Partial native proof: five Nythera lane probes demonstrated 96-pixel PP recovery and no idle regeneration | Every other new dungeon, actual route, Djinn recovery, shared-engine regression and author review remain open. |
@@ -134,3 +134,44 @@ queued: actual two talk interactions plus two passing controls, and nine
 Nythera diagnostic walk lanes with 21 live map-word readbacks before and
 after movement and native screenshots. Natural campaign progression
 and author acceptance remain open. Main and Nereth were not changed.
+
+### 2 January — native run #10, actual conversation entry and Nythera map readback
+
+[Run #10](https://github.com/YubelPhoenix/alchemy/actions/runs/53254960764)
+on d2b5bb7e142443aae96933bf98960df95319c804 passed every static/build
+gate and the native Nythera step; the scene-watch step failed on three
+Altmiller *presentation* findings. Evidence [artifact 18449075242](https://github.com/YubelPhoenix/alchemy/actions/runs/53254960764/artifacts/18449075242)
+was downloaded, SHA-256
+`ff861c92546ea16a123470dc73f43b28ffd695e708d13148d55ceb81fff80a02`.
+ROM SHA-256 `00b0f26c19161a9a2f6638c50bbb13b3b5703d504d3992dd33514faad9c1bf12`.
+Both previously missed talks entered the actual handler at 14.51 px and
+north facing after eight frames, with menu clear.
+
+- Altmiller: FLAG_MET_INVISIBLE_BABI=1, actual script ran through to free
+  control at 113.8 simulated seconds. Warning frames at 10.0, 15.4 and
+  30.4 s confirm real covering of Garet, Ivan and Mia, respectively.
+  No progression failure established. Isolated Altmiller candidate
+  [0fc1cdff](https://github.com/YubelPhoenix/alchemy/commit/0fc1cdff87eb93502cfd1e708a4dd00f1c750b6a)
+  changes only 22 companion message speaker-window flags to ABOVE in
+  that handler, leaving script, text, movement and choices otherwise
+  byte-for-byte unchanged. Its source test
+  [5be4b4f](https://github.com/YubelPhoenix/alchemy/commit/5be4b4f6ce2f8ace123a1e046ff7ccd5fb071a49)
+  rejects the prior code and passes the candidate. Native retest required.
+- Suhalla: FLAG_KEGARE_SUHALLA_MET=1, free control at 10.6 s, zero watcher
+  findings. Kalay Sarah and ship Kraken controls also passed. No Suhalla
+  gameplay change warranted. This does not certify all branches or a
+  naturally reached conversation.
+- Nythera: nine diagnostic walking lanes each moved 13.51 px on the
+  expected constant native ground height, with zero lateral drift and
+  no menu/event transition. All 21 metatile IDs read directly from
+  native map memory matched the reviewed map before and after each one.
+  Viewed all nine before/after screenshot pairs; the sampled artwork
+  remains intact and the routes are usable. This verifies that the scoped
+  ground-detail/tree-fragment change reached the built game. It is not
+  proof of every tree, shoreline, lane, or author visual acceptance.
+
+No main merge or new tracker acceptance. The next source-derived diagnostic
+batch extends to Lalivero's wounded-soldier arrival/captain sequence, the
+post-Venus farewell, the optional Venus exterior encounter, and the
+pre- and post-Mystery gates to Nereth. Those fixtures are not natural
+campaign evidence. No approved Nereth content changed.
