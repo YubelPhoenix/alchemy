@@ -1750,10 +1750,10 @@ static void AltmillerCave_MeetInvisibleBabi(void) {
   Event_WaitFrames(20);
   Actor_ShowEmote(ACTOR_IVAN, EMOTE_IN_FRONT | EMOTE_WINCE, 0);
   Event_WaitFrames(40);
-  Event_ShowMessage(ACTOR_IVAN, 0);
+  Event_ShowMessage(ACTOR_IVAN | SPEAKER_WINDOW_ABOVE, 0);
   Actor_RunRepeatedMotion(ACTOR_MIA, 2);
   Event_WaitFrames(20);
-  Event_ShowMessageAndWait(ACTOR_MIA, 0);
+  Event_ShowMessageAndWait(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_INVISIBLE_BABI, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 40);
   Event_ShowMessageAndWait(ACTOR_INVISIBLE_BABI, 0);
@@ -1762,7 +1762,7 @@ static void AltmillerCave_MeetInvisibleBabi(void) {
   Actor_FaceDirection(ACTOR_GARET, FACING_NORTH, 0);
   Actor_FaceDirection(ACTOR_IVAN, FACING_NORTH, 0);
   Event_WaitFrames(30);
-  Event_ShowMessageAndWait(ACTOR_GARET, 0);
+  Event_ShowMessageAndWait(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(10);
   Actor_SetAttachedEffect(ACTOR_INVISIBLE_BABI,
                           ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
@@ -1774,24 +1774,24 @@ static void AltmillerCave_MeetInvisibleBabi(void) {
   Actor_FaceDirection(ACTOR_MIA, FACING_NORTH, 0);
   Actor_FaceDirection(ACTOR_IVAN, FACING_NORTH, 0);
   Event_WaitFrames(30);
-  Event_ShowMessageAndWait(ACTOR_IVAN, 0);
+  Event_ShowMessageAndWait(ACTOR_IVAN | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_INVISIBLE_BABI, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 40);
   Event_ShowMessageAndWait(ACTOR_INVISIBLE_BABI, 0);
   Event_WaitFrames(10);
   Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_SHAKE_HEAD);
   Event_WaitFrames(20);
-  Event_ShowMessageAndWait(ACTOR_MIA, 0);
+  Event_ShowMessageAndWait(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_INVISIBLE_BABI, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 40);
   Event_ShowMessageAndWait(ACTOR_INVISIBLE_BABI, 0);
   Event_WaitFrames(10);
   Actor_FaceActor(ACTOR_GARET, ACTOR_PARTY_LEADER, 30);
   Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_QUESTION, 40);
-  Event_ShowMessage(ACTOR_GARET, 0);
+  Event_ShowMessage(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, 0);
   Actor_ArmCallback(ACTOR_GARET, FACING_NORTH, 0);
   Event_WaitFrames(20);
-  Event_ShowMessageAndWait(ACTOR_GARET, 0);
+  Event_ShowMessageAndWait(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_INVISIBLE_BABI, EMOTE_IN_FRONT | EMOTE_WINCE, 40);
   Event_ShowMessage(ACTOR_INVISIBLE_BABI, 0);
@@ -1799,7 +1799,7 @@ static void AltmillerCave_MeetInvisibleBabi(void) {
   Event_WaitFrames(20);
   Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_SHAKE_HEAD);
   Event_WaitFrames(20);
-  Event_ShowMessageAndWait(ACTOR_MIA, 0);
+  Event_ShowMessageAndWait(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(30);
   Actor_ShowEmote(ACTOR_INVISIBLE_BABI, EMOTE_IN_FRONT | EMOTE_LIGHT_BULB, 40);
   Event_ShowMessageAndWait(ACTOR_INVISIBLE_BABI, 0);
@@ -1811,19 +1811,19 @@ static void AltmillerCave_MeetInvisibleBabi(void) {
   Event_WaitFrames(60);
   Actor_RunRepeatedMotion(ACTOR_IVAN, 2);
   Event_WaitFrames(20);
-  Event_ShowMessageAndWait(ACTOR_IVAN, 0);
+  Event_ShowMessageAndWait(ACTOR_IVAN | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(20);
   Event_ShowMessageAndWait(ACTOR_INVISIBLE_BABI, 0);
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_WINCE, 40);
-  Event_ShowMessageAndWait(ACTOR_GARET, 0);
+  Event_ShowMessageAndWait(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(10);
   Actor_RunRepeatedMotion(ACTOR_INVISIBLE_BABI, 2);
   Event_WaitFrames(20);
   Event_ShowMessage(ACTOR_INVISIBLE_BABI, 0);
   Actor_RunRepeatedMotion(ACTOR_MIA, 2);
   Event_WaitFrames(20);
-  Event_ShowMessageAndWait(ACTOR_MIA, 0);
+  Event_ShowMessageAndWait(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_INVISIBLE_BABI, EMOTE_IN_FRONT | EMOTE_WINCE, 40);
   Event_OpenMessage(ACTOR_INVISIBLE_BABI, 0);
@@ -1837,7 +1837,7 @@ static void AltmillerCave_MeetInvisibleBabi(void) {
     Actor_WalkByAndWait(ACTOR_GARET, 0, -16);
     Event_WaitFrames(10);
     Actor_LinkPair(ACTOR_GARET, ACTOR_PARTY_LEADER, 30);
-    Event_ShowMessageAndWait(ACTOR_GARET, 0);
+    Event_ShowMessageAndWait(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, 0);
   } else {
     Event_SetMessageId(MsgAltmillerDontTrustAnyone);
     Event_WaitFrames(10);
@@ -1847,7 +1847,7 @@ static void AltmillerCave_MeetInvisibleBabi(void) {
     Actor_LinkPair(ACTOR_GARET, ACTOR_PARTY_LEADER, 30);
     Actor_SetAnimationAndWait(ACTOR_GARET, ANIM_NOD);
     Event_WaitFrames(20);
-    Event_ShowMessageAndWait(ACTOR_GARET, 0);
+    Event_ShowMessageAndWait(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, 0);
   }
 
   // Question Babi's condition before agreeing to find his draught.
@@ -1858,7 +1858,7 @@ static void AltmillerCave_MeetInvisibleBabi(void) {
   Actor_WalkByAndWait(ACTOR_IVAN, 0, -16);
   Event_WaitFrames(10);
   Actor_LinkPair(ACTOR_IVAN, ACTOR_PARTY_LEADER, 30);
-  Event_ShowMessage(ACTOR_IVAN, 0);
+  Event_ShowMessage(ACTOR_IVAN | SPEAKER_WINDOW_ABOVE, 0);
   Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_NOD);
   Event_WaitFrames(10);
   Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_NOD);
@@ -1867,7 +1867,7 @@ static void AltmillerCave_MeetInvisibleBabi(void) {
   Actor_FaceActor(ACTOR_GARET, ACTOR_MIA, 0);
   Actor_SetAngleToward(ACTOR_IVAN, ACTOR_MIA, 0);
   Event_WaitFrames(20);
-  Event_ShowMessageAndWait(ACTOR_MIA, 0);
+  Event_ShowMessageAndWait(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(20);
   Actor_SetSpeed(ACTOR_GARET, PIXELS(1), PIXELS(1) / 2);
   Actor_CommitPositionAndActivate(ACTOR_GARET, 0, 16);
@@ -1876,7 +1876,7 @@ static void AltmillerCave_MeetInvisibleBabi(void) {
   Event_WaitFrames(30);
   Actor_SetAngleToward(ACTOR_GARET, ACTOR_PARTY_LEADER, 0);
   Event_WaitFrames(20);
-  Event_ShowMessageAndWait(ACTOR_GARET, 0);
+  Event_ShowMessageAndWait(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(30);
   Actor_LinkPair(ACTOR_MIA, ACTOR_IVAN, 30);
   Actor_SetAnimationAndWait(ACTOR_IVAN, ANIM_NOD);
@@ -1898,7 +1898,7 @@ static void AltmillerCave_MeetInvisibleBabi(void) {
   Event_WaitFrames(10);
   Actor_SetAnimationAndWait(ACTOR_IVAN, ANIM_NOD);
   Event_WaitFrames(30);
-  Event_ShowMessageAndWait(ACTOR_IVAN, 0);
+  Event_ShowMessageAndWait(ACTOR_IVAN | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_INVISIBLE_BABI, EMOTE_IN_FRONT | EMOTE_SMILE, 40);
   Event_ShowMessageAndWait(ACTOR_INVISIBLE_BABI, 0);
@@ -1918,7 +1918,7 @@ static void AltmillerCave_MeetInvisibleBabi(void) {
   Event_ShowMessageAndWait(ACTOR_INVISIBLE_BABI, 0);
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_QUESTION, 40);
-  Event_ShowMessageAndWait(ACTOR_MIA, 0);
+  Event_ShowMessageAndWait(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(30);
   Event_ShowMessageAndWait(ACTOR_INVISIBLE_BABI, 0);
   Event_WaitFrames(10);
@@ -1936,19 +1936,19 @@ static void AltmillerCave_MeetInvisibleBabi(void) {
   Event_WaitFrames(10);
   Actor_RunRepeatedMotion(ACTOR_GARET, 2);
   Event_WaitFrames(20);
-  Event_ShowMessageAndWait(ACTOR_GARET, 0);
+  Event_ShowMessageAndWait(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(30);
   Event_ShowMessageAndWait(ACTOR_INVISIBLE_BABI, 0);
   Event_WaitFrames(10);
   Actor_RunRepeatedMotion(ACTOR_IVAN, 2);
   Event_WaitFrames(20);
-  Event_ShowMessageAndWait(ACTOR_IVAN, 0);
+  Event_ShowMessageAndWait(ACTOR_IVAN | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(20);
   Actor_ShowEmote(ACTOR_INVISIBLE_BABI, EMOTE_IN_FRONT | EMOTE_SMILE, 50);
   Event_ShowMessageAndWait(ACTOR_INVISIBLE_BABI, 0);
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_QUESTION, 40);
-  Event_ShowMessageAndWait(ACTOR_GARET, 0);
+  Event_ShowMessageAndWait(ACTOR_GARET | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_INVISIBLE_BABI, EMOTE_IN_FRONT | EMOTE_WINCE, 40);
   Event_ShowMessage(ACTOR_INVISIBLE_BABI, 0);
@@ -1957,7 +1957,7 @@ static void AltmillerCave_MeetInvisibleBabi(void) {
   Event_WaitFrames(10);
   Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_SHAKE_HEAD);
   Event_WaitFrames(20);
-  Event_ShowMessageAndWait(ACTOR_MIA, 0);
+  Event_ShowMessageAndWait(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(10);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MIA, 40);
   Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_NOD);
