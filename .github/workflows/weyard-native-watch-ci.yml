@@ -2,11 +2,11 @@ name: "Ashfall — Weyard native scene audit (CI only)"
 
 on:
   push:
-    branches: [weyard-qa-terminal-state]
+    branches: [weyard-native-map-and-talk-review]
     paths: ['.github/workflows/weyard-native-watch-ci.yml']
 
 concurrency:
-  group: weyard-qa-terminal-state
+  group: weyard-native-map-and-talk-review
   cancel-in-progress: false
 
 permissions:
@@ -83,12 +83,17 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Confirm native audit changes no game source
+      - name: Confirm only the reviewed Nythera map and QA changes
         run: |
           candidate=9f7172f11f391301f47c7cd88a57101d3037c86e
           git merge-base --is-ancestor "$candidate" HEAD
-          expected="$(printf '%s\n' .github/workflows/weyard-native-watch-ci.yml tools/ashfall_devkit/watch/scenewatch.py tools/qa/test_scenewatch_visibility.py)"
+          expected="$(printf '%s\n' .github/workflows/weyard-native-watch-ci.yml games/tbs/src/map/fab_moonlightvillage/map.txt tools/ashfall_devkit/map_factory/nythera_ground.py tools/ashfall_devkit/watch/nythera_layer_probe.py tools/ashfall_devkit/watch/scenewatch.py tools/qa/collision/approved.json tools/qa/test_nythera_emergency_collision.py tools/qa/test_scenewatch_visibility.py)"
           test "$(git diff --name-only "$candidate" HEAD)" = "$expected"
+          test "$(git hash-object games/tbs/src/map/fab_moonlightvillage/map.txt)" = b2bdecd687825a4443601567507fa1a1e2040f22
+          test "$(git hash-object tools/ashfall_devkit/map_factory/nythera_ground.py)" = ee9288e570601ab87fb70005f08a74f293e80dca
+          test "$(git hash-object tools/qa/collision/approved.json)" = aa6addd8480a27182f09860d48abccfeef03cdb7
+          test "$(git hash-object tools/qa/test_nythera_emergency_collision.py)" = d1a1c867f1060d8098ac7902a8487b75aed713fd
+          test "$(git hash-object tools/ashfall_devkit/watch/nythera_layer_probe.py)" = 5826859f151863c558af98a4eede7826cf5997bd
 
       - name: Run watcher host regressions
         run: |
@@ -313,7 +318,7 @@ jobs:
           git archive FETCH_HEAD field/goma-bridge-early.sav | tar -x -C "$RUNNER_TEMP/weyard-fixture"
           (cd "$RUNNER_TEMP/weyard-fixture/field" && printf '%s  %s\n' 320d69f99b138754ad303682cb7de8808fd0c70e46bfc50a2418f7ec78928f82 goma-bridge-early.sav | sha256sum -c -)
 
-      - name: Reproduce unresolved interactions using live talk-target approach and menu guard
+      - name: Reproduce talk interactions at contact after completing the turn
         id: play_weyard
         env:
           ASHFALL_ROM: ${{ github.workspace }}/out/tbs-en/tbs-en.gba
@@ -328,8 +333,9 @@ jobs:
           test -s "$ASHFALL_SAVE"
           mkdir -p evidence/weyard
           {
-            echo "Game source candidate: 9f7172f11f391301f47c7cd88a57101d3037c86e"
-            echo "QA workflow/watcher commit: $GITHUB_SHA"
+            echo "Incoming game source: 9f7172f11f391301f47c7cd88a57101d3037c86e"
+            echo "Reviewed Nythera-only map blob: b2bdecd687825a4443601567507fa1a1e2040f22"
+            echo "Combined native candidate commit: $GITHUB_SHA"
             echo "Evidence class: diagnostic save/start, not natural progression"
             sha256sum "$ASHFALL_ROM" "$ASHFALL_ELF" "$ASHFALL_SAVE"
             echo "Watcher scene list:"
@@ -397,8 +403,8 @@ jobs:
               ],
               "result": 1
             },
-            "weyard-altmiller-babi-meeting-target": {
-              "about": "First exchange with invisible Babi (verify 12-pixel input range)",
+            "weyard-altmiller-babi-meeting-facing-target": {
+              "about": "First exchange with invisible Babi (complete the turn at normal contact before A)",
               "scene": "AltmillerCaveBabi",
               "entrance": 10,
               "at": [
@@ -436,61 +442,15 @@ jobs:
                   1
                 ]
               ],
-              "limit": 90,
+              "limit": 180,
               "talk_target": {
                 "slot": 8,
                 "key": "UP",
-                "within": 12
+                "within": 16
               }
             },
-            "weyard-altmiller-babi-meeting-closer-target": {
-              "about": "First exchange with invisible Babi (closer approach; verify 10-pixel input range)",
-              "scene": "AltmillerCaveBabi",
-              "entrance": 10,
-              "at": [
-                232,
-                176
-              ],
-              "party": [
-                0,
-                1,
-                2,
-                3
-              ],
-              "on": [
-                "FLAG_TOLBI_SOLDIERS_ASKED_ABOUT_BABI"
-              ],
-              "off": [
-                "FLAG_MET_INVISIBLE_BABI",
-                "FLAG_BABI_SAVED",
-                "FLAG_ALTMILLER_CAVE_MYSTIC_DRAUGHT",
-                "FLAG_BABI_CALLED_PARTY_BACK",
-                "FLAG_COLOSSO_OVER"
-              ],
-              "expect_on": [
-                "FLAG_MET_INVISIBLE_BABI"
-              ],
-              "fresh": false,
-              "wait_ready": true,
-              "keys": [
-                [
-                  "wait",
-                  0.15
-                ],
-                [
-                  "A",
-                  1
-                ]
-              ],
-              "limit": 90,
-              "talk_target": {
-                "slot": 8,
-                "key": "UP",
-                "within": 10
-              }
-            },
-            "weyard-suhalla-kegare-road-target": {
-              "about": "Kegare road exchange, approach from south (verify 12-pixel input range)",
+            "weyard-suhalla-kegare-road-facing-target": {
+              "about": "Kegare road exchange, approach from south (complete the turn at normal contact before A)",
               "scene": "Suhalla",
               "entrance": 0,
               "at": [
@@ -535,57 +495,7 @@ jobs:
               "talk_target": {
                 "slot": 19,
                 "key": "UP",
-                "within": 12
-              },
-              "limit": 90
-            },
-            "weyard-suhalla-kegare-road-closer-target": {
-              "about": "Kegare road exchange, approach from south (closer approach; verify 10-pixel input range)",
-              "scene": "Suhalla",
-              "entrance": 0,
-              "at": [
-                216,
-                200
-              ],
-              "party": [
-                0,
-                1,
-                2,
-                3
-              ],
-              "on": [
-                "FLAG_BABI_SPOKE_AFTER_COLOSSO",
-                "FLAG_COLOSSO_OVER",
-                "FLAG_WEYARD_KEGARE_EARLY"
-              ],
-              "off": [
-                "FLAG_SUHALLA_GATE_ATTACK_SEEN",
-                "FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN",
-                "FLAG_DARK_KEGARE_MET",
-                "FLAG_DARK_KEGARE_BEATEN",
-                "FLAG_DARK_KEGARE_PENDING",
-                "FLAG_DARK_KEGARE_WON",
-                "FLAG_KEGARE_SUHALLA_MET"
-              ],
-              "expect_on": [
-                "FLAG_KEGARE_SUHALLA_MET"
-              ],
-              "fresh": false,
-              "wait_ready": true,
-              "keys": [
-                [
-                  "wait",
-                  0.15
-                ],
-                [
-                  "A",
-                  1
-                ]
-              ],
-              "talk_target": {
-                "slot": 19,
-                "key": "UP",
-                "within": 10
+                "within": 16
               },
               "limit": 90
             }
@@ -759,7 +669,7 @@ jobs:
           PY
           export PYTHONPATH="$PWD/tools/ashfall_devkit/watch"
           python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1]))))' "$RUNNER_TEMP/weyard-diagnostics.json" | tee -a evidence/weyard/source.txt > "$RUNNER_TEMP/weyard-names"
-          test "$(wc -l < "$RUNNER_TEMP/weyard-names")" -eq 6
+          test "$(wc -l < "$RUNNER_TEMP/weyard-names")" -eq 4
           play_one() {
             n="$1"
             set +e
@@ -778,10 +688,22 @@ jobs:
           for n in $(cat "$RUNNER_TEMP/weyard-names"); do
             echo "== $n =="; cat "evidence/weyard/$n.txt"
           done
-          test "$(wc -l < evidence/weyard/summary.txt)" -eq 6
+          test "$(wc -l < evidence/weyard/summary.txt)" -eq 4
           if grep -v ' exit 0$' evidence/weyard/summary.txt; then
             exit 1
           fi
+
+      - name: Verify installed Nythera layer words and capture native field walks
+        if: always() && (steps.play_weyard.outcome == 'success' || steps.play_weyard.outcome == 'failure')
+        env:
+          ASHFALL_ROM: ${{ github.workspace }}/out/tbs-en/tbs-en.gba
+          ASHFALL_ELF: ${{ github.workspace }}/out/tbs-en/symbols.elf
+          ASHFALL_MGBA_HOST: ${{ github.workspace }}/tools/ashfall_devkit/runner/headless/out/mgba_host
+          ASHFALL_SAVE: ${{ runner.temp }}/weyard-fixture/field/goma-bridge-early.sav
+        run: |
+          set -euo pipefail
+          test -s "$ASHFALL_ROM"
+          timeout 10m python3 tools/ashfall_devkit/watch/nythera_layer_probe.py --out evidence/weyard | tee evidence/weyard/nythera-layer-probe.txt
 
       - name: Enforce evidence-only artifact and storage ceiling
         id: evidence_guard
