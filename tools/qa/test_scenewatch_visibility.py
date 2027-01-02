@@ -81,3 +81,71 @@ def test_required_completion_cannot_false_pass():
         else:
             raise AssertionError("uncompleted scene falsely passed")
     watch.check_completion({"scene":"Test","expect_exit":True},g,{"scene":"sequence 104"})
+
+
+def test_input_waits_until_fresh_map_is_ready():
+    from types import SimpleNamespace
+    class Game:
+        frames = 0
+        def scene(self): return 'Test'
+        def person(self, i): return SimpleNamespace(seen=self.frames>=3, x=40, z=40)
+        def busy(self): return self.frames < 7
+        def run(self, n): self.frames += n
+    g=Game()
+    watch.await_input_ready(g,'Test',10)
+    assert g.frames == 7
+    try:
+        watch.await_input_ready(Game(),'Test',6)
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError('input permitted before player control')
+
+
+def test_sarah_return_setup_is_narrow():
+    pending='FLAG_DARK_SARAH_PENDING'
+    stage='FLAG_DARK_SARAH_STAGE_BIT0'
+    spec=dict(scene='Kalay',entrance=93,fresh=True,result=1,sarah_return=True,
+              on=[pending,stage,'FLAG_KALAY_REACHED'])
+    assert watch.sarah_return_flags(spec)==(pending,stage)
+    for invalid in (dict(spec, fresh=False),dict(spec, result=0),dict(spec, entrance=1),dict(spec,on=[stage])):
+        try:
+            watch.sarah_return_flags(invalid)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('invalid battle return accepted')
+    assert watch.sarah_return_flags(dict(spec,sarah_return=False))==()
+
+
+def test_sarah_restore_at_load_boundary_preserves_other_flags():
+    import ast
+    tree=ast.parse((W/'play.py').read_text())
+    cls=next(n for n in tree.body if isinstance(n,ast.ClassDef) and n.name=='Game')
+    func=next(n for n in cls.body if isinstance(n,ast.FunctionDef) and n.name=='walk_in')
+    base=0x02000040
+    names={'FLAG_KEEP_PARTY_POSITION':0x109,'FLAG_DARK_SARAH_PENDING':0x8e6,
+           'FLAG_DARK_SARAH_STAGE_BIT0':0x8e8,'FLAG_DARK_SARAH_STAGE_BIT1':0x8eb}
+    env={'FLAGBITS':base,'flag':names.__getitem__}
+    exec(compile(ast.Module(body=[func],type_ignores=[]),str(W/'play.py'),'exec'),env)
+    class Fake:
+        frames=0
+        def __init__(self):
+            self.data={base+(0x109>>3):0x82,base+(0x8e6>>3):0x01,base+(0x8e8>>3):0x80}
+        def scene(self): return 'Kalay'
+        def run(self,n): self.frames+=n
+        def rd(self,a,n): return bytes([self.data.get(a,0)])
+        def _cmd(self,command):
+            op,a,v=command.split()
+            assert op=='write'
+            self.data[int(a,16)]=int(v,16)
+        def field(self): return True
+        def person(self,i): return True
+    g=Fake()
+    env['walk_in'](g,'Kalay',('FLAG_DARK_SARAH_PENDING','FLAG_DARK_SARAH_STAGE_BIT0'))
+    assert g.data[base+(0x109>>3)]==0x80
+    assert g.data[base+(0x8e6>>3)]==0x41
+    assert g.data[base+(0x8e8>>3)]==0x81
+    g=Fake()
+    env['walk_in'](g,'Kalay')
+    assert g.data[base+(0x8e6>>3)]==0x01 and g.data[base+(0x8e8>>3)]==0x80

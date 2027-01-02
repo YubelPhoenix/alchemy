@@ -4606,5 +4606,176 @@
    "FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_DECIDED"
   ],
   "result": 2
+ },
+ "weyard-xian-aja-bargain-south": {
+  "fresh": false,
+  "about": "Aja silk bargain, talk from south",
+  "scene": "Xian",
+  "entrance": 0,
+  "at": [
+   392,
+   312
+  ],
+  "party": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "on": [
+   "FLAG_ALDERWATCH_AJA_INTRO_DONE",
+   "FLAG_KOLIMA_CURSE_LIFTED"
+  ],
+  "off": [
+   "FLAG_HYDROS_STATUES_DEFEATED",
+   "FLAG_XIAN_HEARD_HSU_TRAPPED",
+   "FLAG_COLOSSO_OVER",
+   "FLAG_WEYARD_AJA_XIAN_BARGAIN"
+  ],
+  "expect_on": [
+   "FLAG_WEYARD_AJA_XIAN_BARGAIN"
+  ],
+  "keys": [
+   [
+    "UP",
+    4
+   ],
+   [
+    "A",
+    1
+   ]
+  ]
+ },
+ "weyard-xian-aja-bargain-north": {
+  "fresh": false,
+  "about": "Aja silk bargain, talk from north",
+  "scene": "Xian",
+  "entrance": 0,
+  "at": [
+   392,
+   288
+  ],
+  "party": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "on": [
+   "FLAG_ALDERWATCH_AJA_INTRO_DONE",
+   "FLAG_KOLIMA_CURSE_LIFTED"
+  ],
+  "off": [
+   "FLAG_HYDROS_STATUES_DEFEATED",
+   "FLAG_XIAN_HEARD_HSU_TRAPPED",
+   "FLAG_COLOSSO_OVER",
+   "FLAG_WEYARD_AJA_XIAN_BARGAIN"
+  ],
+  "expect_on": [
+   "FLAG_WEYARD_AJA_XIAN_BARGAIN"
+  ],
+  "keys": [
+   [
+    "DOWN",
+    4
+   ],
+   [
+    "A",
+    1
+   ]
+  ]
+ },
+ "weyard-altin-pair-fallback": {
+  "about": "Heart companion fallback if Fuchin skipped",
+  "scene": "Altin",
+  "entrance": 1,
+  "at": [
+   488,
+   184
+  ],
+  "party": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "fresh": true,
+  "on": [
+   "FLAG_WEYARD_PAIR_IMIL_MET"
+  ],
+  "off": [
+   "FLAG_WEYARD_PAIR_EARLY",
+   "FLAG_COLOSSO_OVER",
+   "FLAG_ALTIN_MINE_FIRST_DRAIN",
+   "FLAG_ALTIN_MINE_SECOND_DRAIN",
+   "FLAG_ALTIN_MINE_THIRD_DRAIN"
+  ],
+  "expect_on": [
+   "FLAG_WEYARD_PAIR_EARLY"
+  ]
+ },
+ "weyard-alpine-hama-hsu": {
+  "about": "Hama and Feizhi see Hsu trapped",
+  "scene": "AlpineCrossing",
+  "entrance": 5,
+  "at": [
+   216,
+   248
+  ],
+  "party": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "fresh": true,
+  "on": [
+   "FLAG_XIAN_HEARD_HSU_TRAPPED",
+   "FLAG_HYDROS_STATUES_DEFEATED",
+   "FLAG_SATUROS_BEATEN_AT_MERCURY"
+  ],
+  "off": [
+   "FLAG_HSU_RESCUED",
+   "FLAG_HAMA_REACHED_HSU"
+  ],
+  "expect_on": [
+   "FLAG_HAMA_REACHED_HSU"
+  ]
+ },
+ "weyard-lamakan-manticore-after": {
+  "about": "Ash Jenna confronts the party on the Manticore victory return",
+  "scene": "LamakanDesertManticore",
+  "entrance": 5,
+  "at": [
+   167,
+   136
+  ],
+  "party": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "fresh": true,
+  "on": [
+   "FLAG_SATUROS_BEATEN_AT_MERCURY",
+   "FLAG_WEYARD_ASH_EARLY",
+   "FLAG_DARK_ASH_JENNA_LAMAKAN_MET",
+   "FLAG_XIAN_HEARD_HSU_TRAPPED"
+  ],
+  "off": [
+   "FLAG_LAMAKAN_MANTICORE_BEATEN",
+   "FLAG_DARK_FINALE_DONE",
+   "FLAG_WEYARD_LAMAKAN_SURVEY_PENDING",
+   "FLAG_WEYARD_LAMAKAN_SURVEY_FOUND",
+   "FLAG_WEYARD_ASH_CAVE_DETOUR",
+   "FLAG_DARK_MANTICORE_RETURN_SEEN"
+  ],
+  "expect_on": [
+   "FLAG_DARK_FINALE_DONE",
+   "FLAG_LAMAKAN_MANTICORE_BEATEN",
+   "FLAG_WEYARD_LAMAKAN_SURVEY_PENDING"
+  ],
+  "result": 1
  }
 }

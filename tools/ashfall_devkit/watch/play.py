@@ -34,7 +34,7 @@ def fully_transparent_sprite(read, sprite):
     return all(0x02000000 <= e < 0x04000000 and read(e+5, 1)[0] == 15 for e in entries)
 
 class Game(HeadlessSession):
-    def __init__(s, scene, entrance, at, on=(), off=(), party=(0, 1, 2, 3), rom=None, edit=None, fresh=False):
+    def __init__(s, scene, entrance, at, on=(), off=(), party=(0, 1, 2, 3), rom=None, edit=None, fresh=False, sarah_return_flags=()):
         rom = rom or ROM; data = Path(rom).read_bytes(); stamp = re.search(rb'(?<!\d)2[4-9][01]\d[0-3]\d{7}\n', data).start()+0x08000000
         save = sp.Sav(Path(SAVE).read_bytes()); b = save.buffer(0)
         for k, v in (('sceneId', SCENES.index(scene)), ('entrance', entrance), ('x', at[0] << 16), ('y', 0), ('z', at[1] << 16), ('layer', 0)): sp.sb_put(b, k, v)
@@ -48,21 +48,38 @@ class Game(HeadlessSession):
         sp.stamp_diagnostic_buffer(b, sp.rom_build_stamp(data, stamp)); save.store(0, b); s.tmp = tempfile.TemporaryDirectory(); p = Path(s.tmp.name)/'start.sav'; p.write_bytes(save.d)
         super().__init__(rom, Path(s.tmp.name)/'run', p); s.start(); s.advance(6)
         for k in ('START', 'START'): s.press(k, 1.5)
-        if fresh: s.walk_in(scene); return
+        if fresh: s.walk_in(scene, sarah_return_flags); return
         for _ in range(8):
             s.press('A', 1.2)
             if s.scene() not in ('Title', 'FileScreen'): break
         s.advance(3)
-    def walk_in(s, scene):
+    def walk_in(s, scene, sarah_return_flags=()):
         """A loaded game keeps the party where it was saved (FLAG_KEEP_PARTY_POSITION), and the scenes Weyard came with do not start then. So the flag is taken off again, frame by frame,
         while the place is being loaded: the party comes in by the entrance, as it does in play. (1 January 2027: this is why only Nereth's scenes were ever watched.)"""
         n = flag('FLAG_KEEP_PARTY_POSITION'); a = FLAGBITS+(n >> 3); done = 0
+        allowed = {'FLAG_DARK_SARAH_PENDING', 'FLAG_DARK_SARAH_STAGE_BIT0', 'FLAG_DARK_SARAH_STAGE_BIT1'}
+        if any(f not in allowed for f in sarah_return_flags):
+            raise ValueError('only Sarah return flags can be restored after loading')
+        restored = False
         for k in range(1500):
             if k % 72 < 4 and s.scene() in ('Title', 'FileScreen'): s.hold(['A'], 1)
             else: s.run(1)
             v = s.rd(a, 1)[0]
-            if v >> (n & 7) & 1: s._cmd(f'write {a:#x} {v & ~(1 << (n & 7)):02x}'); done = k
+            if v >> (n & 7) & 1:
+                # FileScreen intentionally clears stale pending battle flags on
+                # resume. Only a synthetic Sarah battle-return test restores
+                # its declared pending bits here, after that cleanup and before
+                # field initialization. Never alter ordinary save loading.
+                if sarah_return_flags and not restored and s.scene() == scene:
+                    for f in sarah_return_flags:
+                        bit = flag(f); addr = FLAGBITS+(bit >> 3)
+                        byte = s.rd(addr, 1)[0]
+                        s._cmd(f'write {addr:#x} {byte | (1 << (bit & 7)):02x}')
+                    restored = True
+                s._cmd(f'write {a:#x} {v & ~(1 << (n & 7)):02x}'); done = k
             if done and k > done+50 and s.scene() not in ('Title', 'FileScreen') and s.field() and s.person(0): break
+        if sarah_return_flags and not restored:
+            raise RuntimeError('Sarah diagnostic never reached checked post-load setup')
     def stop(s): super().stop(); s.tmp.cleanup()
     def rd(s, a, n): return bytes.fromhex(s._cmd(f'read {a:#x} {n}'))
     def word(s, a): return struct.unpack('<I', s.rd(a, 4))[0]

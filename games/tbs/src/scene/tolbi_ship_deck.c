@@ -2109,6 +2109,7 @@ static void TolbiShipDeck_ThankForKraken(void) {
   Event_WaitFrames(40);
   Actor_FaceDirection(ACTOR_SEA_KAJA, FACING_SOUTH + FACING_STEP, 20);
   Actor_ShowEmote(ACTOR_SEA_KAJA, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 60);
+  Actor_FaceActor(ACTOR_SEA_KAJA, ACTOR_PARTY_LEADER, 8);
   FieldEvent_ShowMessageThenWait(ACTOR_SEA_KAJA, 0, 40);
   TolbiShipDeck_Turn(ACTOR_SEA_KAJA, FACING_EAST);
   TolbiShipDeck_Say(ACTOR_SEA_KAJA);

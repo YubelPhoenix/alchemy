@@ -573,3 +573,49 @@ Tracker: no change: no new author acceptance, only diagnostic evidence and
 targeted staging repairs under feature freeze. No dialogue, map, music,
 battle mechanics or story content added. Main remains unchanged pending
 the final verified candidate and official build.
+
+### Native batch 6 — findings and follow-up (1 January 2027)
+
+Exact source: `178d19c148f211a1ce3254f7b29cd0b2a6a1cbd8`.
+[CI run 53228422855](https://github.com/YubelPhoenix/alchemy/actions/runs/53228422855);
+[contact sheets, focused warning frames and logs](https://github.com/YubelPhoenix/alchemy/actions/runs/53228422855/artifacts/18437306547)
+(ZIP SHA-256 `29e4b7c53d96c1ea3584d9939449cb5dcec8f1e97d6c29baba05fde82d78af20`).
+All host-side gates and compilation passed; the native stage correctly failed
+rather than concealing the five remaining diagnostic or presentation issues.
+
+- Ivan's actual Psynergy list was read before and after Hama's lesson:
+  Reveal absent at the start (`[]`), permanent Reveal present at the end
+  (`[144]`). Hsu's progression flag was set and player control returned.
+  This is runtime confirmation of issue 23's acquisition order at the lesson.
+  One remaining box overlapped Hama at the yes/no exchange (135 s);
+  explicitly place that question and its responses in the bottom band.
+  Replay required before the lesson is marked visually clean.
+- Both north and south Xian Aja approaches completed the actual bargain
+  (completion flag set; the expected three speakers appeared). Altin's pair
+  fallback, Alpine Crossing's Hama/Feizhi approach to Hsu, and Lamakan's
+  Manticore victory confrontation also completed with no automated findings
+  and the expected progression flags. Add these five verified starts to
+  the permanent watcher catalogue. This is not author acceptance.
+- Kraken victory did set the required flag. Kaja spoke facing away after
+  his pause (8.6 s); turn him toward Isaac before the line. Replay required.
+- Lamakan's pre-Manticore Ash glimpse and the Tolbi-docks arrival did not
+  set their completion flags. Adjust only the diagnostic movement: approach
+  the sand to the north rather than the slope to the south, and wait for
+  actual player control before sending docks movement. Record final location
+  and flags so that a missed event cannot be reported as a clean event.
+- Kalay Sarah's return did not play because the ordinary file-screen loader
+  intentionally clears stale pending Sarah battle flags. Keep that gameplay
+  protection intact. The watcher may explicitly restore just the declared
+  Sarah pending/stage bits after loader cleanup and before entering the
+  field for a fresh victory-return diagnostic at entrance 93. This tests a
+  synthetic battle return, not the battle itself or normal resume. Three
+  additional host tests cover readiness, narrow setup, and preservation of
+  unrelated flags; all 12 watcher unit tests passed locally.
+- Next batch: replay the five unresolved cases and probe Tolbi soldiers,
+  invisible Babi in Altmiller Cave, Lunpa's Toadonpa aftermath, Suhalla
+  Kegare's road exchange, and Suhalla Gate's Ash Jenna victory. These five
+  new test starts are provisional until the native event is actually played.
+
+No map, dialogue wording, story, music, battle AI or PP-engine changes in
+this follow-up. No new author acceptance. Main stays on the last official
+green build until the candidate is verified.

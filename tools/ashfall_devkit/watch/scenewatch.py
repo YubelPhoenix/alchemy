@@ -100,13 +100,35 @@ def check_completion(spec, game, tail):
     if missing: raise RuntimeError(f'{spec["scene"]}: completion flags not set: {", ".join(missing)}')
     if spec.get('expect_exit') and not tail['scene'].startswith('sequence '):
         raise RuntimeError(f'{spec["scene"]}: expected battle transition not observed')
+def sarah_return_flags(spec):
+    if not spec.get('sarah_return'):
+        return ()
+    allowed = {'FLAG_DARK_SARAH_PENDING', 'FLAG_DARK_SARAH_STAGE_BIT0', 'FLAG_DARK_SARAH_STAGE_BIT1'}
+    if not spec.get('fresh') or spec.get('result') != 1 or spec.get('entrance') != 93 or 'FLAG_DARK_SARAH_PENDING' not in spec.get('on', ()):
+        raise ValueError('Sarah return requires a fresh explicit victory at entrance 93')
+    return tuple(f for f in spec['on'] if f in allowed)
+
+def await_input_ready(game, scene, max_frames=600):
+    # Step triggers need input after the map, player and transition are ready.
+    # Do not send blind movement during a fresh arrival's loading frames.
+    for _ in range(max_frames):
+        p = game.person(0) if game.scene() == scene else None
+        if p and p.seen and p.x > 0 and p.z > 0 and not game.busy():
+            return
+        game.run(1)
+    raise RuntimeError(f'{scene}: no player control before diagnostic input')
+
 def play(spec, frames=None, limit=240):
     """start one scene and sample it to its end: talk on whenever a box has been up long enough to look at"""
     from play import Game, sp
     after = (lambda b: sp.sb_put(b, 'sequenceResult', spec['result'])) if 'result' in spec else None      # a scene after a fight: how many were beaten
-    g = Game(spec['scene'], spec['entrance'], spec['at'], on=spec.get('on', ()), off=[0x160, *spec.get('off', ())], party=spec.get('party', (0, 1, 2, 3)), edit=after, fresh=spec.get('fresh', False)); out = []
+    extra = {}
+    restore = sarah_return_flags(spec)
+    if restore: extra['sarah_return_flags'] = restore
+    g = Game(spec['scene'], spec['entrance'], spec['at'], on=spec.get('on', ()), off=[0x160, *spec.get('off', ())], party=spec.get('party', (0, 1, 2, 3)), edit=after, fresh=spec.get('fresh', False), **extra); out = []
     try:
         if not spec.get('fresh'): g.advance(1)
+        if spec.get('wait_ready') and spec.get('keys'): await_input_ready(g, spec['scene'])
         out.append(look(g, 0))
         for k, n in spec.get('keys', ()): g.press('A', .3) if k == 'A' else g.advance(n) if k == 'wait' else g.hold([k], n)
         up = calm = 0; began = g.busy()
