@@ -83,11 +83,11 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Confirm only the Altmiller presentation repair and QA changes
+      - name: Confirm only the four scoped scene repairs and QA changes
         run: |
-          candidate=d2b5bb7e142443aae96933bf98960df95319c804
+          candidate=c41341bf842fc68b0b54ac5c9b584c7572e25209
           git merge-base --is-ancestor "$candidate" HEAD
-          expected="$(printf '%s\n' .github/workflows/weyard-native-watch-ci.yml games/tbs/src/scene/altmiller_cave.c tools/qa/test_weyard_live_routes.py)"
+          expected="$(printf '%s\n' .github/workflows/weyard-native-watch-ci.yml games/tbs/src/scene/fuchin_temple.c games/tbs/src/scene/lalivero.c games/tbs/src/scene/lamakan_desert.c games/tbs/src/scene/suhalla_gate.c tools/qa/test_weyard_live_routes.py)"
           test "$(git diff --name-only "$candidate" HEAD)" = "$expected"
           test "$(git hash-object games/tbs/src/map/fab_moonlightvillage/map.txt)" = b2bdecd687825a4443601567507fa1a1e2040f22
           test "$(git hash-object tools/ashfall_devkit/map_factory/nythera_ground.py)" = ee9288e570601ab87fb70005f08a74f293e80dca
@@ -95,7 +95,7 @@ jobs:
           test "$(git hash-object tools/qa/test_nythera_emergency_collision.py)" = d1a1c867f1060d8098ac7902a8487b75aed713fd
           test "$(git hash-object tools/ashfall_devkit/watch/nythera_layer_probe.py)" = 5826859f151863c558af98a4eede7826cf5997bd
           test "$(git hash-object games/tbs/src/scene/altmiller_cave.c)" = 4e8249b1c6579f017cde59db583037f80a88f984
-          test "$(git hash-object tools/qa/test_weyard_live_routes.py)" = 1b99ed566347442d679897378b2c2f64cdf4532e
+          test "$(git hash-object tools/qa/test_weyard_live_routes.py)" = 7be2cc9e9362f727020a964b52c27bf15416b236
 
       - name: Run watcher host regressions
         run: |
@@ -320,7 +320,7 @@ jobs:
           git archive FETCH_HEAD field/goma-bridge-early.sav | tar -x -C "$RUNNER_TEMP/weyard-fixture"
           (cd "$RUNNER_TEMP/weyard-fixture/field" && printf '%s  %s\n' 320d69f99b138754ad303682cb7de8808fd0c70e46bfc50a2418f7ec78928f82 goma-bridge-early.sav | sha256sum -c -)
 
-      - name: Replay Altmiller and audit the late Weyard campaign
+      - name: Replay scoped Weyard scene repairs and unresolved diagnostics
         id: play_weyard
         env:
           ASHFALL_ROM: ${{ github.workspace }}/out/tbs-en/tbs-en.gba
@@ -335,7 +335,8 @@ jobs:
           test -s "$ASHFALL_SAVE"
           mkdir -p evidence/weyard
           {
-            echo "Incoming native run 10 source: d2b5bb7e142443aae96933bf98960df95319c804"
+            echo "Incoming native run 11 source: 36b59f27d1a19c8bf9101eac162f8689892c0343"
+            echo "Reviewed Lalivero scene blob: b3e9027bbc0f47439d1ea564fb4ce578028d6d1e"
             echo "Reviewed Altmiller scene blob: 4e8249b1c6579f017cde59db583037f80a88f984"
             echo "Reviewed Nythera map blob: b2bdecd687825a4443601567507fa1a1e2040f22"
             echo "Combined native candidate commit: $GITHUB_SHA"
@@ -785,6 +786,171 @@ jobs:
                 2,
                 3
               ]
+            },
+            "weyard-hama-reveal": {
+              "fresh": true,
+              "about": "Hama teaches Reveal",
+              "scene": "LacquerRoomsA",
+              "entrance": 3,
+              "at": [
+                472,
+                552
+              ],
+              "party": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "on": [
+                "FLAG_HYDROS_STATUES_DEFEATED",
+                "FLAG_SATUROS_BEATEN_AT_MERCURY"
+              ],
+              "off": [
+                "FLAG_XIAN_HEARD_HSU_TRAPPED",
+                "FLAG_HSU_RESCUED"
+              ],
+              "expect_on": [
+                "FLAG_XIAN_HEARD_HSU_TRAPPED"
+              ],
+              "limit": 420
+            },
+            "weyard-lamakan-ash-glimpse": {
+              "about": "Ash Jenna glimpse on approach to Manticore",
+              "scene": "LamakanDesertManticore",
+              "entrance": 4,
+              "at": [
+                168,
+                176
+              ],
+              "party": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fresh": false,
+              "on": [
+                "FLAG_SATUROS_BEATEN_AT_MERCURY",
+                "FLAG_WEYARD_ASH_EARLY",
+                "FLAG_XIAN_HEARD_HSU_TRAPPED"
+              ],
+              "off": [
+                "FLAG_LAMAKAN_MANTICORE_BEATEN",
+                "FLAG_DARK_FINALE_DONE",
+                "FLAG_DARK_ASH_JENNA_LAMAKAN_MET",
+                "FLAG_DARK_MANTICORE_RETURN_SEEN"
+              ],
+              "expect_on": [
+                "FLAG_DARK_ASH_JENNA_LAMAKAN_MET"
+              ],
+              "keys": [
+                [
+                  "UP",
+                  36
+                ]
+              ],
+              "wait_ready": true
+            },
+            "weyard-suhalla-gate-ash-after": {
+              "about": "Required Ash Jenna victory return at Suhalla gate",
+              "scene": "SuhallaGateCheckpoint",
+              "entrance": 0,
+              "at": [
+                152,
+                424
+              ],
+              "party": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "on": [
+                "FLAG_DARK_ASH_GATE_PENDING",
+                "FLAG_ASH_GATE_REQUIRED",
+                "FLAG_BABI_SPOKE_AFTER_COLOSSO",
+                "FLAG_COLOSSO_OVER",
+                "FLAG_SUHALLA_GATE_ATTACK_SEEN"
+              ],
+              "off": [
+                "FLAG_DARK_ASH_GATE_FOUGHT"
+              ],
+              "expect_on": [
+                "FLAG_DARK_ASH_GATE_FOUGHT"
+              ],
+              "fresh": true,
+              "result": 1
+            },
+            "weyard-tolbi-docks-landfall": {
+              "about": "Ash Jenna decoy and shore arrival",
+              "scene": "TolbiDocks",
+              "entrance": 1,
+              "at": [
+                408,
+                296
+              ],
+              "party": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fresh": true,
+              "on": [
+                "FLAG_TOLBI_SHIP_REACHED_TOLBI",
+                "FLAG_DARK_FINALE_DONE",
+                "FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED",
+                "FLAG_WEYARD_CAMPAIGN_SEARCH_CHECK",
+                "FLAG_KALAY_DOCKS_TICKET_HANDED_OVER"
+              ],
+              "off": [
+                "FLAG_TOLBI_DOCKS_ARRIVALS_GREETED",
+                "FLAG_COLOSSO_OVER",
+                "FLAG_WEYARD_ASH_DOCKS_DECOY",
+                "FLAG_WEYARD_DOCK_RUMOR_SOURCE",
+                "FLAG_WEYARD_DOCK_RUMOR_WITNESS",
+                "FLAG_WEYARD_ASH_CAVE_DETOUR"
+              ],
+              "expect_on": [
+                "FLAG_TOLBI_DOCKS_ARRIVALS_GREETED",
+                "FLAG_WEYARD_ASH_DOCKS_DECOY"
+              ],
+              "keys": [
+                [
+                  "LEFT",
+                  32
+                ]
+              ],
+              "wait_ready": true
+            },
+            "weyard-lunpa-toadonpa-after": {
+              "about": "Donpa judges Dodonpa on the Toadonpa victory return",
+              "scene": "LunpaFortressToadonpa",
+              "entrance": 4,
+              "at": [
+                456,
+                184
+              ],
+              "party": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "on": [
+                "FLAG_COLOSSO_OVER",
+                "FLAG_BABI_SPOKE_AFTER_COLOSSO"
+              ],
+              "off": [
+                "FLAG_DODONPA_LOCKED_UP"
+              ],
+              "expect_on": [
+                "FLAG_DODONPA_LOCKED_UP"
+              ],
+              "fresh": true,
+              "result": 1,
+              "limit": 420
             }
           }
           JSON
@@ -897,6 +1063,32 @@ jobs:
                           p = [(x["id"],round(x["x"],1),round(x["y"],1),round(x["z"],1),x["seen"]) for x in s["people"] if x["id"] in ids or name.startswith("weyard-xian-aja-bargain")]
                           print(s["t"],s["scene"],s["busy"],s["camera"],"speaker",s["speaker"],"box",s["box"],p,file=f)
               code = int(bool(found))
+              # A message box itself is coloured even when the entire field is
+              # black. Only these two naturally lighted town scenes use this
+              # bounded check: prolonged dark frames during active dialogue
+              # or a black final field fail, rather than disguising a bad fade.
+              if name in ("weyard-lalivero-captain-arrival", "weyard-lalivero-downfall-farewell") and frames:
+                  import numpy as np
+                  from PIL import Image
+                  def illuminated(frame):
+                      a = np.asarray(frame.convert("RGB").resize((60,40), Image.Resampling.NEAREST))
+                      return float((a.max(axis=2) > 16).mean())
+                  bytime = {x["t"]:x for x in samples}
+                  streak = worst = 0
+                  for ft, frame in frames:
+                      sample = bytime.get(ft)
+                      if sample and sample["box"] and illuminated(frame) < .50:
+                          streak += 1
+                          worst = max(worst, streak)
+                      else:
+                          streak = 0
+                  fraction = illuminated(frames[-1][1])
+                  print("Field render: consecutive dark dialogue samples", worst,
+                        "final illuminated fraction", round(fraction,3))
+                  if worst >= 3 or fraction < .50:
+                      print("Field palette restoration not verified")
+                      code = 1
+
               if name == "weyard-hama-reveal":
                   print("Reveal readback before/after:",reveal)
                   if reveal.get("before") != [] or 0x90 not in reveal.get("after",[]):
@@ -967,7 +1159,7 @@ jobs:
           PY
           export PYTHONPATH="$PWD/tools/ashfall_devkit/watch"
           python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1]))))' "$RUNNER_TEMP/weyard-diagnostics.json" | tee -a evidence/weyard/source.txt > "$RUNNER_TEMP/weyard-names"
-          test "$(wc -l < "$RUNNER_TEMP/weyard-names")" -eq 9
+          test "$(wc -l < "$RUNNER_TEMP/weyard-names")" -eq 14
           play_one() {
             n="$1"
             set +e
@@ -986,7 +1178,7 @@ jobs:
           for n in $(cat "$RUNNER_TEMP/weyard-names"); do
             echo "== $n =="; cat "evidence/weyard/$n.txt"
           done
-          test "$(wc -l < evidence/weyard/summary.txt)" -eq 9
+          test "$(wc -l < evidence/weyard/summary.txt)" -eq 14
           if grep -v ' exit 0$' evidence/weyard/summary.txt; then
             exit 1
           fi
