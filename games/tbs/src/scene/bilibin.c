@@ -331,13 +331,14 @@ static void Bilibin_EarlyAshJennaScene(s32 arriving) {
   Event_Start();
   if (arriving) {
     static const struct EventforgeWalk approach[] = {
-      { ACTOR_WEYARD_ASH_EARLY, 1, 0, 0, 240, 448 },
+      { ACTOR_WEYARD_ASH_EARLY, 1, 0, 0, 232, 448 },
       { ACTOR_GARET, 1, 1, 0, 228, 476 },
       { ACTOR_GARET, 1, 0, 0, 216, 466 },
       { ACTOR_IVAN, 1, 1, 0, 252, 476 },
       { ACTOR_IVAN, 1, 0, 0, 264, 466 }
     };
-    Actor_SetPosition(ACTOR_WEYARD_ASH_EARLY, PIXELS(240), PIXELS(400));
+    // Leave a full sprite-width between Ash Jenna and the cursed tree.
+    Actor_SetPosition(ACTOR_WEYARD_ASH_EARLY, PIXELS(232), PIXELS(400));
     Actor_SetPosition(ACTOR_GARET, PIXELS(232), PIXELS(491));
     Actor_SetPosition(ACTOR_IVAN, PIXELS(248), PIXELS(491));
     Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_ASH_EARLY, 0);
@@ -351,7 +352,7 @@ static void Bilibin_EarlyAshJennaScene(s32 arriving) {
   Event_SetMessageId(MsgWeyardEarlyAsh1);
   Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_EARLY, 0, 20);
   Event_SetMessageId(MsgWeyardEarlyAshIsaac);
-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 20);
   if (arriving) {
     Event_SetMessageId(MsgBilibinGaretCalls);
     Event_ShowMessageThenWait(ACTOR_GARET | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 14);
@@ -359,7 +360,7 @@ static void Bilibin_EarlyAshJennaScene(s32 arriving) {
   Event_SetMessageId(MsgWeyardEarlyAsh2);
   Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_EARLY, 0, 20);
   Event_SetMessageId(MsgWeyardEarlyAshRefusal);
-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 20);
   if (arriving) {
     Event_SetMessageId(MsgBilibinIvanWarns);
     Event_ShowMessageThenWait(ACTOR_IVAN | SPEAKER_WINDOW_BOTTOM_BAND | SPEAKER_PORTRAIT_LEFT, 0, 14);
@@ -368,7 +369,7 @@ static void Bilibin_EarlyAshJennaScene(s32 arriving) {
   Event_ShowMessageThenWait(ACTOR_WEYARD_ASH_EARLY, 0, 20);
   if (arriving) {
     static const struct EventforgeWalk leave[] = {
-      { ACTOR_WEYARD_ASH_EARLY, 1, 0, 0, 240, 384 }
+      { ACTOR_WEYARD_ASH_EARLY, 1, 0, 0, 232, 384 }
     };
     static const struct EventforgeWalk rejoinGaret[] = {
       { ACTOR_GARET, 1, 0, 0, 240, 472 }

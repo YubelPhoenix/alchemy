@@ -81,11 +81,12 @@ def test_bilibin_live_approach_and_departure_routes():
     assert re.search(r'\{BILIBIN_FROM_WORLD_MAP, CONDITION_ALWAYS, 240, 0, 472,',s)
     m = core.Map(str(ROOT), 0x21)
     assert 'Bilibin' in m.P.scenes[m.row]
-    p = {L:(240,472), G:(232,491), I:(248,491), ASH:(240,400), 'strongman':(264,432)}
+    p = {L:(240,472), G:(232,491), I:(248,491), ASH:(232,400), 'strongman':(264,432), 'cursed tree':(256,440)}
     for a in (G,I,ASH):
         assert f'Actor_SetPosition({a}, PIXELS({p[a][0]}), PIXELS({p[a][1]}));' in s
-    p = check_route(m, arrays(s,'approach')[0], p)
-    p = check_route(m, arrays(s,'leave')[0], p)
+    p = check_route(m, arrays(s,'approach')[0], p, clearance=12)
+    assert math.dist(p[ASH], p['cursed tree']) >= 24
+    p = check_route(m, arrays(s,'leave')[0], p, clearance=12)
     del p[ASH]
     p = check_route(m, arrays(s,'rejoinGaret')[0], p, merge=G)
     del p[G]
@@ -123,6 +124,10 @@ def test_imil_live_departure_after_party_clears_aisle():
     p = check_route(m, arrays(s,'clearRight')[0], p)
     check_route(m, arrays(s,'miaOut')[0], p)
     assert re.search(r'EVENTFORGE_WALK\(clearLeft\);\s*EVENTFORGE_WALK\(clearRight\);\s*EVENTFORGE_WALK\(miaOut\);',s)
+    assert 'Actor_SetPosition(ACTOR_OLD_WOMAN, PIXELS(160), PIXELS(152));' in s
+    assert math.dist((182,150),(160,152))>=20
+    assert re.search(r'Actor_WalkToAndWait\(ACTOR_MIA, 202, 198\);\s*Event_WaitFrames\(40\);\s*Actor_FaceActor\(ACTOR_MIA, ACTOR_PARTY_LEADER, 0\);',s)
+    assert re.search(r'Event_SetMessageId\(MsgWeyardImilAlexHistory\);\s*FieldEvent_ShowMessageThenWait\(ACTOR_OLD_WOMAN \| SPEAKER_WINDOW_BOTTOM_BAND',s)
 
 
 def test_mercury_aerie_live_reunion():
@@ -704,6 +709,36 @@ def test_lalivero_aja_gateway_staging():
     assert challenge.index('AltinPeak_StageKegare(0);')<challenge.index('FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 1);')<challenge.index('Event_End();')
 
 
+def test_vault_victory_serial_staging():
+    s = (SCENE/'log_rooms_a.c').read_text()
+    first=s.split('static void LogRoomsA_DefeatThieves(void) {',1)[1].split('\n}',1)[0]
+    second=s.split('static void LogRoomsA_ReturnStolenGoods(void) {',1)[1].split('\n}',1)[0]
+    m = core.Map(str(ROOT),0x14)
+    assert 'LogRoomsA' in m.P.scenes[m.row]
+    V='ACTOR_TIED_UP_VILLAGER'; M='ACTOR_LOFT_MAYOR'
+    H='ACTOR_STRONGMAN_OPENING_THE_CHESTS'; E='ACTOR_LOFT_ESCORT'
+    defeated={'thief leader':(788,392),'first thief':(808,392),'second thief':(768,392)}
+    party={L:(792,440),G:(792,456),I:(768,440)}
+    p={**party,**defeated,V:(824,456)}
+    p=check_route(m,arrays(first,'villagerRise')[0],p,clearance=12)
+    assert p[V]==(808,408)
+    for end in [(784,408),(744,408),(808,408)]:
+        p=check_route(m,[(V,1,0,*end)],p,clearance=12)
+    p[M]=(744,408)
+    p=check_route(m,[(M,1,0,768,420)],p,clearance=12)
+    p[H]=(744,408)
+    p=check_route(m,arrays(first,'strongmanEnter')[0],p,clearance=12)
+    p[E]=(744,408)
+    p=check_route(m,arrays(first,'escortEnter')[0],p,clearance=12)
+    assert min(math.dist(p[a],p[b]) for a in p for b in p if a!=b)>=12
+    assert first.index('EVENTFORGE_WALK(strongmanEnter)') < first.index('EVENTFORGE_WALK(escortEnter)')
+    assert first.index('Actor_SetPosition(ACTOR_TIED_UP_VILLAGER, 0, 0);') < first.index('Actor_SetPosition(ACTOR_TIED_UP_VILLAGER, PIXELS(744), PIXELS(408));')
+    assert re.search(r'Actor_WalkToAndWait\(ACTOR_LOFT_MAYOR, 744, 408\);\s*Actor_SetPosition\(ACTOR_LOFT_MAYOR, 0, 0\);\s*Actor_WalkToAndWait\(ACTOR_STRONGMAN_OPENING_THE_CHESTS, 744, 408\);\s*Actor_SetPosition\(ACTOR_STRONGMAN_OPENING_THE_CHESTS, 0, 0\);',second)
+    # Both choices still exist and the native-proven chest routes stay intact.
+    assert first.count('Event_AskYesNoWithActorAnimation')==1
+    assert second.count('Event_AskYesNoWithActorAnimation')==1
+    assert 'gLogRoomsA_VaultScriptC' in second and 'gLogRoomsA_VaultScriptD' in second
+
 if __name__ == '__main__':
     test_bilibin_live_approach_and_departure_routes()
     test_cave_live_approach_and_retreat_routes()
@@ -725,4 +760,5 @@ if __name__ == '__main__':
     test_suhalla_kegare_live_departures()
     test_suhalla_gate_ash_battle_staging_and_return()
     test_lalivero_aja_gateway_staging()
-    print('20 live route and progression regressions passed (STATIC; native pending)')
+    test_vault_victory_serial_staging()
+    print('21 live route and progression regressions passed (STATIC; native pending)')

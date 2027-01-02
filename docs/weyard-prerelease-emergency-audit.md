@@ -379,3 +379,52 @@ exterior cells are unchanged, and there are no added waivers. The Reflection
 puzzle topology still passes. See the [Nythera candidate report](qa/nythera-shore-and-meeting-candidate.md)
 and [Waystation review](qa/northern-waystation-emergency-review.md).
 Source pictures and terrain tests are not evidence of playback.
+
+
+### 1 January — second native scene audit and staging repairs
+
+Baseline source `036693f0e4fe65e22869394bd7d3b6c15b3ba601`; main's official
+build [#518](https://github.com/YubelPhoenix/alchemy/actions/runs/53187324068)
+passed on the earlier map candidate. The diagnostic build ran the eight
+additional scene starts. See [native screenshots and movement records](https://github.com/YubelPhoenix/alchemy/actions/runs/53189044814/artifacts/18421691535)
+(retained two days). All eight executed, but watcher findings remain. No
+natural campaign route or author acceptance is implied. Vault returned
+control after 250 simulated seconds; its choices are not a freeze.
+
+- Bilibin Ash Jenna: 30 four-frame motion samples show alternating walk
+  poses moving about one pixel per frame; both approaches and departures
+  remain inside the lane. The cursed tree is close to the original stopping
+  point, and the automatic Isaac dialogue box obscured him. Move Ash's lane
+  eight pixels west and keep Isaac's boxes in the lower band. Actual map row
+  0x21 passes the revised route and explicit tree clearance. The new lane
+  needs native review; cave gait in other directions remains unverified.
+- Imil: Mia's old-couple introduction ran to control. The old woman was
+  standing 14 pixels from Mia. Move her eight pixels left; Mia faces Isaac
+  before speaking following the lighthouse reaction; the final old-woman
+  message stays below. Existing aisle-clearance/exit order is untouched.
+- Vault: several actors stood too close or overlapped. Re-stage the defeated
+  trio and party, route the rescued villager and guards in separate lanes,
+  and stop the guards before they walk onto the defeated thieves. The
+  thieves' later chest sequence reached both chests in native playback;
+  retain its tested routes. The mayor and strongman now leave in sequence
+  and are removed one at a time rather than standing together on the ladder
+  for the remaining discussion. Explicit message placement addresses the
+  report of boxes covering these speakers. Chest/urn reveal overlap is
+  intentional; the remaining escort and item sequence still needs native
+  review, including both yes/no outcomes.
+- Mercury Aerie: real offscreen Mia/Alex storage and before-fade placement
+  produced misleading overlap/height reports. Turn Garet and Ivan toward
+  the successive on-screen speakers in the confrontation. Height checks
+  remain enabled; the watcher visibility repair is deliberately not a terrain
+  waiver.
+- The watcher now excludes truly transparent single sprites and off-camera
+  actor pairs from visual overlap/crowding, and resets crowding streaks when
+  actors separate. Eight host tests passed in the earlier tool-only review;
+  native regression is pending. Seven additional diagnostic entrance specs
+  have been retained in the usual scene catalogue.
+
+Three focused source-bound tests passed the revised Bilibin, Imil and Vault
+routes against the exact map grid and map-header blobs at the baseline.
+No map, story wording, battle data, new content, canonical acceptance or
+Nereth content changed in this batch. Tracker: no acceptance change. Full
+suite/official build and repeated native playback still required.

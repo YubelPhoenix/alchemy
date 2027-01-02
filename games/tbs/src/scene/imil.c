@@ -1188,7 +1188,8 @@ s32 Imil_Initialize(void) {
         Import_ActorSetPosition(ACTOR_OLD_MAN, PIXELS(174), PIXELS(164));
         Actor_SetSpriteFlags(Actor_GetById(ACTOR_OLD_MAN), 0);
         Import_ActorSetAnimation(ACTOR_OLD_MAN, IMIL_ANIMATION_LIE_IN_BED);
-        Actor_SetPosition(ACTOR_OLD_WOMAN, PIXELS(168), PIXELS(152));
+        // Leave Mia space beside the bed during the healing.
+        Actor_SetPosition(ACTOR_OLD_WOMAN, PIXELS(160), PIXELS(152));
         Actor_GetById(ACTOR_OLD_WOMAN)->facing = FACING_SOUTHEAST + FACING_STEP;
         if (!GameFlag_Get(FLAG_IMIL_MET_MIA)) {
           Imil_MeetMiaAtOldCouplesHouse();
@@ -1392,6 +1393,7 @@ static void Imil_MeetMiaAtOldCouplesHouse(void) {
   Actor_SetSpeed(ACTOR_MIA, PIXELS(2), PIXELS(1));
   Actor_WalkToAndWait(ACTOR_MIA, 202, 198);
   Event_WaitFrames(40);
+  Actor_FaceActor(ACTOR_MIA, ACTOR_PARTY_LEADER, 0);
   Actor_RunRepeatedMotion(ACTOR_MIA, 2);
   Event_ShowMessage(ACTOR_MIA, 0);
   Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_SHAKE_HEAD);
@@ -1429,7 +1431,7 @@ static void Imil_MeetMiaAtOldCouplesHouse(void) {
   // The old woman explains Alex before the party follows Mia.
   Actor_FaceActor(ACTOR_OLD_WOMAN, ACTOR_PARTY_LEADER, 10);
   Event_SetMessageId(MsgWeyardImilAlexHistory);
-  FieldEvent_ShowMessageThenWait(ACTOR_OLD_WOMAN, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_OLD_WOMAN | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_SetSpeed(ACTOR_PARTY_LEADER, PIXELS(4) / 5, PIXELS(2) / 5);
   Actor_SetSpeed(ACTOR_GARET, PIXELS(4) / 5, PIXELS(2) / 5);
   Actor_SetSpeed(ACTOR_IVAN, PIXELS(4) / 5, PIXELS(2) / 5);

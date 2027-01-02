@@ -1105,11 +1105,23 @@ static void MercuryLighthouseAerie_PlaceForConfrontation(s32 miaHere) {
 static void MercuryLighthouseAerie_MiaInterrupts(void) {
   Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 60);
   Event_SetMessageId(MsgDarkDuelMiaStops);
+  Actor_FaceActor(ACTOR_GARET, ACTOR_MIA, 0);
+  Actor_FaceActor(ACTOR_IVAN, ACTOR_MIA, 0);
   MercuryLighthouseAerie_MiaSays();
+  Actor_FaceActor(ACTOR_GARET, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_IVAN, ACTOR_PARTY_LEADER, 0);
   FieldEvent_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Actor_FaceActor(ACTOR_GARET, ACTOR_MIA, 0);
+  Actor_FaceActor(ACTOR_IVAN, ACTOR_MIA, 0);
   MercuryLighthouseAerie_MiaSays();
+  Actor_FaceActor(ACTOR_GARET, ACTOR_PARTY_LEADER, 0);
+  Actor_FaceActor(ACTOR_IVAN, ACTOR_PARTY_LEADER, 0);
   FieldEvent_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Actor_FaceActor(ACTOR_GARET, ACTOR_MIA, 0);
+  Actor_FaceActor(ACTOR_IVAN, ACTOR_MIA, 0);
   MercuryLighthouseAerie_MiaSays();
+  Actor_FaceActor(ACTOR_GARET, ACTOR_SATUROS, 0);
+  Actor_FaceActor(ACTOR_IVAN, ACTOR_SATUROS, 0);
   FieldEvent_ShowMessageThenWait(ACTOR_SATUROS, 0, 20);
   // They split up without a duel; Mia goes after Menardi and the hostages.
   Import_EventSetExitRequest(MERCURY_LIGHTHOUSE_AERIE_TO_DUEL_AFTERMATH);
