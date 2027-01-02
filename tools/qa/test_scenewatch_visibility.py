@@ -215,7 +215,7 @@ def test_talk_approach_uses_live_actor_position_even_if_invisible():
     from types import SimpleNamespace
     class Game:
         def __init__(self):
-            self.player = SimpleNamespace(x=232, y=0, z=176)
+            self.player = SimpleNamespace(x=232, y=0, z=176, facing=0x4000)
             self.target = SimpleNamespace(x=232, y=0, z=160, seen=False)
             self.steps = 0
         def scene(self): return "Test"
@@ -224,12 +224,19 @@ def test_talk_approach_uses_live_actor_position_even_if_invisible():
         def person(self, slot): return self.player if slot == 0 else self.target if slot == 8 else None
         def hold(self, keys, frames):
             assert keys == ["UP"] and frames == 1
-            self.player.z -= 0.5
+            # Match native run #9's contact and gradual rotation:
+            # blocked from 14.51 pixels, facing changes 0x1000 per frame.
+            self.player.z = max(174.51, self.player.z-0.5)
+            self.player.facing = (self.player.facing-0x1000) & 0xffff
             self.steps += 1
     game = Game()
-    spec = {"scene": "Test", "talk_target": {"slot": 8, "key": "UP", "within": 12}}
+    spec = {"scene": "Test", "talk_target": {"slot": 8, "key": "UP", "within": 16}}
     watch.approach_talk_target(game, spec)
-    assert game.steps == 8 and game.player.z == 172
+    assert game.steps == 8 and game.player.z == 174.51
+    assert game.player.facing == 0xc000
+    assert watch.talk_alignment(game, spec)[-1]
+    game.player.facing = 0
+    assert not watch.talk_alignment(game, spec)[-1]
     game = Game()
     game.target = None
     try:
