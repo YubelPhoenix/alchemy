@@ -2342,7 +2342,7 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
     EVENTFORGE_WALK(hamaFeizhiArrival);
   }
   Actor_ShowEmote(ACTOR_HAMA, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_FaceDirection(ACTOR_IVAN, FACING_NORTH, 40);
   Actor_WalkToAndWait(ACTOR_IVAN, 488, 512);
   Event_WaitFrames(10);
@@ -2355,20 +2355,20 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Event_WaitFrames(20);
   FieldEvent_ShowMessageThenWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE | SPEAKER_WINDOW_ABOVE, 0, 20);
   Actor_ShowEmote(ACTOR_HAMA, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_StartRepeatedMotion(ACTOR_FEIZHI_IN_LAMA_TEMPLE, 2);
   Actor_SetAttachedEffect(ACTOR_FEIZHI_IN_LAMA_TEMPLE,
                           ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
   Event_WaitFrames(60);
   FieldEvent_ShowMessageThenWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE | SPEAKER_WINDOW_ABOVE, 0, 20);
   Actor_ShowEmote(ACTOR_HAMA, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_ShowEmote(ACTOR_FEIZHI_IN_LAMA_TEMPLE,
                   EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 60);
   FieldEvent_ShowMessageThenWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE | SPEAKER_WINDOW_ABOVE, 0, 20);
   Actor_StartRepeatedMotion(ACTOR_HAMA, 1);
   Actor_ShowEmote(ACTOR_HAMA, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 60);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTHEAST, 0);
   Actor_FaceDirection(ACTOR_GARET, FACING_NORTHWEST, 0);
   Actor_FaceDirection(ACTOR_IVAN, FACING_NORTHWEST, 0);
@@ -2379,9 +2379,9 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   FieldEvent_ShowMessageThenWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE | SPEAKER_WINDOW_ABOVE, 0, 20);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_SHAKE_HEAD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_ShowEmote(ACTOR_HAMA, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   // BUG: ACTOR_FEIZHI is Feizhi's number in the school's table. Hama's room
   // places no actor at that number, so Feizhi does not bounce before she
   // speaks.
@@ -2393,9 +2393,9 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Event_WaitFrames(20);
   FieldEvent_ShowMessageThenWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE | SPEAKER_WINDOW_ABOVE, 0, 20);
   Actor_ShowEmote(ACTOR_HAMA, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 60);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_ShowEmote(ACTOR_HAMA, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 30);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_NOD);
   Event_WaitFrames(2);
   Import_ActorSetAnimation(ACTOR_IVAN, ANIM_NOD);
@@ -2405,7 +2405,7 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Actor_SetAnimationAndWait(ACTOR_GARET, ANIM_NOD);
   Actor_FaceActor(ACTOR_HAMA, ACTOR_PARTY_LEADER, 0);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_SetSpeed(ACTOR_FEIZHI_IN_LAMA_TEMPLE, 4 * PIXELS(1) / 5,
                  2 * PIXELS(1) / 5);
   Actor_WalkToAndWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE, 472, 504);
@@ -2423,7 +2423,7 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Event_WaitFrames(30);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_NOD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_WalkTo(ACTOR_FEIZHI_IN_LAMA_TEMPLE, 472, 568);
   Actor_WalkToAndWait(ACTOR_HAMA, 472, 536);
   Actor_RunRepeatedMotion(ACTOR_GARET, 2);
