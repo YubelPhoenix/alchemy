@@ -4,7 +4,7 @@
 
 This report groups assignments by work area. The [master tracker](docs/ashfall-master-tracker.json) records individual assignments, contributors and full requirements.
 
-- Integration checkpoint: `86e984e79c255efbca4d077e02b9c66be3f76aec` (2026-12-21)
+- Integration checkpoint: `184d6d30c86e2478da6cc706f546dc23db639587` (2027-01-01)
 - Pass: 654
 - Assignments: 72 (72 converted to schema 2, 0 legacy)
 
