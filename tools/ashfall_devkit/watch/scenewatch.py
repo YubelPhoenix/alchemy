@@ -133,34 +133,45 @@ def reject_field_menu(game, spec, frames=None, t=0):
         raise RuntimeError(f'{spec["scene"]}: diagnostic talk missed; field menu opened (not an event timeout)')
 
 
-def approach_talk_target(game, spec, frames=None):
-    """Move normally toward the declared actor, reading its actual position.
+def talk_alignment(game, spec):
+    """Read live geometry; the distance cap is a diagnostic constraint,
+    not a claim about the engine's talk radius."""
+    cfg = spec["talk_target"]
+    slot, key, within = cfg["slot"], cfg["key"], cfg["within"]
+    delta, facing = {"UP": ((0, -1), 0xc000), "DOWN": ((0, 1), 0x4000),
+                     "LEFT": ((-1, 0), 0x8000), "RIGHT": ((1, 0), 0)}[key]
+    if not isinstance(slot, int) or not 8 <= slot < 64 or not 0 < within <= 16:
+        raise ValueError("invalid diagnostic talk target/distance cap")
+    p, a = game.person(0), game.person(slot)
+    if not p or not a or game.scene() != spec["scene"]:
+        raise RuntimeError(f'{spec["scene"]}: diagnostic talk actor {slot} unavailable')
+    dx, dz = a.x-p.x, a.z-p.z
+    along = dx*delta[0]+dz*delta[1]
+    across = abs(dx*delta[1]-dz*delta[0])
+    distance = math.hypot(dx, dz)
+    ready = (0 < along and across <= 2 and abs(a.y-p.y) <= 8
+             and distance <= within and p.facing == facing)
+    return p, a, distance, ready
 
-    This is only a diagnostic input precondition, not proof of a talk hit.
-    A valid event must still show its dialogue, completion state and return.
+
+def approach_talk_target(game, spec, frames=None):
+    """Move normally toward the declared actor until both distance and
+    facing are appropriate. Do not demand that the player overlap a solid actor.
+    The actual talk hit still requires native dialogue and completion evidence.
     Invisible Babi occupies an actor slot even when he is not drawn.
     """
     cfg = spec["talk_target"]
-    slot, key, within = cfg["slot"], cfg["key"], cfg["within"]
-    delta = {"UP": (0, -1), "DOWN": (0, 1), "LEFT": (-1, 0), "RIGHT": (1, 0)}[key]
-    if not isinstance(slot, int) or not 8 <= slot < 64 or not 0 < within <= 12:
-        raise ValueError("invalid diagnostic talk target/radius")
+    slot, key = cfg["slot"], cfg["key"]
     for i in range(37):
         reject_field_menu(game, spec, frames)
-        p, a = game.person(0), game.person(slot)
-        if not p or not a or game.scene() != spec["scene"]:
-            raise RuntimeError(f'{spec["scene"]}: diagnostic talk actor {slot} unavailable')
-        dx, dz = a.x-p.x, a.z-p.z
-        along = dx*delta[0]+dz*delta[1]
-        across = abs(dx*delta[1]-dz*delta[0])
-        distance = math.hypot(dx, dz)
-        if i and 0 < along and across <= 2 and abs(a.y-p.y) <= 8 and distance <= within:
-            print(f"Talk target {slot}: leader ({p.x:.2f},{p.z:.2f}), actor ({a.x:.2f},{a.z:.2f}), distance {distance:.2f}, frames {i}")
+        p, a, distance, ready = talk_alignment(game, spec)
+        if i and ready:
+            print(f"Talk target {slot}: leader ({p.x:.2f},{p.z:.2f}), actor ({a.x:.2f},{a.z:.2f}), distance {distance:.2f}, facing {p.facing:#06x}, frames {i}")
             return
         if i == 36 or game.busy():
             if frames is not None:
                 frames.append((0, game.frame().copy()))
-            raise RuntimeError(f'{spec["scene"]}: diagnostic target approach not verified (actor {slot}, distance {distance:.2f}, busy {game.busy()})')
+            raise RuntimeError(f'{spec["scene"]}: diagnostic target approach not verified (actor {slot}, distance {distance:.2f}, facing {p.facing:#06x}, busy {game.busy()})')
         game.hold([key], 1)
 
 
@@ -180,6 +191,13 @@ def play(spec, frames=None, limit=240):
             approach_talk_target(g, spec, frames)
         for k, n in spec.get('keys', ()):
             reject_field_menu(g, spec, frames)
+            if k == 'A' and spec.get("talk_target") is not None:
+                p, a, distance, ready = talk_alignment(g, spec)
+                print(f"Talk input: distance {distance:.2f}, facing {p.facing:#06x}, ready {ready}")
+                if not ready or g.busy():
+                    if frames is not None:
+                        frames.append((0, g.frame().copy()))
+                    raise RuntimeError(f'{spec["scene"]}: diagnostic talk alignment lost before A')
             g.press('A', .3) if k == 'A' else g.advance(n) if k == 'wait' else g.hold([k], n)
             reject_field_menu(g, spec, frames)
         up = calm = 0; began = g.busy()
