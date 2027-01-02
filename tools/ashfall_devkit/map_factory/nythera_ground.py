@@ -67,6 +67,43 @@ WOOD = tuple((k, x, y) for k, x, y in (('pine_c', 1, 3), ('pine_b', 1, 18), ('pi
          ('pine_b', 38, 5), ('broad', 38, 8), ('pine', 38, 13), ('pine_c', 39, 16), ('pine_b', 38, 24), ('broad', 38, 27), ('pine', 38, 32), ('pine_c', 39, 34), ('broad', 38, 36), ('pine_b', 39, 41), ('pine', 38, 44), ('broad', 38, 47)))
 
 
+def detached_tree_edge_pixels(rows):
+    """Return clipped, disconnected neighbouring art within a single-tree crop.
+
+    Preserve the main tree (even when its crown reaches the crop boundary)
+    and any detached interior detail. Reject ambiguous substantial fragments
+    rather than guessing which tree the author intended.
+    """
+    h, w = len(rows), len(rows[0])
+    live = {(x, y) for y, row in enumerate(rows) for x, value in enumerate(row) if value}
+    components = []
+    while live:
+        start = live.pop()
+        points = {start}
+        pending = [start]
+        while pending:
+            x, y = pending.pop()
+            for dy in (-1, 0, 1):
+                for dx in (-1, 0, 1):
+                    neighbour = (x + dx, y + dy)
+                    if neighbour in live:
+                        live.remove(neighbour)
+                        points.add(neighbour)
+                        pending.append(neighbour)
+        components.append(points)
+    if not components:
+        raise ValueError("empty tree crop")
+    main = max(components, key=len)
+    clipped = set()
+    for part in components:
+        if part is main or not any(x in (0, w-1) or y in (0, h-1) for x, y in part):
+            continue
+        if 3 * len(part) >= len(main):
+            raise ValueError("ambiguous tree crop: another substantial component touches its border")
+        clipped.update(part)
+    return clipped
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--png'); ap.add_argument('--write', action='store_true'); a = ap.parse_args()
     d, mt, lay, plain, t, bank, wet, pal, sheets, pixels, colours, p = compose()
@@ -94,6 +131,21 @@ def main():
                 if big[v:v + 8, u:u + 8].any(): todo.append((l, j, i, put(im2[v:v + 8, u:u + 8].copy()), 0))
     # the woods over the side walls
     over = {}
+    # Source rectangles previously included pieces of neighbouring crowns.
+    # Make the mask from the composited mid/front tree, not from separate
+    # layers (the trunk and crown can occupy different layers).
+    clipped = {}
+    for k, (sx, sy, w, h) in TREES.items():
+        crop = np.zeros((h*16, w*16), dtype=np.uint8)
+        for l in (1, 2):
+            for v in range(h*2):
+                for u in range(w*2):
+                    e = int(lay[l, sy*2+v, sx*2+u])
+                    if e and e >> 12 == 0:
+                        q = pixels(e)
+                        region = crop[v*8:v*8+8, u*8:u*8+8]
+                        region[:] = np.where(q > 0, q, region)
+        clipped[k] = detached_tree_edge_pixels(crop)
     for k, x, y in sorted(WOOD, key=lambda q: q[2] + TREES[q[0]][3]):
         sx, sy, w, h = TREES[k]
         for v in range(h * 2):
@@ -101,7 +153,13 @@ def main():
                 for l in (1, 2):
                     e = int(lay[l, sy * 2 + v, sx * 2 + u]); j, i = y * 2 + v, x * 2 + u
                     if not e or e >> 12 or not (0 <= j < H * 2 and 0 <= i < W * 2): continue
-                    q = pixels(e); o = over.get((j, i))
+                    q = pixels(e).copy()
+                    for py in range(8):
+                        for px in range(8):
+                            if (u*8+px, v*8+py) in clipped[k]:
+                                q[py, px] = 0
+                    if not q.any(): continue
+                    o = over.get((j, i))
                     if o is None: b = int(lay[2, j, i]); o = pixels(b).copy() if b and b >> 12 == 0 else np.zeros((8, 8), np.uint8) if not b else None
                     if o is None: continue
                     over[j, i] = np.where(q > 0, q, o).astype(np.uint8)
