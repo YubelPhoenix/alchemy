@@ -370,6 +370,8 @@ static void Lalivero_WitnessAjaExecution(void) {
   Actor_SetPosition(ACTOR_EAST_SOLDIER, PIXELS(280), PIXELS(376));
   Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(248), PIXELS(424));
   FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 0);
+  // Backdrop fade-out replaced the palette target; restore ambient field.
+  PaletteFade_SetTarget(PALETTE_TINT_NONE, PALETTES_ALL);
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
   GameFlag_Set(FLAG_WEYARD_AJA_EXECUTION_WITNESSED);
@@ -1007,7 +1009,7 @@ static void Lalivero_AjaDownfall(void) {
     {ACTOR_IODEM, 1, 0, 0, 208, 392},
   };
   static const struct EventforgeWalk councilGuards[] = {
-    {ACTOR_DOWNFALL_GUARD_WEST, 1, 0, 0, 200, 416},
+    {ACTOR_DOWNFALL_GUARD_WEST, 1, 0, 0, 192, 416},
     {ACTOR_DOWNFALL_GUARD_EAST, 1, 0, 0, 216, 416},
   };
   static const struct EventforgeWalk isaacApproach[] = {
@@ -1034,6 +1036,8 @@ static void Lalivero_AjaDownfall(void) {
   Actor_WalkToAndWait(ACTOR_PARTY_LEADER, 104, 376);
   // The old formation put Aja and the villager on the raised gateway wall.
   // Stage on the same ground as the soldiers, behind a scene transition.
+  // A backdrop fade-out changes the target itself, not just the current
+  // palette. Restore the normal ambient target before each in-place reopen.
   Event_FinishScreenTransition();
   Event_WaitTransitionFrames();
   Actor_SetPosition(ACTOR_AJA_DOWNFALL, PIXELS(244), PIXELS(380));
@@ -1041,11 +1045,11 @@ static void Lalivero_AjaDownfall(void) {
   Actor_SetPosition(ACTOR_EAST_SOLDIER, PIXELS(272), PIXELS(376));
   Actor_SetPosition(ACTOR_VILLAGER_BLAMING_TOLBI, PIXELS(288), PIXELS(392));
   Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(248), PIXELS(424));
-  Actor_SetPosition(ACTOR_GARET, PIXELS(288), PIXELS(424));
+  Actor_SetPosition(ACTOR_GARET, PIXELS(296), PIXELS(424));
   Actor_SetPosition(ACTOR_IVAN, PIXELS(272), PIXELS(424));
   Actor_SetPosition(ACTOR_MIA, PIXELS(272), PIXELS(408));
   Actor_SetPosition(ACTOR_IODEM, PIXELS(208), PIXELS(416));
-  Actor_SetPosition(ACTOR_DOWNFALL_GUARD_WEST, PIXELS(200), PIXELS(432));
+  Actor_SetPosition(ACTOR_DOWNFALL_GUARD_WEST, PIXELS(192), PIXELS(432));
   Actor_SetPosition(ACTOR_DOWNFALL_GUARD_EAST, PIXELS(224), PIXELS(432));
   FieldCamera_MoveWithinMapBounds(PIXELS(248), -1, PIXELS(424), 0);
   FieldCamera_WaitForArrival();
@@ -1056,6 +1060,7 @@ static void Lalivero_AjaDownfall(void) {
   Actor_FaceActor(ACTOR_WEST_SOLDIER, ACTOR_AJA_DOWNFALL, 0);
   Actor_FaceActor(ACTOR_EAST_SOLDIER, ACTOR_AJA_DOWNFALL, 0);
   Actor_FaceActor(ACTOR_AJA_DOWNFALL, ACTOR_WEST_SOLDIER, 0);
+  PaletteFade_SetTarget(PALETTE_TINT_NONE, PALETTES_ALL);
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
   Event_WaitFrames(24);
@@ -1106,6 +1111,7 @@ static void Lalivero_AjaDownfall(void) {
     Event_FinishScreenTransition();
     Event_WaitTransitionFrames();
     Actor_SetPosition(ACTOR_AJA_DOWNFALL, PIXELS(-64), PIXELS(-64));
+    PaletteFade_SetTarget(PALETTE_TINT_NONE, PALETTES_ALL);
     Event_StartScreenTransition();
     Event_WaitTransitionFrames();
   } else {
@@ -1136,6 +1142,7 @@ static void Lalivero_AjaDownfall(void) {
   Actor_SetPosition(ACTOR_PARTY_LEADER, PIXELS(104), PIXELS(376));
   GameFlag_Set(FLAG_WEYARD_LALIVERO_ORDER_REVOKED);
   FieldCamera_FollowActor(ACTOR_PARTY_LEADER, 0);
+  PaletteFade_SetTarget(PALETTE_TINT_NONE, PALETTES_ALL);
   Event_StartScreenTransition();
   Event_WaitTransitionFrames();
   Event_End();
@@ -1172,14 +1179,14 @@ static void Lalivero_IodemGivesBlackOrb(void) {
     Event_WaitFrames(20);
     Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_SHAKE_HEAD);
     Event_WaitFrames(20);
-    Event_ShowMessage(ACTOR_MIA, 0);
+    Event_ShowMessage(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
     gFieldWork->message += 1;
   } else {
     Event_WaitFrames(20);
     Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_SHAKE_HEAD);
     Event_WaitFrames(20);
     gFieldWork->message += 1;
-    Event_ShowMessage(ACTOR_MIA, 0);
+    Event_ShowMessage(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
   }
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_IVAN, EMOTE_IN_FRONT | EMOTE_SMILE, 40);
@@ -1227,7 +1234,7 @@ static void Lalivero_IodemGivesBlackOrb(void) {
   MapGrid_CopyCellIndexRect(32, 0, 1, 2, 4, 18);
   Event_PlaySong(SE_DOOR_CLOSE);
   Event_WaitFrames(20);
-  Event_ShowMessage(ACTOR_IODEM, 0);
+  Event_ShowMessage(ACTOR_IODEM | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Event_WaitFrames(10);
   Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_NOD);
   Import_ActorSetAnimation(ACTOR_GARET, ANIM_NOD);
@@ -1240,29 +1247,29 @@ static void Lalivero_IodemGivesBlackOrb(void) {
   Event_WaitFrames(10);
   Actor_SetAnimationAndWait(ACTOR_IODEM, ANIM_NOD);
   Event_WaitFrames(30);
-  Event_ShowMessage(ACTOR_IODEM, 0);
+  Event_ShowMessage(ACTOR_IODEM | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Event_WaitFrames(10);
   Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_NOD);
   Event_WaitFrames(30);
-  Event_ShowMessage(ACTOR_MIA, 0);
+  Event_ShowMessage(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(10);
   Actor_RunRepeatedMotion(ACTOR_IODEM, 2);
   Event_WaitFrames(20);
-  Event_ShowMessage(ACTOR_IODEM, 0);
+  Event_ShowMessage(ACTOR_IODEM | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Event_WaitFrames(10);
   Actor_RunRepeatedMotion(ACTOR_GARET, 2);
   Event_WaitFrames(20);
   Event_ShowMessage(ACTOR_GARET, 0);
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_IODEM, EMOTE_IN_FRONT | EMOTE_WINCE, 40);
-  Event_ShowMessage(ACTOR_IODEM, 0);
+  Event_ShowMessage(ACTOR_IODEM | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_IVAN, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 40);
   Event_ShowMessage(ACTOR_IVAN, 0);
   Event_WaitFrames(10);
   Actor_SetAnimationAndWait(ACTOR_IODEM, ANIM_NOD);
   Event_WaitFrames(30);
-  Event_ShowMessage(ACTOR_IODEM, 0);
+  Event_ShowMessage(ACTOR_IODEM | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Event_WaitFrames(10);
   Actor_LinkPair(ACTOR_GARET, ACTOR_PARTY_LEADER, 0);
   Actor_LinkPair(ACTOR_MIA, ACTOR_IVAN, 0);
@@ -1275,14 +1282,14 @@ static void Lalivero_IodemGivesBlackOrb(void) {
   Event_WaitFrames(10);
   Actor_SetAnimationAndWait(ACTOR_IODEM, ANIM_NOD);
   Event_WaitFrames(30);
-  Event_ShowMessage(ACTOR_IODEM, 0);
+  Event_ShowMessage(ACTOR_IODEM | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_WINCE, 40);
-  Event_ShowMessage(ACTOR_MIA, 0);
+  Event_ShowMessage(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(10);
   Actor_SetAnimationAndWait(ACTOR_IODEM, ANIM_NOD);
   Event_WaitFrames(20);
-  Event_ShowMessage(ACTOR_IODEM, 0);
+  Event_ShowMessage(ACTOR_IODEM | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Event_WaitFrames(10);
   Actor_FaceDirection(ACTOR_GARET, FACING_NORTHEAST, 0);
   Event_WaitFrames(20);
@@ -1291,14 +1298,14 @@ static void Lalivero_IodemGivesBlackOrb(void) {
     Event_WaitFrames(20);
     Actor_SetAnimationAndWait(ACTOR_IODEM, ANIM_SHAKE_HEAD);
     Event_WaitFrames(20);
-    Event_ShowMessage(ACTOR_IODEM, 0);
+    Event_ShowMessage(ACTOR_IODEM | SPEAKER_WINDOW_BOTTOM_BAND, 0);
     gFieldWork->message += 1;
   } else {
     Event_WaitFrames(20);
     Actor_SetAnimationAndWait(ACTOR_IODEM, ANIM_SHAKE_HEAD);
     Event_WaitFrames(20);
     gFieldWork->message += 1;
-    Event_ShowMessage(ACTOR_IODEM, 0);
+    Event_ShowMessage(ACTOR_IODEM | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   }
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_IVAN, EMOTE_IN_FRONT | EMOTE_WINCE, 40);
@@ -1306,7 +1313,7 @@ static void Lalivero_IodemGivesBlackOrb(void) {
   Event_WaitFrames(10);
   Actor_FaceDirection(ACTOR_GARET, FACING_NORTH, 0);
   Actor_ShowEmote(ACTOR_IODEM, EMOTE_IN_FRONT | EMOTE_LIGHT_BULB, 50);
-  Event_ShowMessage(ACTOR_IODEM, 0);
+  Event_ShowMessage(ACTOR_IODEM | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Event_WaitFrames(20);
   // Iodem takes out the Black Orb.
   Actor_SetPosition(ACTOR_BLACK_ORB, PIXELS(88), PIXELS(332));
@@ -1315,11 +1322,11 @@ static void Lalivero_IodemGivesBlackOrb(void) {
   Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 40);
   Actor_Jump(ACTOR_MIA, 4, 13);
   Actor_Jump(ACTOR_MIA, 4, 30);
-  Event_ShowMessage(ACTOR_MIA, 0);
+  Event_ShowMessage(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(10);
   Actor_SetAnimationAndWait(ACTOR_IODEM, ANIM_NOD);
   Event_WaitFrames(30);
-  Event_ShowMessage(ACTOR_IODEM, 0);
+  Event_ShowMessage(ACTOR_IODEM | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   // Arriving through the aerie, the party also talks about the ship they saw
   // at Idejima.
   if (GameFlag_Get(FLAG_SAW_SHIP_AT_IDEJIMA) != 0) {
@@ -1329,18 +1336,18 @@ static void Lalivero_IodemGivesBlackOrb(void) {
   Event_WaitFrames(10);
   Actor_RunRepeatedMotion(ACTOR_IODEM, 2);
   Event_WaitFrames(20);
-  Event_ShowMessage(ACTOR_IODEM, 0);
+  Event_ShowMessage(ACTOR_IODEM | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Event_WaitFrames(10);
   Actor_SetAnimationAndWait(ACTOR_IODEM, ANIM_NOD);
   Event_WaitFrames(30);
-  Event_ShowMessage(ACTOR_IODEM, 0);
+  Event_ShowMessage(ACTOR_IODEM | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 40);
   Event_ShowMessage(ACTOR_GARET, 0);
   Event_WaitFrames(10);
   Actor_RunRepeatedMotion(ACTOR_IODEM, 2);
   Event_WaitFrames(20);
-  Event_ShowMessage(ACTOR_IODEM, 0);
+  Event_ShowMessage(ACTOR_IODEM | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Event_WaitFrames(20);
   Actor_SetAnimationAndWait(ACTOR_IVAN, ANIM_NOD);
   Event_WaitFrames(30);
@@ -1364,11 +1371,11 @@ static void Lalivero_IodemGivesBlackOrb(void) {
   Event_WaitFrames(30);
   Event_WaitFrames(10);
   Actor_ShowEmote(ACTOR_IODEM, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 40);
-  Event_ShowMessage(ACTOR_IODEM, 0);
+  Event_ShowMessage(ACTOR_IODEM | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Event_WaitFrames(10);
   Actor_SetAnimationAndWait(ACTOR_IODEM, ANIM_NOD);
   Event_WaitFrames(30);
-  Event_ShowMessage(ACTOR_IODEM, 0);
+  Event_ShowMessage(ACTOR_IODEM | SPEAKER_WINDOW_BOTTOM_BAND, 0);
   Event_WaitFrames(20);
   Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_NOD);
   Import_ActorSetAnimation(ACTOR_GARET, ANIM_NOD);
@@ -1401,7 +1408,7 @@ static void Lalivero_IodemGivesBlackOrb(void) {
   Event_WaitFrames(10);
   Actor_RunRepeatedMotion(ACTOR_MIA, 2);
   Event_WaitFrames(20);
-  Event_ShowMessage(ACTOR_MIA, 0);
+  Event_ShowMessage(ACTOR_MIA | SPEAKER_WINDOW_ABOVE, 0);
   Event_WaitFrames(10);
   Actor_SetAnimationAndWait(ACTOR_IVAN, ANIM_NOD);
   Event_WaitFrames(30);
