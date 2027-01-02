@@ -2021,7 +2021,7 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Actor_FaceDirection(ACTOR_HAMA, FACING_SOUTH, 30);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_NOD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 20);
   Actor_RunRepeatedMotion(ACTOR_PARTY_LEADER, 1);
   Event_WaitFrames(20);
@@ -2045,7 +2045,7 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Actor_SetSpeed(ACTOR_MIA, PIXELS(1) / 2, PIXELS(1) / 4);
   Actor_WalkTo(ACTOR_PARTY_LEADER, 464, 504);
   Actor_WalkTo(ACTOR_IVAN, 480, 504);
-  Actor_WalkTo(ACTOR_GARET, 496, 496);
+  Actor_WalkTo(ACTOR_GARET, 504, 496);
   Actor_WalkTo(ACTOR_MIA, 448, 496);
   Actor_WaitForMoveById(ACTOR_PARTY_LEADER);
   Actor_WaitForMoveById(ACTOR_IVAN);
@@ -2063,18 +2063,18 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Event_WaitFrames(20);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_NOD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_FaceDirection(ACTOR_GARET, FACING_NORTHWEST, 20);
   Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 60);
   FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_NOD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_ShowEmote(ACTOR_IVAN, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 60);
   FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_NOD);
   Actor_FaceDirection(ACTOR_HAMA, FACING_SOUTHEAST + FACING_STEP, 20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_EAST, 0);
   Actor_FaceDirection(ACTOR_GARET, FACING_SOUTHWEST, 0);
   Actor_FaceDirection(ACTOR_MIA, FACING_SOUTHEAST, 0);
@@ -2089,26 +2089,26 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_NOD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_RunRepeatedMotion(ACTOR_IVAN, 2);
   Event_WaitFrames(20);
   FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_LinkPair(ACTOR_PARTY_LEADER, ACTOR_IVAN, 50);
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTH, 0);
   Actor_FaceDirection(ACTOR_IVAN, FACING_NORTH, 30);
   Actor_SetAnimationAndWait(ACTOR_IVAN, ANIM_NOD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
   FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
   Actor_FaceDirection(ACTOR_HAMA, FACING_SOUTH + FACING_STEP, 20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_RunRepeatedMotion(ACTOR_MIA, 1);
   Event_WaitFrames(20);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_NOD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_NORTHEAST, 0);
   Actor_FaceDirection(ACTOR_GARET, FACING_SOUTHWEST, 0);
   Event_WaitFrames(30);
@@ -2119,7 +2119,7 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Event_WaitFrames(20);
   Actor_FaceActor(ACTOR_HAMA, ACTOR_IVAN, 0);
   Event_WaitFrames(10);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_IVAN, 0);
   Actor_FaceActor(ACTOR_GARET, ACTOR_IVAN, 0);
   Actor_FaceActor(ACTOR_MIA, ACTOR_IVAN, 0);
@@ -2127,7 +2127,7 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_NOD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_SetAnimationAndWait(ACTOR_IVAN, ANIM_NOD);
   Event_WaitFrames(20);
   Actor_StartRepeatedMotion(ACTOR_GARET, 2);
@@ -2136,7 +2136,7 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Actor_ShowEmote(ACTOR_HAMA, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 60);
   Actor_FaceActor(ACTOR_HAMA, ACTOR_GARET, 0);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_ShowEmote(ACTOR_IVAN, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 60);
   FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
   Actor_FaceActor(ACTOR_HAMA, ACTOR_GARET, 0);
@@ -2146,20 +2146,20 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Event_WaitFrames(20);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_NOD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_StartRepeatedMotion(ACTOR_IVAN, 2);
   Event_WaitFrames(20);
   FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_NOD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_RunRepeatedMotion(ACTOR_MIA, 2);
   Event_WaitFrames(20);
   FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
   Actor_FaceDirection(ACTOR_HAMA, FACING_SOUTH + FACING_STEP, 20);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_NOD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_StartRepeatedMotion(ACTOR_PARTY_LEADER, 2);
   Actor_StartRepeatedMotion(ACTOR_GARET, 2);
   Actor_StartRepeatedMotion(ACTOR_IVAN, 2);
@@ -2167,23 +2167,23 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Event_WaitFrames(20);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_SHAKE_HEAD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_RunRepeatedMotion(ACTOR_HAMA, 2);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_NOD);
   Import_ActorSetAnimation(ACTOR_GARET, ANIM_NOD);
   Import_ActorSetAnimation(ACTOR_IVAN, ANIM_NOD);
   Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_NOD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_ANGER_VEIN, 0);
   Actor_StartRepeatedMotion(ACTOR_GARET, 2);
   Event_WaitFrames(60);
   FieldEvent_ShowMessageThenWait(ACTOR_GARET, 0, 20);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_SHAKE_HEAD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
   Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
   FieldEvent_ShowMessageThenWait(ACTOR_GARET, 0, 20);
@@ -2192,8 +2192,8 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Event_WaitFrames(60);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_SHAKE_HEAD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_StartRepeatedMotion(ACTOR_PARTY_LEADER, 1);
   Actor_StartRepeatedMotion(ACTOR_GARET, 1);
   Actor_StartRepeatedMotion(ACTOR_IVAN, 1);
@@ -2201,7 +2201,7 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Event_WaitFrames(20);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_SHAKE_HEAD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
   Actor_FaceDirection(ACTOR_GARET, FACING_SOUTH + FACING_STEP, 20);
   Event_AskYesNo(ACTOR_GARET, 0);
@@ -2210,15 +2210,15 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Event_WaitFrames(20);
   FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
   Actor_FaceDirection(ACTOR_GARET, FACING_NORTHWEST, 20);
-  Actor_FaceDirection(ACTOR_HAMA, FACING_NORTH, 20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  Actor_FaceActor(ACTOR_HAMA, ACTOR_PARTY_LEADER, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_NOD);
   Import_ActorSetAnimation(ACTOR_GARET, ANIM_NOD);
   Import_ActorSetAnimation(ACTOR_IVAN, ANIM_NOD);
   Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_NOD);
   Event_WaitFrames(20);
   Actor_FaceDirection(ACTOR_HAMA, FACING_SOUTH, 20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_StartRepeatedMotion(ACTOR_PARTY_LEADER, 2);
   Actor_StartRepeatedMotion(ACTOR_GARET, 2);
   Actor_StartRepeatedMotion(ACTOR_IVAN, 2);
@@ -2226,13 +2226,13 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Event_WaitFrames(20);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_SHAKE_HEAD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_ShowEmote(ACTOR_IVAN, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
   FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_NOD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_SetAttachedEffect(ACTOR_PARTY_LEADER,
                           ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
   Actor_SetAttachedEffect(ACTOR_GARET,
@@ -2245,7 +2245,7 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
   Actor_FaceDirection(ACTOR_HAMA, FACING_SOUTH + FACING_STEP, 20);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
   Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
   Actor_ShowEmote(ACTOR_IVAN, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
@@ -2284,17 +2284,18 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 20);
   Actor_FaceDirection(ACTOR_HAMA, FACING_NORTH, 20);
   Actor_ShowEmote(ACTOR_HAMA, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 60);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  Actor_FaceActor(ACTOR_HAMA, ACTOR_PARTY_LEADER, 8);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
   Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
   Actor_ShowEmote(ACTOR_IVAN, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
   Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
   Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
   Actor_ShowEmote(ACTOR_IVAN, EMOTE_IN_FRONT | EMOTE_QUESTION, 0);
   Actor_ShowEmote(ACTOR_MIA, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_NOD);
   Import_ActorSetAnimation(ACTOR_GARET, ANIM_NOD);
   Import_ActorSetAnimation(ACTOR_IVAN, ANIM_NOD);
@@ -2302,7 +2303,7 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Event_WaitFrames(20);
   Actor_RunRepeatedMotion(ACTOR_HAMA, 1);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_EAST, 0);
   Actor_FaceDirection(ACTOR_GARET, FACING_SOUTHWEST, 0);
   Actor_FaceDirection(ACTOR_IVAN, FACING_WEST, 0);
@@ -2316,10 +2317,10 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Actor_FaceDirection(ACTOR_HAMA, FACING_SOUTH, 20);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_SHAKE_HEAD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_HAMA | SPEAKER_WINDOW_BOTTOM_BAND, 0, 20);
   // Interrupt the discussion with the arrival from the southern path.
-  Actor_SetPosition(ACTOR_FEIZHI_IN_LAMA_TEMPLE, PIXELS(472), PIXELS(608));
-  FieldEvent_ShowMessageThenWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE, 0, 20);
+  Actor_SetPosition(ACTOR_FEIZHI_IN_LAMA_TEMPLE, PIXELS(472), PIXELS(572));
+  FieldEvent_ShowMessageThenWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE | SPEAKER_WINDOW_ABOVE, 0, 20);
   Actor_ShowEmote(ACTOR_PARTY_LEADER, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
   Actor_ShowEmote(ACTOR_GARET, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
   Actor_ShowEmote(ACTOR_IVAN, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 0);
@@ -2333,9 +2334,13 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Actor_FaceDirection(ACTOR_MIA, FACING_SOUTH, 0);
   Actor_FaceDirection(ACTOR_HAMAS_BOY_MONK, FACING_EAST, 0);
   Event_WaitFrames(30);
-  Actor_SetSpeed(ACTOR_FEIZHI_IN_LAMA_TEMPLE, 4 * PIXELS(1) / 5,
-                 2 * PIXELS(1) / 5);
-  Actor_WalkToAndWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE, 472, 536);
+  {
+    // Start in the actual doorway, not beyond the room's solid outer wall.
+    static const struct EventforgeWalk hamaFeizhiArrival[] = {
+      { ACTOR_FEIZHI_IN_LAMA_TEMPLE, 1, 0, 0, 472, 536 }
+    };
+    EVENTFORGE_WALK(hamaFeizhiArrival);
+  }
   Actor_ShowEmote(ACTOR_HAMA, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
   FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
   Actor_FaceDirection(ACTOR_IVAN, FACING_NORTH, 40);
@@ -2348,19 +2353,19 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTHEAST, 20);
   Actor_RunRepeatedMotion(ACTOR_FEIZHI_IN_LAMA_TEMPLE, 2);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE | SPEAKER_WINDOW_ABOVE, 0, 20);
   Actor_ShowEmote(ACTOR_HAMA, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
   FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
   Actor_StartRepeatedMotion(ACTOR_FEIZHI_IN_LAMA_TEMPLE, 2);
   Actor_SetAttachedEffect(ACTOR_FEIZHI_IN_LAMA_TEMPLE,
                           ATTACHED_EFFECT_IN_FRONT | ATTACHED_EFFECT_ONCE);
   Event_WaitFrames(60);
-  FieldEvent_ShowMessageThenWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE | SPEAKER_WINDOW_ABOVE, 0, 20);
   Actor_ShowEmote(ACTOR_HAMA, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
   FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
   Actor_ShowEmote(ACTOR_FEIZHI_IN_LAMA_TEMPLE,
                   EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 60);
-  FieldEvent_ShowMessageThenWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE | SPEAKER_WINDOW_ABOVE, 0, 20);
   Actor_StartRepeatedMotion(ACTOR_HAMA, 1);
   Actor_ShowEmote(ACTOR_HAMA, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 60);
   FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
@@ -2371,7 +2376,7 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Event_WaitFrames(40);
   Actor_SetAnimationAndWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE, ANIM_NOD);
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE | SPEAKER_WINDOW_ABOVE, 0, 20);
   Actor_SetAnimationAndWait(ACTOR_HAMA, ANIM_SHAKE_HEAD);
   Event_WaitFrames(20);
   FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
@@ -2386,7 +2391,7 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Actor_StartRepeatedMotion(ACTOR_FEIZHI, 1);
 #endif
   Event_WaitFrames(20);
-  FieldEvent_ShowMessageThenWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE, 0, 20);
+  FieldEvent_ShowMessageThenWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE | SPEAKER_WINDOW_ABOVE, 0, 20);
   Actor_ShowEmote(ACTOR_HAMA, EMOTE_IN_FRONT | EMOTE_ELLIPSIS, 60);
   FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
   Actor_ShowEmote(ACTOR_HAMA, EMOTE_IN_FRONT | EMOTE_EXCLAMATION, 30);

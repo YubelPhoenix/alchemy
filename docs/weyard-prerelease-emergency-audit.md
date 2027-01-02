@@ -521,3 +521,55 @@ these five PP cases on one compiled source, with separate summaries.
 No new maps, dialogue, music, battle mechanics or story content. No author
 acceptance change. Main stays at its previous passing official build until
 the candidate passes required validation.
+
+### 1 January — fifth native audit: walking PP proven, Hama completes
+
+The exact candidate `97de95c371937b83ff8d1bb544efa2d643b0ed8c` compiled
+successfully in [native run 53226502907](https://github.com/YubelPhoenix/alchemy/actions/runs/53226502907).
+All static, story, collision and compile gates passed. The native audit step
+failed on two scene cases; inspect the [verified screenshots and logs](https://github.com/YubelPhoenix/alchemy/actions/runs/53226502907/artifacts/18437135361)
+(SHA-256 of the evidence archive:
+`d35f9c0d554d82a13f598a0498e9e442dc7c21699c3fe06da641d8b36d539a74`).
+These are diagnostic starts, not author acceptance or natural progression.
+
+- **Item 21 — Nythera walking PP:** all five native input-driven probes passed.
+  In the village and each of Access, Reflection, Spillway and Receiver, Isaac,
+  Garet and Ivan started with zero PP. Across the first four recovery
+  thresholds, measured distances were 95.761, 192.055, 288.348 and 384.642
+  pixels (nominal 96, 192, 288, 384; within actual movement sampling).
+  PP rose together to (1,1,1), (2,2,2), (3,3,3), (4,4,4).
+  Idle controls before and after did not change PP or the walking counter.
+  This is runtime proof for those five tested lanes, not exhaustive dungeon
+  exploration. No change to the shared walking engine in the next batch.
+- Fuchin pair arrival, Mogall Kegare victory and Hydros victory all returned
+  zero watcher findings and set their explicit required completion flags.
+  Add these three verified starts to the regular scene catalogue.
+- Hama's Reveal lesson returned control after about 274 seconds
+  (1370 busy samples), and FLAG_XIAN_HEARD_HSU_TRAPPED was set. This verifies
+  the revised doorway departure, not the entire scene's visual quality.
+  Remaining watcher findings were Hama's opening box, Garet/Ivan crowding,
+  Hama speaking while facing away, and Feizhi's box. Keep Hama's northern
+  speaking position clear with bottom-band messages, widen Garet's position
+  by eight pixels, turn Hama back to Isaac after her contemplative pause,
+  and stage Feizhi's arrival through the real doorway with Eventforge and
+  above-speaker messages. The exact map_061 grid/header and static routes
+  pass; replay remains required. Add direct Ivan Psynergy-list readback
+  (Reveal absent before the lesson, permanently learned after).
+- Altin fallback pair: previous native crowd warning at 10.2s is addressed
+  by moving the companion eight pixels farther from Heart at both speaking
+  marks. The revised nominal routes and 24px spacing pass against the
+  exact map_075 grid/header; no changes to maps or story.
+- Xian: closer southern test completed an ordinary NPC dialogue, not Aja's
+  bargain; its flag remained unset. The next run tries north and close
+  south approaches and records actual actors, flags and speakers. Do not
+  change the game solely on evidence of a wrong diagnostic interaction.
+- Extend the next native batch beyond Altin: Hama reaches Hsu at Alpine
+  Crossing, Ash Jenna's Lamakan glimpse and Manticore victory confrontation,
+  Sarah's Kalay victory, Kraken victory aftermath, and the Tolbi docks
+  landfall decoy. Expect completion flags for each; these six starts are
+  unverified until their actual events play and reports are reviewed.
+
+Tracker: no change: no new author acceptance, only diagnostic evidence and
+targeted staging repairs under feature freeze. No dialogue, map, music,
+battle mechanics or story content added. Main remains unchanged pending
+the final verified candidate and official build.

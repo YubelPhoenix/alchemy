@@ -194,8 +194,15 @@ def test_hama_lesson_serial_exit_and_reunion():
     m = core.Map(str(ROOT),0x3f)
     assert 'LacquerRoomsA' in m.P.scenes[m.row]
     feizhi, hama, monk = 'ACTOR_FEIZHI_IN_LAMA_TEMPLE', 'ACTOR_HAMA', 'ACTOR_HAMAS_BOY_MONK'
-    p = {L:(448,512), G:(496,496), I:(488,512), MIA:(448,496),
+    p = {L:(448,512), G:(504,496), I:(488,512), MIA:(448,496),
          feizhi:(472,568), hama:(480,540), monk:(440,536)}
+    # Garet's expanded lane and Feizhi's entrance stay on the actual floor.
+    assert 'Actor_WalkTo(ACTOR_GARET, 504, 496);' in body
+    assert math.dist((504,496),(480,504)) > 20
+    check_route(m,[(G,1,0,504,496)],{G:(472,536),hama:(472,472),monk:(440,536)},clearance=12)
+    arriving = {L:(464,504),G:(504,496),I:(480,504),MIA:(448,496),
+                feizhi:(472,572),hama:(472,472),monk:(440,536)}
+    check_route(m,arrays(body,'hamaFeizhiArrival')[0],arriving,clearance=12)
     assert m.kind(m.cell(*m.actor_cell(472,580))) == 'blocked'
     for name, actor in [('hamaFeizhiExit',feizhi), ('hamaMasterExit',hama), ('hamaMonkExit',monk)]:
         route = arrays(body,name)[0]
@@ -270,6 +277,8 @@ def test_altin_early_pair_arrival_geometry():
     assert len(steps)==6
     for i,(a,x,z) in enumerate(steps):
         p=check_route(m,[(a,1,0,x,z)],p,clearance=12)
+        if i in (1,3):
+            assert math.dist(p[w],p[h]) >= 24
         if i==4:
             assert f'Actor_ConfigureSpriteColor({w}, SPRITE_COLOR_HIDDEN);' in body
             del p[w]

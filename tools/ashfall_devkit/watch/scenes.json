@@ -4515,5 +4515,96 @@
    "FLAG_KEGARE_ALTIN_GATE_WON"
   ],
   "result": 1
+ },
+ "weyard-fuchin-pair": {
+  "fresh": true,
+  "about": "Heart and companion at Fuchin entrance",
+  "scene": "FuchinTempleGrounds",
+  "entrance": 1,
+  "at": [
+   296,
+   504
+  ],
+  "party": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "on": [
+   "FLAG_WEYARD_PAIR_IMIL_MET"
+  ],
+  "off": [
+   "FLAG_WEYARD_PAIR_EARLY",
+   "FLAG_COLOSSO_OVER",
+   "FLAG_NYUNPA_ENLIGHTENED",
+   "FLAG_WEYARD_FUCHIN_APE_INCIDENT"
+  ],
+  "expect_on": [
+   "FLAG_WEYARD_PAIR_EARLY",
+   "FLAG_WEYARD_FUCHIN_APE_INCIDENT"
+  ]
+ },
+ "weyard-mogall-kegare-after": {
+  "fresh": true,
+  "about": "Kegare victory and Mia rejoin",
+  "scene": "MogallForestSign",
+  "entrance": 10,
+  "at": [
+   136,
+   64
+  ],
+  "party": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "on": [
+   "FLAG_DARK_MIA_REUNITED",
+   "FLAG_SATUROS_BEATEN_AT_MERCURY",
+   "FLAG_KEGARE_IMIL_GLIMPSE"
+  ],
+  "off": [
+   "FLAG_KEGARE_WALKS",
+   "FLAG_WEYARD_KEGARE_EARLY",
+   "FLAG_COLOSSO_OVER",
+   "FLAG_KEGARE_MOGALL_WON"
+  ],
+  "expect_on": [
+   "FLAG_WEYARD_KEGARE_EARLY",
+   "FLAG_KEGARE_MOGALL_WON"
+  ],
+  "result": 1
+ },
+ "weyard-altin-hydros-after": {
+  "fresh": true,
+  "about": "Hydros victory and party discussion",
+  "scene": "AltinPeakHydrosStatue",
+  "entrance": 99,
+  "at": [
+   328,
+   118
+  ],
+  "party": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "on": [
+   "FLAG_WEYARD_PAIR_EARLY",
+   "FLAG_SATUROS_BEATEN_AT_MERCURY"
+  ],
+  "off": [
+   "FLAG_HYDROS_STATUES_DEFEATED",
+   "FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_DECIDED",
+   "FLAG_WEYARD_ALTIN_REMNANTS_PENDING"
+  ],
+  "expect_on": [
+   "FLAG_HYDROS_STATUES_DEFEATED",
+   "FLAG_WEYARD_CAMPAIGN_PAIR_REPORT_DECIDED"
+  ],
+  "result": 2
  }
 }

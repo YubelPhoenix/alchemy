@@ -336,7 +336,7 @@ static void Altin_MeetEarlyPair(void) {
   Event_WaitTransitionFrames();
   Event_WaitFrames(12);
   Actor_WalkToAndWait(ACTOR_WEYARD_HEART_ALTIN, 456, 184);
-  Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_ALTIN, 440, 184);
+  Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_ALTIN, 432, 184);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART_ALTIN, 0);
   Actor_FaceActor(ACTOR_WEYARD_HEART_ALTIN, ACTOR_PARTY_LEADER, 0);
   Actor_FaceActor(ACTOR_WEYARD_MYSTERY_ALTIN, ACTOR_PARTY_LEADER, 0);
@@ -377,7 +377,7 @@ static void Altin_MeetEarlyPair(void) {
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
   Actor_WalkToAndWait(ACTOR_WEYARD_HEART_ALTIN, 472, 184);
-  Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_ALTIN, 456, 184);
+  Actor_WalkToAndWait(ACTOR_WEYARD_MYSTERY_ALTIN, 448, 184);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_WEYARD_HEART_ALTIN, 0);
   GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
   Event_SetMessageId(MsgWeyardCampaignHeartThreat);
