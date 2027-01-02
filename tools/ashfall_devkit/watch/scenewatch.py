@@ -125,6 +125,45 @@ def await_input_ready(game, scene, max_frames=600):
         game.run(1)
     raise RuntimeError(f'{scene}: no player control before diagnostic input')
 
+def reject_field_menu(game, spec, frames=None, t=0):
+    """A field-menu open is not a talk event. Preserve the frame and stop."""
+    if spec.get("talk_target") is not None and game.flag("FLAG_MENU_OPEN"):
+        if frames is not None:
+            frames.append((t, game.frame().copy()))
+        raise RuntimeError(f'{spec["scene"]}: diagnostic talk missed; field menu opened (not an event timeout)')
+
+
+def approach_talk_target(game, spec, frames=None):
+    """Move normally toward the declared actor, reading its actual position.
+
+    This is only a diagnostic input precondition, not proof of a talk hit.
+    A valid event must still show its dialogue, completion state and return.
+    Invisible Babi occupies an actor slot even when he is not drawn.
+    """
+    cfg = spec["talk_target"]
+    slot, key, within = cfg["slot"], cfg["key"], cfg["within"]
+    delta = {"UP": (0, -1), "DOWN": (0, 1), "LEFT": (-1, 0), "RIGHT": (1, 0)}[key]
+    if not isinstance(slot, int) or not 8 <= slot < 64 or not 0 < within <= 12:
+        raise ValueError("invalid diagnostic talk target/radius")
+    for i in range(37):
+        reject_field_menu(game, spec, frames)
+        p, a = game.person(0), game.person(slot)
+        if not p or not a or game.scene() != spec["scene"]:
+            raise RuntimeError(f'{spec["scene"]}: diagnostic talk actor {slot} unavailable')
+        dx, dz = a.x-p.x, a.z-p.z
+        along = dx*delta[0]+dz*delta[1]
+        across = abs(dx*delta[1]-dz*delta[0])
+        distance = math.hypot(dx, dz)
+        if i and 0 < along and across <= 2 and abs(a.y-p.y) <= 8 and distance <= within:
+            print(f"Talk target {slot}: leader ({p.x:.2f},{p.z:.2f}), actor ({a.x:.2f},{a.z:.2f}), distance {distance:.2f}, frames {i}")
+            return
+        if i == 36 or game.busy():
+            if frames is not None:
+                frames.append((0, game.frame().copy()))
+            raise RuntimeError(f'{spec["scene"]}: diagnostic target approach not verified (actor {slot}, distance {distance:.2f}, busy {game.busy()})')
+        game.hold([key], 1)
+
+
 def play(spec, frames=None, limit=240):
     """start one scene and sample it to its end: talk on whenever a box has been up long enough to look at"""
     from play import Game, sp
@@ -137,9 +176,15 @@ def play(spec, frames=None, limit=240):
         if not spec.get('fresh'): g.advance(1)
         if spec.get('wait_ready') and spec.get('keys'): await_input_ready(g, spec['scene'])
         out.append(look(g, 0))
-        for k, n in spec.get('keys', ()): g.press('A', .3) if k == 'A' else g.advance(n) if k == 'wait' else g.hold([k], n)
+        if spec.get("talk_target") is not None:
+            approach_talk_target(g, spec, frames)
+        for k, n in spec.get('keys', ()):
+            reject_field_menu(g, spec, frames)
+            g.press('A', .3) if k == 'A' else g.advance(n) if k == 'wait' else g.hold([k], n)
+            reject_field_menu(g, spec, frames)
         up = calm = 0; began = g.busy()
         for i in range(int(spec.get('limit', limit)*60/STEP)):
+            reject_field_menu(g, spec, frames, i*STEP/60)
             s = look(g, i*STEP/60); out.append(s); began = began or s['busy']
             if frames is not None: frames.append((s['t'], g.frame().copy()))
             up = up+1 if s['box'] or s['windows'] else 0; calm = 0 if s['busy'] else calm+1
