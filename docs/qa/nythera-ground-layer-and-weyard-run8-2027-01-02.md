@@ -67,3 +67,31 @@ Relevant screenshot names:
 `weyard-altmiller-babi-meeting.png`, `weyard-suhalla-kegare-road.png`,
 and both corresponding `-warning-frames.png` (including settled variants).
 No acceptance or tracker closure promoted.
+
+## Native follow-up — run #10, 2 January
+
+The [combined native candidate](https://github.com/YubelPhoenix/alchemy/commit/d2b5bb7e142443aae96933bf98960df95319c804)
+includes the **identical** reviewed Nythera map blob
+`b2bdecd687825a4443601567507fa1a1e2040f22` (eight flat detail moves
+and six isolated copied-tree fragments removed). No other gameplay change
+to Nythera. [Run #10](https://github.com/YubelPhoenix/alchemy/actions/runs/53254960764)
+built the ROM and passed the source collision gates (all ten Nythera
+areas) and the independent Nythera mGBA walk step.
+[Evidence artifact](https://github.com/YubelPhoenix/alchemy/actions/runs/53254960764/artifacts/18449075242)
+SHA-256 `ff861c92546ea16a123470dc73f43b28ffd695e708d13148d55ceb81fff80a02`;
+ROM SHA-256 `00b0f26c19161a9a2f6638c50bbb13b3b5703d504d3992dd33514faad9c1bf12`.
+
+All 9/9 diagnostic lanes, ranging from the upper terrace to the south
+waterfall, moved 13.51 pixels with physical directional input at the
+expected native ground height and zero lateral drift. For each lane,
+21 installed map metatile IDs matched the exact candidate both before
+and after movement. Inspected all nine screenshot pairs: no unexpected
+art loss in the sampled areas. Combined job was non-green due solely to
+an unrelated Altmiller dialogue-box warning; both actual talk progression
+flags completed.
+
+This is scoped runtime evidence supporting the **specific** layer and
+fragment corrections, not acceptance of the entire Nythera village,
+all interiors or natural progression. The remaining shoreline/tree
+quality and author review stay open. The map branch is still isolated
+from main. No new waiver or Nereth change.
