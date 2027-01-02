@@ -2,10 +2,11 @@ name: "Ashfall — Weyard native scene audit (CI only)"
 
 on:
   push:
-    branches: [ashfall-weyard-native-watch]
+    branches: [weyard-qa-terminal-state]
+    paths: ['.github/workflows/weyard-native-watch-ci.yml']
 
 concurrency:
-  group: ashfall-weyard-native-watch
+  group: weyard-qa-terminal-state
   cancel-in-progress: false
 
 permissions:
@@ -84,7 +85,7 @@ jobs:
 
       - name: Confirm native audit changes no game source
         run: |
-          candidate=1aed1fe960675fe979665ebdc70c8701c205908f
+          candidate=9f7172f11f391301f47c7cd88a57101d3037c86e
           git merge-base --is-ancestor "$candidate" HEAD
           test "$(git diff --name-only "$candidate" HEAD)" = ".github/workflows/weyard-native-watch-ci.yml"
 
@@ -300,7 +301,7 @@ jobs:
           git archive FETCH_HEAD field/goma-bridge-early.sav | tar -x -C "$RUNNER_TEMP/weyard-fixture"
           (cd "$RUNNER_TEMP/weyard-fixture/field" && printf '%s  %s\n' 320d69f99b138754ad303682cb7de8808fd0c70e46bfc50a2418f7ec78928f82 goma-bridge-early.sav | sha256sum -c -)
 
-      - name: Play remaining early findings and expand post-Mercury native coverage
+      - name: Reproduce two unresolved interactions with baseline and settled input
         id: play_weyard
         env:
           ASHFALL_ROM: ${{ github.workspace }}/out/tbs-en/tbs-en.gba
@@ -315,7 +316,7 @@ jobs:
           test -s "$ASHFALL_SAVE"
           mkdir -p evidence/weyard
           {
-            echo "Source candidate: 1aed1fe960675fe979665ebdc70c8701c205908f"
+            echo "Source candidate: 9f7172f11f391301f47c7cd88a57101d3037c86e"
             echo "CI-only workflow commit: $GITHUB_SHA"
             echo "Evidence class: diagnostic save/start, not natural progression"
             sha256sum "$ASHFALL_ROM" "$ASHFALL_ELF" "$ASHFALL_SAVE"
@@ -323,71 +324,6 @@ jobs:
           } > evidence/weyard/source.txt
           cat > "$RUNNER_TEMP/weyard-diagnostics.json" <<'JSON'
           {
-            "weyard-hama-reveal": {
-              "fresh": true,
-              "about": "Hama teaches Reveal",
-              "scene": "LacquerRoomsA",
-              "entrance": 3,
-              "at": [
-                472,
-                552
-              ],
-              "party": [
-                0,
-                1,
-                2,
-                3
-              ],
-              "on": [
-                "FLAG_HYDROS_STATUES_DEFEATED",
-                "FLAG_SATUROS_BEATEN_AT_MERCURY"
-              ],
-              "off": [
-                "FLAG_XIAN_HEARD_HSU_TRAPPED",
-                "FLAG_HSU_RESCUED"
-              ],
-              "expect_on": [
-                "FLAG_XIAN_HEARD_HSU_TRAPPED"
-              ],
-              "limit": 420
-            },
-            "weyard-lamakan-ash-glimpse": {
-              "about": "Ash Jenna glimpse on approach to Manticore",
-              "scene": "LamakanDesertManticore",
-              "entrance": 4,
-              "at": [
-                168,
-                176
-              ],
-              "party": [
-                0,
-                1,
-                2,
-                3
-              ],
-              "fresh": false,
-              "on": [
-                "FLAG_SATUROS_BEATEN_AT_MERCURY",
-                "FLAG_WEYARD_ASH_EARLY",
-                "FLAG_XIAN_HEARD_HSU_TRAPPED"
-              ],
-              "off": [
-                "FLAG_LAMAKAN_MANTICORE_BEATEN",
-                "FLAG_DARK_FINALE_DONE",
-                "FLAG_DARK_ASH_JENNA_LAMAKAN_MET",
-                "FLAG_DARK_MANTICORE_RETURN_SEEN"
-              ],
-              "expect_on": [
-                "FLAG_DARK_ASH_JENNA_LAMAKAN_MET"
-              ],
-              "keys": [
-                [
-                  "UP",
-                  36
-                ]
-              ],
-              "wait_ready": true
-            },
             "weyard-kalay-sarah-after": {
               "about": "Sarah victory return in Kalay",
               "scene": "Kalay",
@@ -449,82 +385,6 @@ jobs:
               ],
               "result": 1
             },
-            "weyard-tolbi-docks-landfall": {
-              "about": "Ash Jenna decoy and shore arrival",
-              "scene": "TolbiDocks",
-              "entrance": 1,
-              "at": [
-                408,
-                296
-              ],
-              "party": [
-                0,
-                1,
-                2,
-                3
-              ],
-              "fresh": true,
-              "on": [
-                "FLAG_TOLBI_SHIP_REACHED_TOLBI",
-                "FLAG_DARK_FINALE_DONE",
-                "FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED",
-                "FLAG_WEYARD_CAMPAIGN_SEARCH_CHECK",
-                "FLAG_KALAY_DOCKS_TICKET_HANDED_OVER"
-              ],
-              "off": [
-                "FLAG_TOLBI_DOCKS_ARRIVALS_GREETED",
-                "FLAG_COLOSSO_OVER",
-                "FLAG_WEYARD_ASH_DOCKS_DECOY",
-                "FLAG_WEYARD_DOCK_RUMOR_SOURCE",
-                "FLAG_WEYARD_DOCK_RUMOR_WITNESS",
-                "FLAG_WEYARD_ASH_CAVE_DETOUR"
-              ],
-              "expect_on": [
-                "FLAG_TOLBI_DOCKS_ARRIVALS_GREETED",
-                "FLAG_WEYARD_ASH_DOCKS_DECOY"
-              ],
-              "keys": [
-                [
-                  "LEFT",
-                  32
-                ]
-              ],
-              "wait_ready": true
-            },
-            "weyard-tolbi-soldiers": {
-              "about": "Tolbi soldiers ask about the missing Babi",
-              "scene": "Tolbi",
-              "entrance": 0,
-              "at": [
-                88,
-                280
-              ],
-              "party": [
-                0,
-                1,
-                2,
-                3
-              ],
-              "on": [
-                "FLAG_TOLBI_SHIP_REACHED_TOLBI"
-              ],
-              "off": [
-                "FLAG_TOLBI_SOLDIERS_ASKED_ABOUT_BABI",
-                "FLAG_BABI_SAVED",
-                "FLAG_COLOSSO_OVER"
-              ],
-              "expect_on": [
-                "FLAG_TOLBI_SOLDIERS_ASKED_ABOUT_BABI"
-              ],
-              "fresh": false,
-              "wait_ready": true,
-              "keys": [
-                [
-                  "UP",
-                  24
-                ]
-              ]
-            },
             "weyard-altmiller-babi-meeting": {
               "about": "First exchange with invisible Babi",
               "scene": "AltmillerCaveBabi",
@@ -566,13 +426,13 @@ jobs:
               ],
               "limit": 420
             },
-            "weyard-lunpa-toadonpa-after": {
-              "about": "Donpa judges Dodonpa on the Toadonpa victory return",
-              "scene": "LunpaFortressToadonpa",
-              "entrance": 4,
+            "weyard-altmiller-babi-meeting-settled": {
+              "about": "First exchange with invisible Babi; neutral settle before interaction",
+              "scene": "AltmillerCaveBabi",
+              "entrance": 10,
               "at": [
-                456,
-                184
+                232,
+                176
               ],
               "party": [
                 0,
@@ -581,17 +441,34 @@ jobs:
                 3
               ],
               "on": [
-                "FLAG_COLOSSO_OVER",
-                "FLAG_BABI_SPOKE_AFTER_COLOSSO"
+                "FLAG_TOLBI_SOLDIERS_ASKED_ABOUT_BABI"
               ],
               "off": [
-                "FLAG_DODONPA_LOCKED_UP"
+                "FLAG_MET_INVISIBLE_BABI",
+                "FLAG_BABI_SAVED",
+                "FLAG_ALTMILLER_CAVE_MYSTIC_DRAUGHT",
+                "FLAG_BABI_CALLED_PARTY_BACK",
+                "FLAG_COLOSSO_OVER"
               ],
               "expect_on": [
-                "FLAG_DODONPA_LOCKED_UP"
+                "FLAG_MET_INVISIBLE_BABI"
               ],
-              "fresh": true,
-              "result": 1,
+              "fresh": false,
+              "wait_ready": true,
+              "keys": [
+                [
+                  "UP",
+                  4
+                ],
+                [
+                  "wait",
+                  0.5
+                ],
+                [
+                  "A",
+                  1
+                ]
+              ],
               "limit": 420
             },
             "weyard-suhalla-kegare-road": {
@@ -638,13 +515,13 @@ jobs:
                 ]
               ]
             },
-            "weyard-suhalla-gate-ash-after": {
-              "about": "Required Ash Jenna victory return at Suhalla gate",
-              "scene": "SuhallaGateCheckpoint",
+            "weyard-suhalla-kegare-road-settled": {
+              "about": "Kegare road exchange, approach from south; neutral settle before interaction",
+              "scene": "Suhalla",
               "entrance": 0,
               "at": [
-                152,
-                424
+                216,
+                200
               ],
               "party": [
                 0,
@@ -653,20 +530,38 @@ jobs:
                 3
               ],
               "on": [
-                "FLAG_DARK_ASH_GATE_PENDING",
-                "FLAG_ASH_GATE_REQUIRED",
                 "FLAG_BABI_SPOKE_AFTER_COLOSSO",
                 "FLAG_COLOSSO_OVER",
-                "FLAG_SUHALLA_GATE_ATTACK_SEEN"
+                "FLAG_WEYARD_KEGARE_EARLY"
               ],
               "off": [
-                "FLAG_DARK_ASH_GATE_FOUGHT"
+                "FLAG_SUHALLA_GATE_ATTACK_SEEN",
+                "FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN",
+                "FLAG_DARK_KEGARE_MET",
+                "FLAG_DARK_KEGARE_BEATEN",
+                "FLAG_DARK_KEGARE_PENDING",
+                "FLAG_DARK_KEGARE_WON",
+                "FLAG_KEGARE_SUHALLA_MET"
               ],
               "expect_on": [
-                "FLAG_DARK_ASH_GATE_FOUGHT"
+                "FLAG_KEGARE_SUHALLA_MET"
               ],
-              "fresh": true,
-              "result": 1
+              "fresh": false,
+              "wait_ready": true,
+              "keys": [
+                [
+                  "UP",
+                  4
+                ],
+                [
+                  "wait",
+                  0.5
+                ],
+                [
+                  "A",
+                  1
+                ]
+              ]
             }
           }
           JSON
@@ -692,6 +587,7 @@ jobs:
               def __init__(self, *a, **kw):
                   self.record = False
                   self.previous = None
+                  self.input_probes = 0
                   super().__init__(*a, **kw)
                   self.record = True
                   if name == "weyard-hama-reveal":
@@ -699,6 +595,21 @@ jobs:
                   if name.startswith("weyard-xian-aja-bargain"):
                       print("Xian start flags:",[(f,self.flag(f)) for f in spec["on"]+spec["off"]])
                       print("Xian start actors:",[(p.id,round(p.x,1),round(p.y,1),round(p.z,1),p.seen,p.facing) for p in self.people()])
+              def hold(self, names, frames):
+                  trace = self.record and name.startswith(("weyard-altmiller-babi-meeting", "weyard-suhalla-kegare-road")) and self.input_probes < 8
+                  if trace:
+                      self.input_probes += 1
+                      self.input_snapshot("before", names, frames)
+                  result = super().hold(names, frames)
+                  if trace:
+                      self.input_snapshot("after", names, frames)
+                  return result
+              def input_snapshot(self, phase, names, frames):
+                  p = self.person(0)
+                  print("Input", phase, self.frames, names, frames, "busy", self.busy(),
+                        "windows", self.windows(), "box", self.box(), "speaker", self.speaker(),
+                        "leader", (round(p.x,2),round(p.z,2),p.facing) if p else None,
+                        "flags", [(f,self.flag(f)) for f in spec.get("expect_on",[])])
               def run(self, frames):
                   # Preserve exactly the original number of emulator frames and input.
                   # Probe every four frames, faster than the six-frame walk cycle.
@@ -729,7 +640,7 @@ jobs:
                           final_flags[flag] = self.flag(flag)
                       if name in ("weyard-lamakan-ash-glimpse", "weyard-tolbi-docks-landfall",
                                   "weyard-kalay-sarah-after", "weyard-tolbi-soldiers",
-                                  "weyard-altmiller-babi-meeting", "weyard-suhalla-kegare-road"):
+                                  "weyard-altmiller-babi-meeting", "weyard-suhalla-kegare-road") or name.endswith("-settled"):
                           p = self.person(0)
                           print("Final field:", self.scene(), "busy:", self.busy(),
                                 "leader:", (round(p.x, 1), round(p.z, 1)) if p else None,
@@ -749,6 +660,9 @@ jobs:
               for kind,t,msg in found:
                   print(f"   {kind:9s} at {t:5.1f} s  {msg}")
               print("Samples:",len(samples),"busy:",sum(s["busy"] for s in samples),"end:",samples[-1]["scene"],samples[-1]["busy"])
+              if name.startswith(("weyard-altmiller-babi-meeting", "weyard-suhalla-kegare-road")):
+                  for v in samples[:26] + samples[-3:]:
+                      print("Interaction sample", v["t"], "busy",v["busy"],"windows",v["windows"],"box",v["box"],"speaker",v["speaker"],"camera",v["camera"])
               # Exact sample data near the reported placement warnings.
               pairs = {"weyard-vault-thieves-victory":{0,9,14,16,18},
                        "weyard-imil-mia-intro":{0,1,2,3,8},
@@ -819,7 +733,7 @@ jobs:
           PY
           export PYTHONPATH="$PWD/tools/ashfall_devkit/watch"
           python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1]))))' "$RUNNER_TEMP/weyard-diagnostics.json" | tee -a evidence/weyard/source.txt > "$RUNNER_TEMP/weyard-names"
-          test "$(wc -l < "$RUNNER_TEMP/weyard-names")" -eq 10
+          test "$(wc -l < "$RUNNER_TEMP/weyard-names")" -eq 6
           play_one() {
             n="$1"
             set +e
@@ -838,7 +752,7 @@ jobs:
           for n in $(cat "$RUNNER_TEMP/weyard-names"); do
             echo "== $n =="; cat "evidence/weyard/$n.txt"
           done
-          test "$(wc -l < evidence/weyard/summary.txt)" -eq 10
+          test "$(wc -l < evidence/weyard/summary.txt)" -eq 6
           if grep -v ' exit 0$' evidence/weyard/summary.txt; then
             exit 1
           fi
