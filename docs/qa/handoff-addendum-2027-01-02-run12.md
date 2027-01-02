@@ -1,0 +1,6 @@
+# Claude handoff addendum — January 2
+
+Native run #12 (53321547612, job 165131272204, candidate 7dc9eb82) completed: 10/14 clean. All static gates, ROM compile, both physical Nereth entry probes and evidence upload passed. Failed scene cases: Hama Reveal, Lalivero downfall farewell, Lunpa Toadonpa aftermath, Tolbi docks landfall. Lalivero captain arrival clean; both Lalivero scenes now have zero consecutive dark dialogue samples and final illuminated fractions 0.995 and 0.998. Hama permanent Reveal readback absent before, ID 144 after. Lamakan sighting and Suhalla Gate aftermath clean. Other clean cases: Altmiller, Kalay, Kraken, Suhalla Kegare, both Nereth gate variants, Venus Mystery battle entry (not victory). Inspect exact warning frames and logs before integrating scoped fixes; no wholesale merge. Main #519 compiled, baseline verified, alignment and BPS creation passed; patch upload still in progress at last check. No additional main changes in this checkpoint. Preserve feature freeze and all 42 author observations. Native diagnostic evidence is not author acceptance or a continuous playthrough.
+
+https://github.com/YubelPhoenix/alchemy/actions/runs/53321547612
+https://github.com/YubelPhoenix/alchemy/actions/runs/53321280463
