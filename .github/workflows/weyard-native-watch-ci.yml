@@ -87,7 +87,19 @@ jobs:
         run: |
           candidate=9f7172f11f391301f47c7cd88a57101d3037c86e
           git merge-base --is-ancestor "$candidate" HEAD
-          test "$(git diff --name-only "$candidate" HEAD)" = ".github/workflows/weyard-native-watch-ci.yml"
+          expected="$(printf '%s\n' .github/workflows/weyard-native-watch-ci.yml tools/ashfall_devkit/watch/scenewatch.py tools/qa/test_scenewatch_visibility.py)"
+          test "$(git diff --name-only "$candidate" HEAD)" = "$expected"
+
+      - name: Run watcher host regressions
+        run: |
+          python3 - <<'PYTEST'
+          import runpy
+          module = runpy.run_path("tools/qa/test_scenewatch_visibility.py")
+          tests = [f for n, f in module.items() if n.startswith("test_") and callable(f)]
+          for test in tests:
+              test()
+          print(f"{len(tests)} watcher host regressions passed")
+          PYTEST
 
       - name: Initialize pinned compiler submodule only
         run: git submodule update --init --recursive -- alchemy-gcc
@@ -301,7 +313,7 @@ jobs:
           git archive FETCH_HEAD field/goma-bridge-early.sav | tar -x -C "$RUNNER_TEMP/weyard-fixture"
           (cd "$RUNNER_TEMP/weyard-fixture/field" && printf '%s  %s\n' 320d69f99b138754ad303682cb7de8808fd0c70e46bfc50a2418f7ec78928f82 goma-bridge-early.sav | sha256sum -c -)
 
-      - name: Reproduce two unresolved interactions with baseline and settled input
+      - name: Reproduce unresolved interactions using live talk-target approach and menu guard
         id: play_weyard
         env:
           ASHFALL_ROM: ${{ github.workspace }}/out/tbs-en/tbs-en.gba
@@ -316,8 +328,8 @@ jobs:
           test -s "$ASHFALL_SAVE"
           mkdir -p evidence/weyard
           {
-            echo "Source candidate: 9f7172f11f391301f47c7cd88a57101d3037c86e"
-            echo "CI-only workflow commit: $GITHUB_SHA"
+            echo "Game source candidate: 9f7172f11f391301f47c7cd88a57101d3037c86e"
+            echo "QA workflow/watcher commit: $GITHUB_SHA"
             echo "Evidence class: diagnostic save/start, not natural progression"
             sha256sum "$ASHFALL_ROM" "$ASHFALL_ELF" "$ASHFALL_SAVE"
             echo "Watcher scene list:"
@@ -385,8 +397,8 @@ jobs:
               ],
               "result": 1
             },
-            "weyard-altmiller-babi-meeting": {
-              "about": "First exchange with invisible Babi",
+            "weyard-altmiller-babi-meeting-target": {
+              "about": "First exchange with invisible Babi (verify 12-pixel input range)",
               "scene": "AltmillerCaveBabi",
               "entrance": 10,
               "at": [
@@ -415,64 +427,70 @@ jobs:
               "fresh": false,
               "wait_ready": true,
               "keys": [
-                [
-                  "UP",
-                  4
-                ],
-                [
-                  "A",
-                  1
-                ]
-              ],
-              "limit": 420
-            },
-            "weyard-altmiller-babi-meeting-settled": {
-              "about": "First exchange with invisible Babi; neutral settle before interaction",
-              "scene": "AltmillerCaveBabi",
-              "entrance": 10,
-              "at": [
-                232,
-                176
-              ],
-              "party": [
-                0,
-                1,
-                2,
-                3
-              ],
-              "on": [
-                "FLAG_TOLBI_SOLDIERS_ASKED_ABOUT_BABI"
-              ],
-              "off": [
-                "FLAG_MET_INVISIBLE_BABI",
-                "FLAG_BABI_SAVED",
-                "FLAG_ALTMILLER_CAVE_MYSTIC_DRAUGHT",
-                "FLAG_BABI_CALLED_PARTY_BACK",
-                "FLAG_COLOSSO_OVER"
-              ],
-              "expect_on": [
-                "FLAG_MET_INVISIBLE_BABI"
-              ],
-              "fresh": false,
-              "wait_ready": true,
-              "keys": [
-                [
-                  "UP",
-                  4
-                ],
                 [
                   "wait",
-                  0.5
+                  0.15
                 ],
                 [
                   "A",
                   1
                 ]
               ],
-              "limit": 420
+              "limit": 90,
+              "talk_target": {
+                "slot": 8,
+                "key": "UP",
+                "within": 12
+              }
             },
-            "weyard-suhalla-kegare-road": {
-              "about": "Kegare road exchange, approach from south",
+            "weyard-altmiller-babi-meeting-closer-target": {
+              "about": "First exchange with invisible Babi (closer approach; verify 10-pixel input range)",
+              "scene": "AltmillerCaveBabi",
+              "entrance": 10,
+              "at": [
+                232,
+                176
+              ],
+              "party": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "on": [
+                "FLAG_TOLBI_SOLDIERS_ASKED_ABOUT_BABI"
+              ],
+              "off": [
+                "FLAG_MET_INVISIBLE_BABI",
+                "FLAG_BABI_SAVED",
+                "FLAG_ALTMILLER_CAVE_MYSTIC_DRAUGHT",
+                "FLAG_BABI_CALLED_PARTY_BACK",
+                "FLAG_COLOSSO_OVER"
+              ],
+              "expect_on": [
+                "FLAG_MET_INVISIBLE_BABI"
+              ],
+              "fresh": false,
+              "wait_ready": true,
+              "keys": [
+                [
+                  "wait",
+                  0.15
+                ],
+                [
+                  "A",
+                  1
+                ]
+              ],
+              "limit": 90,
+              "talk_target": {
+                "slot": 8,
+                "key": "UP",
+                "within": 10
+              }
+            },
+            "weyard-suhalla-kegare-road-target": {
+              "about": "Kegare road exchange, approach from south (verify 12-pixel input range)",
               "scene": "Suhalla",
               "entrance": 0,
               "at": [
@@ -506,17 +524,23 @@ jobs:
               "wait_ready": true,
               "keys": [
                 [
-                  "UP",
-                  4
+                  "wait",
+                  0.15
                 ],
                 [
                   "A",
                   1
                 ]
-              ]
+              ],
+              "talk_target": {
+                "slot": 19,
+                "key": "UP",
+                "within": 12
+              },
+              "limit": 90
             },
-            "weyard-suhalla-kegare-road-settled": {
-              "about": "Kegare road exchange, approach from south; neutral settle before interaction",
+            "weyard-suhalla-kegare-road-closer-target": {
+              "about": "Kegare road exchange, approach from south (closer approach; verify 10-pixel input range)",
               "scene": "Suhalla",
               "entrance": 0,
               "at": [
@@ -550,18 +574,20 @@ jobs:
               "wait_ready": true,
               "keys": [
                 [
-                  "UP",
-                  4
-                ],
-                [
                   "wait",
-                  0.5
+                  0.15
                 ],
                 [
                   "A",
                   1
                 ]
-              ]
+              ],
+              "talk_target": {
+                "slot": 19,
+                "key": "UP",
+                "within": 10
+              },
+              "limit": 90
             }
           }
           JSON
@@ -607,7 +633,7 @@ jobs:
               def input_snapshot(self, phase, names, frames):
                   p = self.person(0)
                   print("Input", phase, self.frames, names, frames, "busy", self.busy(),
-                        "windows", self.windows(), "box", self.box(), "speaker", self.speaker(),
+                        "menu", self.flag("FLAG_MENU_OPEN"), "windows", self.windows(), "box", self.box(), "speaker", self.speaker(),
                         "leader", (round(p.x,2),round(p.z,2),p.facing) if p else None,
                         "flags", [(f,self.flag(f)) for f in spec.get("expect_on",[])])
               def run(self, frames):
@@ -640,7 +666,7 @@ jobs:
                           final_flags[flag] = self.flag(flag)
                       if name in ("weyard-lamakan-ash-glimpse", "weyard-tolbi-docks-landfall",
                                   "weyard-kalay-sarah-after", "weyard-tolbi-soldiers",
-                                  "weyard-altmiller-babi-meeting", "weyard-suhalla-kegare-road") or name.endswith("-settled"):
+                                  "weyard-altmiller-babi-meeting", "weyard-suhalla-kegare-road") or name.endswith("-target"):
                           p = self.person(0)
                           print("Final field:", self.scene(), "busy:", self.busy(),
                                 "leader:", (round(p.x, 1), round(p.z, 1)) if p else None,
