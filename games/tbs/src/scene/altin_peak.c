@@ -2541,6 +2541,7 @@ static void AltinPeak_CelebrateHydrosVictory(void) {
   Actor_SetAnimationAndWait(ACTOR_PARTY_LEADER, ANIM_NOD);
   Event_WaitFrames(20);
   Actor_RunRepeatedMotion(ACTOR_MIA, 2);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MIA, 0);
   Event_SetMessageId(MsgAltinGuardianStatuesWereCreatedLong);
   Event_ShowMessage(ACTOR_MIA, 0);
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTH, 10);
@@ -2583,6 +2584,7 @@ static void AltinPeak_CelebrateHydrosVictory(void) {
   Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_NOD);
   Event_WaitFrames(20);
   Actor_RunRepeatedMotion(ACTOR_MIA, 1);
+  Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MIA, 0);
   FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 20);
   Actor_FaceDirection(ACTOR_GARET, FACING_NORTHEAST, 0);
   Actor_FaceDirection(ACTOR_PARTY_LEADER, FACING_SOUTHWEST, 40);
@@ -2602,6 +2604,7 @@ static void AltinPeak_CelebrateHydrosVictory(void) {
     Event_SetMessageId(MsgWeyardCampaignHydrosIvan);
     FieldEvent_ShowMessageThenWait(ACTOR_IVAN, 0, 10);
     Actor_FaceActor(ACTOR_MIA, ACTOR_PARTY_LEADER, 0);
+    Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_MIA, 0);
     Event_SetMessageId(MsgWeyardCampaignHydrosMia);
     FieldEvent_ShowMessageThenWait(ACTOR_MIA, 0, 10);
     Actor_FaceActor(ACTOR_GARET, ACTOR_PARTY_LEADER, 0);
@@ -3599,3 +3602,4 @@ u32 gAltinPeak_RollRadii[] = {
     0x27bd4, 0x297fb, 0x2b560, 0x2d413, 0x2f422, 0x3159c, 0x33892,
     0x35d13, 0x38333, 0x3ab03, 0x3d495, 0x40000,
 };
+

@@ -521,7 +521,7 @@ static void MogallForest_MeetKegare(void) {
     Actor_ConfigureSpriteColor(ACTOR_WEYARD_KEGARE_FOREST, SPRITE_COLOR_BLACK);
     Event_WaitFrames(12);
     Event_SetMessageId(MsgKegareMogallIsaacAfter);
-    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_ABOVE, 0);
+    Event_ShowMessageAndWait(ACTOR_PARTY_LEADER | SPEAKER_WINDOW_BOTTOM_BAND, 0);
     GameFlag_Set(FLAG_KEGARE_MOGALL_WON);
     GameFlag_Set(FLAG_WEYARD_KEGARE_EARLY);
     MogallForest_FinishKegare();
@@ -2544,3 +2544,4 @@ struct Trigger gMogallForestSidePaths_Triggers[] = {
      FIND_PSYNERGY_STONE},
     {TRIGGERS_END},
 };
+

@@ -188,6 +188,28 @@ def test_fuchin_pair_arrival_geometry():
             del p[w]
 
 
+def test_hama_lesson_serial_exit_and_reunion():
+    s = (SCENE/'fuchin_temple.c').read_text()
+    body = s.split('static void FuchinTemple_RunHamasRevealLesson(void) {',1)[1].split('\n}',1)[0]
+    m = core.Map(str(ROOT),0x3f)
+    assert 'LacquerRoomsA' in m.P.scenes[m.row]
+    feizhi, hama, monk = 'ACTOR_FEIZHI_IN_LAMA_TEMPLE', 'ACTOR_HAMA', 'ACTOR_HAMAS_BOY_MONK'
+    p = {L:(448,512), G:(496,496), I:(488,512), MIA:(448,496),
+         feizhi:(472,568), hama:(480,540), monk:(440,536)}
+    assert m.kind(m.cell(*m.actor_cell(472,580))) == 'blocked'
+    for name, actor in [('hamaFeizhiExit',feizhi), ('hamaMasterExit',hama), ('hamaMonkExit',monk)]:
+        route = arrays(body,name)[0]
+        assert [int(v) for v in route[-1][-2:]] == [472,572]
+        p = check_route(m,route,p,clearance=12)
+        del p[actor]
+    p[I]=(488,520)
+    for name, actor in [('hamaMiaRejoin',MIA), ('hamaGaretRejoin',G)]:
+        p=check_route(m,arrays(body,name)[0],p,clearance=12,merge=actor)
+        del p[actor]
+    assert body.index('Party_LearnAbility(IVAN, ABILITY_REVEAL)') < body.index('EVENTFORGE_WALK(hamaFeizhiExit)') < body.index('GameFlag_Set(FLAG_XIAN_HEARD_HSU_TRAPPED)')
+    assert '472, 608' not in body
+
+
 def test_active_world_map_mercury_story_staging():
     s = (SCENE/'world_map.c').read_text()
     aerie = (SCENE/'mercury_lighthouse_aerie.c').read_text()
@@ -761,6 +783,7 @@ if __name__ == '__main__':
     test_mercury_aerie_live_reunion()
     test_mercury_aerie_live_mia_departure()
     test_fuchin_pair_arrival_geometry()
+    test_hama_lesson_serial_exit_and_reunion()
     test_active_world_map_mercury_story_staging()
     test_mogall_kegare_live_routes()
     test_altin_early_pair_arrival_geometry()
@@ -776,5 +799,5 @@ if __name__ == '__main__':
     test_suhalla_gate_ash_battle_staging_and_return()
     test_lalivero_aja_gateway_staging()
     test_vault_victory_serial_staging()
-    print('21 live route and progression regressions passed (STATIC; native pending)')
+    print('22 live route and progression regressions passed (STATIC; native pending)')
 

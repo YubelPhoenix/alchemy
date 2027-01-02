@@ -4297,159 +4297,223 @@
   ],
   "result": 1
  },
-  "weyard-bilibin-ash-town": {
-    "fresh": true,
-    "about": "Bilibin entrance: Ash Jenna approaches and retreats",
-    "scene": "Bilibin",
-    "entrance": 1,
-    "at": [
-      240,
-      472
-    ],
-    "party": [
-      0,
-      1,
-      2
-    ],
-    "off": [
-      "FLAG_WEYARD_ASH_EARLY",
-      "FLAG_SATUROS_BEATEN_AT_MERCURY"
-    ]
-  },
-  "weyard-imil-mia-intro": {
-    "fresh": true,
-    "about": "Imil old couple house: Mia meets the party",
-    "scene": "IceRooms",
-    "entrance": 1,
-    "at": [
-      144,
-      242
-    ],
-    "party": [
-      0,
-      1,
-      2
-    ],
-    "on": [
-      "FLAG_IMIL_MIA_SENT_FOR",
-      "FLAG_IMIL_HEARD_MIA_WENT_TO_COUPLE"
-    ],
-    "off": [
-      "FLAG_SATUROS_BEATEN_AT_MERCURY",
-      "FLAG_IMIL_MET_MIA",
-      "FLAG_DARK_MIA_SOLO"
-    ]
-  },
-  "weyard-vault-thieves-victory": {
-    "fresh": true,
-    "about": "Vault thieves victory and follow-up choice",
-    "scene": "LogRoomsA",
-    "entrance": 17,
-    "at": [
-      792,
-      432
-    ],
-    "party": [
-      0,
-      1,
-      2
-    ],
-    "on": [
-      "FLAG_VAULT_THIEVES_ATTACKED"
-    ],
-    "off": [
-      "FLAG_VAULT_THIEVES_JAILED"
-    ],
-    "result": 1,
-    "limit": 360
-  },
-  "weyard-aerie23": {
-    "fresh": true,
-    "about": "Mercury Aerie diagnostic entrance 23",
-    "scene": "MercuryLighthouseAerie",
-    "entrance": 23,
-    "at": [
-      312,
-      216
-    ],
-    "party": [
-      0
-    ],
-    "result": 1,
-    "off": [
-      "FLAG_SATUROS_BEATEN_AT_MERCURY",
-      "FLAG_SCENE_TEMP_51"
-    ],
-    "on": [
-      "FLAG_SCENE_TEMP_53"
-    ]
-  },
-  "weyard-aerie24": {
-    "fresh": true,
-    "about": "Mercury Aerie diagnostic entrance 24",
-    "scene": "MercuryLighthouseAerie",
-    "entrance": 24,
-    "at": [
-      312,
-      216
-    ],
-    "party": [
-      0
-    ],
-    "result": 0,
-    "off": [
-      "FLAG_SATUROS_BEATEN_AT_MERCURY",
-      "FLAG_SCENE_TEMP_51"
-    ],
-    "on": [
-      "FLAG_SCENE_TEMP_53"
-    ]
-  },
-  "weyard-aerie25": {
-    "fresh": true,
-    "about": "Mercury Aerie diagnostic entrance 25",
-    "scene": "MercuryLighthouseAerie",
-    "entrance": 25,
-    "at": [
-      312,
-      216
-    ],
-    "party": [
-      0,
-      1,
-      2,
-      3
-    ],
-    "result": 0,
-    "off": [
-      "FLAG_SATUROS_BEATEN_AT_MERCURY",
-      "FLAG_SCENE_TEMP_51"
-    ],
-    "on": [
-      "FLAG_SCENE_TEMP_53"
-    ]
-  },
-  "weyard-aerie26": {
-    "fresh": true,
-    "about": "Mercury Aerie diagnostic entrance 26",
-    "scene": "MercuryLighthouseAerie",
-    "entrance": 26,
-    "at": [
-      312,
-      216
-    ],
-    "party": [
-      0,
-      1,
-      2
-    ],
-    "result": 1,
-    "off": [
-      "FLAG_SATUROS_BEATEN_AT_MERCURY",
-      "FLAG_SCENE_TEMP_51"
-    ],
-    "on": [
-      "FLAG_SCENE_TEMP_53"
-    ]
-  }
+ "weyard-bilibin-ash-town": {
+  "fresh": true,
+  "about": "Bilibin entrance: Ash Jenna approaches and retreats",
+  "scene": "Bilibin",
+  "entrance": 1,
+  "at": [
+   240,
+   472
+  ],
+  "party": [
+   0,
+   1,
+   2
+  ],
+  "off": [
+   "FLAG_WEYARD_ASH_EARLY",
+   "FLAG_SATUROS_BEATEN_AT_MERCURY"
+  ]
+ },
+ "weyard-imil-mia-intro": {
+  "fresh": true,
+  "about": "Imil old couple house: Mia meets the party",
+  "scene": "IceRooms",
+  "entrance": 1,
+  "at": [
+   144,
+   242
+  ],
+  "party": [
+   0,
+   1,
+   2
+  ],
+  "on": [
+   "FLAG_IMIL_MIA_SENT_FOR",
+   "FLAG_IMIL_HEARD_MIA_WENT_TO_COUPLE"
+  ],
+  "off": [
+   "FLAG_SATUROS_BEATEN_AT_MERCURY",
+   "FLAG_IMIL_MET_MIA",
+   "FLAG_DARK_MIA_SOLO"
+  ]
+ },
+ "weyard-vault-thieves-victory": {
+  "fresh": true,
+  "about": "Vault thieves victory and follow-up choice",
+  "scene": "LogRoomsA",
+  "entrance": 17,
+  "at": [
+   792,
+   432
+  ],
+  "party": [
+   0,
+   1,
+   2
+  ],
+  "on": [
+   "FLAG_VAULT_THIEVES_ATTACKED"
+  ],
+  "off": [
+   "FLAG_VAULT_THIEVES_JAILED"
+  ],
+  "result": 1,
+  "limit": 360
+ },
+ "weyard-aerie23": {
+  "fresh": true,
+  "about": "Mercury Aerie diagnostic entrance 23",
+  "scene": "MercuryLighthouseAerie",
+  "entrance": 23,
+  "at": [
+   312,
+   216
+  ],
+  "party": [
+   0
+  ],
+  "result": 1,
+  "off": [
+   "FLAG_SATUROS_BEATEN_AT_MERCURY",
+   "FLAG_SCENE_TEMP_51"
+  ],
+  "on": [
+   "FLAG_SCENE_TEMP_53"
+  ]
+ },
+ "weyard-aerie24": {
+  "fresh": true,
+  "about": "Mercury Aerie diagnostic entrance 24",
+  "scene": "MercuryLighthouseAerie",
+  "entrance": 24,
+  "at": [
+   312,
+   216
+  ],
+  "party": [
+   0
+  ],
+  "result": 0,
+  "off": [
+   "FLAG_SATUROS_BEATEN_AT_MERCURY",
+   "FLAG_SCENE_TEMP_51"
+  ],
+  "on": [
+   "FLAG_SCENE_TEMP_53"
+  ]
+ },
+ "weyard-aerie25": {
+  "fresh": true,
+  "about": "Mercury Aerie diagnostic entrance 25",
+  "scene": "MercuryLighthouseAerie",
+  "entrance": 25,
+  "at": [
+   312,
+   216
+  ],
+  "party": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "result": 0,
+  "off": [
+   "FLAG_SATUROS_BEATEN_AT_MERCURY",
+   "FLAG_SCENE_TEMP_51"
+  ],
+  "on": [
+   "FLAG_SCENE_TEMP_53"
+  ]
+ },
+ "weyard-aerie26": {
+  "fresh": true,
+  "about": "Mercury Aerie diagnostic entrance 26",
+  "scene": "MercuryLighthouseAerie",
+  "entrance": 26,
+  "at": [
+   312,
+   216
+  ],
+  "party": [
+   0,
+   1,
+   2
+  ],
+  "result": 1,
+  "off": [
+   "FLAG_SATUROS_BEATEN_AT_MERCURY",
+   "FLAG_SCENE_TEMP_51"
+  ],
+  "on": [
+   "FLAG_SCENE_TEMP_53"
+  ]
+ },
+ "weyard-fuchin-ape-after": {
+  "fresh": true,
+  "about": "Fuchin Ape victory",
+  "scene": "FuchinTempleGrounds",
+  "entrance": 6,
+  "at": [
+   328,
+   472
+  ],
+  "party": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "on": [
+   "FLAG_WEYARD_FUCHIN_APE_INCIDENT",
+   "FLAG_WEYARD_FUCHIN_APE_PENDING",
+   "FLAG_WEYARD_PAIR_EARLY"
+  ],
+  "off": [
+   "FLAG_WEYARD_FUCHIN_APE_RESOLVED",
+   "FLAG_NYUNPA_ENLIGHTENED",
+   "FLAG_COLOSSO_OVER"
+  ],
+  "expect_on": [
+   "FLAG_WEYARD_FUCHIN_APE_RESOLVED"
+  ],
+  "result": 1
+ },
+ "weyard-altin-kegare-after": {
+  "fresh": true,
+  "about": "Kegare west exit victory",
+  "scene": "AltinPeakWestExit",
+  "entrance": 94,
+  "at": [
+   120,
+   120
+  ],
+  "party": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "on": [
+   "FLAG_HYDROS_STATUES_DEFEATED",
+   "FLAG_ALTIN_PEAK_LIFTING_GEM",
+   "FLAG_KEGARE_ALTIN_GATE_PENDING"
+  ],
+  "off": [
+   "FLAG_KEGARE_ALTIN_GATE_WON",
+   "FLAG_LAMAKAN_MANTICORE_BEATEN",
+   "FLAG_KALAY_REACHED",
+   "FLAG_COLOSSO_OVER",
+   "FLAG_KEGARE_WALKS",
+   "FLAG_DARK_KEGARE_MET",
+   "FLAG_WEYARD_ALTIN_SUPPLY_PENDING"
+  ],
+  "expect_on": [
+   "FLAG_KEGARE_ALTIN_GATE_WON"
+  ],
+  "result": 1
+ }
 }

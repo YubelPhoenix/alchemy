@@ -66,3 +66,18 @@ def test_terrain_climb_still_detected_off_camera():
     a=[person(1,8,8)]
     b=[dict(person(1,12,8),y=24)]
     assert "climbs" in kinds([sample(0,a,camera=(320,244)),sample(1,b,camera=(320,244))])
+
+
+def test_required_completion_cannot_false_pass():
+    class Game:
+        def flag(self, f): return f == "won"
+    g = Game()
+    watch.check_completion({"scene":"Test","expect_on":["won"]},g,{"scene":"Test"})
+    for spec in ({"scene":"Test","expect_on":["won","resolved"]}, {"scene":"Test","expect_exit":True}):
+        try:
+            watch.check_completion(spec,g,{"scene":"Test"})
+        except RuntimeError:
+            pass
+        else:
+            raise AssertionError("uncompleted scene falsely passed")
+    watch.check_completion({"scene":"Test","expect_exit":True},g,{"scene":"sequence 104"})

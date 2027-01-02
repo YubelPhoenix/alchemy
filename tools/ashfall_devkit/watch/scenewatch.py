@@ -95,6 +95,11 @@ def look(g, t):
         x, z = p.cell; c = g.cell(x, z) if 0 <= x < 128 and 0 <= z < 128 else b'\0\0\xff\0'
         people.append(dict(id=p.id, x=p.x, y=p.y, z=p.z, facing=p.facing, seen=p.seen and not getattr(p, 'transparent', False) and p.scale > .1 and p.x > 0 and p.z > 0, wall=c[2] == 255, climbs=253 in (c[2], g.cell(x, z+1)[2] if z < 127 else 0, g.cell(x, z-1)[2] if 0 < z < 128 else 0)))
     return dict(t=round(t, 1), scene=g.scene(), busy=bool(g.busy()), windows=g.windows(), box=g.box(), speaker=g.speaker(), camera=g.camera(), people=people)
+def check_completion(spec, game, tail):
+    missing = [flag for flag in spec.get('expect_on', ()) if not game.flag(flag)]
+    if missing: raise RuntimeError(f'{spec["scene"]}: completion flags not set: {", ".join(missing)}')
+    if spec.get('expect_exit') and not tail['scene'].startswith('sequence '):
+        raise RuntimeError(f'{spec["scene"]}: expected battle transition not observed')
 def play(spec, frames=None, limit=240):
     """start one scene and sample it to its end: talk on whenever a box has been up long enough to look at"""
     from play import Game, sp
@@ -114,6 +119,7 @@ def play(spec, frames=None, limit=240):
             elif s['busy'] and not up and i % 40 == 39: g.hold(['A'], 4); g.run(STEP-4)
             else: g.run(STEP)
         if not began: raise RuntimeError(f'{spec["scene"]}: the scene did not start')
+        check_completion(spec, g, out[-1])
     finally: g.stop()
     return out
 def sheet(frames, path):
@@ -140,3 +146,4 @@ def main(a):
         print(f'{n}: '+('nothing wrong' if not found else f'{len(found)} found')); [print(f'   {k:9s} at {t:5.1f} s  {x}') for k, t, x in found]; bad |= bool(found)
     return bad
 if __name__ == '__main__': sys.path.insert(0, str(HERE)); sys.exit(main(sys.argv[1:]))
+

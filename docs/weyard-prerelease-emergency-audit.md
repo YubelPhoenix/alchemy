@@ -467,3 +467,57 @@ All starts are diagnostic, not a naturally played campaign.
 No author-approved issue is newly closed. Main remains on its previously
 passing official build; no new story text, maps, music, combat or Nereth
 content introduced in this batch.
+
+### 1 January — fourth native audit, later Weyard and PP probe
+
+Exact source candidate `d1f65e0c5a12d703f9cba83f371d7140f0c50cc4` compiled
+successfully in [native run 53224791684](https://github.com/YubelPhoenix/alchemy/actions/runs/53224791684).
+All static/build gates passed; the native audit job itself failed. Its
+[actual screenshots, flags, and warning samples](https://github.com/YubelPhoenix/alchemy/actions/runs/53224791684/artifacts/18436105757)
+are retained for two days. This is diagnostic playback, not natural campaign
+progression.
+
+- Bilibin Ash Jenna: zero watcher findings, completed flag set, 30
+  four-frame moving samples; the previous Isaac box warning is gone.
+- Fuchin Ape aftermath and Altin Kegare victory: zero watcher findings and
+  their required completion flags set. Add those two starts to the normal
+  scene catalogue. The scene watcher now rejects missing explicit completion
+  flags or battle transitions rather than passing an unrelated busy sequence.
+- Vault victory: control returned at about 247s; jailed flag set. Three
+  remaining findings concern the second chest, lifted urn, mayor and system
+  reward notification. They are not evidence of a hang. Preserve the tested
+  reward animation; no broad overlap/box waiver. Both choices remain open for
+  natural replay.
+- Mercury Aerie 27: the height warning's preceding frame is near-black.
+  This suggests fade-time placement, not demonstrated visible climbing.
+  Leave all terrain warnings active pending precise visual review.
+- Hama's Reveal lesson: control remained locked at 239.8s, completion flag
+  absent, actors crowded near the door. The old concurrent departure routes
+  aimed at z=608 beyond the solid strip at z=576. Replace them with separate
+  Eventforge lanes inside the actual doorway at z=572, then individually
+  gather Mia and Garet. Static swept ground/clearance tests passed against
+  map_061's exact source grid and header. A 420s replay must prove completion:
+  the previous 240s limit alone is not proof of a permanent softlock.
+- Fuchin entrance dialogue and Mogall Kegare victory: move Isaac's boxes to
+  the opposite band where the exact warning samples show covering. Hydros
+  victory: turn Isaac toward Mia before her speeches. These are targeted
+  staging fixes, not dialogue changes; repeat native checks required.
+- Xian bargain: the previous diagnostic opened the menu too far from Aja
+  and did not set its completion flag. Move the diagnostic start 8px closer.
+  No game change or pass claim based on that invalid test.
+- Remaining Altin fallback crowding and Mogall pre-fight height warning
+  remain open; do not suppress them without visual/source confirmation.
+
+Add a separate input-driven PP recovery probe for the five Nythera maps.
+It seeds a disposable copy of the fixture with depleted PP, traverses a
+source-checked 32px flat lane repeatedly, samples actual movement, walking
+counter and each party member's PP every frame, requires the six-tile (96px)
+cadence, and checks that standing still restores nothing. Six host tests
+passed, including exact source lanes and rejection of false/early/missed
+recovery. Native results are still required. No ROM or save output is
+published. The next CI-only batch reruns the five changed/invalid scenes and
+these five PP cases on one compiled source, with separate summaries.
+
+No new maps, dialogue, music, battle mechanics or story content. No author
+acceptance change. Main stays at its previous passing official build until
+the candidate passes required validation.

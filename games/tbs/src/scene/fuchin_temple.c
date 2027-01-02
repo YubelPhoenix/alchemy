@@ -83,6 +83,7 @@
 #include "songs.h"
 #include "item_ids.h"
 #include "actor_script.h"
+#include "eventforge_walk.h"
 #include "heap_slots.h"
 #include "fx_work.h"
 #include "palbuf.h"
@@ -370,7 +371,7 @@ static void FuchinTemple_EarlyPairScene(s32 arriving) {
   } else {
     Event_SetMessageId(MsgWeyardEarlyPairIsaac);
   }
-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | (arriving ? SPEAKER_WINDOW_ABOVE : 0) | SPEAKER_PORTRAIT_LEFT, 0, 20);
   Event_SetMessageId(MsgWeyardEarlyHeart2);
   GameFlag_Set(FLAG_DARK_HEART_SPEAKING);
   Event_ShowMessageThenWait(ACTOR_WEYARD_HEART_EARLY, 0, 20);
@@ -407,7 +408,7 @@ static void FuchinTemple_EarlyPairScene(s32 arriving) {
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
   Event_SetMessageId(MsgWeyardCampaignIsaacRefusal);
-  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER, 0, 20);
+  Event_ShowMessageThenWait(ACTOR_PARTY_LEADER | (arriving ? SPEAKER_WINDOW_ABOVE : 0) | SPEAKER_PORTRAIT_LEFT, 0, 20);
   Portrait_CloseWindow(0);
   Portrait_CloseWindow(1);
   Event_SetMessageId(MsgWeyardCampaignMysteryDeparture);
@@ -2482,18 +2483,28 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Actor_SetSpeed(ACTOR_HAMA, PIXELS(1) / 2, PIXELS(1) / 4);
   Actor_WalkToAndWait(ACTOR_HAMA, 480, 540);
   FieldEvent_ShowMessageThenWait(ACTOR_HAMA, 0, 20);
-  Actor_SetSpeed(ACTOR_HAMA, 4 * PIXELS(1) / 5, 2 * PIXELS(1) / 5);
-  Actor_SetSpeed(ACTOR_HAMAS_BOY_MONK, 4 * PIXELS(1) / 5, 2 * PIXELS(1) / 5);
-  Actor_WalkTo(ACTOR_HAMA, 472, 608);
-  Actor_WalkTo(ACTOR_HAMAS_BOY_MONK, 472, 544);
-  Actor_WalkToAndWait(ACTOR_FEIZHI_IN_LAMA_TEMPLE, 472, 608);
-  Actor_WaitForMoveById(ACTOR_HAMAS_BOY_MONK);
-  Actor_WalkTo(ACTOR_HAMAS_BOY_MONK, 472, 608);
-  Actor_SetPosition(ACTOR_FEIZHI_IN_LAMA_TEMPLE, PIXELS(0), PIXELS(0));
-  Actor_WaitForMoveById(ACTOR_HAMA);
-  Actor_SetPosition(ACTOR_HAMA, PIXELS(0), PIXELS(0));
-  Actor_WaitForMoveById(ACTOR_HAMAS_BOY_MONK);
-  Actor_SetPosition(ACTOR_HAMAS_BOY_MONK, PIXELS(0), PIXELS(0));
+  {
+    // The actual doorway ends at z=575; the old target at z=608
+    // crossed a solid wall. Empty the single-file doorway in order.
+    static const struct EventforgeWalk hamaFeizhiExit[] = {
+      { ACTOR_FEIZHI_IN_LAMA_TEMPLE, 1, 0, 0, 472, 572 }
+    };
+    static const struct EventforgeWalk hamaMasterExit[] = {
+      { ACTOR_HAMA, 1, 1, 0, 472, 552 },
+      { ACTOR_HAMA, 1, 0, 0, 472, 572 }
+    };
+    static const struct EventforgeWalk hamaMonkExit[] = {
+      { ACTOR_HAMAS_BOY_MONK, 1, 1, 0, 440, 552 },
+      { ACTOR_HAMAS_BOY_MONK, 1, 1, 0, 472, 552 },
+      { ACTOR_HAMAS_BOY_MONK, 1, 0, 0, 472, 572 }
+    };
+    EVENTFORGE_WALK(hamaFeizhiExit);
+    Actor_SetPosition(ACTOR_FEIZHI_IN_LAMA_TEMPLE, PIXELS(0), PIXELS(0));
+    EVENTFORGE_WALK(hamaMasterExit);
+    Actor_SetPosition(ACTOR_HAMA, PIXELS(0), PIXELS(0));
+    EVENTFORGE_WALK(hamaMonkExit);
+    Actor_SetPosition(ACTOR_HAMAS_BOY_MONK, PIXELS(0), PIXELS(0));
+  }
   Actor_WalkToAndWait(ACTOR_IVAN, 488, 520);
   Actor_ShowEmote(ACTOR_IVAN, EMOTE_IN_FRONT | EMOTE_QUESTION, 60);
   Actor_RunRepeatedMotion(ACTOR_MIA, 1);
@@ -2542,11 +2553,19 @@ static void FuchinTemple_RunHamasRevealLesson(void) {
   Import_ActorSetAnimation(ACTOR_PARTY_LEADER, ANIM_NOD);
   Actor_SetAnimationAndWait(ACTOR_MIA, ANIM_NOD);
   Event_WaitFrames(20);
-  Actor_WalkTo(ACTOR_GARET, 448, 512);
-  Actor_WalkToAndWait(ACTOR_MIA, 448, 512);
-  Actor_SetPosition(ACTOR_MIA, PIXELS(0), PIXELS(0));
-  Actor_WaitForMoveById(ACTOR_GARET);
-  Actor_SetPosition(ACTOR_GARET, PIXELS(0), PIXELS(0));
+  {
+    static const struct EventforgeWalk hamaMiaRejoin[] = {
+      { ACTOR_MIA, 1, 0, 0, 448, 512 }
+    };
+    static const struct EventforgeWalk hamaGaretRejoin[] = {
+      { ACTOR_GARET, 1, 1, 0, 448, 496 },
+      { ACTOR_GARET, 1, 0, 0, 448, 512 }
+    };
+    EVENTFORGE_WALK(hamaMiaRejoin);
+    Actor_SetPosition(ACTOR_MIA, PIXELS(0), PIXELS(0));
+    EVENTFORGE_WALK(hamaGaretRejoin);
+    Actor_SetPosition(ACTOR_GARET, PIXELS(0), PIXELS(0));
+  }
   Event_WaitFrames(20);
   Actor_FaceActor(ACTOR_PARTY_LEADER, ACTOR_IVAN, 20);
   Event_WaitFrames(30);
@@ -3153,3 +3172,4 @@ s32 gFuchinTemple_ShotScript[] = {
     SC_WAIT(1),
     SC_RELEASE,
 };
+
