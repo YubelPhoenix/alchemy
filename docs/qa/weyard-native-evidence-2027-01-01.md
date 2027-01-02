@@ -175,3 +175,32 @@ batch extends to Lalivero's wounded-soldier arrival/captain sequence, the
 post-Venus farewell, the optional Venus exterior encounter, and the
 pre- and post-Mystery gates to Nereth. Those fixtures are not natural
 campaign evidence. No approved Nereth content changed.
+
+### 2 January — tracker reconciliation and next exact build
+
+Confirmed main still points to 184d6d30c86e2478da6cc706f546dc23db639587,
+with [official build #518](https://github.com/YubelPhoenix/alchemy/actions/runs/53187324068)
+and [checker #85](https://github.com/YubelPhoenix/alchemy/actions/runs/53187324018)
+successful. The [canonical tracker evidence update](https://github.com/YubelPhoenix/alchemy/commit/8672c8e75d8785799ecf24a0c04c26513f98dad0)
+is staged on this evidence branch: four affected rows' known evidence,
+historical feature-freeze policy clarified as superseded by the current
+stabilization directive, and integration baseline updated to that verified
+main only. The 72 assignments, requirements, release states, pass counters,
+and historical native-failure records are unchanged. Actual tracker_report
+generation and --check passed; [generated STATUS](https://github.com/YubelPhoenix/alchemy/commit/ac6b7eec99b067e61de1b41fbde20b1c329a696e)
+differs solely in the main integration checkpoint line. This is not a
+main merge or a new working-pass number.
+
+[Native run #11](https://github.com/YubelPhoenix/alchemy/actions/runs/53256112087)
+is underway on [36b59f27](https://github.com/YubelPhoenix/alchemy/commit/36b59f27d1a19c8bf9101eac162f8689892c0343).
+Exactly three files differ from the run #10 source: the workflow, Altmiller
+C file (22 speaker-window flag replacements), and a new permanent source
+regression in the existing route suite. All other game sources, including
+Nereth, are unchanged. Diagnostic cases include the four prior talk/return
+starts, fresh Lalivero captain arrival, post-Venus downfall/farewell,
+optional Mystery duel entry (not defeat/victory), and both gate knowledge
+branches. Separate physical-input checks start at the open and post-Venus
+closed passage and require actual EndlessStair arrival or staying in the
+closed ruins respectively. Static map checks bound these to actual source
+rows 159 (Field_Map155), 164 (Field_Map159), and 168 (Field_VenusEntrance).
+Native outcomes pending; no acceptance or main merge.
