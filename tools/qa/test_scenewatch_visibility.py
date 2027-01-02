@@ -149,3 +149,41 @@ def test_sarah_restore_at_load_boundary_preserves_other_flags():
     g=Fake()
     env['walk_in'](g,'Kalay')
     assert g.data[base+(0x8e6>>3)]==0x01 and g.data[base+(0x8e8>>3)]==0x80
+
+
+
+def test_field_transition_still_busy_is_not_a_pass():
+    # A map change used to bypass the same-scene "no end" guard even if
+    # the destination was still busy and control had not been observed.
+    a = sample(0, [], busy=True)
+    b = dict(sample(1, [], busy=True), scene="Destination")
+    assert "no end" in kinds([a, b])
+
+
+def test_timeout_reports_observation_not_permanent_softlock():
+    a = sample(0, [], busy=True)
+    b = dict(sample(5, [], busy=True), windows=1)
+    findings = watch.judge([a, b])
+    msg = next(text for kind, _, text in findings if kind == "no end")
+    assert "final sample" in msg and "windows=1" in msg
+    assert "never" not in msg
+
+
+def test_battle_transition_is_not_field_timeout():
+    a = sample(0, [], busy=True)
+    b = dict(sample(1, [], busy=True), scene="sequence 104")
+    assert "no end" not in kinds([a, b])
+
+
+def test_old_idle_windows_do_not_establish_terminal_lingering():
+    # Earlier idle samples cannot substitute for consecutive final samples.
+    samples = [dict(sample(i, [], busy=False), windows=1) for i in range(3)]
+    samples.extend([sample(3, [], busy=True),
+                    dict(sample(4, [], busy=False), windows=1)])
+    assert "left up" not in kinds(samples)
+
+
+def test_consecutive_terminal_windows_still_reported():
+    samples = [sample(0, [], busy=True)]
+    samples.extend(dict(sample(i, [], busy=False), windows=1) for i in range(1, 4))
+    assert "left up" in kinds(samples)
