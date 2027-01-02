@@ -1,0 +1,871 @@
+name: "Ashfall — Weyard native scene audit (CI only)"
+
+on:
+  push:
+    branches: [ashfall-weyard-native-watch]
+
+concurrency:
+  group: ashfall-weyard-native-watch
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  artifact-storage-gate:
+    # Fail closed BEFORE any compilation if this public repository's
+    # stored Actions artifacts approach the GitHub Free allowance.
+    # Billing across other repositories/Packages is separately controlled
+    # by the owner's GitHub billing budgets.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Refuse build if artifact storage approaches 140 MB
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.request
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          if repo != "YubelPhoenix/alchemy":
+              raise SystemExit("SAFETY STOP: unexpected repository")
+          url = f"https://api.github.com/repos/{repo}/actions/artifacts"
+          headers = {
+              "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "Ashfall-free-tier-preflight",
+          }
+          bytes_used = 0
+          artifacts = 0
+          page = 1
+          while True:
+              request = urllib.request.Request(
+                  f"{url}?per_page=100&page={page}", headers=headers)
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  batch = json.load(response)["artifacts"]
+              for a in batch:
+                  if not a.get("expired"):
+                      bytes_used += int(a["size_in_bytes"])
+                      artifacts += 1
+              if len(batch) < 100:
+                  break
+              page += 1
+              if page > 100:
+                  raise SystemExit("SAFETY STOP: too many artifact pages")
+          print(f"Actions storage: {bytes_used/1_000_000:.2f} MB in {artifacts} artifacts")
+          if bytes_used  >= 140_000_000:
+              raise SystemExit("SAFETY STOP:  >=140 MB in repo. Clean artifacts before building.")
+          print("PASS: repo artifact usage below the conservative 140 MB native-evidence limit.")
+          PY
+
+  build-and-watch:
+    needs: artifact-storage-gate
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_COMPILERCHECK: content
+    steps:
+      - name: Check out source
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with:
+          submodules: false
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Confirm native audit changes no game source
+        run: |
+          candidate=1aed1fe960675fe979665ebdc70c8701c205908f
+          git merge-base --is-ancestor "$candidate" HEAD
+          test "$(git diff --name-only "$candidate" HEAD)" = ".github/workflows/weyard-native-watch-ci.yml"
+
+      - name: Initialize pinned compiler submodule only
+        run: git submodule update --init --recursive -- alchemy-gcc
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential git curl patch binutils-arm-none-eabi \
+            pkg-config libpng-dev libutf8proc-dev ccache cmake zlib1g-dev
+
+      - name: Audit source-referenced town dialogue before rewrite
+        run: python3 tools/dark_story/audit_live_dialogue.py --json "$RUNNER_TEMP/ashfall-live-dialogue.json" --inventory "$RUNNER_TEMP/ashfall-campaign-inventory.json"
+
+      - name: Validate materialized dark-story catalogue (raw rewrite is disabled)
+        run: |
+          test -f tools/dark_story/effective_catalogue.json
+          python3 tools/dark_story/verify_effective_catalogue.py
+
+      - name: Verify Gotterkanone text IDs after dialogue rewrite
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          text = Path("games/tbs/text/en.po").read_text(encoding="utf-8")
+          ids = [int(value) for value in re.findall(r'^msgid "([0-9]{5})"$', text, re.MULTILINE)]
+          if ids != list(range(len(ids))):
+              raise SystemExit("Gotterkanone text: duplicate or skipped message ID")
+          for context in ("MsgGotterkanoneAttack", "MsgGotterkanoneName", "MsgMysteryUnleashesAbility"):
+              if text.count('msgctxt "' + context + '"') != 1:
+                  raise SystemExit("Gotterkanone text: missing or duplicate " + context)
+          # Pass 239-254 append real messages after the null entry (ID 10738), so it is no
+          # longer the final entry; require exactly one null message entry instead.
+          if len(re.findall(r'#, alchemy-null\nmsgctxt "message"\nmsgid "[0-9]{5}"\nmsgstr ""', text)) != 1:
+              raise SystemExit("Gotterkanone text: expected exactly one null message entry")
+          # The Mystery Leader's other attacks are named in order after Gotterkanone.
+          names = re.findall(r'msgstr "([^"]*)"', text.split('msgstr "Gotterkanone"\n', 1)[1])[:7]
+          if names != ["EX Gotterkanone", "Ransnetz", "Explosion", "P-Vortex", "Glepnir",
+                       "EX Sternbrecher", "Kaiserdammerung"]:
+              raise SystemExit("Mystery Leader attack names out of order: " + repr(names))
+          print("Gotterkanone message IDs contiguous and unique:", len(ids))
+          PY
+
+      - name: Confirm town dialogue overlays reached the build input
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          catalogue = Path("games/tbs/text/en.po").read_text(encoding="utf-8")
+          for line in (
+              "Hey! You're new here,",
+              "Lunpa's closed. You still",
+              "All right. We leave now.",
+          ):
+              if line not in catalogue:
+                  raise SystemExit("Missing Ashfall dialogue fingerprint: " + line)
+          print("Imil and Lunpa rewrite fingerprints confirmed in patched catalogue")
+          PY
+
+      - name: Verify corrected Tret question and beacon dialogue entered the ROM text
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          catalog = Path("games/tbs/text/en.po").read_text(encoding="utf-8")
+          expected = {
+              "05340": ("Do you still need", "my help?"),
+              "05343": ("The people of Kolima...", "I turned them into trees?"),
+              "05349": ("How? He's fading right", "in front of us."),
+              "05350": ("Laurel might know.", "Let's ask her."),
+              "05532": ("The beacon's lit!", "We're too late!"),
+              "05726": ("lit! What happened?",),
+              "05553": ("Saturos, we can\u0027t", "waste time here."),
+              "05556": ("You should have stayed", "in Vale."),
+              "05562": ("And if they defeat you?",),
+              "05563": ("They won\u0027t.", "I\u0027ll catch up."),
+              "05573": ("Enough. We\u0027re leaving.",),
+              "05576": ("You want to follow them?", "Get past me first."),
+              "05580": ("Then we stay together.", "Don\u0027t give him an opening."),
+              "05586": ("The", "Mercury beacon is", "draining my strength!"),
+              "05590": ("Mercury's light hurt you.", "Why stay here to fight?"),
+          }
+          for msg_id, fragments in expected.items():
+              match = re.search(r'msgid "' + msg_id + r'"\nmsgstr ([\s\S]*?)(?=\n\n|$)', catalog)
+              if not match or not all(fragment in match.group(1) for fragment in fragments):
+                  raise SystemExit(f"Corrected Ashfall dialogue missing from build: {msg_id}")
+          # The Mia/Isaac handoff uses newly allocated dialogue IDs.
+          # Validate their named contexts, not guessed numeric IDs.
+          # The canonical dialogue now lives in the TSV inputs, not in this
+          # workflow. Read its approved first line for each 12-step scene
+          # message so an intentional wording revision cannot leave behind
+          # a stale hardcoded canary that stops the ROM build.
+          custom = {}
+          for row in Path("tools/dark_story/phase24_mia_duel.tsv").read_text(
+                  encoding="utf-8").splitlines():
+              parts = row.split("\t")
+              if len(parts) == 3 and parts[0].startswith("N") and (
+                      parts[1].startswith("MsgDarkDuel")):
+                  context, message = parts[1], parts[2]
+                  if context in custom:
+                      raise SystemExit("Duplicate Mercury dialogue: " + context)
+                  custom[context] = message.split(r"\n", 1)[0]
+          if len(custom) != 12:
+              raise SystemExit(f"Expected 12 Mercury duel messages; found {len(custom)}")
+          # Kraden's warning changed speaker and context during the audit.
+          for row in Path("tools/dark_story/phase14_aerie.tsv").read_text(
+                  encoding="utf-8").splitlines():
+              parts = row.split("\t")
+              if len(parts) == 3 and parts[0] == "N48":
+                  if parts[1] != "MsgDarkAerieKradenWarn":
+                      raise SystemExit("Unexpected Mercury Kraden warning context")
+                  custom[parts[1]] = parts[2].split(r"\n", 1)[0]
+          if len(custom) != 13:
+              raise SystemExit("Kraden's Mercury warning is missing from TSV")
+          for context, fragment in sorted(custom.items()):
+              match = re.search(r'^msgctxt "' + re.escape(context) + r'"\nmsgid "[0-9]+"\nmsgstr ([\s\S]*?)(?=\n\n|\Z)', catalog, re.MULTILINE)
+              if not match or not fragment or fragment not in match.group(1):
+                  raise SystemExit(f"Mercury Aerie exchange missing from build: {context}")
+          scene = Path("games/tbs/src/scene/mercury_lighthouse_aerie.c").read_text(encoding="utf-8")
+          for anchor in ("Event_SetMessageId(MsgMercuryLighthouseAlreadyLit)",
+                         "Event_SetMessageId(MsgDarkDuelMiaStops)",
+                         "Event_SetMessageId(MsgDarkDuelMiaLost)",
+                         "Event_SetMessageId(MsgDarkDuelSaturosResumes)"):
+              if anchor not in scene:
+                  raise SystemExit(f"Missing live Mercury Aerie scene entry point: {anchor}")
+          print("Mercury Aerie confrontation and Mia exchange validated against live message contexts")
+          PY
+
+      - name: Check Ashfall story character, choice, and optional-encounter contracts
+        run: |
+          python3 -m pip install --break-system-packages Pillow numpy   # the contract reads pictures
+          python3 tools/dark_story/check_story_contract.py
+
+      - name: Check Weyard live cutscene routes and Eventforge staging
+        run: |
+          python3 tools/qa/test_weyard_live_routes.py
+          python3 tools/qa/test_weyard_pp_probe.py
+          python3 tools/ashfall_devkit/scene/test_production_staging.py
+          python3 - <<'PY'
+          import runpy
+          for n, f in sorted(runpy.run_path("tools/qa/test_scenewatch_visibility.py").items()):
+              if n.startswith("test_") and callable(f):
+                  f()
+                  print("PASS", n)
+          PY
+
+      - name: Verify Alderwatch collision and all interior entrances
+        run: |
+          python3 tools/qa/test_alderwatch_emergency_collision.py
+          python3 tools/qa/collision/approve.py Alderwatch AlderwatchInn AlderwatchItemShop AlderwatchHall AlderwatchWestHome AlderwatchWeaponShop AlderwatchEastHome AlderwatchSouthHome AlderwatchRidgeHome
+
+      - name: Verify Nythera collision, actor layering and puzzle states
+        run: |
+          python3 tools/qa/test_nythera_emergency_collision.py
+          python3 tools/qa/collision/approve.py NorthroadMoonlightVillage NorthroadMoonlightKeeperHome NorthroadMoonlightInn NorthroadMoonlightWesternHome NorthroadMoonlightEasternHome NorthroadMoonlightMeetingHouse NorthroadNytheraAccess NorthroadNytheraReflection NorthroadNytheraSpillway NorthroadNytheraReceiver
+
+      - name: Verify Northern Waystation collision and actor layering
+        run: |
+          python3 tools/qa/test_northern_waystation_collision.py
+          python3 tools/qa/collision/approve.py NorthroadWaystation NorthroadRefuge NorthroadStorehouse NorthroadHome
+
+      - name: Restore Heart battle artwork without distortion
+        run: |
+          python3 -m pip install --break-system-packages Pillow numpy opencv-python-headless
+          python3 tools/dark_story/build_heart_art.py
+          python3 tools/dark_story/build_ash_jenna_art.py
+          python3 tools/dark_story/build_ash_jenna_overworld.py
+          test -s games/tbs/src/graphics/sprite/spr_094.png
+          test -s games/tbs/src/graphics/sprite/spr_094.tsv
+          python3 tools/dark_story/build_kegare_art.py
+          python3 tools/dark_story/build_sarah_art.py
+          python3 tools/dark_story/build_sarah_overworld.py
+          python3 tools/dark_story/build_wraith_art.py --portrait-only
+          test -s games/tbs/src/graphics/ui/icons/icon_69.png
+
+      - name: Stamp this build so older saves resume at their restart point
+        run: |
+          # A save stores absolute ROM addresses (actor scripts); a build that
+          # moves data would break them. The game resumes a save from another
+          # build at its restart point, which needs a different stamp per build.
+          stamp="$(date -u +%y%m%d%H%M%S)"
+          sed -i "/TBS_EDITION_EN/{n;s/\"[0-9]\{12\}/\"$stamp/}" games/tbs/src/system/resource/directory.s
+          grep -n -A1 TBS_EDITION_EN games/tbs/src/system/resource/directory.s | tail -2
+
+      - name: Reconstruct and verify Gotterkanone battle frames
+        run: python3 tools/dark_story/build_gotterkanone_asset.py
+
+      - name: Fetch GNU sources with mirror fallback
+        run: bash tools/ci/fetch_gnu_sources.sh
+      - name: Build pinned toolchain and host tools
+        run: make bootstrap CARGO=false
+
+      - name: Check battle art is consistent before compiling
+        run: python3 tools/ci/check_battle_art.py
+
+      - name: Compile the modified English edition
+        run: |
+          make -j"$(nproc)" tbs-en CARGO=false \
+            XGCC="ccache $PWD/tools/out/compilers/xgcc -B$PWD/tools/out/compilers/"
+
+      - name: Confirm the modified ROM was built
+        run: test -s out/tbs-en/tbs-en.gba
+
+      - name: Build the native mGBA 0.10.5 host
+        run: make -C tools/ashfall_devkit/runner/headless
+
+      - name: Fetch and verify the existing diagnostic fixture
+        run: |
+          git fetch -q --depth 1 origin ci-fixtures
+          mkdir -p "$RUNNER_TEMP/weyard-fixture"
+          git archive FETCH_HEAD field/goma-bridge-early.sav | tar -x -C "$RUNNER_TEMP/weyard-fixture"
+          (cd "$RUNNER_TEMP/weyard-fixture/field" && printf '%s  %s\n' 320d69f99b138754ad303682cb7de8808fd0c70e46bfc50a2418f7ec78928f82 goma-bridge-early.sav | sha256sum -c -)
+
+      - name: Play remaining early findings and expand post-Mercury native coverage
+        id: play_weyard
+        env:
+          ASHFALL_ROM: ${{ github.workspace }}/out/tbs-en/tbs-en.gba
+          ASHFALL_ELF: ${{ github.workspace }}/out/tbs-en/symbols.elf
+          ASHFALL_MGBA_HOST: ${{ github.workspace }}/tools/ashfall_devkit/runner/headless/out/mgba_host
+          ASHFALL_SAVE: ${{ runner.temp }}/weyard-fixture/field/goma-bridge-early.sav
+        run: |
+          set -euo pipefail
+          test -s "$ASHFALL_ROM"
+          test -s "$ASHFALL_ELF"
+          test -x "$ASHFALL_MGBA_HOST"
+          test -s "$ASHFALL_SAVE"
+          mkdir -p evidence/weyard
+          {
+            echo "Source candidate: 1aed1fe960675fe979665ebdc70c8701c205908f"
+            echo "CI-only workflow commit: $GITHUB_SHA"
+            echo "Evidence class: diagnostic save/start, not natural progression"
+            sha256sum "$ASHFALL_ROM" "$ASHFALL_ELF" "$ASHFALL_SAVE"
+            echo "Watcher scene list:"
+          } > evidence/weyard/source.txt
+          cat > "$RUNNER_TEMP/weyard-diagnostics.json" <<'JSON'
+          {
+            "weyard-hama-reveal": {
+              "fresh": true,
+              "about": "Hama teaches Reveal",
+              "scene": "LacquerRoomsA",
+              "entrance": 3,
+              "at": [
+                472,
+                552
+              ],
+              "party": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "on": [
+                "FLAG_HYDROS_STATUES_DEFEATED",
+                "FLAG_SATUROS_BEATEN_AT_MERCURY"
+              ],
+              "off": [
+                "FLAG_XIAN_HEARD_HSU_TRAPPED",
+                "FLAG_HSU_RESCUED"
+              ],
+              "expect_on": [
+                "FLAG_XIAN_HEARD_HSU_TRAPPED"
+              ],
+              "limit": 420
+            },
+            "weyard-lamakan-ash-glimpse": {
+              "about": "Ash Jenna glimpse on approach to Manticore",
+              "scene": "LamakanDesertManticore",
+              "entrance": 4,
+              "at": [
+                168,
+                176
+              ],
+              "party": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fresh": false,
+              "on": [
+                "FLAG_SATUROS_BEATEN_AT_MERCURY",
+                "FLAG_WEYARD_ASH_EARLY",
+                "FLAG_XIAN_HEARD_HSU_TRAPPED"
+              ],
+              "off": [
+                "FLAG_LAMAKAN_MANTICORE_BEATEN",
+                "FLAG_DARK_FINALE_DONE",
+                "FLAG_DARK_ASH_JENNA_LAMAKAN_MET",
+                "FLAG_DARK_MANTICORE_RETURN_SEEN"
+              ],
+              "expect_on": [
+                "FLAG_DARK_ASH_JENNA_LAMAKAN_MET"
+              ],
+              "keys": [
+                [
+                  "UP",
+                  36
+                ]
+              ],
+              "wait_ready": true
+            },
+            "weyard-kalay-sarah-after": {
+              "about": "Sarah victory return in Kalay",
+              "scene": "Kalay",
+              "entrance": 93,
+              "at": [
+                300,
+                342
+              ],
+              "party": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fresh": true,
+              "on": [
+                "FLAG_DARK_SARAH_PENDING",
+                "FLAG_DARK_SARAH_STAGE_BIT0",
+                "FLAG_SATUROS_BEATEN_AT_MERCURY",
+                "FLAG_LAMAKAN_MANTICORE_BEATEN",
+                "FLAG_KALAY_REACHED"
+              ],
+              "off": [
+                "FLAG_DARK_SARAH_FOUGHT",
+                "FLAG_DARK_SARAH_STAGE_BIT1"
+              ],
+              "expect_on": [
+                "FLAG_DARK_SARAH_FOUGHT"
+              ],
+              "result": 1,
+              "sarah_return": true
+            },
+            "weyard-ship-kraken-after": {
+              "about": "Crew thanks Isaac after Kraken",
+              "scene": "TolbiShipDeck",
+              "entrance": 16,
+              "at": [
+                216,
+                540
+              ],
+              "party": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fresh": true,
+              "on": [
+                "FLAG_TOLBI_SHIP_FIRST_ATTACK_FOUGHT_OFF",
+                "FLAG_TOLBI_SHIP_ROWING"
+              ],
+              "off": [
+                "FLAG_TOLBI_SHIP_KRAKEN_DEFEATED",
+                "FLAG_TOLBI_SHIP_AT_ISLAND",
+                "FLAG_TOLBI_SHIP_REACHED_TOLBI"
+              ],
+              "expect_on": [
+                "FLAG_TOLBI_SHIP_KRAKEN_DEFEATED"
+              ],
+              "result": 1
+            },
+            "weyard-tolbi-docks-landfall": {
+              "about": "Ash Jenna decoy and shore arrival",
+              "scene": "TolbiDocks",
+              "entrance": 1,
+              "at": [
+                408,
+                296
+              ],
+              "party": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "fresh": true,
+              "on": [
+                "FLAG_TOLBI_SHIP_REACHED_TOLBI",
+                "FLAG_DARK_FINALE_DONE",
+                "FLAG_WEYARD_CAMPAIGN_SEARCH_DECIDED",
+                "FLAG_WEYARD_CAMPAIGN_SEARCH_CHECK",
+                "FLAG_KALAY_DOCKS_TICKET_HANDED_OVER"
+              ],
+              "off": [
+                "FLAG_TOLBI_DOCKS_ARRIVALS_GREETED",
+                "FLAG_COLOSSO_OVER",
+                "FLAG_WEYARD_ASH_DOCKS_DECOY",
+                "FLAG_WEYARD_DOCK_RUMOR_SOURCE",
+                "FLAG_WEYARD_DOCK_RUMOR_WITNESS",
+                "FLAG_WEYARD_ASH_CAVE_DETOUR"
+              ],
+              "expect_on": [
+                "FLAG_TOLBI_DOCKS_ARRIVALS_GREETED",
+                "FLAG_WEYARD_ASH_DOCKS_DECOY"
+              ],
+              "keys": [
+                [
+                  "LEFT",
+                  32
+                ]
+              ],
+              "wait_ready": true
+            },
+            "weyard-tolbi-soldiers": {
+              "about": "Tolbi soldiers ask about the missing Babi",
+              "scene": "Tolbi",
+              "entrance": 0,
+              "at": [
+                88,
+                280
+              ],
+              "party": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "on": [
+                "FLAG_TOLBI_SHIP_REACHED_TOLBI"
+              ],
+              "off": [
+                "FLAG_TOLBI_SOLDIERS_ASKED_ABOUT_BABI",
+                "FLAG_BABI_SAVED",
+                "FLAG_COLOSSO_OVER"
+              ],
+              "expect_on": [
+                "FLAG_TOLBI_SOLDIERS_ASKED_ABOUT_BABI"
+              ],
+              "fresh": false,
+              "wait_ready": true,
+              "keys": [
+                [
+                  "UP",
+                  24
+                ]
+              ]
+            },
+            "weyard-altmiller-babi-meeting": {
+              "about": "First exchange with invisible Babi",
+              "scene": "AltmillerCaveBabi",
+              "entrance": 10,
+              "at": [
+                232,
+                176
+              ],
+              "party": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "on": [
+                "FLAG_TOLBI_SOLDIERS_ASKED_ABOUT_BABI"
+              ],
+              "off": [
+                "FLAG_MET_INVISIBLE_BABI",
+                "FLAG_BABI_SAVED",
+                "FLAG_ALTMILLER_CAVE_MYSTIC_DRAUGHT",
+                "FLAG_BABI_CALLED_PARTY_BACK",
+                "FLAG_COLOSSO_OVER"
+              ],
+              "expect_on": [
+                "FLAG_MET_INVISIBLE_BABI"
+              ],
+              "fresh": false,
+              "wait_ready": true,
+              "keys": [
+                [
+                  "UP",
+                  4
+                ],
+                [
+                  "A",
+                  1
+                ]
+              ],
+              "limit": 420
+            },
+            "weyard-lunpa-toadonpa-after": {
+              "about": "Donpa judges Dodonpa on the Toadonpa victory return",
+              "scene": "LunpaFortressToadonpa",
+              "entrance": 4,
+              "at": [
+                456,
+                184
+              ],
+              "party": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "on": [
+                "FLAG_COLOSSO_OVER",
+                "FLAG_BABI_SPOKE_AFTER_COLOSSO"
+              ],
+              "off": [
+                "FLAG_DODONPA_LOCKED_UP"
+              ],
+              "expect_on": [
+                "FLAG_DODONPA_LOCKED_UP"
+              ],
+              "fresh": true,
+              "result": 1,
+              "limit": 420
+            },
+            "weyard-suhalla-kegare-road": {
+              "about": "Kegare road exchange, approach from south",
+              "scene": "Suhalla",
+              "entrance": 0,
+              "at": [
+                216,
+                200
+              ],
+              "party": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "on": [
+                "FLAG_BABI_SPOKE_AFTER_COLOSSO",
+                "FLAG_COLOSSO_OVER",
+                "FLAG_WEYARD_KEGARE_EARLY"
+              ],
+              "off": [
+                "FLAG_SUHALLA_GATE_ATTACK_SEEN",
+                "FLAG_LALIVERO_WOUNDED_SOLDIERS_SEEN",
+                "FLAG_DARK_KEGARE_MET",
+                "FLAG_DARK_KEGARE_BEATEN",
+                "FLAG_DARK_KEGARE_PENDING",
+                "FLAG_DARK_KEGARE_WON",
+                "FLAG_KEGARE_SUHALLA_MET"
+              ],
+              "expect_on": [
+                "FLAG_KEGARE_SUHALLA_MET"
+              ],
+              "fresh": false,
+              "wait_ready": true,
+              "keys": [
+                [
+                  "UP",
+                  4
+                ],
+                [
+                  "A",
+                  1
+                ]
+              ]
+            },
+            "weyard-suhalla-gate-ash-after": {
+              "about": "Required Ash Jenna victory return at Suhalla gate",
+              "scene": "SuhallaGateCheckpoint",
+              "entrance": 0,
+              "at": [
+                152,
+                424
+              ],
+              "party": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "on": [
+                "FLAG_DARK_ASH_GATE_PENDING",
+                "FLAG_ASH_GATE_REQUIRED",
+                "FLAG_BABI_SPOKE_AFTER_COLOSSO",
+                "FLAG_COLOSSO_OVER",
+                "FLAG_SUHALLA_GATE_ATTACK_SEEN"
+              ],
+              "off": [
+                "FLAG_DARK_ASH_GATE_FOUGHT"
+              ],
+              "expect_on": [
+                "FLAG_DARK_ASH_GATE_FOUGHT"
+              ],
+              "fresh": true,
+              "result": 1
+            }
+          }
+          JSON
+          cat > "$RUNNER_TEMP/weyard-diagnostic-watch.py" <<'PY'
+          import json, sys, struct
+          from pathlib import Path
+          import scenewatch as w
+          import play
+          
+          name = sys.argv[1]
+          out = Path(sys.argv[2])
+          spec = json.loads(Path(sys.argv[3]).read_text())[name]
+          motion = []
+          motion_frames = []
+          final_flags = {}
+          reveal = {}
+          def reveal_entries(g):
+              # SaveBlock.units + Ivan's Unit.psynergy; source asserts 0x14c
+              # stride, 0x58 offset, 4-byte entries; Reveal action ID 0x90.
+              b = g.rd(play.SAVEBLOCK + 0x2c0 + 2*0x14c + 0x58, 32*4)
+              return [a for a in struct.unpack("<64H",b)[::2] if (a&0x3fff)==0x90]
+          class EvidenceGame(play.Game):
+              def __init__(self, *a, **kw):
+                  self.record = False
+                  self.previous = None
+                  super().__init__(*a, **kw)
+                  self.record = True
+                  if name == "weyard-hama-reveal":
+                      reveal["before"] = reveal_entries(self)
+                  if name.startswith("weyard-xian-aja-bargain"):
+                      print("Xian start flags:",[(f,self.flag(f)) for f in spec["on"]+spec["off"]])
+                      print("Xian start actors:",[(p.id,round(p.x,1),round(p.y,1),round(p.z,1),p.seen,p.facing) for p in self.people()])
+              def run(self, frames):
+                  # Preserve exactly the original number of emulator frames and input.
+                  # Probe every four frames, faster than the six-frame walk cycle.
+                  if name != "weyard-bilibin-ash-town" or not self.record or frames <= 0 or len(motion_frames) >= 64:
+                      return super().run(frames)
+                  for left in range(0, frames, 4):
+                      super().run(min(4, frames-left))
+                      if self.scene() != "Bilibin":
+                          self.previous = None
+                          continue
+                      p = self.person(22)  # ACTOR_WEYARD_ASH_EARLY, FIRST_PLACED + 14
+                      if p is None or not p.seen or p.x <= 0 or p.z <= 0:
+                          self.previous = None
+                          continue
+                      here = (p.x, p.z)
+                      old = self.previous
+                      self.previous = here
+                      d = abs(here[0]-old[0])+abs(here[1]-old[1]) if old else 0
+                      if 0.1 < d <= 8:
+                          motion.append((self.frames, round(p.x,2), round(p.z,2), round(d,2)))
+                          motion_frames.append((self.frames, self.frame().copy()))
+                  return self.frames
+              def stop(self):
+                  try:
+                      if name == "weyard-hama-reveal":
+                          reveal["after"] = reveal_entries(self)
+                      for flag in spec.get("expect_on", []):
+                          final_flags[flag] = self.flag(flag)
+                      if name in ("weyard-lamakan-ash-glimpse", "weyard-tolbi-docks-landfall",
+                                  "weyard-kalay-sarah-after", "weyard-tolbi-soldiers",
+                                  "weyard-altmiller-babi-meeting", "weyard-suhalla-kegare-road"):
+                          p = self.person(0)
+                          print("Final field:", self.scene(), "busy:", self.busy(),
+                                "leader:", (round(p.x, 1), round(p.z, 1)) if p else None,
+                                "flags:", final_flags)
+                      if name == "weyard-kalay-sarah-after":
+                          print("Sarah return readback: entrance", struct.unpack("<H", self.rd(play.SAVEBLOCK+0x1c2, 2))[0],
+                                "pending:", self.flag("FLAG_DARK_SARAH_PENDING"))
+                  finally:
+                      super().stop()
+          
+          play.Game = EvidenceGame
+          frames = []
+          try:
+              samples = w.play({k:v for k,v in spec.items() if k not in ("expect_on", "expect_exit")}, frames)
+              found = w.judge(samples, spec.get("allow"))
+              print(name + ": " + ("nothing wrong" if not found else f"{len(found)} found"))
+              for kind,t,msg in found:
+                  print(f"   {kind:9s} at {t:5.1f} s  {msg}")
+              print("Samples:",len(samples),"busy:",sum(s["busy"] for s in samples),"end:",samples[-1]["scene"],samples[-1]["busy"])
+              # Exact sample data near the reported placement warnings.
+              pairs = {"weyard-vault-thieves-victory":{0,9,14,16,18},
+                       "weyard-imil-mia-intro":{0,1,2,3,8},
+                       "weyard-tret-after":{0,8,9}}
+              ids = pairs.get(name,{0,1,2,3,22,24})
+              if name != "weyard-bilibin-ash-town":
+                  with (out/(name+"-positions.txt")).open("w") as f:
+                      for s in samples[::5]:
+                          p = [(x["id"],round(x["x"],1),round(x["y"],1),round(x["z"],1),x["seen"]) for x in s["people"] if x["id"] in ids or name.startswith("weyard-xian-aja-bargain")]
+                          print(s["t"],s["scene"],s["busy"],s["camera"],"speaker",s["speaker"],"box",s["box"],p,file=f)
+              code = int(bool(found))
+              if name == "weyard-hama-reveal":
+                  print("Reveal readback before/after:",reveal)
+                  if reveal.get("before") != [] or 0x90 not in reveal.get("after",[]):
+                      print("Reveal acquisition not verified: expected absent before, permanent after")
+                      code = 1
+              if name.startswith("weyard-xian-aja-bargain"):
+                  print("Observed dialogue speakers:", sorted(set(s["speaker"] for s in samples if s["box"] and s["speaker"] is not None)))
+              for flag in spec.get("expect_on", []):
+                  print("Completion flag:", flag, final_flags.get(flag))
+                  if final_flags.get(flag) != 1:
+                      print("Expected completion flag not set; scene not verified")
+                      code = 1
+              if spec.get("expect_exit") and not samples[-1]["scene"].startswith("sequence "):
+                  print("Expected battle transition not observed")
+                  code = 1
+              # Contact sheets deliberately subsample. Capture exact warning
+              # frames plus neighbours, instead of assuming transition invisibility.
+              if found and frames:
+                  from PIL import Image, ImageDraw
+                  times = sorted({t for _,t,_ in found})[:6]
+                  c = Image.new("RGB", (720, 160*len(times)))
+                  d = ImageDraw.Draw(c)
+                  for row, t in enumerate(times):
+                      sample = min(samples, key=lambda v: abs(v["t"]-t))
+                      print("Warning sample", t, "speaker", sample["speaker"],
+                            "box", sample["box"], "camera", sample["camera"],
+                            "visible actors", [(p["id"],round(p["x"],1),round(p["y"],1),round(p["z"],1))
+                                               for p in sample["people"] if p["seen"]])
+                      idx = min(range(len(frames)), key=lambda i: abs(frames[i][0]-t))
+                      for col, i in enumerate((idx-1,idx,idx+1)):
+                          if i < 0 or i >= len(frames):
+                              continue
+                          ft, frame = frames[i]
+                          black = max(v[1] for v in frame.convert("RGB").getextrema()) <= 8
+                          print(f"Warning {t:.1f}s sample {ft:.1f}s near-black={black}")
+                          c.paste(frame, (240*col,160*row))
+                          d.text((240*col+3,160*row+2),f"{ft:.1f}s",fill=(255,40,40))
+                  c.save(out/(name+"-warning-frames.png"))
+          except Exception as e:
+              print("Not played:",repr(e))
+              code = 1
+          if frames:
+              w.sheet(frames,out/(name+".png"))
+          if motion_frames:
+              from PIL import Image, ImageDraw
+              c=Image.new("RGB",(240*8,160*((len(motion_frames)+7)//8)))
+              d=ImageDraw.Draw(c)
+              for i,(t,m) in enumerate(motion_frames):
+                  x=i%8*240; y=i//8*160
+                  c.paste(m,(x,y)); d.text((x+3,y+2),f"frame {t}",fill=(255,40,40))
+              c.save(out/(name+"-gait.png"))
+              (out/(name+"-gait.txt")).write_text("frame, x, z, displacement; 4-frame sampling\n"+"\n".join(map(str,motion))+"\n")
+          if name == "weyard-bilibin-ash-town" and not motion_frames:
+              print("No native gait samples; not verified")
+              code=1
+          sys.exit(code)
+          PY
+          export PYTHONPATH="$PWD/tools/ashfall_devkit/watch"
+          python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1]))))' "$RUNNER_TEMP/weyard-diagnostics.json" | tee -a evidence/weyard/source.txt > "$RUNNER_TEMP/weyard-names"
+          test "$(wc -l < "$RUNNER_TEMP/weyard-names")" -eq 10
+          play_one() {
+            n="$1"
+            set +e
+            timeout 10m python3 "$RUNNER_TEMP/weyard-diagnostic-watch.py" "$n" evidence/weyard "$RUNNER_TEMP/weyard-diagnostics.json" > "evidence/weyard/$n.txt" 2>&1
+            rc=$?
+            if [ "$rc" -eq 0 ] && [ ! -s "evidence/weyard/$n.png" ]; then
+              echo "No screenshot produced; not verified" >> "evidence/weyard/$n.txt"
+              rc=1
+            fi
+            printf '%s exit %s\n' "$n" "$rc" >> evidence/weyard/summary.txt
+          }
+          export -f play_one
+          xargs -P 2 -n 1 bash -c 'play_one "$1"' _ < "$RUNNER_TEMP/weyard-names"
+          sort -o evidence/weyard/summary.txt evidence/weyard/summary.txt
+          cat evidence/weyard/summary.txt
+          for n in $(cat "$RUNNER_TEMP/weyard-names"); do
+            echo "== $n =="; cat "evidence/weyard/$n.txt"
+          done
+          test "$(wc -l < evidence/weyard/summary.txt)" -eq 10
+          if grep -v ' exit 0$' evidence/weyard/summary.txt; then
+            exit 1
+          fi
+
+      - name: Enforce evidence-only artifact and storage ceiling
+        id: evidence_guard
+        if: always()
+        run: |
+          test -s evidence/weyard/source.txt
+          test -s evidence/weyard/summary.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          paths = [p for p in Path("evidence/weyard").rglob("*") if p.is_file()]
+          assert all(p.suffix in {".png", ".txt"} for p in paths), "Non-evidence file"
+          total = sum(p.stat().st_size for p in paths)
+          print(f"Native evidence: {total} bytes")
+          assert total <= 8_000_000, "Evidence exceeds the 8 MB allowance"
+          PY
+
+      - name: Keep only native screenshots and reports
+        if: always() && steps.evidence_guard.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: weyard-native-watch-${{ github.sha }}
+          path: |
+            evidence/weyard/*.png
+            evidence/weyard/*.txt
+          retention-days: 2
+          if-no-files-found: error
+
