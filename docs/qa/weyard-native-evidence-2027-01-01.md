@@ -42,7 +42,7 @@ Sources: [author's 42 notes](https://github.com/YubelPhoenix/alchemy/blob/9f7172
 | 7 | Open: no specific native receipt identified | Inspect armor shopkeeper/counter. |
 | 8, 9 | Source reflow and nominal well-clearance route reported | Read the boxes and watch the complete departure past the moving NPC. |
 | 11 | Source correction reported | Felix visible before first speech; inspect actual entrance timing. |
-| 14, 18 | Open | Identify loose foreground and incomplete/layered trees in native movement. |
+| 14, 18 | #14: eight flat foreground details relocated in isolated source candidate `45365593`; #18 remains open | Inspect native traversal near moon pool and ground scuffs, and all incomplete/layered trees. No native acceptance. |
 | 15, 17 | Source: meeting-house resident count and sunlight explanation corrected | Inspect all residents and actual dialogue; verify continuity with Jezera's later appearances. |
 | 16, 19, 20 | Source visual/map repairs; ten Nythera collision gates passed | Inspect meeting house, inn traversal, and facility stone rims/water, without changing puzzle topology. |
 | 21 | Partial native proof: five Nythera lane probes demonstrated 96-pixel PP recovery and no idle regeneration | Every other new dungeon, actual route, Djinn recovery, shared-engine regression and author review remain open. |
@@ -67,3 +67,29 @@ Coverage: notes 1–42 appear exactly once in the table. No author acceptance pr
 File and handler comparison across 86e984e7 (December 21), 184d6d30 (main) and 9f7172f (QA candidate) finds the Altmiller initial-meeting handler unchanged across all three, and the Suhalla custom Kegare exchange modified since December 21 but identical on main and candidate. Both entire files have identical blobs on main and candidate. The source flag definition names 0x104 FLAG_FIELD_HANDLING_REQUESTS: it is not an event identity, so a busy timeout alone cannot prove either cutscene started or permanently hangs. Altmiller's expected meeting flag is set at handler entry; its absence is a particularly important indication that the intended handler was not observed.
 
 [Controlled retest #8](https://github.com/YubelPhoenix/alchemy/actions/runs/53252059605) runs on [workflow-only commit 8c54644](https://github.com/YubelPhoenix/alchemy/commit/8c54644ed4e17c0c8623d77fd96537bd2d9d0dbf) derived from 9f7172f. It retains both original failed fixture setups and two known passing controls; each failed case has a comparison with 0.5 seconds neutral settling between directional input and interaction. Record key-boundary and initial/final busy, window, speaker, position and completion flags. No gameplay change. At writing, the native result is pending. Treat author-reported issues as the release priority, and do not alter original gameplay solely to make a diagnostic pass.
+
+### 2 January follow-up — native screenshot diagnosis and verified source candidate
+Run #8 completed: source checks, ROM build and native host passed. Two controls
+passed; Altmiller and Suhalla each returned nonzero in both input variants.
+**The actual screenshots show the field menu opening and repeatedly selecting
+Cure in the Psynergy menu.** The expected event was not entered; no softlock is
+established. The 0.5-second settle did not repair the missed interaction.
+Artifact 18447147132 was downloaded and inspected. Its hash and source ROM
+hash are retained in the [detailed evidence receipt](https://github.com/YubelPhoenix/alchemy/blob/453655930c0c8ea7497ca99549ceb0405e4869e8/docs/qa/nythera-ground-layer-and-weyard-run8-2027-01-02.md).
+No gameplay modification to either area.
+
+[QA commit c1123e94](https://github.com/YubelPhoenix/alchemy/commit/c1123e94cedfda97861dd535958599bed44a98c7)
+adds an opt-in field-talk guard using the actual FLAG_MENU_OPEN and a
+live actor-position approach. The two new host regressions and all 17
+prior tests pass. Diagnostic retest retains both control cases and the
+same scenario seeds, but moves toward the actor instead of sending four
+blind movement frames. Native outcome pending.
+
+Nythera review branch `weyard-nythera-ground-layer-review` at `45365593`:
+source-only correction for seven scuffs and one moon-pool bank patch on
+foreground, with an added regression (fails incoming map, passes repaired
+map). Existing composite art matches pixel for pixel at initial and
+five sampled animation states. Exterior terrain report unchanged at
+1,041 reachable and 27 author-reviewed blocked cells, with no new waiver.
+Native traversal and incomplete-tree review are still required.
+Main unchanged; no tracker acceptance promoted.
