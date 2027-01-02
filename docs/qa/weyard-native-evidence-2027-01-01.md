@@ -211,3 +211,48 @@ retained in the existing native scene catalogue on
 (92 existing starts preserved, 96 total; no new allowances). The Altmiller
 visual regression remains pending. This is a QA-only follow-up after the
 pinned #11 build commit, not a different game source.
+
+### 2 January — run #11 completed; post-Venus visual evidence held
+
+[Run #11](https://github.com/YubelPhoenix/alchemy/actions/runs/53256112087)
+completed on exact candidate 36b59f27d1a19c8bf9101eac162f8689892c0343.
+ROM build, source gates (including all 23 route tests) and native host
+passed. The scene watcher reported eight clean cases of nine, with one
+nonzero exit. Downloaded and inspected
+[artifact 18449026712](https://github.com/YubelPhoenix/alchemy/actions/runs/53256112087/artifacts/18449026712),
+SHA-256 `dcdfbe9d9f919f9f9399e4935825f7789621ad01d234975090c3e4e2c7a73286`;
+ROM SHA-256 `2e2b924a35e9279edc85520fc0a6b29385324aa19db77991d73876a102a9a386`.
+
+- Altmiller: zero watcher findings, FLAG_MET_INVISIBLE_BABI=1, free
+  control. Reviewed native contact sheet; the companion textbox placement
+  repair clears the three prior findings. Exact 22 source replacements
+  retain the original dialogue and script order. This is scoped diagnostic
+  evidence, not approval of the whole cave/puzzle/quest.
+- Suhalla, Kalay Sarah and ship Kraken: clean repeat diagnostic cases.
+- Fresh Lalivero captain arrival: zero watcher findings, both wounded
+  soldiers and Aja execution flags set.
+- Post-Venus downfall/farewell: both Iodem farewell and order-revoked
+  flags set and field event ended, but watcher exit 1 (six findings):
+  7.4 s party crowding actors 1/2; 16.4 s guards 31/32; 38.6 s textbox
+  over Iodem (22); 45.6 s textbox over Mia (3); 78.4/84.6 s Iodem and
+  Black Orb prop (25) overlap/crowding. The contact sheet and 18 adjacent
+  warning frames show a black field after initial map arrival while the
+  text UI remains visible. Do not interpret the coordinate warnings as
+  six confirmed visible gameplay defects; item/actor proximity may be
+  deliberate choreography, and the black field must be reproduced and
+  explained (fixture/render path versus actual field behavior) before
+  source repairs or visual acceptance. No Lalivero changes made.
+- Venus Mystery: actual battle entry and pending flag; no victory proven.
+- Nereth gate (both Mystery outcomes): each required gate flag set,
+  correct knowledge flag (0/1), all five expected speakers (core four
+  plus actor 24), zero findings under existing gate-specific facing
+  allowances; no new allowance. Physical-input probes independently passed:
+  open portal behavior 19 led to EndlessStair, busy 0; post-Venus closed
+  behavior 0 kept the party in TunnelRuinsGreatStatue, busy 0.
+  These are seeded diagnostic starts, not the entire Nereth campaign.
+
+Main, Nereth source and author acceptance remain unchanged. Next: reproduce
+the Lalivero black-field capture with source-selected natural or equivalent
+field entry and native layer/lighting readback, classify each warning, then
+repair only confirmed defects and replay. Continuous Weyard progression,
+combat victory, full environmental and recovery coverage remain open.
