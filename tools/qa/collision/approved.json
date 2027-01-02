@@ -1100,7 +1100,7 @@
   "reviewed": []
  },
  "NorthroadMoonlightVillage": {
-  "map_sha256": "2b02704d008f36fd3de0151c65be27a15c80236d688d3529148d31a9fb9354bb",
+  "map_sha256": "88303087ebd02492439f85e5606bb22cf1886c3ecb746e3fe2fbde9ce7c97ceb",
   "reason": "The author reviewed exactly these 27 tree/root/canopy and bridge rail cells on 2026-12-31. The two additional shore false walls have been opened. Full source collision command passes; native traversal pending.",
   "reviewed": [
    "phantom 14,24",
