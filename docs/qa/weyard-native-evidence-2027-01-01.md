@@ -204,3 +204,10 @@ closed passage and require actual EndlessStair arrival or staying in the
 closed ruins respectively. Static map checks bound these to actual source
 rows 159 (Field_Map155), 164 (Field_Map159), and 168 (Field_VenusEntrance).
 Native outcomes pending; no acceptance or main merge.
+
+After #11 started, the exact four run #10 interaction/control specs were
+retained in the existing native scene catalogue on
+[c41341bf](https://github.com/YubelPhoenix/alchemy/commit/c41341bf842fc68b0b54ac5c9b584c7572e25209)
+(92 existing starts preserved, 96 total; no new allowances). The Altmiller
+visual regression remains pending. This is a QA-only follow-up after the
+pinned #11 build commit, not a different game source.
